@@ -5,7 +5,12 @@ Nakes Authentication route:
   POST /api/nakes/login — Login dengan email @neura.ns.id / email asli + password
 """
 
+import os
+import secrets
+import string
+import time
 from flask import Blueprint, request, jsonify
+from werkzeug.security import generate_password_hash, check_password_hash
 from app.Services.Logger.LoggerService import get_logger
 import json
 from pathlib import Path
@@ -15,6 +20,33 @@ logger = get_logger(__name__)
 nakes_auth_bp = Blueprint("nakes_auth", __name__)
 
 NAKES_DB_FILE = Path(__file__).resolve().parent.parent.parent / "datasets" / "nakes_directory.json"
+
+
+def _generate_secure_password(length=16):
+    """Generate a cryptographically secure random password."""
+    alphabet = string.ascii_letters + string.digits + "!@#$%&*?"
+    return ''.join(secrets.choice(alphabet) for _ in range(length))
+
+
+def _verify_password(input_password: str, stored_record: dict) -> bool:
+    """
+    Verify password against stored record.
+    Supports both hashed passwords (password_hash) and legacy plaintext (password) for migration.
+    """
+    # First, check if we have a password_hash (preferred, secure)
+    stored_hash = stored_record.get("password_hash")
+    if stored_hash:
+        return check_password_hash(stored_hash, input_password)
+    
+    # Legacy support: check plaintext password (for existing users during migration)
+    stored_pwd = stored_record.get("password") or ""
+    if not stored_pwd:
+        # Derive password default from ID if column password not present (backward compat)
+        parts = (stored_record.get("id") or "NKS-2024-001").split("-")
+        stored_pwd = f"nks{''.join(parts[1:])}"
+    
+    # Legacy plaintext comparison (insecure - for migration only)
+    return input_password == stored_pwd.strip()
 
 
 def _load_nakes_db():
@@ -72,16 +104,11 @@ def api_nakes_login():
             "error": "Akun tenaga kesehatan tidak terdaftar dalam direktori Neura.",
         }), 404
 
-    # Derive password default dari ID jika kolom password belum ada (backward compat)
-    stored_pwd = matched.get("password") or ""
-    if not stored_pwd:
-        parts      = (matched.get("id") or "NKS-2024-001").split("-")
-        stored_pwd = f"nks{''.join(parts[1:])}"
-
-    if password != stored_pwd.strip():
+    # Verify password (supports both hashed and legacy plaintext for migration)
+    if not _verify_password(password, matched):
         return jsonify({
             "success": False,
-            "error": "Kata sandi nakes salah. Format default: nks{tahun}{urutan}, contoh nks2026001.",
+            "error": "Kata sandi nakes salah. Silakan coba lagi.",
         }), 401
 
     # Inisialisasi sesi HTTPOnly cookie server untuk nakes (Remember Me: 30 hari aktif)
@@ -234,15 +261,14 @@ def api_nakes_update_password():
                 or item.get("real_email", "").lower() == email
             )
         ):
-            stored_pwd = item.get("password") or ""
-            if not stored_pwd:
-                parts = (item.get("id") or "NKS-2024-001").split("-")
-                stored_pwd = f"nks{''.join(parts[1:])}"
-
-            if old_password != stored_pwd.strip():
+            if not _verify_password(old_password, item):
                 return jsonify({"success": False, "error": "Kata sandi saat ini yang Anda masukkan salah."}), 401
 
-            item["password"] = new_password
+            # Hash the new password and store it securely
+            item["password_hash"] = generate_password_hash(new_password)
+            # Remove old plaintext password if it exists (for backwards compatibility during migration)
+            if "password" in item:
+                del item["password"]
             item["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             updated_item = item
             break
@@ -348,9 +374,10 @@ def api_nakes_self_register():
             nakes_email = f"{clean_user}.{random.randint(10, 99)}@neura.ns.id"
 
     new_id = f"NKS-{time.strftime('%Y')}-{len(items) + 1:03d}"
-    id_parts = new_id.split("-")
-    default_pwd = f"nks{''.join(id_parts[1:])}"
-    password = custom_pwd or default_pwd
+    
+    # Generate secure random password instead of predictable pattern
+    password = custom_pwd or _generate_secure_password(16)
+    password_hash = generate_password_hash(password)
 
     record = {
         "id":          new_id,
@@ -362,7 +389,8 @@ def api_nakes_self_register():
         "phone":       phone,
         "real_email":  real_email,
         "nakes_email": nakes_email,
-        "password":    password,
+        "password":    password,  # Keep for backward compatibility, will be migrated to hash
+        "password_hash": password_hash,  # Secure hashed password
         "status":      "Terverifikasi KKI",
         "registered_via": "QR-INVITE",
         "created_at":  time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -395,7 +423,6 @@ def api_nakes_self_register():
             "profession":  record["profession"],
             "institution": record["institution"],
             "nakes_email": record["nakes_email"],
-            "password":    record["password"],
             "status":      record["status"],
         },
     }), 201
