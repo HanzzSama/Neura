@@ -28,21 +28,34 @@ if str(PROJECT_ROOT) not in sys.path:
 
 
 def cmd_serve(args):
+    import logging
+    import flask.cli
     from bootstrap.app import create_app
-    app = create_app()
-    print("=" * 65)
-    print("🧠 NEURA AI — CLINICAL ALZHEIMER'S INTELLIGENCE PLATFORM")
-    print("   CLI Engine:   Nterli CLI (Neura Clean Architecture)")
-    print(f"   Environment:  http://{args.host}:{args.port}")
-    print("=" * 65)
+    from app.Services.NakesInviteService import get_lan_ip
+    from app.Services.Console.ServerBannerService import ServerBannerService
+
+    flask.cli.show_server_banner = lambda *a, **kw: None
+    logging.getLogger("werkzeug").setLevel(logging.ERROR)
+
+    lan_ip = get_lan_ip()
+    app = ServerBannerService.boot_and_render(
+        app_factory=create_app,
+        project_root=PROJECT_ROOT,
+        host=args.host,
+        port=args.port,
+        lan_ip=lan_ip,
+        debug=bool(args.debug),
+        quiet=bool(getattr(args, "quiet", False)),
+        clear_screen=not bool(getattr(args, "no_clear", False)),
+    )
+    if not getattr(args, "no_browser", False):
+        target_portal = getattr(args, "open", None) or ServerBannerService.prompt_browser_menu(args.port)
+        ServerBannerService.launch_browser_portal(target_portal, port=args.port)
     try:
         app.run(host=args.host, port=args.port, debug=args.debug, threaded=True)
     except KeyboardInterrupt:
         pass
-    print("\n" + "=" * 65)
-    print("🛑 Server Neura AI telah dihentikan secara aman.")
-    print("   Terima kasih telah menggunakan Neura AI Platform.")
-    print("=" * 65 + "\n")
+    ServerBannerService.render_shutdown()
 
 
 def cmd_migrate(args):
@@ -113,6 +126,10 @@ def main():
     serve_parser.add_argument("--host", default="0.0.0.0", help="Bind host (default: 0.0.0.0)")
     serve_parser.add_argument("--port", type=int, default=5000, help="Bind port (default: 5000)")
     serve_parser.add_argument("--debug", action="store_true", help="Enable debug mode")
+    serve_parser.add_argument("--quiet", action="store_true", help="Compact startup banner")
+    serve_parser.add_argument("--no-clear", action="store_true", help="Do not clear terminal on startup")
+    serve_parser.add_argument("--open", choices=["welcome", "chat", "nakes", "admin"], default=None, help="Auto-open portal in browser")
+    serve_parser.add_argument("--no-browser", action="store_true", help="Disable auto-open browser prompt")
 
     # migrate
     subparsers.add_parser("migrate", help="Run database schema migrations")

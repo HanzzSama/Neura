@@ -88,6 +88,17 @@ def api_nakes_login():
     if not password:
         return jsonify({"success": False, "error": "Kata sandi wajib diisi."}), 400
 
+    from app.Services.Security.AuthAttemptLimiter import AuthAttemptLimiter
+    client_ip = request.remote_addr or "unknown"
+    allowed, _, retry_after = AuthAttemptLimiter.check("nakes_login", email, client_ip)
+    if not allowed:
+        mins = max(1, (retry_after + 59) // 60)
+        return jsonify({
+            "success": False,
+            "error": f"Terlalu banyak percobaan kata sandi salah (5/5). Silakan coba lagi dalam {mins} menit ({retry_after} detik).",
+            "retry_after": retry_after,
+        }), 429
+
     items   = _load_nakes_db()
     matched = None
     for item in items:
@@ -106,10 +117,21 @@ def api_nakes_login():
 
     # Verify password (supports both hashed and legacy plaintext for migration)
     if not _verify_password(password, matched):
+        rem, lock_sec = AuthAttemptLimiter.record_failure("nakes_login", email, client_ip)
+        if rem <= 0:
+            return jsonify({
+                "success": False,
+                "error": f"Batas percobaan habis (5/5). Akun dikunci sementara selama {lock_sec // 60} menit.",
+                "remaining_attempts": 0,
+                "retry_after": lock_sec,
+            }), 429
         return jsonify({
             "success": False,
-            "error": "Kata sandi nakes salah. Silakan coba lagi.",
+            "error": f"Kata sandi nakes salah. Sisa kesempatan: {rem} dari {AuthAttemptLimiter.MAX_ATTEMPTS} kali.",
+            "remaining_attempts": rem,
         }), 401
+
+    AuthAttemptLimiter.reset("nakes_login", email, client_ip)
 
     # Inisialisasi sesi HTTPOnly cookie server untuk nakes (Remember Me: 30 hari aktif)
     try:

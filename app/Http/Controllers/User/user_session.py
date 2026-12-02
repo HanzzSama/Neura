@@ -126,3 +126,50 @@ def api_logout_user_session():
         "success": True,
         "message": "Sesi pengguna telah diakhiri."
     })
+
+
+@user_session_bp.route("/login-guard", methods=["POST"])
+def api_user_login_guard():
+    """Rate-limiter percobaan login password user (maks 5x gagal, kunci 5 menit)."""
+    from app.Services.Security.AuthAttemptLimiter import AuthAttemptLimiter
+
+    body = request.get_json(silent=True) or {}
+    email = str(body.get("email") or "").strip().lower()
+    action = str(body.get("action") or "check").strip().lower()
+    client_ip = request.remote_addr or "unknown"
+
+    if not email:
+        return jsonify({"success": False, "error": "Email wajib diisi."}), 400
+
+    if action == "reset":
+        AuthAttemptLimiter.reset("user_login", email, client_ip)
+        return jsonify({"success": True, "allowed": True, "remaining_attempts": AuthAttemptLimiter.MAX_ATTEMPTS})
+
+    if action == "failure":
+        rem, lock_sec = AuthAttemptLimiter.record_failure("user_login", email, client_ip)
+        if rem <= 0:
+            return jsonify({
+                "success": False,
+                "allowed": False,
+                "remaining_attempts": 0,
+                "retry_after": lock_sec,
+                "error": f"Batas percobaan kata sandi habis (5/5). Silakan coba lagi dalam {lock_sec // 60} menit.",
+            }), 429
+        return jsonify({
+            "success": True,
+            "allowed": True,
+            "remaining_attempts": rem,
+            "error": f"Kata sandi salah. Sisa kesempatan: {rem} dari {AuthAttemptLimiter.MAX_ATTEMPTS} kali.",
+        })
+
+    allowed, rem, retry_after = AuthAttemptLimiter.check("user_login", email, client_ip)
+    if not allowed:
+        mins = max(1, (retry_after + 59) // 60)
+        return jsonify({
+            "success": False,
+            "allowed": False,
+            "remaining_attempts": 0,
+            "retry_after": retry_after,
+            "error": f"Terlalu banyak percobaan gagal (5/5). Silakan coba lagi dalam {mins} menit.",
+        }), 429
+    return jsonify({"success": True, "allowed": True, "remaining_attempts": rem})
