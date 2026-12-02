@@ -4601,56 +4601,10 @@ a {
 }
 
 /* ==========================================================================
-   SMOOTH EXPANDING TITLE BADGE ON HOVER ([title])
+   INLINE EXPANDING CAPSULE ON HOVER (.tool-icon-bubble[title])
    ========================================================================== */
-.tool-icon-bubble[title],
-button[title]:not(.auth-card-close-btn):not(.auth-alert-close),
-a[title]:not(.brand-container) {
-  position: relative;
-}
-
-.tool-icon-bubble[title]::after,
-button[title]:not(.auth-card-close-btn):not(.auth-alert-close)::after,
-a[title]:not(.brand-container)::after {
-  content: attr(title);
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 8px);
-  transform: translateX(-50%) translateY(4px);
-  max-width: 0;
-  padding: 5px 0;
-  overflow: hidden;
-  white-space: nowrap;
-  border-radius: 999px;
-  background: #141413;
-  color: #ffffff;
-  border: 1px solid rgba(217, 119, 87, 0.45);
-  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 90;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-  transition:
-    max-width 280ms cubic-bezier(0.16, 1, 0.3, 1),
-    padding 240ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 180ms ease,
-    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.tool-icon-bubble[title]:hover::after,
-button[title]:not(.auth-card-close-btn):not(.auth-alert-close):hover::after,
-a[title]:not(.brand-container):hover::after {
-  max-width: 240px;
-  padding: 5px 12px;
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
 .tool-icon-bubble[title] {
+  position: relative;
   width: auto !important;
   min-width: 56px;
   border-radius: 9999px !important;
@@ -4665,22 +4619,21 @@ a[title]:not(.brand-container):hover::after {
 }
 
 .tool-icon-bubble[title]::after {
+  content: attr(title);
   position: static;
-  left: auto;
-  top: auto;
-  bottom: auto;
-  transform: none;
   max-width: 0;
   padding: 0;
   border: none;
   background: transparent;
   color: inherit;
-  box-shadow: none;
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.2;
   opacity: 0;
   overflow: hidden;
   white-space: nowrap;
+  pointer-events: none;
   transition:
     max-width 380ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 260ms ease;
@@ -4695,5 +4648,4 @@ a[title]:not(.brand-container):hover::after {
   max-width: 220px;
   padding: 0;
   opacity: 1;
-  transform: none;
 }
