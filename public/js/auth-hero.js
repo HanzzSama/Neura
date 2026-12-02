@@ -1035,7 +1035,33 @@
     }
   }
 
+  function validateSafeAuthInput(val, label) {
+    var s = String(val || '');
+    var bad = /<\s*script\b|<\/\s*script\s*>|javascript\s*:|on(error|load|click|mouseover)\s*=|<\s*(iframe|svg|object|embed)\b|(\bunion\b\s+\bselect\b|\bdrop\b\s+\btable\b|\bdelete\b\s+\bfrom\b|\binsert\b\s+\binto\b)|(['"]\s*or\s+['"]?\d+['"]?\s*=\s*['"]?\d+|--\s*$|;--|\/\*|\*\/)/i;
+    if (bad.test(s)) {
+      showAlert('Input ' + (label || 'form') + ' mengandung karakter/skrip berbahaya yang tidak diizinkan.', true);
+      return false;
+    }
+    return true;
+  }
+
+  function evaluatePasswordStrength(pw) {
+    var s = String(pw || '');
+    var checks = {
+      len: s.length >= 6,
+      upper: /[A-Z]/.test(s),
+      num: /[0-9]/.test(s),
+      sym: /[^A-Za-z0-9]/.test(s)
+    };
+    var score = (checks.len ? 1 : 0) + (checks.upper ? 1 : 0) + (checks.num ? 1 : 0) + (checks.sym ? 1 : 0);
+    return { checks: checks, score: score };
+  }
+
   function signInWithLoginGuard(auth, email, password, btn, onSuccess) {
+    if (!validateSafeAuthInput(email, 'Email') || !validateSafeAuthInput(password, 'Kata Sandi')) {
+      setButtonLoading(btn, false);
+      return;
+    }
     fetch('/api/user/login-guard', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1971,6 +1997,63 @@
       });
     }
 
+    // Live password strength meter & 2-slide step navigation on Register form
+    var regStep1 = document.getElementById('register-step-1');
+    var regStep2 = document.getElementById('register-step-2');
+    var regNextBtn = document.getElementById('register-next-btn');
+    var regPrevBtn = document.getElementById('register-prev-btn');
+
+    if (regNextBtn && regStep1 && regStep2) {
+      regNextBtn.addEventListener('click', function () {
+        hideAlert();
+        var nVal = (document.getElementById('register-name')?.value || '').trim();
+        var eVal = (document.getElementById('register-email')?.value || '').trim();
+        if (!nVal || nVal.length < 2) {
+          showAlert('Harap isi nama lengkap minimal 2 karakter.', true);
+          return;
+        }
+        if (!validateSafeAuthInput(nVal, 'Nama') || !validateSafeAuthInput(eVal, 'Email')) {
+          return;
+        }
+        if (!/^[^\s@]+@gmail\.com$/i.test(eVal)) {
+          showAlert('Registrasi akun wajib menggunakan email aktif @gmail.com.', true);
+          return;
+        }
+        regStep1.classList.remove('is-active');
+        regStep1.hidden = true;
+        regStep2.hidden = false;
+        regStep2.classList.add('is-active');
+        setTimeout(function () { document.getElementById('register-password')?.focus(); }, 40);
+      });
+    }
+
+    if (regPrevBtn && regStep1 && regStep2) {
+      regPrevBtn.addEventListener('click', function () {
+        hideAlert();
+        regStep2.classList.remove('is-active');
+        regStep2.hidden = true;
+        regStep1.hidden = false;
+        regStep1.classList.add('is-active');
+      });
+    }
+
+    var regPwIn = document.getElementById('register-password');
+    if (regPwIn) {
+      regPwIn.addEventListener('input', function () {
+        var res = evaluatePasswordStrength(regPwIn.value);
+        var meter = document.getElementById('reg-pw-meter');
+        if (meter) meter.setAttribute('data-score', String(res.score));
+        var toggle = function (id, ok) {
+          var el = document.getElementById(id);
+          if (el) el.classList.toggle('is-met', Boolean(ok));
+        };
+        toggle('reg-req-len', res.checks.len);
+        toggle('reg-req-upper', res.checks.upper);
+        toggle('reg-req-num', res.checks.num);
+        toggle('reg-req-sym', res.checks.sym);
+      });
+    }
+
     // 10. Email / Password Register dengan Transisi ke Slide Verify
     if (registerForm) {
       registerForm.addEventListener('submit', function (e) {
@@ -1993,8 +2076,16 @@
           showAlert('Harap isi email dan kata sandi.', true);
           return;
         }
-        if (password.length < 6) {
-          showAlert('Kata sandi minimal 6 karakter demi keamanan rekam medis.', true);
+        if (!validateSafeAuthInput(name, 'Nama') || !validateSafeAuthInput(email, 'Email') || !validateSafeAuthInput(password, 'Kata Sandi')) {
+          return;
+        }
+        if (!/^[^\s@]+@gmail\.com$/i.test(email)) {
+          showAlert('Registrasi akun wajib menggunakan email aktif @gmail.com.', true);
+          return;
+        }
+        var pwEval = evaluatePasswordStrength(password);
+        if (pwEval.score < 4) {
+          showAlert('Kata sandi wajib memenuhi semua kriteria: minimal 6 karakter, huruf kapital, angka, dan simbol.', true);
           return;
         }
 

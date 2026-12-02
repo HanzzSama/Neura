@@ -141,6 +141,11 @@ def api_user_login_guard():
     if not email:
         return jsonify({"success": False, "error": "Email wajib diisi."}), 400
 
+    from app.Services.Security.InputSanitizer import InputSanitizer
+    safe_ok, safe_err = InputSanitizer.validate_auth_payload(body, ("email",))
+    if not safe_ok:
+        return jsonify({"success": False, "allowed": False, "error": safe_err}), 400
+
     if action == "reset":
         AuthAttemptLimiter.reset("user_login", email, client_ip)
         return jsonify({"success": True, "allowed": True, "remaining_attempts": AuthAttemptLimiter.MAX_ATTEMPTS})

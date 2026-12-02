@@ -298,6 +298,11 @@ def api_admin_verify_otp():
     email     = (body.get("email") or "").strip().lower()
     input_otp = str(body.get("otp") or "").strip()
 
+    from app.Services.Security.InputSanitizer import InputSanitizer
+    safe_ok, safe_err = InputSanitizer.validate_auth_payload(body, ("email", "otp"))
+    if not safe_ok:
+        return jsonify({"success": False, "error": safe_err}), 400
+
     admin = get_admin_by_custom_email(email)
     if not admin:
         return jsonify({"success": False, "error": "Email bukan akun admin terdaftar."}), 404

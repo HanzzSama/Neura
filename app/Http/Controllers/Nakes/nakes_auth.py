@@ -88,6 +88,11 @@ def api_nakes_login():
     if not password:
         return jsonify({"success": False, "error": "Kata sandi wajib diisi."}), 400
 
+    from app.Services.Security.InputSanitizer import InputSanitizer
+    safe_ok, safe_err = InputSanitizer.validate_auth_payload(body, ("email", "password"))
+    if not safe_ok:
+        return jsonify({"success": False, "error": safe_err}), 400
+
     from app.Services.Security.AuthAttemptLimiter import AuthAttemptLimiter
     client_ip = request.remote_addr or "unknown"
     allowed, _, retry_after = AuthAttemptLimiter.check("nakes_login", email, client_ip)

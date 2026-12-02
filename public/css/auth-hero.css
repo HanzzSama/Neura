@@ -1137,6 +1137,106 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
+/* Registration Password Strength & Criteria Progress (Symmetrical Abstract Grid) */
+.reg-pw-meter {
+  margin: 4px 2px 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reg-pw-bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.reg-pw-bar {
+  height: 3.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.reg-pw-meter[data-score="1"] .reg-pw-bar:nth-child(1) { background: #ef4444; }
+.reg-pw-meter[data-score="2"] .reg-pw-bar:nth-child(-n+2) { background: #f59e0b; }
+.reg-pw-meter[data-score="3"] .reg-pw-bar:nth-child(-n+3) { background: #eab308; }
+.reg-pw-meter[data-score="4"] .reg-pw-bar { background: #22c55e; }
+
+.reg-pw-reqs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.reg-pw-req {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reg-pw-req::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+  transition: background 0.22s ease, transform 0.22s ease;
+}
+
+.reg-pw-req.is-met {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.12);
+  color: #bbf7d0;
+}
+
+.reg-pw-req.is-met::before {
+  background: #22c55e;
+  transform: scale(1.2);
+}
+
+.reg-step-pane {
+  display: none;
+}
+
+.reg-step-pane.is-active {
+  display: block;
+  animation: authAlertIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reg-back-btn {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.reg-back-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
 /* ==========================================================================
    ONBOARDING STEP PANES (Verify Email & Welcome)
    ========================================================================== */
