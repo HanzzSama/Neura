@@ -431,9 +431,40 @@
                   </div>
                 </div>
 
-                <!-- Bottom Row: Back & Submit Button -->
+                <!-- Bottom Row: Back & Next Button -->
                 <div class="neura-form-bottom-row" style="justify-content: space-between; gap: 10px;">
                   <button type="button" class="reg-back-btn" id="register-prev-btn">← Kembali</button>
+                  <button type="button" class="neura-auth-submit-btn" id="register-next2-btn" title="Lanjut ke Konfirmasi Password">
+                    <span class="submit-btn-label">Lanjut →</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Slide 3: Confirm Password -->
+              <div class="reg-step-pane" id="register-step-3" hidden>
+                <div class="neura-pill-input-row" id="register-confirm-pill">
+                  <span class="pill-leading-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </span>
+                  <input type="password" class="neura-pill-input" id="register-confirm-password" placeholder="confirm password" required
+                    autocomplete="new-password" />
+                  <button type="button" class="pill-eye-btn auth-eye-btn" data-target="register-confirm-password"
+                    aria-label="Lihat konfirmasi kata sandi">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="reg-confirm-status" id="reg-confirm-match">Masukkan ulang kata sandi yang sama untuk konfirmasi.</div>
+
+                <div class="neura-form-bottom-row" style="justify-content: space-between; gap: 10px;">
+                  <button type="button" class="reg-back-btn" id="register-prev2-btn">← Kembali</button>
                   <button type="submit" class="neura-auth-submit-btn" id="register-submit-btn" title="Daftar Akun Baru">
                     <span class="submit-btn-label">Register</span>
                     <span class="auth-btn-spinner"></span>

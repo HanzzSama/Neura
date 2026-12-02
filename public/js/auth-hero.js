@@ -1997,11 +1997,26 @@
       });
     }
 
-    // Live password strength meter & 2-slide step navigation on Register form
+    // Live password strength meter & 3-slide step navigation on Register form
     var regStep1 = document.getElementById('register-step-1');
     var regStep2 = document.getElementById('register-step-2');
+    var regStep3 = document.getElementById('register-step-3');
     var regNextBtn = document.getElementById('register-next-btn');
     var regPrevBtn = document.getElementById('register-prev-btn');
+    var regNext2Btn = document.getElementById('register-next2-btn');
+    var regPrev2Btn = document.getElementById('register-prev2-btn');
+
+    function showRegSlide(target) {
+      [regStep1, regStep2, regStep3].forEach(function (el) {
+        if (!el) return;
+        el.classList.remove('is-active');
+        el.hidden = true;
+      });
+      if (target) {
+        target.hidden = false;
+        target.classList.add('is-active');
+      }
+    }
 
     if (regNextBtn && regStep1 && regStep2) {
       regNextBtn.addEventListener('click', function () {
@@ -2019,10 +2034,7 @@
           showAlert('Registrasi akun wajib menggunakan email aktif @gmail.com.', true);
           return;
         }
-        regStep1.classList.remove('is-active');
-        regStep1.hidden = true;
-        regStep2.hidden = false;
-        regStep2.classList.add('is-active');
+        showRegSlide(regStep2);
         setTimeout(function () { document.getElementById('register-password')?.focus(); }, 40);
       });
     }
@@ -2030,10 +2042,48 @@
     if (regPrevBtn && regStep1 && regStep2) {
       regPrevBtn.addEventListener('click', function () {
         hideAlert();
-        regStep2.classList.remove('is-active');
-        regStep2.hidden = true;
-        regStep1.hidden = false;
-        regStep1.classList.add('is-active');
+        showRegSlide(regStep1);
+      });
+    }
+
+    if (regNext2Btn && regStep2 && regStep3) {
+      regNext2Btn.addEventListener('click', function () {
+        hideAlert();
+        var pwVal = document.getElementById('register-password')?.value || '';
+        if (!validateSafeAuthInput(pwVal, 'Kata Sandi')) return;
+        if (evaluatePasswordStrength(pwVal).score < 4) {
+          showAlert('Kata sandi wajib memenuhi semua kriteria: minimal 6 karakter, huruf kapital, angka, dan simbol.', true);
+          return;
+        }
+        showRegSlide(regStep3);
+        setTimeout(function () { document.getElementById('register-confirm-password')?.focus(); }, 40);
+      });
+    }
+
+    if (regPrev2Btn && regStep2 && regStep3) {
+      regPrev2Btn.addEventListener('click', function () {
+        hideAlert();
+        showRegSlide(regStep2);
+      });
+    }
+
+    var regConfirmIn = document.getElementById('register-confirm-password');
+    if (regConfirmIn) {
+      regConfirmIn.addEventListener('input', function () {
+        var pwVal = document.getElementById('register-password')?.value || '';
+        var cVal = regConfirmIn.value || '';
+        var st = document.getElementById('reg-confirm-match');
+        if (!st) return;
+        if (!cVal) {
+          st.className = 'reg-confirm-status';
+          st.textContent = 'Masukkan ulang kata sandi yang sama untuk konfirmasi.';
+        } else if (cVal === pwVal) {
+          st.className = 'reg-confirm-status is-ok';
+          st.textContent = '✓ Kata sandi cocok.';
+        } else {
+          st.className = 'reg-confirm-status is-bad';
+          st.textContent = 'Kata sandi belum cocok.';
+        }
       });
     }
 
@@ -2086,6 +2136,11 @@
         var pwEval = evaluatePasswordStrength(password);
         if (pwEval.score < 4) {
           showAlert('Kata sandi wajib memenuhi semua kriteria: minimal 6 karakter, huruf kapital, angka, dan simbol.', true);
+          return;
+        }
+        var confirmPw = document.getElementById('register-confirm-password')?.value || '';
+        if (confirmPw !== password) {
+          showAlert('Konfirmasi kata sandi tidak cocok.', true);
           return;
         }
 
