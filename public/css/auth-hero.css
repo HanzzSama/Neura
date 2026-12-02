@@ -30,6 +30,9 @@
   position: fixed;
   inset: 0;
   z-index: 1200;
+  background: rgba(10, 10, 14, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2519,56 +2522,83 @@
   justify-content: flex-start !important;
 }
 
-/* 3 White Pill Tabs in Top Right - Segmented Pill Buttons with Function Labels */
+/* 3 Abstract Segmented Dock Tabs in Top Right (Login, Register, Forgot) */
 .auth-top-pills {
   position: absolute !important;
-  top: 28px !important;
-  right: 32px !important;
-  display: flex !important;
+  top: 24px !important;
+  right: 28px !important;
+  display: inline-flex !important;
   align-items: center !important;
-  gap: 6px !important;
+  gap: 3px !important;
+  padding: 3px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
   z-index: 15 !important;
 }
 
+.neura-auth-main-card.is-welcome-view .auth-top-pills {
+  display: none !important;
+}
+
 .top-pill-btn {
-  height: 24px !important;
+  position: relative !important;
+  height: 26px !important;
   width: auto !important;
-  padding: 0 10px !important;
-  border-radius: 9999px !important;
-  background: rgba(255, 255, 255, 0.12) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  padding: 0 12px !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
   cursor: pointer !important;
-  color: rgba(255, 255, 255, 0.72) !important;
+  color: rgba(255, 255, 255, 0.68) !important;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
   font-size: 11px !important;
   font-weight: 600 !important;
-  letter-spacing: 0.3px !important;
+  letter-spacing: 0.02em !important;
   line-height: 1 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  gap: 6px !important;
   outline: none !important;
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
   white-space: nowrap !important;
   user-select: none !important;
 }
 
-.top-pill-btn:hover {
-  background: rgba(255, 255, 255, 0.22) !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
-  color: #ffffff !important;
-  transform: translateY(-1px) scale(1.03) !important;
+.top-pill-btn::before {
+  content: '' !important;
+  width: 5px !important;
+  height: 5px !important;
+  border-radius: 50% !important;
+  background: #D97757 !important;
+  transform: scale(0) !important;
+  opacity: 0 !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease !important;
 }
 
-/* Active Pill (Highlighted Function) */
+.top-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Active Tab (High-Clarity Architectural Surface + Terracotta Dot) */
 .top-pill-btn.active {
   background: #ffffff !important;
   color: #0b0b0d !important;
-  border-color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.9) !important;
   font-weight: 700 !important;
-  box-shadow: 0 0 14px rgba(255, 255, 255, 0.75), 0 2px 6px rgba(0, 0, 0, 0.4) !important;
-  transform: scale(1) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+  transform: none !important;
   cursor: default !important;
+}
+
+.top-pill-btn.active::before {
+  transform: scale(1) !important;
+  opacity: 1 !important;
 }
 
 .top-pill-tooltip {
@@ -2577,7 +2607,8 @@
 
 /* Dynamic Card Header */
 .auth-card-header {
-  margin-top: 48px !important;
+  margin-top: 68px !important;
+  margin-bottom: 24px !important;
   margin-bottom: 44px !important;
   text-align: center !important;
 }
@@ -3769,8 +3800,8 @@
 /* Standardized uniform card height - handled by Section 1 */
 
 .neura-auth-main-card:not(.is-welcome-view) .auth-card-header {
-  margin-top: 24px !important;
-  margin-bottom: 28px !important;
+  margin-top: 64px !important;
+  margin-bottom: 26px !important;
   text-align: center !important;
 }
 
@@ -3889,7 +3920,7 @@
 }
 
 .auth-card-header {
-  margin-top: 24px !important;
+  margin-top: 64px !important;
   margin-bottom: 24px !important;
   text-align: center !important;
   flex-shrink: 0 !important;
