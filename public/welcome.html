@@ -356,60 +356,89 @@
                ==================================================================== -->
           <div class="auth-view-pane" id="pane-view-register">
             <form class="auth-form" id="auth-register-form">
-              <!-- Name Input -->
-              <div class="neura-pill-input-row" id="register-name-pill">
-                <span class="pill-leading-icon">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="12" cy="7" r="4"></circle>
-                  </svg>
-                </span>
-                <input type="text" class="neura-pill-input" id="register-name" placeholder="Full name" required
-                  autocomplete="name" />
+              <!-- Slide 1: Full Name & Gmail -->
+              <div class="reg-step-pane is-active" id="register-step-1">
+                <!-- Name Input -->
+                <div class="neura-pill-input-row" id="register-name-pill">
+                  <span class="pill-leading-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </span>
+                  <input type="text" class="neura-pill-input" id="register-name" placeholder="Full name" required
+                    autocomplete="name" />
+                </div>
+
+                <!-- Email Input -->
+                <div class="neura-pill-input-row" id="register-email-pill">
+                  <span class="pill-leading-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                  </span>
+                  <input type="email" class="neura-pill-input" id="register-email" placeholder="e-mail address" required
+                    autocomplete="email" />
+                  <span class="pill-domain-badge">Gmail.com</span>
+                </div>
+
+                <div class="neura-form-bottom-row" style="justify-content: flex-end;">
+                  <button type="button" class="neura-auth-submit-btn" id="register-next-btn" title="Lanjut ke Password">
+                    <span class="submit-btn-label">Lanjut →</span>
+                  </button>
+                </div>
               </div>
 
-              <!-- Email Input -->
-              <div class="neura-pill-input-row" id="register-email-pill">
-                <span class="pill-leading-icon">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                  </svg>
-                </span>
-                <input type="email" class="neura-pill-input" id="register-email" placeholder="e-mail address" required
-                  autocomplete="email" />
-                <span class="pill-domain-badge">Gmail.com</span>
-              </div>
+              <!-- Slide 2: Password & Strength Meter -->
+              <div class="reg-step-pane" id="register-step-2" hidden>
+                <!-- Password Input -->
+                <div class="neura-pill-input-row" id="register-password-pill">
+                  <span class="pill-leading-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </span>
+                  <input type="password" class="neura-pill-input" id="register-password" placeholder="password" required
+                    autocomplete="new-password" />
+                  <button type="button" class="pill-eye-btn auth-eye-btn" data-target="register-password"
+                    aria-label="Lihat kata sandi">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
 
-              <!-- Password Input -->
-              <div class="neura-pill-input-row" id="register-password-pill">
-                <span class="pill-leading-icon">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                  </svg>
-                </span>
-                <input type="password" class="neura-pill-input" id="register-password" placeholder="password" required
-                  autocomplete="new-password" />
-                <button type="button" class="pill-eye-btn auth-eye-btn" data-target="register-password"
-                  aria-label="Lihat kata sandi">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                </button>
-              </div>
+                <!-- Password Strength & Criteria Progress -->
+                <div class="reg-pw-meter" id="reg-pw-meter" aria-live="polite">
+                  <div class="reg-pw-bars">
+                    <span class="reg-pw-bar"></span>
+                    <span class="reg-pw-bar"></span>
+                    <span class="reg-pw-bar"></span>
+                    <span class="reg-pw-bar"></span>
+                  </div>
+                  <div class="reg-pw-reqs">
+                    <span class="reg-pw-req" id="reg-req-len">Min. 6 karakter</span>
+                    <span class="reg-pw-req" id="reg-req-upper">Huruf Kapital</span>
+                    <span class="reg-pw-req" id="reg-req-num">Angka</span>
+                    <span class="reg-pw-req" id="reg-req-sym">Simbol</span>
+                  </div>
+                </div>
 
-              <!-- Bottom Row: Submit Button -->
-              <div class="neura-form-bottom-row" style="justify-content: flex-end;">
-                <button type="submit" class="neura-auth-submit-btn" id="register-submit-btn" title="Daftar Akun Baru">
-                  <span class="submit-btn-label">Register</span>
-                  <span class="auth-btn-spinner"></span>
-                </button>
+                <!-- Bottom Row: Back & Submit Button -->
+                <div class="neura-form-bottom-row" style="justify-content: space-between; gap: 10px;">
+                  <button type="button" class="reg-back-btn" id="register-prev-btn">← Kembali</button>
+                  <button type="submit" class="neura-auth-submit-btn" id="register-submit-btn" title="Daftar Akun Baru">
+                    <span class="submit-btn-label">Register</span>
+                    <span class="auth-btn-spinner"></span>
+                  </button>
+                </div>
               </div>
             </form>
           </div>
