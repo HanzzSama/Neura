@@ -357,7 +357,11 @@ def api_admin_verify_otp():
                     ip_count["first_attempt"] = now
                 _failed_attempts_by_ip[client_ip] = ip_count
             
-            return jsonify({"success": False, "error": f"Kode OTP salah. Sisa kesempatan: {sisa} kali."}), 400
+            return jsonify({
+                "success": False,
+                "error": f"Kode OTP salah. Sisa kesempatan: {sisa} dari {MAX_OTP_ATTEMPTS} kali.",
+                "remaining_attempts": sisa,
+            }), 400
 
         # ✅ Sukses — hapus OTP (sekali pakai)
         _admin_otp_store.pop(email, None)
