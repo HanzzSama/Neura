@@ -10,9 +10,12 @@ Admin Nakes Management routes:
 import re
 import time
 import random
+import secrets
+import string
 import json
 from pathlib import Path
 from flask import Blueprint, request, jsonify
+from werkzeug.security import generate_password_hash
 from app.Services.Logger.LoggerService import get_logger
 
 try:
@@ -43,7 +46,7 @@ def _read_nakes_json():
 
 
 def _load_nakes_db():
-    """Baca data nakes dari database MySQL relasional jika aktif, fallback & merge password dari JSON."""
+    """Baca data nakes dari database MySQL relasional jika aktif, fallback ke JSON."""
     json_items = _read_nakes_json()
     json_by_id = {it.get("id"): it for it in json_items if it.get("id")}
     json_by_email = {
@@ -60,12 +63,7 @@ def _load_nakes_db():
                 for r in rows:
                     nid = r.get("nip") or f"NKS-{r['id']}"
                     n_email = (r.get("email") or "").lower()
-                    j_match = json_by_id.get(nid) or json_by_email.get(n_email) or {}
-                    pwd = j_match.get("password") or ""
-                    if not pwd and nid.startswith("NKS-"):
-                        parts = nid.split("-")
-                        if len(parts) >= 3:
-                            pwd = f"nks{''.join(parts[1:])}"
+                    # Do NOT expose password in this function - security risk
                     merged.append({
                         "id": nid,
                         "name": r["full_name"],
@@ -75,8 +73,7 @@ def _load_nakes_db():
                         "institution": r["facility_name"],
                         "phone": r.get("phone_number", ""),
                         "nakes_email": r.get("email", ""),
-                        "real_email": j_match.get("real_email") or r.get("email", ""),
-                        "password": pwd,
+                        "real_email": json_by_id.get(nid, {}).get("real_email") or json_by_email.get(n_email, {}).get("real_email") or r.get("email", ""),
                         "status": "Terverifikasi KKI" if r.get("status_validation") == "ACTIVE" else r.get("status_validation", "ACTIVE"),
                         "created_at": str(r.get("created_at", ""))
                     })
@@ -84,7 +81,12 @@ def _load_nakes_db():
         except Exception as e:
             logger.warning(f"MySQL query nakes fallback to JSON: {e}")
 
-    return json_items
+    # Filter out password fields from JSON fallback for security
+    safe_items = []
+    for item in json_items:
+        safe_item = {k: v for k, v in item.items() if k not in ['password', 'password_hash']}
+        safe_items.append(safe_item)
+    return safe_items
 
 
 def _save_nakes_db(data):
@@ -107,7 +109,9 @@ def _save_nakes_db(data):
 def api_get_nakes():
     """Mengambil seluruh data tenaga kesehatan profesional terdaftar."""
     items = _load_nakes_db()
-    return jsonify({"success": True, "data": items, "total": len(items)})
+    # Filter out sensitive password fields from response
+    safe_items = [{k: v for k, v in item.items() if k not in ['password', 'password_hash']} for item in items]
+    return jsonify({"success": True, "data": safe_items, "total": len(safe_items)})
 
 
 @admin_nakes_bp.route("/nakes", methods=["POST"])
@@ -147,9 +151,14 @@ def api_create_nakes():
             return jsonify({"success": False, "error": f"Email nakes {nakes_email} sudah terdaftar."}), 400
 
     new_id    = f"NKS-{time.strftime('%Y')}-{len(items) + 1:03d}"
-    id_parts  = new_id.split("-")           # ['NKS', '2026', '001']
-    default_pwd = f"nks{''.join(id_parts[1:])}"   # nks2026001
-    password  = (body.get("password") or "").strip() or default_pwd
+    
+    # Generate secure random password instead of predictable pattern
+    def _generate_secure_password(length=16):
+        alphabet = string.ascii_letters + string.digits + "!@#$%&*?"
+        return ''.join(secrets.choice(alphabet) for _ in range(length))
+    
+    password = (body.get("password") or "").strip() or _generate_secure_password(16)
+    password_hash = generate_password_hash(password)
 
     record = {
         "id":          new_id,
@@ -165,7 +174,8 @@ def api_create_nakes():
         "phone":       phone,
         "real_email":  real_email,
         "nakes_email": nakes_email,
-        "password":    password,
+        "password":    password,  # Keep for backward compatibility, will be migrated to hash
+        "password_hash": password_hash,  # Secure hashed password
         "status":      status,
         "created_at":  time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
@@ -188,7 +198,7 @@ def api_create_nakes():
     return jsonify({
         "success": True,
         "message": "Data tenaga kesehatan profesional berhasil disimpan.",
-        "data":    record,
+        "data":    {k: v for k, v in record.items() if k not in ['password', 'password_hash']},
     }), 201
 
 
@@ -213,7 +223,7 @@ def api_update_nakes(nakes_id):
     fields = [
         "name", "profession", "str_number", "sip_number",
         "institution", "phone", "real_email", "nakes_email",
-        "password", "status", "bio"
+        "status", "bio"
     ]
     for key in fields:
         if key in body and body[key] is not None:
@@ -221,15 +231,20 @@ def api_update_nakes(nakes_id):
             if key in ["real_email", "nakes_email"]:
                 val = val.lower()
             matched[key] = val
+    
+    # Note: Password updates should only be done via user's own /api/nakes/update-password
+    # This prevents admins from bypassing password change policy
 
     matched["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     _save_nakes_db(items)
     logger.info(f"[Admin Nakes] Nakes {nakes_id} ({matched.get('name')}) berhasil diperbarui oleh Admin.")
 
+    # Return data without sensitive password info
+    safe_matched = {k: v for k, v in matched.items() if k not in ['password', 'password_hash']}
     return jsonify({
         "success": True,
         "message": f"Data nakes {nakes_id} ({matched.get('name')}) berhasil diperbarui.",
-        "data": matched
+        "data": safe_matched
     })
 
 

@@ -160,12 +160,18 @@ def register_web_routes(app: Flask):
 
         ALLOWED_EXTS = {
             ".py", ".js", ".ts", ".html", ".css", ".json", ".md",
-            ".txt", ".yaml", ".yml", ".toml", ".sh", ".env.example",
-            ".ipynb", ".csv", ".sql"
+            ".txt", ".yaml", ".yml", ".toml", ".sh", ".ipynb", ".csv", ".sql"
         }
+        # Block extensions that could expose source code or configuration
+        BLOCKED_EXTS = {".pyc", ".pyo", ".pyd", ".env", ".env.local", ".env.example", ".env.test"}
+        # Block patterns in filenames
+        BLOCKED_PATTERNS = {".env", "secret", "credential", "private", "key", "password", "token", "session", "config"}
         ext = target.suffix.lower()
-        if ext not in ALLOWED_EXTS:
+        filename_lower = target.name.lower()
+        if ext in BLOCKED_EXTS:
             return jsonify({"status": "error", "message": "Tipe berkas tidak diizinkan."}), 403
+        if any(p in filename_lower for p in BLOCKED_PATTERNS):
+            return jsonify({"status": "error", "message": "Akses ditolak - file sensitif."}), 403
 
         LANG_MAP = {
             ".py": "python", ".js": "javascript", ".ts": "typescript",

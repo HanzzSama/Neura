@@ -25,13 +25,21 @@ logger = get_logger(__name__)
 admin_auth_bp = Blueprint("admin_auth", __name__)
 
 # -----------------------------------------------------------------------
+# Admin OTP Configuration - Security Settings
+# Increase security: longer cooldown and more attempts
+MAX_OTP_ATTEMPTS = 5              # Max verification attempts before lockout
+OTP_COOLDOWN_SECONDS = 300      # 5 minutes cooldown between OTP sends
+OTP_EXPIRY_SECONDS = 300        # 5 minutes OTP validity
+MAX_FAILED_BY_IP = 20           # Max failed attempts from single IP before IP lockout
+IP_LOCKOUT_DURATION = 3600      # 1 hour IP lockout after max failures
+
 # In-memory stores (diakses juga oleh status_routes untuk verify)
-# -----------------------------------------------------------------------
 _admin_otp_store = {}   # { email: { "otp": str, "expires_at": float, "attempts": int, "last_sent_at": float } }
 _admin_sessions   = {}  # { token: { "email": str, "name": str, "role": str, "created_at": float } }
 _otp_lock = threading.Lock()
 _otp_in_flight = set()
 _recent_verified_otps = {}  # { email: { "otp": str, "timestamp": float, "token": str, "admin": dict } }
+_failed_attempts_by_ip = {}  # { ip: { count: int, first_attempt: float } } - IP-based rate limiting
 
 # File penyimpanan sesi token admin (Remember Me: bertahan saat restart server)
 ADMIN_SESSIONS_FILE = Path(__file__).resolve().parent.parent.parent / ".flask_sessions" / "admin_sessions.json"
@@ -193,14 +201,14 @@ def api_admin_send_otp():
 
     now = time.time()
 
-    # 2. Proteksi Cooldown: Jika OTP baru saja dikirim dalam 45 detik terakhir,
-    # jangan kirim email baru untuk mencegah spam email berganda (3x send).
+    # 2. Proteksi Cooldown: Jika OTP baru saja dikirim, jangan kirim ulang
+    # untuk mencegah spam email dan brute force OTP (3 menit cooldown)
     existing = _admin_otp_store.get(email)
     if existing:
         last_sent = existing.get("last_sent_at", 0)
         time_elapsed = now - last_sent
-        if time_elapsed < 45:
-            remaining = int(45 - time_elapsed)
+        if time_elapsed < OTP_COOLDOWN_SECONDS:
+            remaining = int(OTP_COOLDOWN_SECONDS - time_elapsed)
             logger.info(f"[Admin OTP] Cooldown aktif untuk {email} ({remaining}s tersisa). Menggunakan sesi OTP yang aktif.")
             masked_list = [mask_email(e) for e in real_emails]
             return jsonify({
@@ -295,6 +303,24 @@ def api_admin_verify_otp():
         return jsonify({"success": False, "error": "Email bukan akun admin terdaftar."}), 404
 
     now = time.time()
+    client_ip = request.remote_addr
+    
+    # IP-based rate limiting - prevent brute force from single IP
+    with _otp_lock:
+        ip_info = _failed_attempts_by_ip.get(client_ip, {"count": 0, "first_attempt": now})
+        if ip_info["count"] >= MAX_FAILED_BY_IP:
+            ip_lockout_elapsed = now - ip_info.get("first_attempt", now)
+            if ip_lockout_elapsed < IP_LOCKOUT_DURATION:
+                remaining_lockout = int(IP_LOCKOUT_DURATION - ip_lockout_elapsed)
+                logger.warning(f"[Admin Auth] IP {client_ip} locked out for OTP brute force. Remaining: {remaining_lockout}s")
+                return jsonify({
+                    "success": False,
+                    "error": f"Terlalu banyak percobaan gagal dari IP Anda. Silakan coba lagi dalam {remaining_lockout // 60} menit."
+                }), 429
+            else:
+                _failed_attempts_by_ip.pop(client_ip, None)
+                ip_info = {"count": 0, "first_attempt": now}
+
     with _otp_lock:
         # 1. Proteksi Duplicate / Race Request: jika OTP ini baru saja diverifikasi sukses dalam 15 detik terakhir
         recent = _recent_verified_otps.get(email)
@@ -315,13 +341,22 @@ def api_admin_verify_otp():
             _admin_otp_store.pop(email, None)
             return jsonify({"success": False, "error": "Kode OTP telah kedaluwarsa (lebih dari 5 menit). Silakan minta kode baru."}), 400
 
-        if record["attempts"] >= 5:
+        if record["attempts"] >= MAX_OTP_ATTEMPTS:
             _admin_otp_store.pop(email, None)
             return jsonify({"success": False, "error": "Batas percobaan OTP terlampaui. Silakan minta kode baru."}), 429
 
         if input_otp != record["otp"]:
             record["attempts"] += 1
-            sisa = max(0, 5 - record["attempts"])
+            sisa = max(0, MAX_OTP_ATTEMPTS - record["attempts"])
+            
+            # Track failed attempts by IP
+            with _otp_lock:
+                ip_count = _failed_attempts_by_ip.get(client_ip, {"count": 0, "first_attempt": now})
+                ip_count["count"] += 1
+                if ip_count["count"] == 1:
+                    ip_count["first_attempt"] = now
+                _failed_attempts_by_ip[client_ip] = ip_count
+            
             return jsonify({"success": False, "error": f"Kode OTP salah. Sisa kesempatan: {sisa} kali."}), 400
 
         # ✅ Sukses — hapus OTP (sekali pakai)

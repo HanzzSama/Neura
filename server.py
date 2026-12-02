@@ -30,22 +30,38 @@ if __name__ == "__main__":
         except KeyboardInterrupt:
             sys.exit(0)
 
+    import argparse
+    import logging
+    import flask.cli
+
+    parser = argparse.ArgumentParser(description="Neura AI Clinical Server")
+    parser.add_argument("--host", default="0.0.0.0", help="Bind host (default: 0.0.0.0)")
+    parser.add_argument("--port", type=int, default=5000, help="Bind port (default: 5000)")
+    parser.add_argument("--debug", action="store_true", help="Enable Flask debug mode")
+    parser.add_argument("--quiet", action="store_true", help="Compact startup banner")
+    args = parser.parse_args()
+
+    # Suppress noisy default Werkzeug startup banner
+    flask.cli.show_server_banner = lambda *a, **kw: None
+    logging.getLogger("werkzeug").setLevel(logging.ERROR)
+
     from app.Services.NakesInviteService import get_lan_ip
+    from app.Services.Console.ServerBannerService import ServerBannerService
+
     app = get_app()
     lan_ip = get_lan_ip()
-    print("\n" + "=" * 65)
-    print("🧠 NEURA AI — CLINICAL ALZHEIMER'S INTELLIGENCE PLATFORM")
-    print("   Architecture: Neura Clean Modern Architecture")
-    print("   Local URL:    http://localhost:5000")
-    print(f"   LAN URL:      http://{lan_ip}:5000")
-    print("=" * 65 + "\n")
+    ServerBannerService.render_startup(
+        project_root=PROJECT_ROOT,
+        host=args.host,
+        port=args.port,
+        lan_ip=lan_ip,
+        debug=args.debug,
+        quiet=args.quiet,
+    )
     try:
-        app.run(host="0.0.0.0", port=5000, debug=False, threaded=True)
+        app.run(host=args.host, port=args.port, debug=args.debug, threaded=True)
     except KeyboardInterrupt:
         pass
-    print("\n" + "=" * 65)
-    print("🛑 Server Neura AI telah dihentikan secara aman.")
-    print("   Terima kasih telah menggunakan Neura AI Platform.")
-    print("=" * 65 + "\n")
+    ServerBannerService.render_shutdown()
 else:
     app = get_app()

@@ -78,8 +78,28 @@ def create_app() -> Flask:
         SESSION_COOKIE_SECURE=SESSION_COOKIE_SECURE,
     )
 
-    # Enable CORS
-    CORS(app, supports_credentials=True)
+    # Enable CORS with restricted origins
+    allowed_origins_str = os.getenv("ALLOWED_ORIGINS", "")
+    if allowed_origins_str:
+        allowed_origins = [o.strip() for o in allowed_origins_str.split(",") if o.strip()]
+    else:
+        # Default origins - add more in production
+        allowed_origins = [
+            "https://neura.ai",
+            "https://app.neura.ai",
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+        ]
+    
+    CORS(app, 
+         resources={r"/api/*": {"origins": allowed_origins}},
+         supports_credentials=True,
+         max_age=3600,
+         methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+         allow_headers=["Content-Type", "Authorization", "X-Admin-Token"]
+    )
 
     # Initialize Session
     os.makedirs(SESSION_FILE_DIR, exist_ok=True)

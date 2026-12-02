@@ -5,6 +5,8 @@ Central Application & Environment Configurations (Neura Clean Architecture).
 """
 
 import os
+import secrets
+import warnings
 from pathlib import Path
 from datetime import timedelta
 from dotenv import load_dotenv
@@ -21,9 +23,20 @@ APP_NAME = os.getenv("APP_NAME", "Neura AI")
 APP_ENV = os.getenv("APP_ENV", "production")
 DEBUG = os.getenv("APP_DEBUG", "false").lower() in ("true", "1", "yes")
 
-# Secret key statis fallback
-STATIC_SECRET_FALLBACK = "8f7e4bce82d6c87bfea4937b969ebb31baf606dd5415a746991f422f64bb4c5b"
-SECRET_KEY = os.getenv("FLASK_SECRET_KEY") or STATIC_SECRET_FALLBACK
+# Secret key - MUST be provided via FLASK_SECRET_KEY environment variable
+# Generate a secure key: python -c "import secrets; print(secrets.token_hex(32))"
+_SECRET_KEY_ENV = os.getenv("FLASK_SECRET_KEY")
+if not _SECRET_KEY_ENV:
+    # In production, this will raise an error. Development fallback is for convenience only.
+    if os.getenv("APP_ENV", "production").lower() == "development":
+        _SECRET_KEY_ENV = secrets.token_hex(32)  # Generate random for dev
+        warnings.warn("FLASK_SECRET_KEY not set - using randomly generated key for development. DO NOT use in production!")
+    else:
+        raise ValueError(
+            "FLASK_SECRET_KEY environment variable is required. "
+            "Generate a secure key: python -c 'import secrets; print(secrets.token_hex(32))'"
+        )
+SECRET_KEY = _SECRET_KEY_ENV
 
 # Storage paths
 SESSIONS_PATH = STORAGE_DIR / "framework" / "sessions"
@@ -45,7 +58,8 @@ PERMANENT_SESSION_LIFETIME = timedelta(days=30)
 SESSION_COOKIE_NAME = "neura_session"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
-SESSION_COOKIE_SECURE = False
+# Important: Set SESSION_COOKIE_SECURE=true in production (requires HTTPS)
+SESSION_COOKIE_SECURE = os.getenv("SESSION_COOKIE_SECURE", "true").lower() in ("true", "1", "yes")
 
 SESSION_CONFIG = {
     "SECRET_KEY": SECRET_KEY,
