@@ -1035,6 +1035,73 @@
     }
   }
 
+  function signInWithLoginGuard(auth, email, password, btn, onSuccess) {
+    fetch('/api/user/login-guard', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, action: 'check' })
+    })
+      .then(function (r) { return r.json().catch(function () { return { allowed: true }; }); })
+      .then(function (guard) {
+        if (guard && guard.allowed === false) {
+          setButtonLoading(btn, false);
+          showAlert(guard.error || 'Terlalu banyak percobaan gagal. Silakan coba lagi nanti.', true);
+          return;
+        }
+        return auth.signInWithEmailAndPassword(email, password)
+          .then(function (result) {
+            fetch('/api/user/login-guard', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: email, action: 'reset' })
+            }).catch(function () {});
+            setButtonLoading(btn, false);
+            onSuccess(result.user);
+          })
+          .catch(function (error) {
+            fetch('/api/user/login-guard', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: email, action: 'failure' })
+            })
+              .then(function (r) { return r.json().catch(function () { return null; }); })
+              .then(function (g) {
+                setButtonLoading(btn, false);
+                var baseMsg = translateFirebaseError(error);
+                if (g && typeof g.remaining_attempts === 'number' && g.error) {
+                  showAlert(g.allowed === false ? g.error : (baseMsg + ' ' + g.error.replace(/^Kata sandi salah\.\s*/i, '')), true);
+                } else {
+                  // Fallback local attempt counter if backend endpoint is unavailable
+                  var lKey = 'neura_login_att_' + email.toLowerCase();
+                  var cnt = 0;
+                  try { cnt = Number(localStorage.getItem(lKey) || '0') + 1; localStorage.setItem(lKey, String(cnt)); } catch (_) {}
+                  var rem = Math.max(0, 5 - cnt);
+                  if (rem === 0) {
+                    showAlert('Batas percobaan kata sandi habis (5/5). Silakan coba lagi dalam 5 menit.', true);
+                  } else {
+                    showAlert(baseMsg + ' Sisa kesempatan: ' + rem + ' dari 5 kali.', true);
+                  }
+                }
+              })
+              .catch(function () {
+                setButtonLoading(btn, false);
+                showAlert(translateFirebaseError(error), true);
+              });
+          });
+      })
+      .catch(function () {
+        auth.signInWithEmailAndPassword(email, password)
+          .then(function (result) {
+            setButtonLoading(btn, false);
+            onSuccess(result.user);
+          })
+          .catch(function (error) {
+            setButtonLoading(btn, false);
+            showAlert(translateFirebaseError(error), true);
+          });
+      });
+  }
+
   function showAlert(msg, isError, isHtml) {
     if (!alertBox || !alertText) return;
     if (isHtml) {
@@ -1042,12 +1109,21 @@
     } else {
       alertText.textContent = msg;
     }
+    var titleEl = document.getElementById('auth-alert-title');
+    if (titleEl) {
+      titleEl.textContent = isError ? 'Autentikasi Gagal' : 'Berhasil';
+    }
     alertBox.className = 'auth-alert ' + (isError ? 'is-error' : 'is-success');
     var icon = alertBox.querySelector('.auth-alert-icon');
     if (icon) {
       icon.innerHTML = isError
         ? '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'
         : '<circle cx="12" cy="12" r="10"/><polyline points="16 9 10 15 8 13"/>';
+    }
+    var closeBtn = document.getElementById('auth-alert-close');
+    if (closeBtn && !closeBtn.dataset.bound) {
+      closeBtn.dataset.bound = '1';
+      closeBtn.addEventListener('click', hideAlert);
     }
     alertBox.style.display = 'flex';
   }
@@ -1814,20 +1890,13 @@
               return;
             }
 
-            auth.signInWithEmailAndPassword(email, password)
-              .then(function (result) {
-                setButtonLoading(loginSubmitBtn, false);
-                var user = result.user;
-                if (!user.emailVerified) {
-                  showVerifySlide(user, '', user.email);
-                  return;
-                }
-                showWelcomeSlide(user, user.displayName);
-              })
-              .catch(function (error) {
-                setButtonLoading(loginSubmitBtn, false);
-                showAlert(translateFirebaseError(error), true);
-              });
+            signInWithLoginGuard(auth, email, password, loginSubmitBtn, function (user) {
+              if (!user.emailVerified) {
+                showVerifySlide(user, '', user.email);
+                return;
+              }
+              showWelcomeSlide(user, user.displayName);
+            });
           }
 
           // Jika email adalah @neura.ns.id, coba login nakes dulu
@@ -1891,20 +1960,13 @@
             return;
           }
 
-          auth.signInWithEmailAndPassword(email, password)
-            .then(function (result) {
-              setButtonLoading(loginSubmitBtn, false);
-              var user = result.user;
-              if (!user.emailVerified) {
-                showVerifySlide(user, '', user.email);
-                return;
-              }
-              showWelcomeSlide(user, user.displayName);
-            })
-            .catch(function (error) {
-              setButtonLoading(loginSubmitBtn, false);
-              showAlert(translateFirebaseError(error), true);
-            });
+          signInWithLoginGuard(auth, email, password, loginSubmitBtn, function (user) {
+            if (!user.emailVerified) {
+              showVerifySlide(user, '', user.email);
+              return;
+            }
+            showWelcomeSlide(user, user.displayName);
+          });
         });
       });
     }
