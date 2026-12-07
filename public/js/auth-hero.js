@@ -2359,32 +2359,61 @@
     }
 
     if (btnResendVerification) {
+      var resendCooldownTimer = null;
       btnResendVerification.addEventListener('click', function () {
+        if (btnResendVerification.disabled) return;
         var user = activeVerificationUser;
         if (!user && window.NeuraFirebase && window.NeuraFirebase.getAuth()) {
           user = window.NeuraFirebase.getAuth().currentUser;
         }
         if (!user) return;
 
+        if (resendCooldownTimer) {
+          clearInterval(resendCooldownTimer);
+          resendCooldownTimer = null;
+        }
+
         btnResendVerification.disabled = true;
-        btnResendVerification.textContent = 'Mengirim...';
+        btnResendVerification.style.opacity = '0.7';
+        btnResendVerification.innerHTML = '&#9203; Mengirim...';
 
         user.getIdToken(true).then(function (token) {
           return sendCustomVerificationEmail(user.email, activeVerificationName, token);
         }).then(function (success) {
           if (success) {
-            btnResendVerification.textContent = '✓ Email Terkirim!';
             showAlert('Tautan verifikasi "Confirm Email" berhasil dikirim ulang ke ' + user.email, false);
+            var sec = 60;
+            btnResendVerification.style.opacity = '0.85';
+            btnResendVerification.style.color = '#4ade80';
+            btnResendVerification.innerHTML = '&#10003; Terkirim (' + sec + 's)';
+            resendCooldownTimer = setInterval(function () {
+              sec--;
+              if (sec <= 0) {
+                clearInterval(resendCooldownTimer);
+                resendCooldownTimer = null;
+                btnResendVerification.disabled = false;
+                btnResendVerification.style.opacity = '';
+                btnResendVerification.style.color = '';
+                btnResendVerification.innerHTML = '&#9993; Kirim Ulang Tautan';
+              } else {
+                btnResendVerification.innerHTML = '&#10003; Terkirim (' + sec + 's)';
+              }
+            }, 1000);
           } else {
-            btnResendVerification.textContent = 'Gagal Mengirim';
+            btnResendVerification.style.color = '#f87171';
+            btnResendVerification.innerHTML = '&#10005; Gagal Mengirim';
             showAlert('Gagal mengirim ulang email verifikasi. Coba beberapa saat lagi.', true);
+            setTimeout(function () {
+              btnResendVerification.disabled = false;
+              btnResendVerification.style.opacity = '';
+              btnResendVerification.style.color = '';
+              btnResendVerification.innerHTML = '&#9993; Kirim Ulang Tautan';
+            }, 3000);
           }
-          setTimeout(function () {
-            btnResendVerification.disabled = false;
-            btnResendVerification.innerHTML = '&#9993; Kirim Ulang Tautan';
-          }, 4000);
         }).catch(function (err) {
           btnResendVerification.disabled = false;
+          btnResendVerification.style.opacity = '';
+          btnResendVerification.style.color = '';
           btnResendVerification.innerHTML = '&#9993; Kirim Ulang Tautan';
           showAlert(translateFirebaseError(err), true);
         });
