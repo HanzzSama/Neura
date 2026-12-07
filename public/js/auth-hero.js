@@ -2384,9 +2384,14 @@
           resendCooldownTimer = null;
         }
 
+        var iconSending = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-right:6px;"><path d="M6 2h12v6l-4 4 4 4v6H6v-6l4-4-4-4V2zm2 2v3.17l4 4 4-4V4H8zm8 16v-3.17l-4-4-4 4V20h8z"/></svg>';
+        var iconSent = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-right:6px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>';
+        var iconFailed = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-right:6px;"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></svg>';
+        var iconMail = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;margin-right:6px;"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
+
         btnResendVerification.disabled = true;
         btnResendVerification.style.opacity = '0.7';
-        btnResendVerification.innerHTML = '&#9203; Mengirim...';
+        btnResendVerification.innerHTML = iconSending + 'Mengirim...';
 
         user.getIdToken(true).then(function (token) {
           return sendCustomVerificationEmail(user.email, activeVerificationName, token);
@@ -2396,7 +2401,7 @@
             var sec = 60;
             btnResendVerification.style.opacity = '0.85';
             btnResendVerification.style.color = '#4ade80';
-            btnResendVerification.innerHTML = '&#10003; Terkirim (' + sec + 's)';
+            btnResendVerification.innerHTML = iconSent + 'Terkirim (' + sec + 's)';
             resendCooldownTimer = setInterval(function () {
               sec--;
               if (sec <= 0) {
@@ -2405,27 +2410,27 @@
                 btnResendVerification.disabled = false;
                 btnResendVerification.style.opacity = '';
                 btnResendVerification.style.color = '';
-                btnResendVerification.innerHTML = '&#9993; Kirim Ulang Tautan';
+                btnResendVerification.innerHTML = iconMail + 'Kirim Ulang';
               } else {
-                btnResendVerification.innerHTML = '&#10003; Terkirim (' + sec + 's)';
+                btnResendVerification.innerHTML = iconSent + 'Terkirim (' + sec + 's)';
               }
             }, 1000);
           } else {
             btnResendVerification.style.color = '#f87171';
-            btnResendVerification.innerHTML = '&#10005; Gagal Mengirim';
+            btnResendVerification.innerHTML = iconFailed + 'Gagal Mengirim';
             showAlert('Gagal mengirim ulang email verifikasi. Coba beberapa saat lagi.', true);
             setTimeout(function () {
               btnResendVerification.disabled = false;
               btnResendVerification.style.opacity = '';
               btnResendVerification.style.color = '';
-              btnResendVerification.innerHTML = '&#9993; Kirim Ulang Tautan';
+              btnResendVerification.innerHTML = iconMail + 'Kirim Ulang';
             }, 3000);
           }
         }).catch(function (err) {
           btnResendVerification.disabled = false;
           btnResendVerification.style.opacity = '';
           btnResendVerification.style.color = '';
-          btnResendVerification.innerHTML = '&#9993; Kirim Ulang Tautan';
+          btnResendVerification.innerHTML = iconMail + 'Kirim Ulang';
           showAlert(translateFirebaseError(err), true);
         });
       });

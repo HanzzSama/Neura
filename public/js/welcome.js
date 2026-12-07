@@ -484,43 +484,6 @@
   }
 
   // -------------------------------------------------------------------------
-  // 6. Stay in Sync (Newsletter & Updates Filter Interactions)
-  // -------------------------------------------------------------------------
-  window.toggleSyncPill = function (btn) {
-    const container = document.getElementById('sync-pills');
-    if (!container) return;
-
-    const isAllUpdates = btn.textContent.trim().includes('Semua Riset') || btn.textContent.trim().includes('All Updates');
-
-    if (isAllUpdates) {
-      container.querySelectorAll('.sync-pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-    } else {
-      const allUpdatesBtn = container.querySelector('.sync-pill:first-child');
-      if (allUpdatesBtn) allUpdatesBtn.classList.remove('active');
-      btn.classList.toggle('active');
-
-      const anyActive = container.querySelector('.sync-pill.active');
-      if (!anyActive && allUpdatesBtn) {
-        allUpdatesBtn.classList.add('active');
-      }
-    }
-  };
-
-  window.handleSyncSubscribe = function (e) {
-    e.preventDefault();
-    const input = document.getElementById('sync-email-field');
-    const email = input ? input.value.trim() : '';
-
-    if (!email) return;
-
-    alert(`Terima kasih! Email (${email}) telah berhasil didaftarkan untuk menerima buletin riset Neura Alzheimer AI.`);
-    if (input) input.value = '';
-    const consent = document.getElementById('sync-consent-check');
-    if (consent) consent.checked = false;
-  };
-
-  // -------------------------------------------------------------------------
   // 7. Interactive Magnetic Particles & Celestial Nebula for Download CTA Card
   // (Optimized: Viewport-aware, Squared Distance Physics, Auto-sleep when offscreen)
   // -------------------------------------------------------------------------
