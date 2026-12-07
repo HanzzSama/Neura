@@ -4723,3 +4723,60 @@ html.auth-drawer-open {
     font-size: 15px !important;
   }
 }
+
+
+/* ==========================================================================
+   RESPONSIVE RATIO / SHORT VIEWPORT & ZOOM (e.g. 150% Zoom / Small Height)
+   ========================================================================== */
+@media (max-height: 760px) {
+  .auth-drawer-overlay {
+    overflow-y: auto !important;
+    align-items: flex-start !important;
+    padding: 18px 12px !important;
+  }
+
+  .neura-auth-main-card {
+    min-height: auto !important;
+    padding: 22px 24px !important;
+  }
+
+  .neura-auth-main-card.is-welcome-view .auth-card-header {
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+    min-height: auto !important;
+  }
+
+  .neura-pill-input-row {
+    height: 58px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .neura-sso-pill-btn {
+    min-height: 54px !important;
+    padding: 10px 18px !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-auth-drawer,
+  .auth-drawer-container,
+  .auth-card-shell {
+    height: auto !important;
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 14px !important;
+  }
+
+  .neura-auth-main-card {
+    flex: 0 0 auto !important;
+    min-height: auto !important;
+  }
+
+  .neura-auth-sso-stack,
+  .auth-sso-stack,
+  .auth-sso-capsules {
+    margin-top: 10px !important;
+    flex: 0 0 auto !important;
+  }
+}

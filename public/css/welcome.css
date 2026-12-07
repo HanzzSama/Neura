@@ -4649,3 +4649,11 @@ a {
   padding: 0;
   opacity: 1;
 }
+
+@media (max-width: 1024px) {
+  .hero-right,
+  .hero-brain-canvas,
+  #hero-brain-auth-trigger {
+    display: none !important;
+  }
+}
