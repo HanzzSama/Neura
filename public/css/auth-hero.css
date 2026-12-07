@@ -1050,6 +1050,7 @@
     opacity: 0;
     transform: translateY(-6px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -1162,10 +1163,21 @@
   transition: background 0.25s ease, transform 0.25s ease;
 }
 
-.reg-pw-meter[data-score="1"] .reg-pw-bar:nth-child(1) { background: #ef4444; }
-.reg-pw-meter[data-score="2"] .reg-pw-bar:nth-child(-n+2) { background: #f59e0b; }
-.reg-pw-meter[data-score="3"] .reg-pw-bar:nth-child(-n+3) { background: #eab308; }
-.reg-pw-meter[data-score="4"] .reg-pw-bar { background: #22c55e; }
+.reg-pw-meter[data-score="1"] .reg-pw-bar:nth-child(1) {
+  background: #ef4444;
+}
+
+.reg-pw-meter[data-score="2"] .reg-pw-bar:nth-child(-n+2) {
+  background: #f59e0b;
+}
+
+.reg-pw-meter[data-score="3"] .reg-pw-bar:nth-child(-n+3) {
+  background: #eab308;
+}
+
+.reg-pw-meter[data-score="4"] .reg-pw-bar {
+  background: #22c55e;
+}
 
 .reg-pw-reqs {
   display: grid;
@@ -4433,6 +4445,7 @@ html.auth-drawer-open {
 
 /* ---- TABLET (≤ 1024px) ---- */
 @media (max-width: 1024px) {
+
   /* Drawer: full width, centered, scrollable */
   .hero-auth-drawer {
     width: 100vw !important;
@@ -4535,6 +4548,7 @@ html.auth-drawer-open {
 
 /* ---- MOBILE (≤ 640px) ---- */
 @media (max-width: 640px) {
+
   /* Drawer full width, minimal padding */
   .hero-auth-drawer {
     width: 100vw !important;
@@ -4758,6 +4772,7 @@ html.auth-drawer-open {
 }
 
 @media (max-width: 1024px) {
+
   .hero-auth-drawer,
   .auth-drawer-inner,
   .neura-auth-flow-container,
@@ -4780,5 +4795,123 @@ html.auth-drawer-open {
   .auth-sso-capsules {
     margin-top: 10px !important;
     flex: 0 0 auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  #pane-view-profile .profile-card-box,
+  #pane-view-profile .profile-identity-card {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 14px !important;
+    position: relative !important;
+  }
+
+  #pane-view-profile .profile-card-avatar {
+    width: 44px !important;
+    height: 44px !important;
+    flex-shrink: 0 !important;
+  }
+
+  #pane-view-profile .profile-card-info {
+    min-width: 0 !important;
+    flex: 1 !important;
+  }
+
+  #pane-view-profile .profile-card-name {
+    font-size: 14.5px !important;
+    color: #FFFFFF !important;
+  }
+
+  #pane-view-profile .profile-card-email {
+    font-size: 12px !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    display: block !important;
+    max-width: 100% !important;
+  }
+
+  #pane-view-profile .profile-card-box {
+    position: relative !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    padding: 16px 16px 18px !important;
+    overflow: visible !important;
+  }
+
+  #pane-view-profile .profile-verified-badge,
+  #pane-view-profile .verified-pill,
+  #pane-view-profile .profile-card-badge,
+  #welcome-user-badge {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    margin-top: 0 !important;
+    font-size: 10.5px !important;
+    padding: 3px 9px !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  #pane-view-profile .profile-card-box,
+  #pane-view-profile .profile-identity-card {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 14px !important;
+    position: relative !important;
+  }
+
+  #pane-view-profile .profile-card-avatar {
+    width: 44px !important;
+    height: 44px !important;
+    flex-shrink: 0 !important;
+  }
+
+  #pane-view-profile .profile-card-info {
+    min-width: 0 !important;
+    flex: 1 !important;
+  }
+
+  #pane-view-profile .profile-card-name {
+    font-size: 14.5px !important;
+    color: #FFFFFF !important;
+  }
+
+  #pane-view-profile .profile-card-email {
+    font-size: 12px !important;
+    color: rgba(255, 255, 255, 0.72) !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    display: block !important;
+    max-width: 100% !important;
+  }
+
+  #pane-view-profile .profile-card-box {
+    position: relative !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    padding: 16px 16px 18px !important;
+    overflow: visible !important;
+  }
+
+  #pane-view-profile .profile-verified-badge,
+  #pane-view-profile .verified-pill,
+  #pane-view-profile .profile-card-badge,
+  #welcome-user-badge {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    margin-top: 0 !important;
+    font-size: 10.5px !important;
+    padding: 3px 9px !important;
   }
 }
