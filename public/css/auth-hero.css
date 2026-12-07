@@ -4759,6 +4759,8 @@ html.auth-drawer-open {
 
 @media (max-width: 1024px) {
   .hero-auth-drawer,
+  .auth-drawer-inner,
+  .neura-auth-flow-container,
   .auth-drawer-container,
   .auth-card-shell {
     height: auto !important;

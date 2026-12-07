@@ -4657,3 +4657,12 @@ a {
     display: none !important;
   }
 }
+
+@media (max-width: 1024px) {
+  #about,
+  .statement-section {
+    padding-left: 36px !important;
+    padding-right: 36px !important;
+    box-sizing: border-box !important;
+  }
+}
