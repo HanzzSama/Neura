@@ -553,22 +553,18 @@
                PANE 5: PROFILE PANE (Image 4 - Logged In State)
                ==================================================================== -->
           <div class="auth-view-pane" id="pane-view-profile">
-            <div class="profile-card-box">
-              <div class="profile-card-avatar-wrap">
+            <div class="profile-card-box" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 20px 16px 18px; height: auto; min-height: 0; max-height: none; border-radius: 20px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+              <span class="profile-card-badge" id="welcome-user-badge" style="position: absolute; top: 12px; right: 12px; font-size: 10.5px; padding: 3px 9px; border-radius: 999px; margin: 0;">Terverifikasi</span>
+              <div class="profile-card-avatar-wrap" style="margin: 0;">
                 <img src="/assets/hero_brain_wireframe.png" alt="Avatar" class="profile-card-avatar"
-                  id="welcome-user-avatar" />
+                  id="welcome-user-avatar" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;" />
               </div>
-              <div class="profile-card-info">
-                <div class="profile-card-name-row">
-                  <span class="profile-card-name" id="welcome-user-name">Pengguna Neura</span>
-                  <span class="profile-card-role-tag" id="welcome-user-role">@user</span>
+              <div class="profile-card-info" style="position: static; width: 100%; min-width: 0; margin: 0;">
+                <div class="profile-card-name-row" style="display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;">
+                  <span class="profile-card-name" id="welcome-user-name" style="font-size: 15px; font-weight: 700; color: #FFFFFF;">Pengguna Neura</span>
+                  <span class="profile-card-role-tag" id="welcome-user-role" style="font-size: 12px; color: rgba(255,255,255,0.55);">@user</span>
                 </div>
-                <div class="profile-card-email" id="welcome-user-email">-</div>
-              </div>
-
-
-              <div class="profile-card-badge-wrap">
-                <span class="profile-card-badge" id="welcome-user-badge">Terverifikasi</span>
+                <div class="profile-card-email" id="welcome-user-email" style="font-size: 12px; color: rgba(255,255,255,0.72); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">-</div>
               </div>
             </div>
 
