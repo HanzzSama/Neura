@@ -4956,3 +4956,167 @@ html {
     display: none !important;
   }
 }
+
+@media (max-width: 768px) {
+
+  .mobile-card-img,
+  #pipeline .product-visual,
+  #neurapet .product-visual,
+  #security .product-visual,
+  #specification .product-visual {
+    transform: none !important;
+    opacity: 1 !important;
+    will-change: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .mobile-card-img,
+  #pipeline .product-visual,
+  #neurapet .product-visual,
+  #security .product-visual,
+  #specification .product-visual {
+    transform: none !important;
+    opacity: 1 !important;
+    will-change: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* Riset Klinis Header & Card */
+  .blog-section-header,
+  .blog-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .blog-section-header a,
+  .blog-section-header button,
+  .blog-header a,
+  .blog-header button {
+    white-space: nowrap !important;
+    width: auto !important;
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+    border-radius: 999px !important;
+  }
+
+  .blog-card {
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+
+  .blog-card-thumb,
+  .blog-card-cover,
+  .blog-card-visual {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  /* Footer Compact & High Clarity */
+  .site-footer {
+    padding: 36px 18px 28px !important;
+  }
+
+  .footer-links-grid,
+  .footer-columns {
+    gap: 20px 16px !important;
+  }
+
+  .footer-link {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    color: #3D3935 !important;
+  }
+
+  .footer-bottom {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding-top: 18px !important;
+  }
+
+  .footer-legal-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  .footer-legal-links a {
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* Riset Klinis Header & Card */
+  .blog-section-header,
+  .blog-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .blog-section-header a,
+  .blog-section-header button,
+  .blog-header a,
+  .blog-header button {
+    white-space: nowrap !important;
+    width: auto !important;
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+    border-radius: 999px !important;
+  }
+
+  .blog-card {
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+
+  .blog-card-thumb,
+  .blog-card-cover,
+  .blog-card-visual {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  /* Footer Compact & High Clarity */
+  .site-footer {
+    padding: 36px 18px 28px !important;
+  }
+
+  .footer-links-grid,
+  .footer-columns {
+    gap: 20px 16px !important;
+  }
+
+  .footer-link {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    color: #3D3935 !important;
+  }
+
+  .footer-bottom {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding-top: 18px !important;
+  }
+
+  .footer-legal-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  .footer-legal-links a {
+    white-space: nowrap !important;
+  }
+}
