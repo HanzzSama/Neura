@@ -5120,3 +5120,113 @@ html {
     white-space: nowrap !important;
   }
 }
+
+@media (max-width: 768px) {
+
+  .sil-stage,
+  .sil-section {
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+    min-height: auto !important;
+  }
+
+  .sil-window,
+  .sil-video-card,
+  .sil-preview-card {
+    border-radius: 14px !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1) !important;
+    margin-bottom: 16px !important;
+    min-height: auto !important;
+  }
+
+  .sil-chrome-bar,
+  .sil-topbar {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+
+  .sil-url-bar {
+    padding: 3px 8px !important;
+    font-size: 11px !important;
+    min-width: 0 !important;
+  }
+
+  .sil-badge,
+  .sil-demo-pill {
+    font-size: 9.5px !important;
+    padding: 3px 7px !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .sil-stage,
+  .sil-section {
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+    min-height: auto !important;
+  }
+
+  .sil-window,
+  .sil-video-card,
+  .sil-preview-card {
+    border-radius: 14px !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1) !important;
+    margin-bottom: 16px !important;
+    min-height: auto !important;
+  }
+
+  .sil-chrome-bar,
+  .sil-topbar {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+
+  .sil-url-bar {
+    padding: 3px 8px !important;
+    font-size: 11px !important;
+    min-width: 0 !important;
+  }
+
+  .sil-badge,
+  .sil-demo-pill {
+    font-size: 9.5px !important;
+    padding: 3px 7px !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .sil-live-pill {
+    padding: 3px 8px !important;
+    gap: 5px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .sil-live-text {
+    font-size: 9px !important;
+    white-space: nowrap !important;
+  }
+
+  .sil-url-text {
+    font-size: 10.5px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .sil-live-pill {
+    padding: 3px 8px !important;
+    gap: 5px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .sil-live-text {
+    font-size: 9px !important;
+    white-space: nowrap !important;
+  }
+
+  .sil-url-text {
+    font-size: 10.5px !important;
+  }
+}
