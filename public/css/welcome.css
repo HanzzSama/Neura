@@ -4666,3 +4666,40 @@ a {
     box-sizing: border-box !important;
   }
 }
+
+/* Global fluid root font-size scaling across display ratios */
+html {
+  font-size: clamp(11.5px, 0.65rem + 0.25vw, 14.5px);
+}
+
+@media (max-width: 1180px) {
+  .nav-inner,
+  .navbar-inner {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    gap: 10px !important;
+  }
+
+  .nav-links {
+    gap: 12px !important;
+  }
+
+  .nav-links a,
+  .nav-link {
+    white-space: nowrap !important;
+    font-size: 12.5px !important;
+  }
+
+  .nav-actions {
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+@media (max-width: 1080px) {
+  .nav-status-pill,
+  .model-status-pill,
+  .nav-brand-badge {
+    display: none !important;
+  }
+}
