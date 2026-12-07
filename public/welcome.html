@@ -356,7 +356,7 @@
                PANE 3: REGISTER PANE
                ==================================================================== -->
           <div class="auth-view-pane" id="pane-view-register">
-            <form class="auth-form" id="auth-register-form">
+            <form class="auth-form" id="auth-register-form" novalidate>
               <!-- Slide 1: Full Name & Gmail -->
               <div class="reg-step-pane is-active" id="register-step-1">
                 <!-- Name Input -->
@@ -475,6 +475,37 @@
                 </div>
               </div>
             </form>
+          </div>
+
+          <!-- ====================================================================
+               PANE 3.5: VERIFY EMAIL PANE
+               ==================================================================== -->
+          <div class="auth-view-pane" id="pane-view-verify">
+            <div class="auth-form">
+              <div class="neura-pill-input-row" style="justify-content: space-between; cursor: default;">
+                <span class="pill-leading-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <span id="verify-email-display" style="flex:1;color:#fff;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">—</span>
+                <span class="pill-domain-badge">Pending</span>
+              </div>
+
+              <div class="reg-confirm-status" id="verify-status-banner-text" style="margin: 4px 4px 16px;">
+                Menunggu aktivasi email Anda...
+              </div>
+
+              <div class="neura-form-bottom-row" style="justify-content: space-between; gap: 10px;">
+                <button type="button" class="reg-back-btn" id="btn-resend-verify">Kirim Ulang</button>
+                <button type="button" class="neura-auth-submit-btn" id="btn-check-verified" title="Periksa status verifikasi">
+                  <span class="submit-btn-label">Sudah Verifikasi →</span>
+                  <span class="auth-btn-spinner"></span>
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- ====================================================================
@@ -1678,7 +1709,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=2"></script>
   <script src="/js/notification-manager.js?v=1"></script>
-  <script src="/js/auth-hero.js?v=111"></script>
+  <script src="/js/auth-hero.js?v=112"></script>
 
   <!-- NeuraPet Welcome Preview Interactions (Optimized: Viewport-aware, zero layout thrashing) -->
   <script>

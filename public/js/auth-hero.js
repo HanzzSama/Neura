@@ -21,14 +21,14 @@
         if (parsed && (parsed.email || parsed.uid)) return true;
       }
       if (localStorage.getItem('neura_admin_authenticated') === 'true' ||
-          sessionStorage.getItem('neura_admin_session') === 'true') {
+        sessionStorage.getItem('neura_admin_session') === 'true') {
         return true;
       }
       if (window.NeuraFirebase && typeof window.NeuraFirebase.getAuth === 'function') {
         var fbAuth = window.NeuraFirebase.getAuth();
         if (fbAuth && fbAuth.currentUser) return true;
       }
-    } catch (e) {}
+    } catch (e) { }
     return false;
   }
 
@@ -86,7 +86,7 @@
     if (remBox) {
       try {
         remBox.checked = (localStorage.getItem('neura_remember_me') !== 'false');
-      } catch (e) {}
+      } catch (e) { }
     }
     registerForm = document.getElementById('auth-register-form');
     googleBtn = document.getElementById('auth-google-btn');
@@ -138,7 +138,7 @@
   }
 
   // Open the Auth Drawer with slide-in from right animation
-  
+
   // =========================================================================
   // Remember Me Pill Button Handler
   // =========================================================================
@@ -163,7 +163,7 @@
       }
       try {
         localStorage.setItem('neura_remember_me', active ? 'true' : 'false');
-      } catch (e) {}
+      } catch (e) { }
     }
 
     updateState(isActive);
@@ -193,7 +193,7 @@
 
     // Stop Lenis smooth scroll if running
     if (window.lenis && typeof window.lenis.stop === 'function') {
-      try { window.lenis.stop(); } catch (e) {}
+      try { window.lenis.stop(); } catch (e) { }
     }
 
     if (navLoginBtn) navLoginBtn.classList.add('active');
@@ -237,7 +237,7 @@
 
     // Resume Lenis smooth scroll if running
     if (window.lenis && typeof window.lenis.start === 'function') {
-      try { window.lenis.start(); } catch (e) {}
+      try { window.lenis.start(); } catch (e) { }
     }
 
     if (navLoginBtn) navLoginBtn.classList.remove('active');
@@ -425,8 +425,10 @@
     activeVerificationEmail = email || (user ? user.email : '');
 
     hideAlert();
-    if (authCard) authCard.classList.add('in-step-mode');
-    if (sliderTrack) sliderTrack.className = 'auth-slider-track show-verify';
+    var cardEl = authCard || document.getElementById('neura-auth-main-card') || document.querySelector('.hero-auth-drawer');
+    var trackEl = sliderTrack || document.getElementById('auth-slider-track') || document.querySelector('.auth-slider-track');
+    if (cardEl) cardEl.classList.add('in-step-mode');
+    if (trackEl) trackEl.className = 'auth-slider-track show-verify';
     if (verifyEmailDisplay) verifyEmailDisplay.textContent = activeVerificationEmail;
 
     if (verifyStatusBannerText) {
@@ -453,9 +455,16 @@
     if (authCard) authCard.classList.add('in-step-mode');
     if (sliderTrack) sliderTrack.className = 'auth-slider-track show-welcome';
 
-    // Simpan status profil aktif
+    // Simpan status profil aktif & sinkronkan tampilan Profile
     if (user) {
       syncUserProfileToStorage(user, displayName);
+      showLoggedState({
+        uid: user.uid,
+        email: user.email,
+        displayName: displayName,
+        photoURL: user.photoURL,
+        role: localStorage.getItem('neura_user_role') || 'User'
+      });
       var fb = window.NeuraFirebase;
       var db = fb ? fb.getDb() : null;
       saveUserToFirestore(db, user, displayName);
@@ -472,7 +481,7 @@
       if (timeLeft <= 0) {
         stopWelcomeCountdown();
         var isAdminDest = (localStorage.getItem('neura_user_role') === 'Admin') ||
-                          (localStorage.getItem('neura_admin_authenticated') === 'true');
+          (localStorage.getItem('neura_admin_authenticated') === 'true');
         window.location.href = isAdminDest ? '/admin' : '/app';
       }
     }, 1000);
@@ -507,7 +516,7 @@
         var cur = document.getElementById('login-email');
         if (cur && cur.value) checkAdminEmailDynamically(cur.value);
       })
-      .catch(function () {});
+      .catch(function () { });
   }
 
   function isEmailAdmin(email) {
@@ -546,25 +555,25 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: clean })
         })
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          // Guard: Hanya proses jika ini adalah request terbaru (mencegah race condition ketik cepat)
-          if (currentSeq !== adminCheckSeq) return;
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            // Guard: Hanya proses jika ini adalah request terbaru (mencegah race condition ketik cepat)
+            if (currentSeq !== adminCheckSeq) return;
 
-          if (data && data.is_admin) {
-            if (KNOWN_ADMIN_EMAILS.indexOf(clean) === -1) {
-              KNOWN_ADMIN_EMAILS.push(clean);
+            if (data && data.is_admin) {
+              if (KNOWN_ADMIN_EMAILS.indexOf(clean) === -1) {
+                KNOWN_ADMIN_EMAILS.push(clean);
+              }
+              setAdminModeUI(true, clean, data.name);
+            } else {
+              setAdminModeUI(false);
             }
-            setAdminModeUI(true, clean, data.name);
-          } else {
-            setAdminModeUI(false);
-          }
-        })
-        .catch(function () {
-          if (currentSeq === adminCheckSeq) {
-            setAdminModeUI(false);
-          }
-        });
+          })
+          .catch(function () {
+            if (currentSeq === adminCheckSeq) {
+              setAdminModeUI(false);
+            }
+          });
       }, 150);
     } else {
       setAdminModeUI(false);
@@ -591,7 +600,7 @@
       // Apple smooth transition: hide password pill, reveal admin notice
       if (passPill) {
         passPill.classList.add('is-collapsed');
-        setTimeout(function() {
+        setTimeout(function () {
           if (loginForm && loginForm.classList.contains('is-admin-mode')) {
             passPill.style.setProperty('display', 'none', 'important');
           }
@@ -627,7 +636,7 @@
       // Restore password capsule and hide admin notice smoothly
       if (notice) {
         notice.classList.remove('is-visible');
-        setTimeout(function() {
+        setTimeout(function () {
           if (loginForm && !loginForm.classList.contains('is-admin-mode')) {
             notice.style.setProperty('display', 'none', 'important');
           }
@@ -844,74 +853,111 @@
         otp: otp
       })
     })
-    .then(function (res) {
-      return res.text().then(function (text) {
-        try {
-          return JSON.parse(text);
-        } catch (e) {
-          return {
-            success: false,
-            error: 'Respons server tidak valid (' + res.status + '). Silakan periksa koneksi atau log server.'
-          };
-        }
-      });
-    })
-    .then(function (data) {
-      if (data && data.success) {
-        _isAdminOtpVerifiedSuccess = true;
-        _isVerifyingAdminOtp = false;
-        hideAlert(); // Pastikan alert error ditutup permanen
-
-        // 2. Animasi Sukses: Kotak-kotak berubah hijau berkilau
-        if (boxesWrap) {
-          boxesWrap.classList.remove('is-verifying', 'is-error');
-          boxesWrap.classList.add('is-success');
-        }
-        if (statusBanner) {
-          statusBanner.className = 'verify-status-banner admin-status-banner is-success';
-          if (statusText) statusText.innerHTML = '&#10003;&nbsp; Kode OTP Valid! Mengalihkan ke Workspace...';
-        }
-        // Button verifikasi tetap mempertahankan desain Gambar 2 (dark capsule + centered orange spinner)
-        if (btnSubmitAdminOtp) {
-          setButtonLoading(btnSubmitAdminOtp, true);
-          btnSubmitAdminOtp.classList.remove('is-verified-success');
-        }
-
-        // 3. Auto login dengan delay animasi verify (1.2 detik)
-        setTimeout(function () {
-          stopAdminOtpTimer();
-          localStorage.setItem('neura_user_role', 'Admin');
-          localStorage.setItem('neura_admin_authenticated', 'true');
-          sessionStorage.setItem('neura_admin_session', 'true');
-          if (window.NeuraNotification) {
-            window.NeuraNotification.requestPermission();
+      .then(function (res) {
+        return res.text().then(function (text) {
+          try {
+            return JSON.parse(text);
+          } catch (e) {
+            return {
+              success: false,
+              error: 'Respons server tidak valid (' + res.status + '). Silakan periksa koneksi atau log server.'
+            };
           }
-          if (data && data.token) {
-            localStorage.setItem('neura_admin_token', data.token);
-            sessionStorage.setItem('neura_admin_token', data.token);
+        });
+      })
+      .then(function (data) {
+        if (data && data.success) {
+          _isAdminOtpVerifiedSuccess = true;
+          _isVerifyingAdminOtp = false;
+          hideAlert(); // Pastikan alert error ditutup permanen
+
+          // 2. Animasi Sukses: Kotak-kotak berubah hijau berkilau
+          if (boxesWrap) {
+            boxesWrap.classList.remove('is-verifying', 'is-error');
+            boxesWrap.classList.add('is-success');
+          }
+          if (statusBanner) {
+            statusBanner.className = 'verify-status-banner admin-status-banner is-success';
+            if (statusText) statusText.innerHTML = '&#10003;&nbsp; Kode OTP Valid! Mengalihkan ke Workspace...';
+          }
+          // Button verifikasi tetap mempertahankan desain Gambar 2 (dark capsule + centered orange spinner)
+          if (btnSubmitAdminOtp) {
+            setButtonLoading(btnSubmitAdminOtp, true);
+            btnSubmitAdminOtp.classList.remove('is-verified-success');
           }
 
-          var adminName = (data.admin && data.admin.name) || (currentAdminData && currentAdminData.name) || 'Administrator';
-          var adminUser = {
-            uid: 'admin_' + Date.now(),
-            email: currentAdminEmail,
-            displayName: adminName,
-            role: 'Admin',
-            emailVerified: true
-          };
-          syncUserProfileToStorage(adminUser, adminName);
+          // 3. Auto login dengan delay animasi verify (1.2 detik)
+          setTimeout(function () {
+            stopAdminOtpTimer();
+            localStorage.setItem('neura_user_role', 'Admin');
+            localStorage.setItem('neura_admin_authenticated', 'true');
+            sessionStorage.setItem('neura_admin_session', 'true');
+            if (window.NeuraNotification) {
+              window.NeuraNotification.requestPermission();
+            }
+            if (data && data.token) {
+              localStorage.setItem('neura_admin_token', data.token);
+              sessionStorage.setItem('neura_admin_token', data.token);
+            }
 
-          showWelcomeSlide(adminUser, adminName);
-        }, 1200);
+            var adminName = (data.admin && data.admin.name) || (currentAdminData && currentAdminData.name) || 'Administrator';
+            var adminUser = {
+              uid: 'admin_' + Date.now(),
+              email: currentAdminEmail,
+              displayName: adminName,
+              role: 'Admin',
+              emailVerified: true
+            };
+            syncUserProfileToStorage(adminUser, adminName);
 
-      } else {
-        // Jika sudah terverifikasi sukses sebelumnya, abaikan pesan kegagalan dari request duplikat
+            showWelcomeSlide(adminUser, adminName);
+          }, 1200);
+
+        } else {
+          // Jika sudah terverifikasi sukses sebelumnya, abaikan pesan kegagalan dari request duplikat
+          if (_isAdminOtpVerifiedSuccess) {
+            return;
+          }
+          _isVerifyingAdminOtp = false;
+
+          // Error / OTP Salah
+          if (btnSubmitAdminOtp) {
+            setButtonLoading(btnSubmitAdminOtp, false);
+            btnSubmitAdminOtp.classList.remove('is-verified-success');
+            var label = btnSubmitAdminOtp.querySelector('.submit-btn-label') || btnSubmitAdminOtp.querySelector('.auth-btn-text');
+            if (label) {
+              label.textContent = 'Verifikasi & Masuk sebagai Admin';
+            }
+          }
+          if (boxesWrap) {
+            boxesWrap.classList.remove('is-verifying');
+            boxesWrap.classList.add('is-error');
+          }
+          if (statusBanner) {
+            statusBanner.style.display = 'none';
+          }
+          showAlert(data.error || 'Verifikasi OTP gagal. Silakan periksa kembali kode Anda.', true);
+
+          setTimeout(function () {
+            if (_isAdminOtpVerifiedSuccess) return;
+            if (boxesWrap) boxesWrap.classList.remove('is-error');
+            if (adminOtpDigits) {
+              adminOtpDigits.forEach(function (d) {
+                d.disabled = false;
+                d.value = '';
+                d.classList.remove('is-filled');
+              });
+              if (adminOtpDigits[0]) adminOtpDigits[0].focus();
+            }
+            if (adminFullOtp) adminFullOtp.value = '';
+          }, 500);
+        }
+      })
+      .catch(function (err) {
         if (_isAdminOtpVerifiedSuccess) {
           return;
         }
         _isVerifyingAdminOtp = false;
-
-        // Error / OTP Salah
         if (btnSubmitAdminOtp) {
           setButtonLoading(btnSubmitAdminOtp, false);
           btnSubmitAdminOtp.classList.remove('is-verified-success');
@@ -920,49 +966,12 @@
             label.textContent = 'Verifikasi & Masuk sebagai Admin';
           }
         }
-        if (boxesWrap) {
-          boxesWrap.classList.remove('is-verifying');
-          boxesWrap.classList.add('is-error');
+        if (boxesWrap) boxesWrap.classList.remove('is-verifying');
+        if (adminOtpDigits) {
+          adminOtpDigits.forEach(function (d) { d.disabled = false; });
         }
-        if (statusBanner) {
-          statusBanner.style.display = 'none';
-        }
-        showAlert(data.error || 'Verifikasi OTP gagal. Silakan periksa kembali kode Anda.', true);
-
-        setTimeout(function () {
-          if (_isAdminOtpVerifiedSuccess) return;
-          if (boxesWrap) boxesWrap.classList.remove('is-error');
-          if (adminOtpDigits) {
-            adminOtpDigits.forEach(function (d) {
-              d.disabled = false;
-              d.value = '';
-              d.classList.remove('is-filled');
-            });
-            if (adminOtpDigits[0]) adminOtpDigits[0].focus();
-          }
-          if (adminFullOtp) adminFullOtp.value = '';
-        }, 500);
-      }
-    })
-    .catch(function (err) {
-      if (_isAdminOtpVerifiedSuccess) {
-        return;
-      }
-      _isVerifyingAdminOtp = false;
-      if (btnSubmitAdminOtp) {
-        setButtonLoading(btnSubmitAdminOtp, false);
-        btnSubmitAdminOtp.classList.remove('is-verified-success');
-        var label = btnSubmitAdminOtp.querySelector('.submit-btn-label') || btnSubmitAdminOtp.querySelector('.auth-btn-text');
-        if (label) {
-          label.textContent = 'Verifikasi & Masuk sebagai Admin';
-        }
-      }
-      if (boxesWrap) boxesWrap.classList.remove('is-verifying');
-      if (adminOtpDigits) {
-        adminOtpDigits.forEach(function (d) { d.disabled = false; });
-      }
-      showAlert('Gagal menghubungi server: ' + err.message, true);
-    });
+        showAlert('Gagal menghubungi server: ' + err.message, true);
+      });
   }
 
   var _isResendingAdminOtp = false;
@@ -977,30 +986,30 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: currentAdminEmail })
     })
-    .then(function (res) { return res.json(); })
-    .then(function (data) {
-      _isResendingAdminOtp = false;
-      setButtonLoading(btnResendAdminOtp, false);
-      if (data && data.success) {
-        startAdminOtpTimer(300);
-        if (adminOtpDigits) {
-          adminOtpDigits.forEach(function (d) {
-            d.value = '';
-            d.classList.remove('is-error');
-          });
-          if (adminOtpDigits[0]) adminOtpDigits[0].focus();
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        _isResendingAdminOtp = false;
+        setButtonLoading(btnResendAdminOtp, false);
+        if (data && data.success) {
+          startAdminOtpTimer(300);
+          if (adminOtpDigits) {
+            adminOtpDigits.forEach(function (d) {
+              d.value = '';
+              d.classList.remove('is-error');
+            });
+            if (adminOtpDigits[0]) adminOtpDigits[0].focus();
+          }
+          var msg = data.message || 'Kode OTP baru telah dikirimkan ke email terhubung.';
+          showAlert(msg, false);
+        } else {
+          showAlert(data.error || 'Gagal mengirim ulang OTP.', true);
         }
-        var msg = data.message || 'Kode OTP baru telah dikirimkan ke email terhubung.';
-        showAlert(msg, false);
-      } else {
-        showAlert(data.error || 'Gagal mengirim ulang OTP.', true);
-      }
-    })
-    .catch(function (err) {
-      _isResendingAdminOtp = false;
-      setButtonLoading(btnResendAdminOtp, false);
-      showAlert('Gagal mengirim ulang OTP: ' + err.message, true);
-    });
+      })
+      .catch(function (err) {
+        _isResendingAdminOtp = false;
+        setButtonLoading(btnResendAdminOtp, false);
+        showAlert('Gagal mengirim ulang OTP: ' + err.message, true);
+      });
   }
 
   function startVerifyPolling() {
@@ -1017,7 +1026,7 @@
           stopVerifyPolling();
           showWelcomeSlide(user, activeVerificationName);
         }
-      }).catch(function () {});
+      }).catch(function () { });
     }, 3200);
   }
 
@@ -1080,7 +1089,7 @@
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ email: email, action: 'reset' })
-            }).catch(function () {});
+            }).catch(function () { });
             setButtonLoading(btn, false);
             onSuccess(result.user);
           })
@@ -1100,7 +1109,7 @@
                   // Fallback local attempt counter if backend endpoint is unavailable
                   var lKey = 'neura_login_att_' + email.toLowerCase();
                   var cnt = 0;
-                  try { cnt = Number(localStorage.getItem(lKey) || '0') + 1; localStorage.setItem(lKey, String(cnt)); } catch (_) {}
+                  try { cnt = Number(localStorage.getItem(lKey) || '0') + 1; localStorage.setItem(lKey, String(cnt)); } catch (_) { }
                   var rem = Math.max(0, 5 - cnt);
                   if (rem === 0) {
                     showAlert('Batas percobaan kata sandi habis (5/5). Silakan coba lagi dalam 5 menit.', true);
@@ -1289,7 +1298,11 @@
 
     var displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
     var email = user.email || '';
-    var savedRole = localStorage.getItem('neura_user_role') || user.role || 'User';
+    var cachedEmail = '';
+    try {
+      cachedEmail = (JSON.parse(localStorage.getItem('neura_auth_user') || '{}').email || '').toLowerCase();
+    } catch (_) { }
+    var savedRole = user.role || (cachedEmail && cachedEmail === email.toLowerCase() ? localStorage.getItem('neura_user_role') : '') || 'User';
     var formattedName = displayName;
     if (savedRole === 'Nakes') {
       formattedName = displayName.startsWith('dr.') ? displayName : ('dr. ' + displayName.charAt(0).toUpperCase() + displayName.slice(1));
@@ -1365,20 +1378,20 @@
           idToken: token || ''
         })
       })
-      .then(function (res) { return res.json(); })
-      .then(function (data) {
-        if (data.success) {
-          console.log('[Neura Email] Email verifikasi "Confirm Email" terkirim via SMTP ke', email);
-          return true;
-        } else {
-          console.warn('[Neura Email] Gagal kirim via SMTP server:', data.error);
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (data.success) {
+            console.log('[Neura Email] Email verifikasi "Confirm Email" terkirim via SMTP ke', email);
+            return true;
+          } else {
+            console.warn('[Neura Email] Gagal kirim via SMTP server:', data.error);
+            return false;
+          }
+        })
+        .catch(function (err) {
+          console.warn('[Neura Email] Server SMTP request failed:', err);
           return false;
-        }
-      })
-      .catch(function (err) {
-        console.warn('[Neura Email] Server SMTP request failed:', err);
-        return false;
-      });
+        });
     }
 
     if (idToken) {
@@ -1405,7 +1418,7 @@
     auth.currentUser.sendEmailVerification({
       url: window.location.origin + '/verify-email'
     }).catch(function () {
-      auth.currentUser && auth.currentUser.sendEmailVerification().catch(function () {});
+      auth.currentUser && auth.currentUser.sendEmailVerification().catch(function () { });
     });
   }
 
@@ -1656,7 +1669,7 @@
         ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
         : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
 
-      try { input.focus(); } catch (err) {}
+      try { input.focus(); } catch (err) { }
     }
 
     document.querySelectorAll('.auth-eye-btn').forEach(function (btn) {
@@ -1702,9 +1715,9 @@
             // Jika Firestore offline, fallback ke flag isNewUser dari Firebase Auth
             var checkDbPromise = (db && user && user.uid)
               ? db.collection('users').doc(user.uid).get().catch(function () {
-                  // Firestore tidak dapat dijangkau (offline) — gunakan data dari Auth saja
-                  return { exists: !isNewUser };
-                })
+                // Firestore tidak dapat dijangkau (offline) — gunakan data dari Auth saja
+                return { exists: !isNewUser };
+              })
               : Promise.resolve({ exists: !isNewUser });
 
             return checkDbPromise.then(function (docSnap) {
@@ -1718,13 +1731,13 @@
                   // User mencoba Masuk, tetapi akun Google ini belum pernah terdaftar!
                   setButtonLoading(googleBtn, false);
                   auth.signOut();
-                  try { user.delete(); } catch (e) {}
+                  try { user.delete(); } catch (e) { }
 
                   showAlert(
                     '<strong>Akun Google Belum Terdaftar</strong><br>' +
                     'Akun <u>' + user.email + '</u> belum terdaftar sebagai praktisi klinis.<br>' +
                     '<button type="button" id="auth-switch-to-register-btn" class="auth-inline-link-btn">' +
-                      '&#9998; Klik di sini untuk Mendaftar Akun Baru' +
+                    '&#9998; Klik di sini untuk Mendaftar Akun Baru' +
                     '</button>',
                     true,
                     true
@@ -1820,7 +1833,7 @@
         var isRemember = rememberBox ? rememberBox.checked : true;
         try {
           localStorage.setItem('neura_remember_me', isRemember ? 'true' : 'false');
-        } catch (e) {}
+        } catch (e) { }
 
         if (!email) {
           showAlert('Silakan isi email Anda.', true);
@@ -1845,48 +1858,15 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email: email })
           })
-          .then(function (res) { return res.json(); })
-          .then(function (otpResult) {
-            _isSendingOtp = false;
-            setButtonLoading(loginSubmitBtn, false);
-            if (otpResult && otpResult.success) {
-              // Gunakan nama dari API jika tersedia, fallback ke email prefix
-              var adminName = (otpResult.name) || email.split('@')[0];
-              currentAdminData = { name: adminName, custom_email: email };
-              showAdminVerifySlide(email, adminName, otpResult.masked_emails, otpResult.dev_otp);
-            } else {
-              showAlert(otpResult.error || 'Gagal mengirimkan kode OTP admin.', true);
-            }
-          })
-          .catch(function (err) {
-            _isSendingOtp = false;
-            setButtonLoading(loginSubmitBtn, false);
-            showAlert('Gagal mengirim kode OTP admin: ' + err.message, true);
-          });
-          return;
-        }
-
-        // Cek ke server untuk admin lain yang belum ada di local list
-        fetch('/api/admin/check-email', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email })
-        })
-        .then(function (res) { return res.json(); })
-        .then(function (checkResult) {
-          if (checkResult && checkResult.is_admin) {
-            fetch('/api/admin/send-otp', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email: email })
-            })
             .then(function (res) { return res.json(); })
             .then(function (otpResult) {
               _isSendingOtp = false;
               setButtonLoading(loginSubmitBtn, false);
               if (otpResult && otpResult.success) {
-                currentAdminData = checkResult;
-                showAdminVerifySlide(email, checkResult.name, otpResult.masked_emails, otpResult.dev_otp);
+                // Gunakan nama dari API jika tersedia, fallback ke email prefix
+                var adminName = (otpResult.name) || email.split('@')[0];
+                currentAdminData = { name: adminName, custom_email: email };
+                showAdminVerifySlide(email, adminName, otpResult.masked_emails, otpResult.dev_otp);
               } else {
                 showAlert(otpResult.error || 'Gagal mengirimkan kode OTP admin.', true);
               }
@@ -1896,17 +1876,120 @@
               setButtonLoading(loginSubmitBtn, false);
               showAlert('Gagal mengirim kode OTP admin: ' + err.message, true);
             });
-            return;
-          }
+          return;
+        }
 
-          _isSendingOtp = false;
+        // Cek ke server untuk admin lain yang belum ada di local list
+        fetch('/api/admin/check-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email })
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (checkResult) {
+            if (checkResult && checkResult.is_admin) {
+              fetch('/api/admin/send-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email })
+              })
+                .then(function (res) { return res.json(); })
+                .then(function (otpResult) {
+                  _isSendingOtp = false;
+                  setButtonLoading(loginSubmitBtn, false);
+                  if (otpResult && otpResult.success) {
+                    currentAdminData = checkResult;
+                    showAdminVerifySlide(email, checkResult.name, otpResult.masked_emails, otpResult.dev_otp);
+                  } else {
+                    showAlert(otpResult.error || 'Gagal mengirimkan kode OTP admin.', true);
+                  }
+                })
+                .catch(function (err) {
+                  _isSendingOtp = false;
+                  setButtonLoading(loginSubmitBtn, false);
+                  showAlert('Gagal mengirim kode OTP admin: ' + err.message, true);
+                });
+              return;
+            }
 
-          // Bukan admin -> Cek dulu apakah email nakes (@neura.ns.id atau email asli)
-          // Intercept login nakes sebelum Firebase Auth
-          var isNakesEmail = email.endsWith('@neura.ns.id');
+            _isSendingOtp = false;
 
-          // Fungsi untuk login via Firebase setelah nakes check gagal / tidak applicable
-          function doFirebaseLogin() {
+            // Bukan admin -> Cek dulu apakah email nakes (@neura.ns.id atau email asli)
+            // Intercept login nakes sebelum Firebase Auth
+            var isNakesEmail = email.endsWith('@neura.ns.id');
+
+            // Fungsi untuk login via Firebase setelah nakes check gagal / tidak applicable
+            function doFirebaseLogin() {
+              var fb = window.NeuraFirebase;
+              var auth = fb ? fb.getAuth() : null;
+
+              if (!auth || !fb.isConfigured()) {
+                setButtonLoading(loginSubmitBtn, false);
+                handleDemoAuth(email, '', 'password');
+                return;
+              }
+
+              signInWithLoginGuard(auth, email, password, loginSubmitBtn, function (user) {
+                if (!user.emailVerified) {
+                  showVerifySlide(user, '', user.email);
+                  return;
+                }
+                showWelcomeSlide(user, user.displayName);
+              });
+            }
+
+            // Jika email adalah @neura.ns.id, coba login nakes dulu
+            if (isNakesEmail) {
+              fetch('/api/nakes/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email, password: password })
+              })
+                .then(function (res) { return res.json(); })
+                .then(function (nakesResult) {
+                  if (nakesResult && nakesResult.success && nakesResult.user) {
+                    setButtonLoading(loginSubmitBtn, false);
+                    var nu = nakesResult.user;
+                    var nakesUser = {
+                      uid: nu.uid || ('nks_' + Date.now()),
+                      displayName: nu.name || nu.displayName || email.split('@')[0],
+                      email: nu.email || email,
+                      photoURL: '',
+                      role: 'Nakes'
+                    };
+                    // Bersihkan cache dokumen & riwayat user lama agar tidak tersangkut ke nakes
+                    try {
+                      localStorage.removeItem('neura_last_consultation');
+                      localStorage.removeItem('neura_active_patient_doc');
+                      localStorage.removeItem('neura_last_nakes_verified_code');
+                      localStorage.removeItem('neura_recent_chats_v2');
+                      localStorage.removeItem('neura_active_session_id_v2');
+                      localStorage.removeItem('neura_draft_chat_input_v2');
+                    } catch (e) { }
+
+                    // Simpan sesi nakes ke localStorage
+                    localStorage.setItem('neura_user_role', 'Nakes');
+                    localStorage.setItem('neura_nakes_session', JSON.stringify(nu));
+                    syncUserProfileToStorage(nakesUser, nakesUser.displayName);
+                    showLoggedState(nakesUser);
+                    showAlert('Selamat datang, ' + nakesUser.displayName + '! Mengalihkan ke Neura Nakes Hub...', false);
+                    setTimeout(function () { window.location.href = '/nakes'; }, 1200);
+                  } else {
+                    setButtonLoading(loginSubmitBtn, false);
+                    showAlert(nakesResult.error || 'Email atau kata sandi Nakes tidak cocok.', true);
+                  }
+                })
+                .catch(function () {
+                  // Fallback ke Firebase jika server tidak tersedia
+                  doFirebaseLogin();
+                });
+              return;
+            }
+
+            // Email biasa (bukan nakes) -> Firebase
+            doFirebaseLogin();
+          })
+          .catch(function () {
             var fb = window.NeuraFirebase;
             var auth = fb ? fb.getAuth() : null;
 
@@ -1923,77 +2006,7 @@
               }
               showWelcomeSlide(user, user.displayName);
             });
-          }
-
-          // Jika email adalah @neura.ns.id, coba login nakes dulu
-          if (isNakesEmail) {
-            fetch('/api/nakes/login', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ email: email, password: password })
-            })
-            .then(function (res) { return res.json(); })
-            .then(function (nakesResult) {
-              if (nakesResult && nakesResult.success && nakesResult.user) {
-                setButtonLoading(loginSubmitBtn, false);
-                var nu = nakesResult.user;
-                var nakesUser = {
-                  uid: nu.uid || ('nks_' + Date.now()),
-                  displayName: nu.name || nu.displayName || email.split('@')[0],
-                  email: nu.email || email,
-                  photoURL: '',
-                  role: 'Nakes'
-                };
-                // Bersihkan cache dokumen & riwayat user lama agar tidak tersangkut ke nakes
-                try {
-                  localStorage.removeItem('neura_last_consultation');
-                  localStorage.removeItem('neura_active_patient_doc');
-                  localStorage.removeItem('neura_last_nakes_verified_code');
-                  localStorage.removeItem('neura_recent_chats_v2');
-                  localStorage.removeItem('neura_active_session_id_v2');
-                  localStorage.removeItem('neura_draft_chat_input_v2');
-                } catch (e) { }
-
-                // Simpan sesi nakes ke localStorage
-                localStorage.setItem('neura_user_role', 'Nakes');
-                localStorage.setItem('neura_nakes_session', JSON.stringify(nu));
-                syncUserProfileToStorage(nakesUser, nakesUser.displayName);
-                showLoggedState(nakesUser);
-                showAlert('Selamat datang, ' + nakesUser.displayName + '! Mengalihkan ke Neura Nakes Hub...', false);
-                setTimeout(function () { window.location.href = '/nakes'; }, 1200);
-              } else {
-                setButtonLoading(loginSubmitBtn, false);
-                showAlert(nakesResult.error || 'Email atau kata sandi Nakes tidak cocok.', true);
-              }
-            })
-            .catch(function () {
-              // Fallback ke Firebase jika server tidak tersedia
-              doFirebaseLogin();
-            });
-            return;
-          }
-
-          // Email biasa (bukan nakes) -> Firebase
-          doFirebaseLogin();
-        })
-        .catch(function () {
-          var fb = window.NeuraFirebase;
-          var auth = fb ? fb.getAuth() : null;
-
-          if (!auth || !fb.isConfigured()) {
-            setButtonLoading(loginSubmitBtn, false);
-            handleDemoAuth(email, '', 'password');
-            return;
-          }
-
-          signInWithLoginGuard(auth, email, password, loginSubmitBtn, function (user) {
-            if (!user.emailVerified) {
-              showVerifySlide(user, '', user.email);
-              return;
-            }
-            showWelcomeSlide(user, user.displayName);
           });
-        });
       });
     }
 
@@ -2005,6 +2018,25 @@
     var regPrevBtn = document.getElementById('register-prev-btn');
     var regNext2Btn = document.getElementById('register-next2-btn');
     var regPrev2Btn = document.getElementById('register-prev2-btn');
+    var regEmailAlreadyUsed = false;
+
+    function clearRegCredentialsOnEmailUsed() {
+      ['register-confirm-password', 'register-password', 'register-email'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      var meter = document.getElementById('reg-pw-meter');
+      if (meter) meter.setAttribute('data-score', '0');
+      ['reg-req-len', 'reg-req-upper', 'reg-req-num', 'reg-req-sym'].forEach(function (id) {
+        document.getElementById(id)?.classList.remove('is-met');
+      });
+      var st = document.getElementById('reg-confirm-match');
+      if (st) {
+        st.className = 'reg-confirm-status';
+        st.textContent = 'Masukkan ulang kata sandi yang sama untuk konfirmasi.';
+      }
+      regEmailAlreadyUsed = false;
+    }
 
     function showRegSlide(target) {
       [regStep1, regStep2, regStep3].forEach(function (el) {
@@ -2042,6 +2074,7 @@
     if (regPrevBtn && regStep1 && regStep2) {
       regPrevBtn.addEventListener('click', function () {
         hideAlert();
+        if (regEmailAlreadyUsed) clearRegCredentialsOnEmailUsed();
         showRegSlide(regStep1);
       });
     }
@@ -2063,6 +2096,12 @@
     if (regPrev2Btn && regStep2 && regStep3) {
       regPrev2Btn.addEventListener('click', function () {
         hideAlert();
+        if (regEmailAlreadyUsed) {
+          clearRegCredentialsOnEmailUsed();
+          showRegSlide(regStep1);
+          setTimeout(function () { document.getElementById('register-email')?.focus(); }, 40);
+          return;
+        }
         showRegSlide(regStep2);
       });
     }
@@ -2149,21 +2188,22 @@
         var db = fb ? fb.getDb() : null;
 
         if (!auth || !fb.isConfigured()) {
-          handleDemoAuth(email, name, 'password');
+          showVerifySlide({ uid: 'demo_' + Date.now(), email: email, displayName: name, emailVerified: false }, name, email);
           return;
         }
 
+        isInOnboardingStep = true;
         setButtonLoading(registerSubmitBtn, true);
         auth.createUserWithEmailAndPassword(email, password)
           .then(function (result) {
             var user = result.user;
 
             // Step 1: Update display name
-            var updateProfilePromise = user.updateProfile({ displayName: name }).catch(function () {});
+            var updateProfilePromise = user.updateProfile({ displayName: name }).catch(function () { });
 
             // Step 2: Simpan ke Firestore & kirim email verifikasi via server SMTP (non-blocking)
             updateProfilePromise.then(function () {
-              // Simpan ke Firestore (non-blocking) dan sinkronkan ke MySQL
+              syncUserProfileToStorage(user, name);
               saveUserToFirestore(db, user, name);
               syncUserToDatabase(user, name, password, 'password', 'User');
 
@@ -2181,7 +2221,11 @@
             showVerifySlide(user, name, email);
           })
           .catch(function (error) {
+            isInOnboardingStep = false;
             setButtonLoading(registerSubmitBtn, false);
+            if (error && error.code === 'auth/email-already-in-use') {
+              regEmailAlreadyUsed = true;
+            }
             showAlert(translateFirebaseError(error), true);
           });
       });
@@ -2303,18 +2347,18 @@
           var fb = window.NeuraFirebase;
           var auth = fb && typeof fb.getAuth === 'function' ? fb.getAuth() : null;
           if (auth && typeof auth.signOut === 'function') {
-            auth.signOut().catch(function () {});
+            auth.signOut().catch(function () { });
           }
           if (typeof firebase !== 'undefined' && typeof firebase.auth === 'function') {
-            try { firebase.auth().signOut().catch(function () {}); } catch (e) {}
+            try { firebase.auth().signOut().catch(function () { }); } catch (e) { }
           }
-        } catch (e) {}
+        } catch (e) { }
 
         // Bersihkan sesi server-side & cookies
         try {
-          fetch('/api/user/logout-session', { method: 'POST', credentials: 'include' }).catch(function () {});
-          fetch('/api/admin/logout', { method: 'POST', credentials: 'include' }).catch(function () {});
-        } catch (e) {}
+          fetch('/api/user/logout-session', { method: 'POST', credentials: 'include' }).catch(function () { });
+          fetch('/api/admin/logout', { method: 'POST', credentials: 'include' }).catch(function () { });
+        } catch (e) { }
 
         // Bersihkan seluruh data sesi, riwayat, dan dokumen
         if (typeof window.clearAllUserSessionData === 'function') {
@@ -2335,7 +2379,7 @@
             localStorage.removeItem('neura_draft_chat_input_v2');
           } catch (e) { }
         }
-        try { sessionStorage.clear(); } catch (e) {}
+        try { sessionStorage.clear(); } catch (e) { }
 
         showUnloggedState();
         switchTab('login');
@@ -2368,7 +2412,7 @@
       window.NeuraFirebase.init().then(function (fbInstance) {
         if (fbInstance.auth) {
           if (isJustLoggedOut) {
-            try { fbInstance.auth.signOut().catch(function () {}); } catch (e) {}
+            try { fbInstance.auth.signOut().catch(function () { }); } catch (e) { }
           }
 
           fbInstance.auth.onAuthStateChanged(function (user) {
@@ -2396,7 +2440,7 @@
               // Cek apakah ada sesi admin yang sah sebelum me-reset UI ke unlogged
               try {
                 var isAdmin = localStorage.getItem('neura_admin_authenticated') === 'true' ||
-                              sessionStorage.getItem('neura_admin_session') === 'true';
+                  sessionStorage.getItem('neura_admin_session') === 'true';
                 var cachedAdmin = localStorage.getItem('neura_auth_user');
                 if (isAdmin && cachedAdmin) {
                   var parsedAdmin = JSON.parse(cachedAdmin);
@@ -2405,7 +2449,7 @@
                     return;
                   }
                 }
-              } catch (e) {}
+              } catch (e) { }
 
               // Jika sedang di slide verify/welcome, jangan reset UI
               if (!isInOnboardingStep) {
@@ -2424,7 +2468,7 @@
             try {
               var parsed = JSON.parse(cached);
               if (parsed && parsed.email) showLoggedState(parsed);
-            } catch (e) {}
+            } catch (e) { }
           }
         }
       });
@@ -2441,13 +2485,13 @@
     } else {
       try {
         if (window.NeuraFirebase && window.NeuraFirebase.getAuth()) {
-          window.NeuraFirebase.getAuth().signOut().catch(function () {});
+          window.NeuraFirebase.getAuth().signOut().catch(function () { });
         }
-      } catch (e) {}
+      } catch (e) { }
       try {
         localStorage.clear();
         sessionStorage.clear();
-      } catch (e) {}
+      } catch (e) { }
       showUnloggedState();
       switchAuthView('welcome');
       showAlert('Anda telah berhasil keluar dari sesi akun.', false, true);
@@ -2501,17 +2545,17 @@
     // Bersihkan URL setelah dibaca agar tidak persist saat refresh
     try {
       var urlParams = new URLSearchParams(window.location.search);
-      var paramVerified     = urlParams.get('verified');
-      var paramUnverified   = urlParams.get('unverified');
+      var paramVerified = urlParams.get('verified');
+      var paramUnverified = urlParams.get('unverified');
       var paramAuthRequired = urlParams.get('auth_required');
-      var paramLoggedOut    = urlParams.get('logged_out');
-      var paramUnverEmail   = urlParams.get('email') || '';
+      var paramLoggedOut = urlParams.get('logged_out');
+      var paramUnverEmail = urlParams.get('email') || '';
 
       // Bersihkan URL params segera agar refresh tidak re-trigger
       if (paramVerified || paramUnverified || paramAuthRequired || paramLoggedOut) {
         try {
           window.history.replaceState({}, document.title, window.location.pathname);
-        } catch (e) {}
+        } catch (e) { }
       }
 
       if (paramLoggedOut === 'true') {
@@ -2579,33 +2623,33 @@
           );
         }, 500);
 
-      // Auto-display hero auth card on desktop screen: default ke card profile (Mockup 4)
-      if (window.innerWidth >= 1024 && !paramLoggedOut && !paramAuthRequired && !paramVerified && !paramUnverified) {
-        setTimeout(function () {
-          var viewParam = urlParams.get('view');
-          if (viewParam) {
-            openAuthCard(viewParam);
-            return;
-          }
-          var cached = localStorage.getItem('neura_auth_user');
-          if (cached) {
-            try {
-              var parsed = JSON.parse(cached);
-              if (parsed && parsed.email) {
-                openAuthCard('profile');
-                return;
-              }
-            } catch (e) {}
-          }
-          openAuthCard('profile');
-        }, 150);
-      }
-      
+        // Auto-display hero auth card on desktop screen: default ke card profile (Mockup 4)
+        if (window.innerWidth >= 1024 && !paramLoggedOut && !paramAuthRequired && !paramVerified && !paramUnverified) {
+          setTimeout(function () {
+            var viewParam = urlParams.get('view');
+            if (viewParam) {
+              openAuthCard(viewParam);
+              return;
+            }
+            var cached = localStorage.getItem('neura_auth_user');
+            if (cached) {
+              try {
+                var parsed = JSON.parse(cached);
+                if (parsed && parsed.email) {
+                  openAuthCard('profile');
+                  return;
+                }
+              } catch (e) { }
+            }
+            openAuthCard('profile');
+          }, 150);
+        }
+
       } else if (paramAuthRequired === 'true') {
         // Cek dulu apakah sesi admin aktif: jika ya langsung redirect ke /app
         try {
           var isAdmin = localStorage.getItem('neura_admin_authenticated') === 'true' ||
-                        sessionStorage.getItem('neura_admin_session') === 'true';
+            sessionStorage.getItem('neura_admin_session') === 'true';
           var rawUser = localStorage.getItem('neura_auth_user');
           if (isAdmin && rawUser) {
             var parsed = JSON.parse(rawUser);
@@ -2618,7 +2662,7 @@
             window.location.replace('/nakes');
             return;
           }
-        } catch (e) {}
+        } catch (e) { }
 
         // Sebelum buka drawer, cek apakah user sudah login & verified
         // Jika ya → langsung redirect ke /app
@@ -2712,6 +2756,6 @@
           }, 500);
         }
       }
-    } catch (e) {}
+    } catch (e) { }
   });
 })();
