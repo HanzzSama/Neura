@@ -18,7 +18,18 @@
       var cached = localStorage.getItem('neura_auth_user');
       if (cached) {
         var parsed = JSON.parse(cached);
-        if (parsed && (parsed.email || parsed.uid)) return true;
+        if (parsed && (parsed.email || parsed.uid)) {
+          // Pastikan tidak menganggap user password yang belum verifikasi sudah login
+          if (parsed.emailVerified === false) return false;
+          // Jika Firebase sudah siap dan currentUser kosong, jangan anggap login kecuali Admin/Nakes
+          if (window.NeuraFirebase && typeof window.NeuraFirebase.getAuth === 'function') {
+            var fbA = window.NeuraFirebase.getAuth();
+            if (fbA && !fbA.currentUser && parsed.role !== 'Admin' && parsed.role !== 'Nakes') {
+              return false;
+            }
+          }
+          return true;
+        }
       }
       if (localStorage.getItem('neura_admin_authenticated') === 'true' ||
         sessionStorage.getItem('neura_admin_session') === 'true') {
@@ -2544,9 +2555,13 @@
                 return p.providerId === 'password';
               });
               if (isPasswordUser && !user.emailVerified) {
-                // Jika sedang di slide verify/welcome, jangan reset UI
+                // Jika sedang di slide verify/welcome atau card auth terbuka untuk login, arahkan ke verify
                 if (!isInOnboardingStep) {
-                  showUnloggedState();
+                  if (isAuthOpen) {
+                    showVerifySlide(user, user.displayName || '', user.email || '');
+                  } else {
+                    showUnloggedState();
+                  }
                 }
                 return;
               }
