@@ -1823,6 +1823,7 @@
     if (loginForm) {
       // Pasang listener input realtime untuk deteksi instan email admin (semua event keyboard & clipboard)
       var loginEmailInput = document.getElementById('login-email');
+      var loginPwInput = document.getElementById('login-password');
       if (loginEmailInput) {
         ['input', 'keyup', 'keydown', 'change', 'paste', 'cut', 'blur'].forEach(function (evt) {
           loginEmailInput.addEventListener(evt, function () {
@@ -1831,6 +1832,32 @@
           });
         });
       }
+
+      function normalizeAuthEmail(raw) {
+        var val = (raw || '').trim().toLowerCase();
+        if (!val) return '';
+        if (val.indexOf('@') === -1) return val + '@gmail.com';
+        return val;
+      }
+
+      // Shortcut Enter untuk Login saat semua input terisi
+      [loginEmailInput, loginPwInput].forEach(function (inp) {
+        if (!inp) return;
+        inp.addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter') return;
+          var eVal = (loginEmailInput ? loginEmailInput.value : '').trim();
+          var pVal = loginPwInput ? loginPwInput.value : '';
+          var isAdm = Boolean(isAdminDetected || isEmailAdmin(normalizeAuthEmail(eVal)));
+          if (eVal && (pVal || isAdm)) {
+            e.preventDefault();
+            if (typeof loginForm.requestSubmit === 'function') {
+              loginForm.requestSubmit();
+            } else if (loginSubmitBtn) {
+              loginSubmitBtn.click();
+            }
+          }
+        });
+      });
 
       loginForm.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -1841,7 +1868,7 @@
 
         var emailInput = document.getElementById('login-email');
         var passwordInput = document.getElementById('login-password');
-        var email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+        var email = normalizeAuthEmail(emailInput ? emailInput.value : '');
         var password = passwordInput ? passwordInput.value : '';
 
         // Simpan preferensi Remember Me (Ingat Saya: 30 hari aktif)
@@ -2070,7 +2097,8 @@
       regNextBtn.addEventListener('click', function () {
         hideAlert();
         var nVal = (document.getElementById('register-name')?.value || '').trim();
-        var eVal = (document.getElementById('register-email')?.value || '').trim();
+        var eRaw = (document.getElementById('register-email')?.value || '').trim();
+        var eVal = eRaw ? (eRaw.indexOf('@') === -1 ? eRaw.toLowerCase() + '@gmail.com' : eRaw.toLowerCase()) : '';
         if (!nVal || nVal.length < 2) {
           showAlert('Harap isi nama lengkap minimal 2 karakter.', true);
           return;
@@ -2084,6 +2112,20 @@
         }
         showRegSlide(regStep2);
         setTimeout(function () { document.getElementById('register-password')?.focus(); }, 40);
+      });
+
+      // Shortcut Enter pada Slide 1 (Nama & Email)
+      [document.getElementById('register-name'), document.getElementById('register-email')].forEach(function (inp) {
+        if (!inp) return;
+        inp.addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter') return;
+          var nVal = (document.getElementById('register-name')?.value || '').trim();
+          var eVal = (document.getElementById('register-email')?.value || '').trim();
+          if (nVal && eVal) {
+            e.preventDefault();
+            regNextBtn.click();
+          }
+        });
       });
     }
 
@@ -2124,6 +2166,13 @@
 
     var regConfirmIn = document.getElementById('register-confirm-password');
     if (regConfirmIn) {
+      regConfirmIn.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        if (regConfirmIn.value) {
+          e.preventDefault();
+          if (registerSubmitBtn) registerSubmitBtn.click();
+        }
+      });
       regConfirmIn.addEventListener('input', function () {
         var pwVal = document.getElementById('register-password')?.value || '';
         var cVal = regConfirmIn.value || '';
@@ -2144,6 +2193,13 @@
 
     var regPwIn = document.getElementById('register-password');
     if (regPwIn) {
+      regPwIn.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        if (regPwIn.value && regNext2Btn) {
+          e.preventDefault();
+          regNext2Btn.click();
+        }
+      });
       regPwIn.addEventListener('input', function () {
         var res = evaluatePasswordStrength(regPwIn.value);
         var meter = document.getElementById('reg-pw-meter');
@@ -2170,7 +2226,8 @@
         var passwordInput = document.getElementById('register-password');
 
         var name = nameInput ? nameInput.value.trim() : '';
-        var email = emailInput ? emailInput.value.trim() : '';
+        var emailRaw = emailInput ? emailInput.value.trim() : '';
+        var email = emailRaw ? (emailRaw.indexOf('@') === -1 ? emailRaw.toLowerCase() + '@gmail.com' : emailRaw.toLowerCase()) : '';
         var password = passwordInput ? passwordInput.value : '';
 
         if (!name || name.length < 2) {
@@ -2453,7 +2510,7 @@
               syncUserProfileToStorage(user);
               showLoggedState(user);
             } else {
-              // Cek apakah ada sesi admin yang sah sebelum me-reset UI ke unlogged
+              // Cek apakah ada sesi admin yang sah di server sebelum menampilkan state logged-in
               try {
                 var isAdmin = localStorage.getItem('neura_admin_authenticated') === 'true' ||
                   sessionStorage.getItem('neura_admin_session') === 'true';
@@ -2461,7 +2518,23 @@
                 if (isAdmin && cachedAdmin) {
                   var parsedAdmin = JSON.parse(cachedAdmin);
                   if (parsedAdmin && (parsedAdmin.role === 'Admin' || (parsedAdmin.email && parsedAdmin.email.toLowerCase().endsWith('@neura.dr.id')))) {
-                    showLoggedState(parsedAdmin);
+                    fetch('/api/admin/me', { credentials: 'same-origin' })
+                      .then(function (res) { return res.ok ? res.json() : null; })
+                      .then(function (data) {
+                        if (data && data.authenticated) {
+                          showLoggedState(parsedAdmin);
+                        } else {
+                          try {
+                            localStorage.removeItem('neura_admin_authenticated');
+                            sessionStorage.removeItem('neura_admin_session');
+                            localStorage.removeItem('neura_auth_user');
+                          } catch (err) { }
+                          if (!isInOnboardingStep) showUnloggedState();
+                        }
+                      })
+                      .catch(function () {
+                        if (!isInOnboardingStep) showUnloggedState();
+                      });
                     return;
                   }
                 }

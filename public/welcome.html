@@ -264,7 +264,7 @@
                PANE 2: LOGIN PANE (Image 2)
                ==================================================================== -->
           <div class="auth-view-pane" id="pane-view-login">
-            <form class="auth-form" id="auth-login-form">
+            <form class="auth-form" id="auth-login-form" novalidate>
 
               <!-- Pill Input 1: Email -->
               <div class="neura-pill-input-row" id="login-email-pill">
@@ -275,7 +275,7 @@
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                   </svg>
                 </span>
-                <input type="email" class="neura-pill-input" id="login-email" placeholder="e-mail address" required
+                <input type="text" inputmode="email" class="neura-pill-input" id="login-email" placeholder="e-mail address" required
                   autocomplete="email" />
                 <span class="pill-domain-badge">Gmail.com</span>
                 <span class="admin-verified-indicator" id="login-email-admin-icon" style="display: none;"
@@ -381,7 +381,7 @@
                       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                     </svg>
                   </span>
-                  <input type="email" class="neura-pill-input" id="register-email" placeholder="e-mail address" required
+                  <input type="text" inputmode="email" class="neura-pill-input" id="register-email" placeholder="e-mail address" required
                     autocomplete="email" />
                   <span class="pill-domain-badge">Gmail.com</span>
                 </div>
@@ -552,10 +552,10 @@
               </div>
               <div class="profile-card-info">
                 <div class="profile-card-name-row">
-                  <span class="profile-card-name" id="welcome-user-name">Haidar Rifky</span>
+                  <span class="profile-card-name" id="welcome-user-name">Pengguna Neura</span>
                   <span class="profile-card-role-tag" id="welcome-user-role">@user</span>
                 </div>
-                <div class="profile-card-email" id="welcome-user-email">haidarandrianno098@gmail.com</div>
+                <div class="profile-card-email" id="welcome-user-email">-</div>
               </div>
 
 

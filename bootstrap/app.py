@@ -6,6 +6,7 @@ Application Bootstrap & Factory for Neura AI (Neura Clean Architecture).
 
 import os
 import sys
+import time
 import threading
 from pathlib import Path
 from flask import Flask
@@ -30,6 +31,39 @@ from config.app import (
 from app.Services.Logger.LoggerService import get_logger
 
 logger = get_logger("neura.app")
+
+
+def _cleanup_expired_sessions():
+    """Hapus file session di SESSION_FILE_DIR yang sudah melewati PERMANENT_SESSION_LIFETIME."""
+    try:
+        if not os.path.isdir(SESSION_FILE_DIR):
+            return 0
+        ttl = PERMANENT_SESSION_LIFETIME.total_seconds()
+        now = time.time()
+        removed = 0
+        for entry in os.scandir(SESSION_FILE_DIR):
+            if not entry.is_file() or entry.name in (".gitkeep", ".gitignore"):
+                continue
+            try:
+                if (now - entry.stat().st_mtime) > ttl:
+                    os.remove(entry.path)
+                    removed += 1
+            except OSError:
+                pass
+        if removed:
+            logger.info(f"[SessionCleanup] Menghapus {removed} file session kadaluarsa dari {SESSION_FILE_DIR}.")
+        return removed
+    except Exception as e:
+        logger.warning(f"[SessionCleanup] Gagal membersihkan session kadaluarsa: {e}")
+        return 0
+
+
+def _session_cleanup_worker():
+    """Daemon worker untuk membersihkan file session kadaluarsa secara berkala."""
+    _cleanup_expired_sessions()
+    while True:
+        time.sleep(3600)
+        _cleanup_expired_sessions()
 
 
 def _run_background_checks():
@@ -111,6 +145,7 @@ def create_app() -> Flask:
 
     # Run non-blocking background initialization
     threading.Thread(target=_run_background_checks, daemon=True).start()
+    threading.Thread(target=_session_cleanup_worker, daemon=True).start()
 
     logger.info(f"[Bootstrap] {APP_NAME} initialized successfully (Neura Clean Architecture).")
     return app
