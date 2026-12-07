@@ -1826,30 +1826,61 @@
 
     <div class="neura-faq-empty" id="faq-empty-state">Tidak ada pertanyaan yang cocok dengan kata kunci Anda.</div>
 
+    <div style="text-align: center; margin-top: 22px;" id="faq-more-wrap">
+      <button type="button" id="faq-show-more-btn" class="neura-faq-tab" style="padding: 10px 24px; font-weight: 600;">
+        Lihat Selengkapnya ↓
+      </button>
+    </div>
+
     <script>
       (function () {
+        var INITIAL_LIMIT = 4;
+        var isExpanded = false;
         var tabs = document.querySelectorAll('#faq-category-tabs .neura-faq-tab');
         var items = document.querySelectorAll('#faq-list .neura-faq-item');
         var searchInput = document.getElementById('faq-search-input');
         var emptyState = document.getElementById('faq-empty-state');
+        var moreWrap = document.getElementById('faq-more-wrap');
+        var moreBtn = document.getElementById('faq-show-more-btn');
         var activeCat = 'all';
 
         function filterFaq() {
           var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-          var visible = 0;
+          var matched = [];
           items.forEach(function (item) {
             var cat = item.getAttribute('data-cat');
             var text = item.textContent.toLowerCase();
             var matchCat = (activeCat === 'all' || cat === activeCat);
             var matchSearch = (!q || text.indexOf(q) !== -1);
             if (matchCat && matchSearch) {
-              item.style.display = 'block';
-              visible++;
+              matched.push(item);
             } else {
               item.style.display = 'none';
             }
           });
-          if (emptyState) emptyState.style.display = visible === 0 ? 'block' : 'none';
+
+          var useLimit = (activeCat === 'all' && !q && !isExpanded);
+          matched.forEach(function (item, idx) {
+            item.style.display = (!useLimit || idx < INITIAL_LIMIT) ? 'block' : 'none';
+          });
+
+          if (emptyState) emptyState.style.display = matched.length === 0 ? 'block' : 'none';
+
+          if (moreWrap && moreBtn) {
+            if (activeCat === 'all' && !q && matched.length > INITIAL_LIMIT) {
+              moreWrap.style.display = 'block';
+              moreBtn.textContent = isExpanded ? 'Tampilkan Lebih Sedikit ↑' : 'Lihat Selengkapnya (' + (matched.length - INITIAL_LIMIT) + ' lagi) ↓';
+            } else {
+              moreWrap.style.display = 'none';
+            }
+          }
+        }
+
+        if (moreBtn) {
+          moreBtn.addEventListener('click', function () {
+            isExpanded = !isExpanded;
+            filterFaq();
+          });
         }
 
         tabs.forEach(function (tab) {
@@ -1874,6 +1905,8 @@
             if (!isOpen) item.classList.add('is-open');
           });
         });
+
+        filterFaq();
       })();
     </script>
   </section>
