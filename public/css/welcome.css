@@ -4703,3 +4703,129 @@ html {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   MOBILE COMPACT & CLEAN LAYOUT (max-width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .top-announcement-bar,
+  .announcement-banner {
+    font-size: 11px !important;
+    padding: 6px 32px 6px 12px !important;
+    line-height: 1.35 !important;
+  }
+
+  .nav-inner,
+  .navbar-inner {
+    padding: 8px 12px !important;
+    gap: 6px !important;
+  }
+
+  .nav-actions .btn-nav-login,
+  .nav-actions .lang-switch-btn,
+  .nav-actions button {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+
+  .hero-section,
+  .hero-container {
+    padding: 28px 18px 32px !important;
+  }
+
+  .hero-title,
+  .hero-left h1 {
+    font-size: 2.1rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .hero-subtitle,
+  .hero-left p {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Title di atas -> Card di bawah pada semua section 2-kolom */
+  .feature-row,
+  .security-row,
+  .pipeline-row,
+  .showcase-row,
+  .split-section-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+
+  .feature-text-col,
+  .security-text-col,
+  .pipeline-text-col {
+    order: 1 !important;
+  }
+
+  .feature-visual-col,
+  .security-visual-col,
+  .pipeline-visual-col {
+    order: 2 !important;
+    width: 100% !important;
+  }
+
+  section {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
+  section h2 {
+    font-size: 1.55rem !important;
+    line-height: 1.22 !important;
+  }
+
+  section p {
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+  }
+
+  .blog-header-row,
+  .research-header-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .blog-view-all-btn,
+  .research-view-all-btn {
+    white-space: nowrap !important;
+    padding: 8px 14px !important;
+    font-size: 12px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-row,
+  .product-grid,
+  .product-feature-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+  }
+
+  .product-text,
+  .product-info,
+  .product-copy {
+    order: 1 !important;
+    width: 100% !important;
+  }
+
+  .product-visual,
+  .product-media,
+  .product-card-wrap {
+    order: 2 !important;
+    width: 100% !important;
+  }
+
+  .vault-card,
+  .cli-card,
+  .pipeline-card {
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+}
