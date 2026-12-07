@@ -26,7 +26,14 @@
       }
       if (window.NeuraFirebase && typeof window.NeuraFirebase.getAuth === 'function') {
         var fbAuth = window.NeuraFirebase.getAuth();
-        if (fbAuth && fbAuth.currentUser) return true;
+        if (fbAuth && fbAuth.currentUser) {
+          var u = fbAuth.currentUser;
+          var isPw = u.providerData && u.providerData.some(function (p) {
+            return p.providerId === 'password';
+          });
+          if (isPw && !u.emailVerified) return false;
+          return true;
+        }
       }
     } catch (e) { }
     return false;
@@ -1311,6 +1318,14 @@
 
   function showLoggedState(user) {
     if (!user) return;
+
+    var isPasswordUser = user.providerData && user.providerData.some(function (p) {
+      return p.providerId === 'password';
+    });
+    if (isPasswordUser && !user.emailVerified) {
+      showVerifySlide(user, user.displayName || '', user.email || '');
+      return;
+    }
 
     var displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
     var email = user.email || '';
