@@ -429,7 +429,23 @@
     var trackEl = sliderTrack || document.getElementById('auth-slider-track') || document.querySelector('.auth-slider-track');
     if (cardEl) cardEl.classList.add('in-step-mode');
     if (trackEl) trackEl.className = 'auth-slider-track show-verify';
-    if (verifyEmailDisplay) verifyEmailDisplay.textContent = activeVerificationEmail;
+
+    document.querySelectorAll('.auth-view-pane').forEach(function (p) {
+      p.classList.remove('active');
+      p.style.display = 'none';
+    });
+    var verifyPane = document.getElementById('pane-view-verify');
+    if (verifyPane) {
+      verifyPane.classList.add('active');
+      verifyPane.style.display = 'block';
+    }
+    var tEl = document.getElementById('auth-card-title');
+    var sEl = document.getElementById('auth-card-subtitle');
+    if (tEl) tEl.textContent = 'Verify Email';
+    if (sEl) sEl.textContent = 'Buka kotak masuk Gmail Anda dan klik tautan aktivasi';
+
+    var emailDisp = verifyEmailDisplay || document.getElementById('verify-email-display');
+    if (emailDisp) emailDisp.textContent = activeVerificationEmail;
 
     if (verifyStatusBannerText) {
       verifyStatusBannerText.textContent = 'Menunggu aktivasi email Anda...';

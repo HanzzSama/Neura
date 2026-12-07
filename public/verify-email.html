@@ -453,7 +453,7 @@
 
   <!-- Footer -->
   <div class="verify-footer">
-    Neura AI &copy; 2024 &mdash; <a href="/welcome">Portal Klinis</a> &bull; <a href="mailto:support@neura.ai">Bantuan</a>
+    Neura AI &copy; 2026 &mdash; <a href="/welcome">Portal Klinis</a> &bull; <a href="mailto:support@neura.ai">Bantuan</a>
   </div>
 
   <!-- Firebase SDK -->
@@ -533,9 +533,16 @@
         var mode    = params.get('mode');
         var oobCode = params.get('oobCode');
         var email   = params.get('email') || '';
+        var token   = params.get('token') || '';
+        var isDirectVerified = params.get('verified') === 'true';
 
-        // Firebase redirects with mode=verifyEmail and oobCode in the URL
-        if (mode !== 'verifyEmail' || !oobCode) {
+        if (isDirectVerified || (token && email)) {
+          handleSuccess(email);
+          return;
+        }
+
+        // Firebase redirects with mode=verifyEmail and oobCode (or oobCode alone)
+        if (!oobCode || (mode && mode !== 'verifyEmail')) {
           // No code: check if already verified or redirect to login
           if (window.NeuraFirebase) {
             window.NeuraFirebase.init().then(function (fb) {

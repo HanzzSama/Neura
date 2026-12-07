@@ -89,3 +89,7 @@ desktop.ini
 *.swo
 *~
 .vscode/
+
+# Firebase Service Account credentials
+*-firebase-adminsdk-*.json
+firebase-service-account.json
