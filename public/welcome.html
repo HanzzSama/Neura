@@ -116,6 +116,10 @@
       <a href="#specification" class="mobile-nav-link" data-i18n="mobile_specification">Spesifikasi Model</a>
       <a href="/app" class="mobile-nav-link" data-i18n="mobile_workspace">Buka Workspace</a>
       <div class="mobile-nav-actions">
+        <button type="button" class="mobile-nav-link" id="mobile-lang-btn" onclick="document.getElementById('lang-toggle-btn')?.click(); this.querySelector('.mobile-lang-val').textContent = document.querySelector('#lang-toggle-btn span')?.textContent || 'ID';" style="display:flex;align-items:center;justify-content:space-between;width:100%;background:rgba(31,30,28,0.04);border:1px solid rgba(31,30,28,0.1);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600;">
+          <span>Bahasa / Language</span>
+          <span class="mobile-lang-val" style="color:#D97757;">ID</span>
+        </button>
         <button type="button" class="mobile-login-btn" id="mobile-login-btn" data-i18n="mobile_login">Masuk / Registrasi
           &rarr;</button>
         <a href="/app" class="mobile-cta-btn" data-i18n="mobile_cta">Mulai Diagnosis Klinis &rarr;</a>
