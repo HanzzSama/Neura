@@ -175,14 +175,19 @@ def api_send_verification_email():
         fb_auth = get_firebase_admin_auth()
         if fb_auth:
             try:
-                from urllib.parse import quote
-                sep = "&" if "?" in continue_url else "?"
-                verified_redirect_url = f"{continue_url}{sep}verified=true&email={quote(email)}"
+                from urllib.parse import urlparse, parse_qs, quote
                 action_settings = fb_auth.ActionCodeSettings(
-                    url=verified_redirect_url,
+                    url=continue_url,
                     handle_code_in_app=False,
                 )
-                verify_link = fb_auth.generate_email_verification_link(email, action_code_settings=action_settings)
+                raw_link = fb_auth.generate_email_verification_link(email, action_code_settings=action_settings)
+                parsed_qs = parse_qs(urlparse(raw_link).query)
+                oob_code = (parsed_qs.get("oobCode") or [""])[0]
+                if oob_code:
+                    sep = "&" if "?" in continue_url else "?"
+                    verify_link = f"{continue_url}{sep}mode=verifyEmail&oobCode={oob_code}&email={quote(email)}"
+                else:
+                    verify_link = raw_link
                 logger.info(f"[Neura Email] Berhasil generate link via Firebase Admin SDK untuk {email}")
             except Exception as e:
                 logger.warning(f"[Firebase Admin] Gagal generate link: {e}")
