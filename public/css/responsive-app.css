@@ -8,7 +8,8 @@
 /* ─────────────────────────────────────────────────────────────────────────────
    0. BASE SAFETY — prevent horizontal overflow on any viewport
    ───────────────────────────────────────────────────────────────────────────── */
-html, body {
+html,
+body {
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
 }
@@ -224,6 +225,7 @@ html, body {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+
   .ib-model-tier {
     display: none;
   }
@@ -299,6 +301,7 @@ html, body {
   .user-meta-name {
     font-size: 12px;
   }
+
   .user-meta-role {
     font-size: 10px;
   }
@@ -341,6 +344,7 @@ html, body {
     width: 260px;
     min-width: 260px;
   }
+
   .sidebar.collapsed {
     transform: translateX(-100%);
   }
@@ -813,6 +817,7 @@ body.admin-device-blocked {
     opacity: 0;
     transform: scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -820,10 +825,13 @@ body.admin-device-blocked {
 }
 
 @keyframes adminAlertPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.4;
     transform: scale(0.85);
@@ -834,8 +842,70 @@ body.admin-device-blocked {
   .admin-alert-info-grid {
     grid-template-columns: 1fr;
   }
+
   .admin-device-alert-card {
     padding: 24px 18px;
   }
 }
 
+
+@media (max-width: 768px) {
+
+  .chat-input-wrapper,
+  .input-dock,
+  .chat-composer,
+  .composer-container {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+  }
+
+  .chat-input-box,
+  .composer-box {
+    border-radius: 18px !important;
+    padding: 8px 10px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+  }
+
+  .chat-input-box textarea,
+  .composer-box textarea,
+  #chat-input {
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+    padding: 6px 8px !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .model-selector-dropdown,
+  .model-dropdown,
+  #model-dropdown,
+  .model-menu,
+  .model-switch-menu {
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: calc(100vw - 24px) !important;
+    max-width: 340px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .ib-model-dropdown,
+  #ib-model-dropdown {
+    position: fixed !important;
+    bottom: 96px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: calc(100vw - 24px) !important;
+    max-width: 340px !important;
+    box-sizing: border-box !important;
+    z-index: 9999 !important;
+  }
+}
