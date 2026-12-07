@@ -175,8 +175,11 @@ def api_send_verification_email():
         fb_auth = get_firebase_admin_auth()
         if fb_auth:
             try:
+                from urllib.parse import quote
+                sep = "&" if "?" in continue_url else "?"
+                verified_redirect_url = f"{continue_url}{sep}verified=true&email={quote(email)}"
                 action_settings = fb_auth.ActionCodeSettings(
-                    url=continue_url,
+                    url=verified_redirect_url,
                     handle_code_in_app=False,
                 )
                 verify_link = fb_auth.generate_email_verification_link(email, action_code_settings=action_settings)
