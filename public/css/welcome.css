@@ -4651,6 +4651,7 @@ a {
 }
 
 @media (max-width: 1024px) {
+
   .hero-right,
   .hero-brain-canvas,
   #hero-brain-auth-trigger {
@@ -4659,6 +4660,7 @@ a {
 }
 
 @media (max-width: 1024px) {
+
   #about,
   .statement-section {
     padding-left: 36px !important;
@@ -4673,6 +4675,7 @@ html {
 }
 
 @media (max-width: 1180px) {
+
   .nav-inner,
   .navbar-inner {
     padding-left: 16px !important;
@@ -4697,6 +4700,7 @@ html {
 }
 
 @media (max-width: 1080px) {
+
   .nav-status-pill,
   .model-status-pill,
   .nav-brand-badge {
@@ -4708,6 +4712,7 @@ html {
    MOBILE COMPACT & CLEAN LAYOUT (max-width: 768px)
    ========================================================================== */
 @media (max-width: 768px) {
+
   .top-announcement-bar,
   .announcement-banner {
     font-size: 11px !important;
@@ -4800,6 +4805,7 @@ html {
 }
 
 @media (max-width: 768px) {
+
   .product-row,
   .product-grid,
   .product-feature-row {
@@ -4824,8 +4830,8 @@ html {
     min-width: 100% !important;
   }
 
-  .product-visual > *,
-  .product-media > * {
+  .product-visual>*,
+  .product-media>* {
     width: 100% !important;
   }
 
@@ -4838,6 +4844,7 @@ html {
 }
 
 @media (max-width: 768px) {
+
   .nav-actions .nav-lang-btn,
   #lang-toggle-btn {
     display: none !important;
@@ -4850,6 +4857,7 @@ html {
 }
 
 @media (max-width: 768px) {
+
   .nav-mobile-drawer,
   #nav-mobile-drawer {
     padding: 10px 16px 14px !important;
@@ -4877,20 +4885,22 @@ html {
 
 @media (max-width: 768px) {
   html {
-    font-size: 11px !important;
+    font-size: 14px !important;
   }
 
   .hero-title,
   .hero-left h1 {
-    font-size: 1.85rem !important;
+    font-size: 2.25rem !important;
   }
 
   section h2 {
-    font-size: 1.35rem !important;
+    font-size: 1.65rem !important;
   }
 
   section p {
-    font-size: 12.5px !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    color: #3D3935;
   }
 
   .vault-card,
@@ -4900,5 +4910,49 @@ html {
   .blog-card {
     padding: 14px !important;
     border-radius: 14px !important;
+  }
+}
+
+/* Mobile Card Image Replacement */
+.mobile-card-img {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .mobile-card-img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .pipeline-card-preview,
+  .security-card-preview,
+  .neurapet-preview-card,
+  .cli-card-preview {
+    display: none !important;
+  }
+}
+
+/* Mobile Card Image Replacement */
+.mobile-card-img {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .mobile-card-img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .pipeline-card-preview,
+  .security-card-preview,
+  .neurapet-preview-card,
+  .cli-card-preview {
+    display: none !important;
   }
 }
