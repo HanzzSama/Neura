@@ -120,7 +120,7 @@
     verifyPane = document.getElementById('auth-verify-pane');
     verifyEmailDisplay = document.getElementById('verify-email-display');
     btnCheckVerified = document.getElementById('btn-check-verified');
-    btnResendVerification = document.getElementById('btn-resend-verification');
+    btnResendVerification = document.getElementById('btn-resend-verify') || document.getElementById('btn-resend-verification');
     btnCancelVerify = document.getElementById('btn-cancel-verify');
     verifyStatusBannerText = document.getElementById('verify-status-banner-text');
 

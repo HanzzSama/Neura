@@ -505,6 +505,10 @@
                   <span class="auth-btn-spinner"></span>
                 </button>
               </div>
+
+              <div class="neura-help-note" style="margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); font-size: 11.5px; line-height: 1.45; color: rgba(255,255,255,0.68);">
+                <strong style="color: #E08E70;">Help Note:</strong> Tidak menemukan email? Cek folder <strong>Spam / Promosi</strong>, atau tunggu hitung mundur 60 detik selesai untuk mengirim ulang tautan.
+              </div>
             </div>
           </div>
 
@@ -1588,6 +1592,367 @@
         </label>
       </div>
     </div>
+  </section>
+
+  <!-- ====================================================================
+       SECTION: FAQ & HELP CENTER (6 KATEGORI)
+       ==================================================================== -->
+  <section id="faq-section" class="neura-faq-section" aria-labelledby="faq-heading">
+    <style>
+      .neura-faq-section {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 72px 24px 84px;
+      }
+      .neura-faq-header {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+      .neura-faq-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        background: rgba(217, 119, 87, 0.12);
+        color: #D97757;
+        margin-bottom: 12px;
+      }
+      .neura-faq-title {
+        font-size: clamp(1.65rem, 3vw, 2.2rem);
+        font-weight: 700;
+        color: #1F1E1C;
+        margin: 0 0 10px;
+      }
+      .neura-faq-sub {
+        color: #6B655E;
+        font-size: 15px;
+        max-width: 620px;
+        margin: 0 auto;
+      }
+      .neura-faq-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .neura-faq-search-wrap {
+        position: relative;
+        max-width: 520px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .neura-faq-search {
+        width: 100%;
+        padding: 12px 16px 12px 42px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 30, 28, 0.14);
+        background: #FFFFFF;
+        font-size: 14px;
+        color: #1F1E1C;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .neura-faq-search:focus {
+        border-color: #D97757;
+        box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.14);
+      }
+      .neura-faq-search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #8A837A;
+        pointer-events: none;
+      }
+      .neura-faq-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .neura-faq-tab {
+        padding: 7px 15px;
+        border-radius: 999px;
+        border: 1px solid rgba(31, 30, 28, 0.12);
+        background: #FFFFFF;
+        color: #57524C;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .neura-faq-tab:hover {
+        border-color: #D97757;
+        color: #D97757;
+      }
+      .neura-faq-tab.is-active {
+        background: #1F1E1C;
+        color: #FFFFFF;
+        border-color: #1F1E1C;
+      }
+      .neura-faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .neura-faq-item {
+        background: #FFFFFF;
+        border: 1px solid rgba(31, 30, 28, 0.1);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .neura-faq-item.is-open {
+        border-color: rgba(217, 119, 87, 0.45);
+        box-shadow: 0 8px 24px rgba(31, 30, 28, 0.05);
+      }
+      .neura-faq-q {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: none;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        color: #1F1E1C;
+      }
+      .neura-faq-cat-pill {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: rgba(217, 119, 87, 0.1);
+        color: #C45D3E;
+        margin-right: 8px;
+        white-space: nowrap;
+      }
+      .neura-faq-q-text {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .neura-faq-chevron {
+        flex-shrink: 0;
+        transition: transform 0.2s;
+        color: #7A736A;
+      }
+      .neura-faq-item.is-open .neura-faq-chevron {
+        transform: rotate(180deg);
+        color: #D97757;
+      }
+      .neura-faq-a {
+        display: none;
+        padding: 0 20px 16px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #57524C;
+        border-top: 1px solid rgba(31, 30, 28, 0.06);
+        padding-top: 12px;
+      }
+      .neura-faq-item.is-open .neura-faq-a {
+        display: block;
+      }
+      .neura-faq-empty {
+        text-align: center;
+        padding: 28px;
+        color: #7A736A;
+        font-size: 14px;
+        display: none;
+      }
+    </style>
+
+    <div class="neura-faq-header">
+      <span class="neura-faq-badge">Pusat Bantuan &amp; FAQ</span>
+      <h2 class="neura-faq-title" id="faq-heading">Pertanyaan yang Sering Diajukan</h2>
+      <p class="neura-faq-sub">Panduan cepat untuk kendala login, verifikasi email, keamanan sesi, konsultasi 32 biomarker, hingga portal Nakes &amp; Admin.</p>
+    </div>
+
+    <div class="neura-faq-controls">
+      <div class="neura-faq-search-wrap">
+        <svg class="neura-faq-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="faq-search-input" class="neura-faq-search" placeholder="Cari kendala (mis. gmail, tautan tidak valid, otp, biomarker)..." />
+      </div>
+
+      <div class="neura-faq-tabs" id="faq-category-tabs" role="tablist">
+        <button type="button" class="neura-faq-tab is-active" data-cat="all">Semua</button>
+        <button type="button" class="neura-faq-tab" data-cat="akun">Akun &amp; Login</button>
+        <button type="button" class="neura-faq-tab" data-cat="verifikasi">Verifikasi Email</button>
+        <button type="button" class="neura-faq-tab" data-cat="keamanan">Keamanan &amp; Sesi</button>
+        <button type="button" class="neura-faq-tab" data-cat="klinis">Klinis &amp; Biomarker</button>
+        <button type="button" class="neura-faq-tab" data-cat="nakes">Nakes &amp; Admin</button>
+        <button type="button" class="neura-faq-tab" data-cat="teknis">Teknis</button>
+      </div>
+    </div>
+
+    <div class="neura-faq-list" id="faq-list">
+      <!-- 1. Akun & Login -->
+      <div class="neura-faq-item" data-cat="akun">
+        <button type="button" class="neura-faq-q">
+          <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Akun &amp; Login</span>Apakah saya harus mengetik @gmail.com secara manual saat Login atau Register?</span>
+          <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="neura-faq-a">Tidak perlu. Cukup ketik username Anda (misalnya <code>hexaclub404</code>), sistem akan otomatis menambahkan <code>@gmail.com</code>. Jika Anda menggunakan akun khusus Nakes (<code>@neura.ns.id</code>) atau Admin (<code>@neura.dr.id</code>), cukup ketik email lengkapnya.</div>
+      </div>
+
+      <div class="neura-faq-item" data-cat="akun">
+        <button type="button" class="neura-faq-q">
+          <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Akun &amp; Login</span>Bisakah saya menekan tombol Enter untuk langsung submit form?</span>
+          <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="neura-faq-a">Ya. Saat semua input pada form <strong>Login</strong> atau pada setiap langkah <strong>Register</strong> (Nama &amp; Email → Password → Confirm Password) sudah terisi, menekan tombol <code>Enter</code> akan otomatis melanjutkan ke langkah berikutnya atau mengirim form.</div>
+      </div>
+
+      <div class="neura-faq-item" data-cat="akun">
+        <button type="button" class="neura-faq-q">
+          <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Akun &amp; Login</span>Apa saja syarat kata sandi saat mendaftar?</span>
+          <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="neura-faq-a">Kata sandi wajib minimal <strong>6 karakter</strong> serta mengandung <strong>huruf kapital</strong>, <strong>angka</strong>, dan <strong>simbol</strong>. Jika lupa kata sandi, gunakan tab <strong>Forgot</strong> di card autentikasi untuk mengirim tautan reset sandi.</div>
+      </div>
+
+      <!-- 2. Verifikasi Email -->
+      <div class="neura-faq-item" data-cat="verifikasi">
+        <button type="button" class="neura-faq-q">
+          <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Verifikasi Email</span>Email verifikasi belum masuk ke kotak masuk Gmail saya, bagaimana solusinya?</span>
+          <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="neura-faq-a">Periksa folder <strong>Spam</strong> atau <strong>Promosi</strong> di Gmail Anda. Jika belum ada setelah 1–2 menit, klik tombol <strong>Kirim Ulang</strong> pada card Verify Email (tombol akan menampilkan tanda <code>✓ Terkirim (60s)</code> sebagai jeda pengiriman ulang).</div>
+      </div>
+
+      <div class="neura-faq-item" data-cat="verifikasi">
+        <button type="button" class="neura-faq-q">
+          <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Verifikasi Email</span>Mengapa muncul pesan "Tautan Tidak Valid" saat saya klik Confirm Email di Gmail?</span>
+          <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="neura-faq-a">Tautan verifikasi hanya berlaku sekali dan memiliki batas waktu. Jika Anda mengklik tautan lama atau sudah pernah digunakan, klik tombol <strong>Kirim Ulang Email Verifikasi</strong> di halaman tersebut atau kembali ke <strong>Halaman Masuk</strong> untuk meminta tautan baru.</div>
+      </div>
+
+      <div class="neura-faq-item" data-cat="verifikasi">
+        <button type="button" class="neura-faq-q">
+          <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Verifikasi Email</span>Mengapa saya tidak bisa masuk ke Profile atau Workspace Klinis setelah daftar?</span>
+          <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="neura-faq-a">Demi keamanan akun, email yang belum terverifikasi otomatis diarahkan ke card <strong>Verify Email</strong>. Setelah Anda mengklik tautan konfirmasi di Gmail, klik <strong>Sudah Verifikasi →</strong> untuk masuk ke Workspace Klinis.</div>
+      </div>
+
+      <!-- 3. Keamanan & Sesi -->
+      <div class="neura-faq-item" data-cat="keamanan">
+        <button type="button" class="neura-faq-q">
+          <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Keamanan &amp; Sesi</span>Mengapa login saya diblokir sementara setelah beberapa kali salah kata sandi?</span>
+          <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="neura-faq-a">Neura AI menerapkan proteksi <em>rate limiting</em>: setelah <strong>5 kali</strong> percobaan login gagal berturut-turut, akses dikunci sementara selama <strong>5 menit</strong>. Anda dapat menunggu atau menggunakan tab <strong>Forgot</strong> untuk mereset kata sandi.</div>
+      </div>
+
+      <div class="neura-faq-item" data-cat="keamanan">
+        <button type="button" class="neura-faq-q">
+          <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Keamanan &amp; Sesi</span>Bagaimana pengelolaan sesi dan cara mengganti akun?</span>
+          <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="neura-faq-a">Sesi server yang sudah melewati masa berlaku dibersihkan secara otomatis untuk menjaga kerahasiaan data klinis. Untuk berganti akun secara aman, buka card Profile lalu klik <strong>Ganti Akun / Keluar</strong>.</div>
+      </div>
+
+      <!-- 4. Klinis & Biomarker -->
+      <div class="neura-faq-item" data-cat="klinis">
+        <button type="button" class="neura-faq-q">
+          <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Klinis &amp; Biomarker</span>Apa itu Workspace Klinis dan 32 Biomarker Alzheimer?</span>
+          <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="neura-faq-a">Workspace Klinis (<code>/app</code>) memungkinkan Anda mengisi 32 parameter biomarker dan data klinis untuk dianalisis oleh model AI Neura guna mendeteksi risiko Alzheimer lebih awal.</div>
+      </div>
+
+      <div class="neura-faq-item" data-cat="klinis">
+        <button type="button" class="neura-faq-q">
+          <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Klinis &amp; Biomarker</span>Apakah hasil analisis AI menggantikan diagnosis dokter?</span>
+          <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="neura-faq-a">Tidak. Hasil analisis Neura AI berfungsi sebagai alat skrining awal dan pendukung keputusan klinis. Konsultasikan hasil Anda dengan tenaga kesehatan melalui Portal Nakes untuk evaluasi medis resmi.</div>
+      </div>
+
+      <!-- 5. Nakes & Admin -->
+      <div class="neura-faq-item" data-cat="nakes">
+        <button type="button" class="neura-faq-q">
+          <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Nakes &amp; Admin</span>Bagaimana cara login untuk Tenaga Kesehatan (Nakes) dan Admin?</span>
+          <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="neura-faq-a">Nakes menggunakan email berdomain <code>@neura.ns.id</code> untuk masuk ke Portal Nakes (<code>/nakes</code>). Admin menggunakan email berdomain <code>@neura.dr.id</code> yang dilengkapi verifikasi <strong>OTP 2FA</strong> ke email terdaftar sebelum masuk ke Portal Admin (<code>/admin</code>).</div>
+      </div>
+
+      <!-- 6. Teknis -->
+      <div class="neura-faq-item" data-cat="teknis">
+        <button type="button" class="neura-faq-q">
+          <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Teknis</span>Tampilan terasa tertinggal atau sesi lama masih muncul, apa yang harus dilakukan?</span>
+          <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="neura-faq-a">Lakukan <em>hard refresh</em> dengan menekan <code>Ctrl + F5</code> (Windows) atau <code>Cmd + Shift + R</code> (Mac). Jika kendala berlanjut, hubungi tim dukungan di <a href="mailto:support@neura.ai" style="color:#D97757;text-decoration:underline;">support@neura.ai</a>.</div>
+      </div>
+    </div>
+
+    <div class="neura-faq-empty" id="faq-empty-state">Tidak ada pertanyaan yang cocok dengan kata kunci Anda.</div>
+
+    <script>
+      (function () {
+        var tabs = document.querySelectorAll('#faq-category-tabs .neura-faq-tab');
+        var items = document.querySelectorAll('#faq-list .neura-faq-item');
+        var searchInput = document.getElementById('faq-search-input');
+        var emptyState = document.getElementById('faq-empty-state');
+        var activeCat = 'all';
+
+        function filterFaq() {
+          var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+          var visible = 0;
+          items.forEach(function (item) {
+            var cat = item.getAttribute('data-cat');
+            var text = item.textContent.toLowerCase();
+            var matchCat = (activeCat === 'all' || cat === activeCat);
+            var matchSearch = (!q || text.indexOf(q) !== -1);
+            if (matchCat && matchSearch) {
+              item.style.display = 'block';
+              visible++;
+            } else {
+              item.style.display = 'none';
+            }
+          });
+          if (emptyState) emptyState.style.display = visible === 0 ? 'block' : 'none';
+        }
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            tabs.forEach(function (t) { t.classList.remove('is-active'); });
+            tab.classList.add('is-active');
+            activeCat = tab.getAttribute('data-cat') || 'all';
+            filterFaq();
+          });
+        });
+
+        if (searchInput) {
+          searchInput.addEventListener('input', filterFaq);
+        }
+
+        items.forEach(function (item) {
+          var btn = item.querySelector('.neura-faq-q');
+          if (!btn) return;
+          btn.addEventListener('click', function () {
+            var isOpen = item.classList.contains('is-open');
+            items.forEach(function (other) { other.classList.remove('is-open'); });
+            if (!isOpen) item.classList.add('is-open');
+          });
+        });
+      })();
+    </script>
   </section>
 
   <!-- Site Footer (Abstract, Minimalist, Professional) -->
