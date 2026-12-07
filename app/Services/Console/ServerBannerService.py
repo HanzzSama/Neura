@@ -25,8 +25,21 @@ class ServerBannerService:
         "admin": "/admin",
     }
 
+    @staticmethod
+    def _detect_lan_ip() -> str:
+        import socket
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            s.connect(("8.8.8.8", 80))
+            ip = s.getsockname()[0]
+            s.close()
+            return ip
+        except Exception:
+            return "127.0.0.1"
+
     @classmethod
-    def prompt_browser_menu(cls, port: int = 5000) -> str | None:
+    def prompt_browser_menu(cls, port: int = 5000, lan_ip: str | None = None) -> str | None:
+        lan_ip = lan_ip or cls._detect_lan_ip()
         console = Console()
         # Mute background INFO/WARNING logs while waiting for menu input
         logging.disable(logging.WARNING)
@@ -41,9 +54,22 @@ class ServerBannerService:
             menu_text.append("  [3] ", style="bold cyan")
             menu_text.append("Nakes Clinical Hub   ", style="bold white")
             menu_text.append(f"http://localhost:{port}/nakes\n", style="dim")
+            lan = lan_ip or "127.0.0.1"
             menu_text.append("  [4] ", style="bold cyan")
             menu_text.append("Admin Hub            ", style="bold white")
             menu_text.append(f"http://localhost:{port}/admin\n", style="dim")
+            menu_text.append("  [5] ", style="bold green")
+            menu_text.append("Welcome (Local WiFi) ", style="bold white")
+            menu_text.append(f"http://{lan}:{port}/welcome\n", style="dim green")
+            menu_text.append("  [6] ", style="bold green")
+            menu_text.append("Patient (Local WiFi) ", style="bold white")
+            menu_text.append(f"http://{lan}:{port}/chat\n", style="dim green")
+            menu_text.append("  [7] ", style="bold green")
+            menu_text.append("Nakes (Local WiFi)   ", style="bold white")
+            menu_text.append(f"http://{lan}:{port}/nakes\n", style="dim green")
+            menu_text.append("  [8] ", style="bold green")
+            menu_text.append("Admin (Local WiFi)   ", style="bold white")
+            menu_text.append(f"http://{lan}:{port}/admin\n", style="dim green")
             menu_text.append("  [0] ", style="bold dim")
             menu_text.append("Lewati (Jangan buka browser)", style="dim")
 
@@ -57,7 +83,7 @@ class ServerBannerService:
                 )
             )
             try:
-                choice = console.input("[bold #D97757]❯[/bold #D97757] [bold]Pilih portal[/bold] [dim][1-4, Enter=1, 0=Lewati][/dim]: ").strip()
+                choice = console.input("[bold #D97757]❯[/bold #D97757] [bold]Pilih portal[/bold] [dim][1-8, Enter=1, 0=Lewati][/dim]: ").strip()
             except (EOFError, KeyboardInterrupt):
                 return None
         finally:
@@ -69,6 +95,10 @@ class ServerBannerService:
             "2": "chat",
             "3": "nakes",
             "4": "admin",
+            "5": "lan:welcome",
+            "6": "lan:chat",
+            "7": "lan:nakes",
+            "8": "lan:admin",
         }
         selected = mapping.get(choice)
         if not selected:
@@ -76,10 +106,15 @@ class ServerBannerService:
         return selected
 
     @classmethod
-    def launch_browser_portal(cls, portal_key: str | None, port: int = 5000, delay: float = 1.2) -> str | None:
-        if not portal_key or portal_key not in cls.PORTAL_ROUTES:
+    def launch_browser_portal(cls, portal_key: str | None, port: int = 5000, delay: float = 1.2, lan_ip: str | None = None) -> str | None:
+        if not portal_key:
             return None
-        url = f"http://localhost:{port}{cls.PORTAL_ROUTES[portal_key]}"
+        is_lan = portal_key.startswith("lan:")
+        clean_key = portal_key.split(":", 1)[1] if is_lan else portal_key
+        if clean_key not in cls.PORTAL_ROUTES:
+            return None
+        host = (lan_ip or cls._detect_lan_ip()) if is_lan else "localhost"
+        url = f"http://{host}:{port}{cls.PORTAL_ROUTES[clean_key]}"
         timer = threading.Timer(delay, lambda: webbrowser.open(url))
         timer.daemon = True
         timer.start()
