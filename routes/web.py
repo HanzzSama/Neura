@@ -52,6 +52,18 @@ def register_web_routes(app: Flask):
     def verify_email_page():
         return send_from_directory(PUBLIC_DIR, "verify-email.html")
 
+    @app.route("/privacy-policy", strict_slashes=False)
+    def privacy_policy_page():
+        return send_from_directory(PUBLIC_DIR, "privacy-policy.html")
+
+    @app.route("/terms-of-service", strict_slashes=False)
+    def terms_of_service_page():
+        return send_from_directory(PUBLIC_DIR, "terms-of-service.html")
+
+    @app.route("/data-security", strict_slashes=False)
+    def data_security_page():
+        return send_from_directory(PUBLIC_DIR, "data-security.html")
+
     @app.route("/app", strict_slashes=False)
     @app.route("/chat", strict_slashes=False)
     def index():

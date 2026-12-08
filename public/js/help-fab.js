@@ -130,7 +130,7 @@
     '}',
     '#neura-faq-modal-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; }',
     '#neura-faq-modal {',
-    '  width: 100%; max-width: 680px; max-height: 84vh;',
+    '  width: 100%; max-width: 680px; height: min(620px, 84vh); max-height: 84vh;',
     '  background: #FFFFFF; color: #1F1E1C; border-radius: 14px;',
     '  border: 1px solid rgba(31,30,28,0.12);',
     '  box-shadow: 0 20px 50px rgba(0,0,0,0.16);',
@@ -231,24 +231,36 @@
     '#nfaq-report-view { display: none; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; padding: 20px 28px 24px; }',
     '#nfaq-report-view.is-active { display: flex; }',
     '.nrep-slide { display: none; flex-direction: column; gap: 14px; animation: nrepFade 0.22s ease; }',
-    '.nrep-slide.is-active { display: flex; }',
+    '.nrep-slide.is-active { display: flex; margin: auto 0; }',
     '@keyframes nrepFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }',
-    '.nrep-intro-box { text-align: center; padding: 18px 12px 10px; }',
-    '.nrep-icon-circle { width: 48px; height: 48px; border-radius: 999px; background: rgba(217,119,87,0.12); color: #D97757; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; }',
-    '.nrep-title { margin: 0 0 8px; font-size: 17px; font-weight: 600; color: #1F1E1C; }',
-    '.nrep-sub { margin: 0 auto 18px; font-size: 13.5px; color: #6B655E; max-width: 420px; line-height: 1.55; }',
-    '.nrep-btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }',
-    '.nrep-btn-sec { padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(31,30,28,0.14); background: #FFFFFF; color: #1F1E1C; font-size: 13px; font-weight: 500; cursor: pointer; }',
+    '.nrep-intro-box { position: relative; text-align: left; padding: 16px 12px; max-width: 480px; }',
+    '.nrep-orbit { position: absolute; right: -110px; top: 50%; transform: translateY(-50%); width: 220px; height: 220px; border-radius: 50%; border: 1px solid rgba(22,22,21,0.09); pointer-events: none; animation: nrepOrbitSpin 18s linear infinite; }',
+    '@keyframes nrepOrbitSpin { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }',
+    '.nrep-telemetry-foot { margin-top: 24px; font-family: monospace; font-size: 10.5px; letter-spacing: 0.08em; color: #8A837A; text-transform: uppercase; }',
+    '.nrep-orbit-dot { position: absolute; left: -3.5px; top: 50%; transform: translateY(-50%); width: 7px; height: 7px; border-radius: 50%; background: #161615; }',
+    '.nrep-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #7A736A; margin: 0 0 12px; }',
+    '.nrep-title { margin: 0 0 12px; font-size: 27px; font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; color: #161615; }',
+    '.nrep-sub { margin: 0 0 22px; font-size: 14px; color: #6B655E; max-width: 420px; line-height: 1.55; }',
+    '.nrep-btn-row { display: flex; gap: 16px; align-items: center; justify-content: flex-start; flex-wrap: wrap; }',
+    '.nrep-btn-circle-link { display: inline-flex; align-items: center; gap: 10px; background: transparent; border: none; padding: 0; font-size: 13.5px; font-weight: 500; color: #161615; cursor: pointer; }',
+    '.nrep-btn-circle-icon { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(22,22,21,0.35); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; transition: background 0.15s; }',
+    '.nrep-btn-circle-link:hover .nrep-btn-circle-icon { background: #F0EFEA; }',
+    '.nrep-btn-sec { padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(31,30,28,0.14); background: #FFFFFF; color: #1F1E1C; font-size: 13px; font-weight: 500; cursor: pointer; }',
     '.nrep-btn-sec:hover { background: #F4F3EF; }',
-    '.nrep-btn-pri { padding: 8px 18px; border-radius: 8px; border: none; background: #1F1E1C; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer; }',
+    '.nrep-btn-pri { padding: 10px 20px; border-radius: 999px; border: none; background: #161615; color: #FFFFFF; font-size: 13.5px; font-weight: 600; cursor: pointer; }',
     '.nrep-btn-pri:hover { background: #D97757; }',
     '.nrep-btn-pri:disabled { opacity: 0.6; cursor: not-allowed; }',
     '.nrep-label { display: block; font-size: 12.5px; font-weight: 600; color: #1F1E1C; margin-bottom: 6px; }',
     '.nrep-cats { display: flex; flex-wrap: wrap; gap: 6px; }',
     '.nrep-cat-pill { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(31,30,28,0.12); background: #FAF9F7; color: #4A4640; font-size: 12px; font-weight: 500; cursor: pointer; }',
     '.nrep-cat-pill.is-active { background: #1F1E1C; color: #FFFFFF; border-color: #1F1E1C; }',
-    '.nrep-dropzone { border: 1.5px dashed rgba(31,30,28,0.2); border-radius: 10px; padding: 28px 16px; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; background: #FAF9F7; cursor: pointer; font-size: 13px; color: #6B655E; }',
-    '.nrep-dropzone:hover { border-color: #D97757; background: rgba(217,119,87,0.04); }',
+    '.nrep-dropzone { position: relative; overflow: hidden; border: 1.5px dashed rgba(31,30,28,0.22); border-radius: 12px; padding: 36px 20px; min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; background: #FAF9F7; background-image: radial-gradient(rgba(31,30,28,0.06) 1px, transparent 1px); background-size: 14px 14px; cursor: pointer; font-size: 13px; color: #6B655E; transition: border-color 0.2s, transform 0.2s, background-color 0.2s; }',
+    '.nrep-dropzone::after { content: ""; position: absolute; left: 0; right: 0; top: -40%; height: 40%; background: linear-gradient(180deg, transparent, rgba(217,119,87,0.08), transparent); pointer-events: none; opacity: 0; transition: opacity 0.2s; }',
+    '.nrep-dropzone:hover, .nrep-dropzone.is-dragover { border-color: #D97757; background-color: rgba(217,119,87,0.04); transform: scale(1.008); }',
+    '.nrep-dropzone:hover::after, .nrep-dropzone.is-dragover::after { opacity: 1; animation: nrepScan 2s linear infinite; }',
+    '@keyframes nrepScan { from { top: -40%; } to { top: 120%; } }',
+    '.nrep-dropzone svg { transition: transform 0.25s ease, color 0.25s ease; }',
+    '.nrep-dropzone:hover svg, .nrep-dropzone.is-dragover svg { transform: translateY(-3px) scale(1.08); color: #D97757; }',
     '.nrep-preview-wrap { display: none; position: relative; border-radius: 10px; overflow: hidden; border: 1px solid rgba(31,30,28,0.12); background: #FAF9F7; }',
     '.nrep-preview-wrap.is-visible { display: block; }',
     '.nrep-preview-img { display: block; width: 100%; max-height: 180px; object-fit: contain; background: #1F1E1C; }',
@@ -404,21 +416,26 @@
     var reportCats = ['Akun, Login & Register', 'Verifikasi Email & Tautan', 'Tampilan / Responsif UI', 'Konsultasi & 32 Biomarker', 'Lainnya'];
 
     reportEl.innerHTML =
-      '<div class="nrep-slide is-active" id="nrep-slide-1">' +
+      '<div class="nrep-slide is-active" id="nrep-slide-1" style="position:relative;overflow:hidden;">' +
+      '  <div class="nrep-orbit"><span class="nrep-orbit-dot"></span></div>' +
       '  <div class="nrep-intro-box">' +
-      '    <div class="nrep-icon-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>' +
+      '    <p class="nrep-eyebrow">DIAGNOSTIC REPORT</p>' +
       '    <h4 class="nrep-title">Apakah kamu ingin melaporkan masalah yang kamu alami?</h4>' +
       '    <p class="nrep-sub">Laporan Anda membantu tim kami memperbaiki kendala teknis dan meningkatkan kenyamanan Neura AI.</p>' +
       '    <div class="nrep-btn-row">' +
-      '      <button type="button" class="nrep-btn-sec" id="nrep-no-btn">Tidak</button>' +
       '      <button type="button" class="nrep-btn-pri" id="nrep-yes-btn">Iya, Laporkan &rarr;</button>' +
+      '      <button type="button" class="nrep-btn-circle-link" id="nrep-no-btn"><span class="nrep-btn-circle-icon">&times;</span><span>Tidak</span></button>' +
       '    </div>' +
+      '    <div class="nrep-telemetry-foot">SYS.READY &bull; DIAGNOSTIC CHANNEL &bull; 01/03</div>' +
       '  </div>' +
       '</div>' +
       '<div class="nrep-slide" id="nrep-slide-2">' +
-      '  <div><span class="nrep-label">Kategori Permasalahan</span><div class="nfaq-filter-wrap" id="nrep-cat-wrap" style="width:100%;"><button type="button" class="nfaq-filter-btn" id="nrep-cat-btn" style="width:100%;justify-content:space-between;"><span id="nrep-cat-label">Akun, Login &amp; Register</span><span>&#9662;</span></button><div class="nfaq-filter-menu" id="nrep-cat-menu" style="width:100%;left:0;right:auto;"></div></div></div>' +
+      '  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;">' +
+      '    <span class="nrep-eyebrow" style="margin:0;">DIAGNOSTIC PAYLOAD</span>' +
+      '    <span style="font-family:monospace;font-size:10.5px;color:#8A837A;">STEP 02/03</span>' +
+      '  </div>' +
       '  <div>' +
-      '    <span class="nrep-label">Lampiran Gambar (Opsional)</span>' +
+      '    <span class="nrep-label">01 / Lampiran Gambar (Opsional)</span>' +
       '    <input type="file" id="nrep-file-input" accept="image/png,image/jpeg,image/webp" style="display:none;" />' +
       '    <div class="nrep-dropzone" id="nrep-dropzone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Klik untuk memilih gambar atau seret file ke sini (maks. 5 MB)</span></div>' +
       '    <div class="nrep-preview-wrap" id="nrep-preview-wrap">' +
@@ -426,8 +443,9 @@
       '      <div class="nrep-preview-bar"><span id="nrep-preview-name"></span><button type="button" class="nrep-btn-sec" id="nrep-remove-img" style="padding:2px 8px;font-size:11px;">&times; Hapus</button></div>' +
       '    </div>' +
       '  </div>' +
+      '  <div><span class="nrep-label">02 / Kategori Permasalahan</span><div class="nfaq-filter-wrap" id="nrep-cat-wrap" style="width:100%;"><button type="button" class="nfaq-filter-btn" id="nrep-cat-btn" style="width:100%;justify-content:space-between;"><span id="nrep-cat-label">Akun, Login &amp; Register</span><span>&#9662;</span></button><div class="nfaq-filter-menu" id="nrep-cat-menu" style="width:100%;left:0;right:auto;"></div></div></div>' +
       '  <div>' +
-      '    <span class="nrep-label">Deskripsi Permasalahan (Detail)</span>' +
+      '    <span class="nrep-label">03 / Deskripsi Permasalahan (Detail)</span>' +
       '    <textarea class="nrep-textarea" id="nrep-desc" placeholder="Jelaskan kronologi atau kendala yang Anda alami (minimal 10 karakter)..."></textarea>' +
       '  </div>' +
       '  <div id="nrep-err" style="display:none;color:#C62828;font-size:12.5px;"></div>' +
@@ -436,16 +454,18 @@
       '    <button type="button" class="nrep-btn-pri" id="nrep-submit-btn">Kirim Laporan &rarr;</button>' +
       '  </div>' +
       '</div>' +
-      '<div class="nrep-slide" id="nrep-slide-3">' +
+      '<div class="nrep-slide" id="nrep-slide-3" style="position:relative;overflow:hidden;">' +
+      '  <div class="nrep-orbit"><span class="nrep-orbit-dot" style="background:#2E7D32;"></span></div>' +
       '  <div class="nrep-intro-box">' +
-      '    <div class="nrep-icon-circle" style="background:rgba(46,125,50,0.12);color:#2E7D32;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>' +
-      '    <h4 class="nrep-title">Terima Kasih Sudah Melaporkan!</h4>' +
+      '    <p class="nrep-eyebrow" style="color:#2E7D32;">REPORT LOGGED</p>' +
+      '    <h4 class="nrep-title">Terima kasih sudah melaporkan.</h4>' +
       '    <div class="nrep-ticket" id="nrep-ticket-id">#NR-</div>' +
       '    <p class="nrep-sub">Laporan Anda telah kami terima dan akan segera ditinjau oleh tim teknis Neura AI.</p>' +
       '    <div class="nrep-btn-row">' +
-      '      <button type="button" class="nrep-btn-sec" id="nrep-done-faq">Kembali ke FAQ</button>' +
       '      <button type="button" class="nrep-btn-pri" id="nrep-done-close">Selesai</button>' +
+      '      <button type="button" class="nrep-btn-circle-link" id="nrep-done-faq"><span class="nrep-btn-circle-icon">&larr;</span><span>Kembali ke FAQ</span></button>' +
       '    </div>' +
+      '    <div class="nrep-telemetry-foot">LOG.COMMITTED &bull; DIAGNOSTIC CHANNEL &bull; 03/03</div>' +
       '  </div>' +
       '</div>';
 
@@ -519,8 +539,9 @@
     }
 
     dropzone.addEventListener('click', function () { fileInput.click(); });
-    dropzone.addEventListener('dragover', function (e) { e.preventDefault(); });
-    dropzone.addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+    dropzone.addEventListener('dragover', function (e) { e.preventDefault(); dropzone.classList.add('is-dragover'); });
+    dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('is-dragover'); });
+    dropzone.addEventListener('drop', function (e) { e.preventDefault(); dropzone.classList.remove('is-dragover'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
     fileInput.addEventListener('change', function () { if (fileInput.files[0]) handleFile(fileInput.files[0]); });
     document.getElementById('nrep-remove-img').addEventListener('click', function () {
       screenshotBase64 = '';
@@ -612,6 +633,16 @@
 
   searchEl.addEventListener('input', renderFaqList);
   renderFaqList();
+
+  fetch('/api/support/faq-custom')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      if (data && Array.isArray(data.items) && data.items.length) {
+        data.items.forEach(function (it) { FAQ_ITEMS.unshift(it); });
+        renderFaqList();
+      }
+    })
+    .catch(function () { });
 
   function openFaqModal() {
     backdrop.classList.add('is-open');
