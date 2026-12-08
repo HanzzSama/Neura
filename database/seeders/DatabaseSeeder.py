@@ -187,41 +187,41 @@ def migrate_consultations():
 
 
 def run_migration():
-    print("=" * 65)
-    print("🧠 NEURA AI — MIGRASI DATASET JSON KE DATABASE MYSQL LARAGON")
-    print("=" * 65)
+    from rich.console import Console
+    from rich.panel import Panel
+    from rich.table import Table
+    from rich import box
+
+    console = Console()
+    tbl = Table(box=box.ROUNDED, border_style="bright_black", show_header=True, header_style="bold white")
+    tbl.add_column("Tahap", style="cyan", no_wrap=True)
+    tbl.add_column("Status", style="bold", no_wrap=True)
+    tbl.add_column("Keterangan", style="dim")
 
     is_ok, msg = test_connection()
     if not is_ok:
-        print(f"❌ Gagal terhubung ke MySQL Server: {msg}")
-        print("💡 Pastikan Laragon telah dijalankan (klik 'Start All' di Laragon).")
+        tbl.add_row("Koneksi MySQL", "[red]FAILED[/red]", f"{msg} (Pastikan Laragon aktif)")
+        console.print(Panel(tbl, title="[bold #D97757]NEURA DATABASE SEEDER[/bold #D97757]", border_style="bright_black", box=box.ROUNDED))
         return False
+    tbl.add_row("Koneksi MySQL", "[green]OK[/green]", str(msg))
 
-    print(f"✅ {msg}")
-
-    # Init database schema
-    print("\n[1/4] 🛠️ Inisialisasi skema tabel neura_db...")
     init_ok, init_msg = init_database()
     if not init_ok:
-        print(f"❌ Gagal inisialisasi skema: {init_msg}")
+        tbl.add_row("1. Skema Tabel", "[red]FAILED[/red]", str(init_msg))
+        console.print(Panel(tbl, title="[bold #D97757]NEURA DATABASE SEEDER[/bold #D97757]", border_style="bright_black", box=box.ROUNDED))
         return False
-    print(f"✅ {init_msg}")
+    tbl.add_row("1. Skema Tabel", "[green]OK[/green]", str(init_msg))
 
-    # Migrate datasets
-    print("\n[2/4] 👨‍⚕️ Memigrasikan direktori Tenaga Medis (nakes_directory.json)...")
     migrate_nakes()
+    tbl.add_row("2. Direktori Nakes", "[green]SEEDED[/green]", "nakes_directory.json")
 
-    print("\n[3/4] 📄 Memigrasikan buletin riset klinis (research_updates.json)...")
     migrate_research()
+    tbl.add_row("3. Riset Klinis", "[green]SEEDED[/green]", "research_updates.json")
 
-    print("\n[4/4] 🏥 Memigrasikan rekam medis konsultasi (consultations_records.json)...")
     migrate_consultations()
+    tbl.add_row("4. Rekam Konsultasi", "[green]SEEDED[/green]", "consultations_records.json")
 
-    print("\n" + "=" * 65)
-    print("✨ Migrasi ke MySQL neura_db selesai dengan sukses!")
-    print("🔗 Anda dapat memeriksa tabel dan data langsung di phpMyAdmin:")
-    print("   http://localhost/phpmyadmin/index.php?route=/database/structure&db=neura_db")
-    print("=" * 65)
+    console.print(Panel(tbl, title="[bold #D97757]NEURA DATABASE SEEDER[/bold #D97757]", subtitle="[dim]phpMyAdmin: http://localhost/phpmyadmin/index.php?route=/database/structure&db=neura_db[/dim]", border_style="bright_black", box=box.ROUNDED))
     return True
 
 

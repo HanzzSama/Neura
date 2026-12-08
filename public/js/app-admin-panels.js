@@ -364,6 +364,24 @@ function _updateNavButtons() {
   if (fwd) fwd.disabled = _explorerHistoryIdx >= _explorerHistory.length - 1;
 }
 
+function closeDatabaseModalOnBackdrop(e) {
+  if (e && e.target === e.currentTarget) closeDatabaseModal();
+}
+function closeFileExplorerModalOnBackdrop(e) {
+  if (e && e.target === e.currentTarget) closeFileExplorerModal();
+}
+function openStatisticsModal() {
+  const modal = document.getElementById('statistics-modal') || document.getElementById('stats-modal');
+  if (modal) modal.style.display = 'flex';
+}
+function closeStatisticsModal() {
+  const modal = document.getElementById('statistics-modal') || document.getElementById('stats-modal');
+  if (modal) modal.style.display = 'none';
+}
+function closeStatisticsModalOnBackdrop(e) {
+  if (e && e.target === e.currentTarget) closeStatisticsModal();
+}
+
 // Expose to window
 window.openDatabaseModal = openDatabaseModal;
 window.openStatisticsModal = openStatisticsModal;

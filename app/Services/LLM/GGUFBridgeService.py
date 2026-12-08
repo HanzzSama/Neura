@@ -1,3 +1,4 @@
+_active_model_path = None
 """
 app/Services/LLM/GGUFBridgeService.py
 ====================================
@@ -68,6 +69,8 @@ def scan_available_models() -> List[Dict]:
 
 
 def get_active_model_path() -> Optional[str]:
+    if _active_model_path and os.path.isfile(_active_model_path):
+        return _active_model_path
     models = scan_available_models()
     if not models:
         return None
@@ -159,3 +162,16 @@ def get_llm_status() -> dict:
         "active_model": Path(active_path).name if active_path else None,
         "available_models": models,
     }
+
+
+def set_active_gguf_model(filename: str) -> dict:
+    """Set model GGUF aktif berdasarkan nama file di storage/modelsLLM dan muat ke memori."""
+    global _active_model_path, _llm_instance
+    models_dir = get_models_dir()
+    target = models_dir / str(filename or "").strip()
+    if not filename or not target.is_file():
+        return {"ok": False, "error": f"Model '{filename}' tidak ditemukan di {models_dir}."}
+    _active_model_path = str(target)
+    _llm_instance = None
+    inst = load_llm_instance()
+    return {"ok": inst is not None, "active_model": target.name, "path": _active_model_path}

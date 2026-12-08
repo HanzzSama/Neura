@@ -288,13 +288,14 @@ async function selectLLMModel(filename, e) {
         body: JSON.stringify({ filename })
       });
       const data = await res.json();
-      if (data.ok && data.status && data.status.model_name) {
-        const displayName = parseLLMDisplayName(data.status.model_name);
+      const resolvedModelName = data.status && (data.status.model_name || data.status.active_model);
+      if (data.ok && resolvedModelName) {
+        const displayName = parseLLMDisplayName(resolvedModelName);
         window.neuraLLMModelName = displayName;
-        window.neuraLLMActiveFile = data.status.model_name;
+        window.neuraLLMActiveFile = resolvedModelName;
         try {
           localStorage.setItem('neura_llm_model_name', displayName);
-          localStorage.setItem('neura_llm_active_file', data.status.model_name);
+          localStorage.setItem('neura_llm_active_file', resolvedModelName);
         } catch(err2) {}
         if (typeof showToast === 'function') {
           showToast('Model diubah ke: ' + displayName, 'info');
