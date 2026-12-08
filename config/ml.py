@@ -18,3 +18,18 @@ XGBOOST_MODEL_FILE = CHECKPOINTS_DIR / "xgboost_alzheimers.json"
 XGBOOST_METRICS_FILE = REPORTS_DIR / "alzheimers_xgboost_metrics.json"
 ALZHEIMER_DATASET_CSV = DATASETS_DIR / "alzheimers_disease_data.csv"
 MODELML_RMP_FILE = DATASETS_DIR / "modelML.rmp"
+
+
+FEATURE_NAMES = [
+    "Age", "Gender", "Ethnicity", "EducationLevel", "BMI", "Smoking",
+    "AlcoholConsumption", "PhysicalActivity", "DietQuality", "SleepQuality",
+    "FamilyHistoryAlzheimers", "CardiovascularDisease", "Diabetes", "Depression",
+    "HeadInjury", "Hypertension", "SystolicBP", "DiastolicBP",
+    "CholesterolTotal", "CholesterolLDL", "CholesterolHDL",
+    "CholesterolTriglycerides", "MMSE", "FunctionalAssessment",
+    "MemoryComplaints", "BehavioralProblems", "ADL", "Confusion",
+    "Disorientation", "PersonalityChanges", "DifficultyCompletingTasks",
+    "Forgetfulness",
+]
+
+LABEL_MAPPING = {0: "No Alzheimer's", 1: "Alzheimer's Disease"}

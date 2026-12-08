@@ -1,10 +1,26 @@
 {
-  "model_name": "XGBoostAlzheimersClassifier",
-  "algorithm": "XGBoost",
-  "dataset": "datasets/alzheimers_disease_data.csv",
-  "n_samples": 2149,
-  "n_features": 32,
-  "features": [
+  "algorithm": "XGBoost Classifier (modelML.rmp Aligned)",
+  "n_estimators": 25,
+  "max_depth": 5,
+  "learning_rate": 0.15,
+  "ten_fold_cv_accuracy": 0.9521,
+  "ten_fold_cv_auc": 0.9503,
+  "test_accuracy": 0.9442,
+  "test_precision": 0.9571,
+  "test_recall": 0.8816,
+  "test_f1": 0.9178,
+  "test_roc_auc": 0.9314,
+  "confusion_matrix": [
+    [
+      272,
+      6
+    ],
+    [
+      18,
+      134
+    ]
+  ],
+  "feature_names": [
     "Age",
     "Gender",
     "Ethnicity",
@@ -38,88 +54,9 @@
     "DifficultyCompletingTasks",
     "Forgetfulness"
   ],
-  "hyperparameters": {
-    "learning_rate": 0.2,
-    "max_depth": 4,
-    "random_seed": 2001,
-    "cv_folds": 10,
-    "scale_pos_weight": 1.83,
-    "best_iteration": 25
-  },
-  "cv_10fold_auc": 0.9527,
-  "metrics": {
-    "accuracy": 0.9442,
-    "precision": 0.9507,
-    "recall": 0.8882,
-    "f1_score": 0.9184,
-    "roc_auc": 0.9263
-  },
-  "confusion_matrix": {
-    "tn": 271,
-    "fp": 7,
-    "fn": 17,
-    "tp": 135
-  },
-  "top_features": [
-    {
-      "feature": "MemoryComplaints",
-      "importance": 0.1606
-    },
-    {
-      "feature": "FunctionalAssessment",
-      "importance": 0.1477
-    },
-    {
-      "feature": "ADL",
-      "importance": 0.1364
-    },
-    {
-      "feature": "BehavioralProblems",
-      "importance": 0.1353
-    },
-    {
-      "feature": "MMSE",
-      "importance": 0.1261
-    },
-    {
-      "feature": "CholesterolHDL",
-      "importance": 0.0263
-    },
-    {
-      "feature": "DifficultyCompletingTasks",
-      "importance": 0.0256
-    },
-    {
-      "feature": "CholesterolTriglycerides",
-      "importance": 0.0226
-    },
-    {
-      "feature": "CholesterolTotal",
-      "importance": 0.0216
-    },
-    {
-      "feature": "CholesterolLDL",
-      "importance": 0.0209
-    },
-    {
-      "feature": "Confusion",
-      "importance": 0.0188
-    },
-    {
-      "feature": "SleepQuality",
-      "importance": 0.0188
-    },
-    {
-      "feature": "AlcoholConsumption",
-      "importance": 0.0184
-    },
-    {
-      "feature": "DietQuality",
-      "importance": 0.0166
-    },
-    {
-      "feature": "PhysicalActivity",
-      "importance": 0.0157
-    }
-  ]
+  "excluded_columns": [
+    "PatientID",
+    "DoctorInCharge"
+  ],
+  "model_path": "D:\\JupyterHanzz\\Neura\\storage\\checkpoints\\xgboost_alzheimers.json"
 }
