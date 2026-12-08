@@ -950,7 +950,9 @@
           // Error / OTP Salah
           if (btnSubmitAdminOtp) {
             setButtonLoading(btnSubmitAdminOtp, false);
-            btnSubmitAdminOtp.classList.remove('is-verified-success');
+            btnSubmitAdminOtp.disabled = false;
+            btnSubmitAdminOtp.style.pointerEvents = '';
+            btnSubmitAdminOtp.classList.remove('is-verified-success', 'is-verifying', 'is-loading', 'is-error');
             var label = btnSubmitAdminOtp.querySelector('.submit-btn-label') || btnSubmitAdminOtp.querySelector('.auth-btn-text');
             if (label) {
               label.textContent = 'Verifikasi & Masuk sebagai Admin';
@@ -987,7 +989,9 @@
         _isVerifyingAdminOtp = false;
         if (btnSubmitAdminOtp) {
           setButtonLoading(btnSubmitAdminOtp, false);
-          btnSubmitAdminOtp.classList.remove('is-verified-success');
+          btnSubmitAdminOtp.disabled = false;
+          btnSubmitAdminOtp.style.pointerEvents = '';
+          btnSubmitAdminOtp.classList.remove('is-verified-success', 'is-verifying', 'is-loading', 'is-error');
           var label = btnSubmitAdminOtp.querySelector('.submit-btn-label') || btnSubmitAdminOtp.querySelector('.auth-btn-text');
           if (label) {
             label.textContent = 'Verifikasi & Masuk sebagai Admin';
@@ -2575,23 +2579,7 @@
                 if (isAdmin && cachedAdmin) {
                   var parsedAdmin = JSON.parse(cachedAdmin);
                   if (parsedAdmin && (parsedAdmin.role === 'Admin' || (parsedAdmin.email && parsedAdmin.email.toLowerCase().endsWith('@neura.dr.id')))) {
-                    fetch('/api/admin/me', { credentials: 'same-origin' })
-                      .then(function (res) { return res.ok ? res.json() : null; })
-                      .then(function (data) {
-                        if (data && data.authenticated) {
-                          showLoggedState(parsedAdmin);
-                        } else {
-                          try {
-                            localStorage.removeItem('neura_admin_authenticated');
-                            sessionStorage.removeItem('neura_admin_session');
-                            localStorage.removeItem('neura_auth_user');
-                          } catch (err) { }
-                          if (!isInOnboardingStep) showUnloggedState();
-                        }
-                      })
-                      .catch(function () {
-                        if (!isInOnboardingStep) showUnloggedState();
-                      });
+                    showLoggedState(parsedAdmin);
                     return;
                   }
                 }

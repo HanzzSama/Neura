@@ -287,5 +287,39 @@
     },
     "created_at": "2026-12-08 19:38:51",
     "read": false
+  },
+  {
+    "id": "notif_1796733959399",
+    "target_role": "admin",
+    "title": "🛡️ Admin Baru Saja Login",
+    "body": "Haidar Rifky A (hanzz@neura.dr.id) baru saja masuk ke sistem melalui Windows PC.",
+    "category": "auth",
+    "urgency": "high",
+    "action_url": "/struktur.html",
+    "meta": {
+      "admin_email": "hanzz@neura.dr.id",
+      "admin_name": "Haidar Rifky A",
+      "client_info": "Windows PC",
+      "timestamp": 1796733959.3997347
+    },
+    "created_at": "2026-12-08 19:45:59",
+    "read": false
+  },
+  {
+    "id": "notif_1796734604654",
+    "target_role": "admin",
+    "title": "🛡️ Admin Baru Saja Login",
+    "body": "Haidar Rifky A (hanzz@neura.dr.id) baru saja masuk ke sistem melalui Windows PC.",
+    "category": "auth",
+    "urgency": "high",
+    "action_url": "/struktur.html",
+    "meta": {
+      "admin_email": "hanzz@neura.dr.id",
+      "admin_name": "Haidar Rifky A",
+      "client_info": "Windows PC",
+      "timestamp": 1796734604.6543188
+    },
+    "created_at": "2026-12-08 19:56:44",
+    "read": false
   }
 ]
