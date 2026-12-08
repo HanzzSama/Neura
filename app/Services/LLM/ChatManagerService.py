@@ -87,3 +87,76 @@ class ChatDatasetManager:
             "categories_count": len(self.get_categories()),
             "source_file": self.file_path.name,
         }
+
+
+    def find_consultation_response(self, message: str, user_name: str = "", mode: str = "auto") -> Dict:
+        """Cari respons konsultasi dari Local LLM (mode='llm') atau dataset chat_intents."""
+        mode = (mode or "auto").strip().lower()
+
+        if mode == "llm":
+            try:
+                from app.Services.LLM.GGUFBridgeService import generate_llm_response
+                llm_reply = generate_llm_response(message, user_name=user_name or "Pengguna")
+                if llm_reply:
+                    return {
+                        "matched": True,
+                        "reply": llm_reply,
+                        "responses": [llm_reply],
+                        "category": "local_llm",
+                        "topic": "Neura Local LLM",
+                        "source": "llm",
+                        "suggestions": [],
+                    }
+            except Exception as e:
+                logger.warning(f"[ChatManager] Gagal generate dari Local LLM: {e}")
+
+        matches = self.search(message, limit=1)
+        if matches and mode != "llm":
+            hit = matches[0]
+            ans = hit.get("answer", "")
+            return {
+                "matched": True,
+                "reply": ans,
+                "responses": [ans],
+                "category": hit.get("category", "konsultasi_skrining"),
+                "topic": hit.get("category", "Konsultasi Neura AI"),
+                "source": "dataset",
+                "suggestions": [],
+            }
+
+        if mode == "auto":
+            try:
+                from app.Services.LLM.GGUFBridgeService import generate_llm_response
+                llm_reply = generate_llm_response(message, user_name=user_name or "Pengguna")
+                if llm_reply:
+                    return {
+                        "matched": True,
+                        "reply": llm_reply,
+                        "responses": [llm_reply],
+                        "category": "local_llm",
+                        "topic": "Neura Local LLM",
+                        "source": "llm",
+                        "suggestions": [],
+                    }
+            except Exception:
+                pass
+
+        who = f" {user_name}" if user_name else ""
+        fallback = (
+            f"Mohon maaf tidak bisa menjawab sesuai pertanyaan{who}. Sebagai asisten skrining kognitif medis, "
+            "cakupan saya terbatas pada pencegahan dan deteksi dini Alzheimer, panduan caregiver lansia, "
+            "serta simulasi biomarker klinis. Silakan ajukan pertanyaan terkait topik kesehatan daya ingat."
+        )
+        return {
+            "matched": False,
+            "reply": fallback,
+            "responses": [fallback],
+            "category": "fallback",
+            "topic": "Konsultasi Neura AI",
+            "source": "fallback",
+            "suggestions": [
+                "Saya ingin konsultasi daya ingat",
+                "Apa saja 10 tanda awal Alzheimer?",
+                "Makanan apa yang ramah otak?",
+            ],
+        }

@@ -21,13 +21,6 @@
         if (parsed && (parsed.email || parsed.uid)) {
           // Pastikan tidak menganggap user password yang belum verifikasi sudah login
           if (parsed.emailVerified === false) return false;
-          // Jika Firebase sudah siap dan currentUser kosong, jangan anggap login kecuali Admin/Nakes
-          if (window.NeuraFirebase && typeof window.NeuraFirebase.getAuth === 'function') {
-            var fbA = window.NeuraFirebase.getAuth();
-            if (fbA && !fbA.currentUser && parsed.role !== 'Admin' && parsed.role !== 'Nakes') {
-              return false;
-            }
-          }
           return true;
         }
       }
