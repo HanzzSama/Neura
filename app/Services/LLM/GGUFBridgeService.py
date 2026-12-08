@@ -137,11 +137,16 @@ def generate_llm_response(prompt: str, user_name: str = "Pengguna", max_tokens: 
             formatted,
             max_tokens=max_tokens,
             temperature=temperature,
-            stop=["<|eot_id|>", "<|start_header_id|>"],
+            stop=["<|eot_id|>", "<|start_header_id|>", "<end_of_turn>", "[User]", "[System]", "\nUser:", "\nAssistant:"],
             echo=False,
         )
         _llm_state = "idle"
         text = output["choices"][0]["text"].strip()
+        for marker in ("[User]", "[System]", "<end_of_turn>"):
+            if marker in text:
+                text = text.split(marker, 1)[0].strip()
+        import re
+        text = re.sub(r"\n{3,}", "\n\n", text)
         return text or "Mohon maaf, tidak ada respons yang dihasilkan."
     except Exception as e:
         _llm_state = "idle"
