@@ -221,7 +221,41 @@
     '.nfaq-detail-content li { margin-bottom: 6px; line-height: 1.65; }',
     '.nfaq-detail-content code { background: #F4F3EF; padding: 2px 6px; border-radius: 4px; font-size: 12.5px; color: #1F1E1C; }',
     '.nfaq-related-wrap { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(31,30,28,0.08); }',
-    '.nfaq-related-title { font-size: 11.5px; font-weight: 600; color: #8A837A; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 6px; }'
+    '.nfaq-related-title { font-size: 11.5px; font-weight: 600; color: #8A837A; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 6px; }',
+    '.nfaq-detail-img-wrap { margin: 10px 0 14px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(31,30,28,0.08); background: #FAF9F7; }',
+    '.nfaq-detail-img { display: block; width: 100%; max-height: 210px; object-fit: cover; }',
+    '.nfaq-detail-img-cap { padding: 6px 10px; font-size: 11.5px; color: #6B655E; border-top: 1px solid rgba(31,30,28,0.06); }',
+    '.nfaq-footer-bar { padding: 10px 18px; border-top: 1px solid rgba(31,30,28,0.08); background: #FAF9F7; display: flex; align-items: center; justify-content: space-between; gap: 10px; }',
+    '.nfaq-report-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(217,119,87,0.35); background: #FFFFFF; color: #C45D3E; font-size: 12.5px; font-weight: 600; cursor: pointer; }',
+    '.nfaq-report-trigger:hover { background: #D97757; color: #FFFFFF; border-color: #D97757; }',
+    '#nfaq-report-view { display: none; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; padding: 20px 28px 24px; }',
+    '#nfaq-report-view.is-active { display: flex; }',
+    '.nrep-slide { display: none; flex-direction: column; gap: 14px; animation: nrepFade 0.22s ease; }',
+    '.nrep-slide.is-active { display: flex; }',
+    '@keyframes nrepFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }',
+    '.nrep-intro-box { text-align: center; padding: 18px 12px 10px; }',
+    '.nrep-icon-circle { width: 48px; height: 48px; border-radius: 999px; background: rgba(217,119,87,0.12); color: #D97757; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; }',
+    '.nrep-title { margin: 0 0 8px; font-size: 17px; font-weight: 600; color: #1F1E1C; }',
+    '.nrep-sub { margin: 0 auto 18px; font-size: 13.5px; color: #6B655E; max-width: 420px; line-height: 1.55; }',
+    '.nrep-btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }',
+    '.nrep-btn-sec { padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(31,30,28,0.14); background: #FFFFFF; color: #1F1E1C; font-size: 13px; font-weight: 500; cursor: pointer; }',
+    '.nrep-btn-sec:hover { background: #F4F3EF; }',
+    '.nrep-btn-pri { padding: 8px 18px; border-radius: 8px; border: none; background: #1F1E1C; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer; }',
+    '.nrep-btn-pri:hover { background: #D97757; }',
+    '.nrep-btn-pri:disabled { opacity: 0.6; cursor: not-allowed; }',
+    '.nrep-label { display: block; font-size: 12.5px; font-weight: 600; color: #1F1E1C; margin-bottom: 6px; }',
+    '.nrep-cats { display: flex; flex-wrap: wrap; gap: 6px; }',
+    '.nrep-cat-pill { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(31,30,28,0.12); background: #FAF9F7; color: #4A4640; font-size: 12px; font-weight: 500; cursor: pointer; }',
+    '.nrep-cat-pill.is-active { background: #1F1E1C; color: #FFFFFF; border-color: #1F1E1C; }',
+    '.nrep-dropzone { border: 1.5px dashed rgba(31,30,28,0.2); border-radius: 10px; padding: 28px 16px; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; background: #FAF9F7; cursor: pointer; font-size: 13px; color: #6B655E; }',
+    '.nrep-dropzone:hover { border-color: #D97757; background: rgba(217,119,87,0.04); }',
+    '.nrep-preview-wrap { display: none; position: relative; border-radius: 10px; overflow: hidden; border: 1px solid rgba(31,30,28,0.12); background: #FAF9F7; }',
+    '.nrep-preview-wrap.is-visible { display: block; }',
+    '.nrep-preview-img { display: block; width: 100%; max-height: 180px; object-fit: contain; background: #1F1E1C; }',
+    '.nrep-preview-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; font-size: 11.5px; color: #57524C; }',
+    '.nrep-textarea { width: 100%; box-sizing: border-box; min-height: 96px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(31,30,28,0.14); font-family: inherit; font-size: 13px; line-height: 1.5; resize: vertical; outline: none; }',
+    '.nrep-textarea:focus { border-color: #D97757; }',
+    '.nrep-ticket { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #F4F3EF; color: #1F1E1C; font-family: monospace; font-size: 13px; font-weight: 600; margin-bottom: 12px; }'
   ].join('\n');
   document.head.appendChild(style);
 
@@ -250,6 +284,11 @@
     '  </div>' +
     '  <div class="nfaq-body" id="nfaq-body" data-lenis-prevent></div>' +
     '  <div id="nfaq-detail-view" data-lenis-prevent></div>' +
+    '  <div id="nfaq-report-view" data-lenis-prevent></div>' +
+    '  <div class="nfaq-footer-bar" id="nfaq-footer-bar">' +
+    '    <span style="font-size:12px;color:#6B655E;">Masalah belum terselesaikan?</span>' +
+    '    <button type="button" class="nfaq-report-trigger" id="nfaq-open-report-btn">Laporkan Masalah &rarr;</button>' +
+    '  </div>' +
     '</div>';
   document.body.appendChild(backdrop);
 
@@ -296,21 +335,36 @@
 
   var controlsEl = backdrop.querySelector('.nfaq-controls');
   var detailEl = document.getElementById('nfaq-detail-view');
+  var reportEl = document.getElementById('nfaq-report-view');
+  var footerBarEl = document.getElementById('nfaq-footer-bar');
+
+  function getIssueImage(cat) {
+    if (cat === 'verifikasi' || cat === 'akun') return { src: '/assets/mobile-card-security.jpg', cap: 'Ilustrasi alur keamanan & verifikasi akun Neura AI' };
+    if (cat === 'klinis') return { src: '/assets/mobile-card-pipeline.jpg', cap: 'Ilustrasi pipeline analisis 32 biomarker klinis' };
+    return null;
+  }
 
   function showDetailSlide(item) {
     controlsEl.style.display = 'none';
     bodyEl.style.display = 'none';
+    reportEl.classList.remove('is-active');
+    footerBarEl.style.display = 'flex';
     detailEl.classList.add('is-active');
 
     var related = FAQ_ITEMS.filter(function (other) {
       return other.cat === item.cat && other.q !== item.q;
     });
+    var imgInfo = getIssueImage(item.cat);
+    var imgHtml = imgInfo
+      ? '<div class="nfaq-detail-img-wrap"><img class="nfaq-detail-img" src="' + imgInfo.src + '" alt="' + item.catLabel + '" /><div class="nfaq-detail-img-cap">' + imgInfo.cap + '</div></div>'
+      : '';
 
     detailEl.innerHTML =
       '<button type="button" class="nfaq-back-btn" id="nfaq-back-btn">&larr; Kembali ke Daftar FAQ</button>' +
       '<div class="nfaq-detail-card">' +
       '  <span class="nfaq-pill">' + item.catLabel + '</span>' +
       '  <h4 class="nfaq-detail-title">' + item.q + '</h4>' +
+      imgHtml +
       '  <div class="nfaq-detail-content">' + (item.detail || item.a) + '</div>' +
       '</div>' +
       (related.length ? '<div class="nfaq-related-wrap"><h5 class="nfaq-related-title">FAQ Terkait</h5><div id="nfaq-related-list" style="display:flex;flex-direction:column;gap:8px;"></div></div>' : '');
@@ -337,6 +391,188 @@
       });
     }
   }
+
+  function openReportFlow() {
+    controlsEl.style.display = 'none';
+    bodyEl.style.display = 'none';
+    detailEl.classList.remove('is-active');
+    footerBarEl.style.display = 'none';
+    reportEl.classList.add('is-active');
+
+    var selectedCat = 'Akun, Login & Register';
+    var screenshotBase64 = '';
+    var reportCats = ['Akun, Login & Register', 'Verifikasi Email & Tautan', 'Tampilan / Responsif UI', 'Konsultasi & 32 Biomarker', 'Lainnya'];
+
+    reportEl.innerHTML =
+      '<div class="nrep-slide is-active" id="nrep-slide-1">' +
+      '  <div class="nrep-intro-box">' +
+      '    <div class="nrep-icon-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>' +
+      '    <h4 class="nrep-title">Apakah kamu ingin melaporkan masalah yang kamu alami?</h4>' +
+      '    <p class="nrep-sub">Laporan Anda membantu tim kami memperbaiki kendala teknis dan meningkatkan kenyamanan Neura AI.</p>' +
+      '    <div class="nrep-btn-row">' +
+      '      <button type="button" class="nrep-btn-sec" id="nrep-no-btn">Tidak</button>' +
+      '      <button type="button" class="nrep-btn-pri" id="nrep-yes-btn">Iya, Laporkan &rarr;</button>' +
+      '    </div>' +
+      '  </div>' +
+      '</div>' +
+      '<div class="nrep-slide" id="nrep-slide-2">' +
+      '  <div><span class="nrep-label">Kategori Permasalahan</span><div class="nfaq-filter-wrap" id="nrep-cat-wrap" style="width:100%;"><button type="button" class="nfaq-filter-btn" id="nrep-cat-btn" style="width:100%;justify-content:space-between;"><span id="nrep-cat-label">Akun, Login &amp; Register</span><span>&#9662;</span></button><div class="nfaq-filter-menu" id="nrep-cat-menu" style="width:100%;left:0;right:auto;"></div></div></div>' +
+      '  <div>' +
+      '    <span class="nrep-label">Lampiran Gambar (Opsional)</span>' +
+      '    <input type="file" id="nrep-file-input" accept="image/png,image/jpeg,image/webp" style="display:none;" />' +
+      '    <div class="nrep-dropzone" id="nrep-dropzone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Klik untuk memilih gambar atau seret file ke sini (maks. 5 MB)</span></div>' +
+      '    <div class="nrep-preview-wrap" id="nrep-preview-wrap">' +
+      '      <img class="nrep-preview-img" id="nrep-preview-img" alt="Preview" />' +
+      '      <div class="nrep-preview-bar"><span id="nrep-preview-name"></span><button type="button" class="nrep-btn-sec" id="nrep-remove-img" style="padding:2px 8px;font-size:11px;">&times; Hapus</button></div>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div>' +
+      '    <span class="nrep-label">Deskripsi Permasalahan (Detail)</span>' +
+      '    <textarea class="nrep-textarea" id="nrep-desc" placeholder="Jelaskan kronologi atau kendala yang Anda alami (minimal 10 karakter)..."></textarea>' +
+      '  </div>' +
+      '  <div id="nrep-err" style="display:none;color:#C62828;font-size:12.5px;"></div>' +
+      '  <div class="nrep-btn-row" style="justify-content:space-between;">' +
+      '    <button type="button" class="nrep-btn-sec" id="nrep-back1-btn">&larr; Kembali</button>' +
+      '    <button type="button" class="nrep-btn-pri" id="nrep-submit-btn">Kirim Laporan &rarr;</button>' +
+      '  </div>' +
+      '</div>' +
+      '<div class="nrep-slide" id="nrep-slide-3">' +
+      '  <div class="nrep-intro-box">' +
+      '    <div class="nrep-icon-circle" style="background:rgba(46,125,50,0.12);color:#2E7D32;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>' +
+      '    <h4 class="nrep-title">Terima Kasih Sudah Melaporkan!</h4>' +
+      '    <div class="nrep-ticket" id="nrep-ticket-id">#NR-</div>' +
+      '    <p class="nrep-sub">Laporan Anda telah kami terima dan akan segera ditinjau oleh tim teknis Neura AI.</p>' +
+      '    <div class="nrep-btn-row">' +
+      '      <button type="button" class="nrep-btn-sec" id="nrep-done-faq">Kembali ke FAQ</button>' +
+      '      <button type="button" class="nrep-btn-pri" id="nrep-done-close">Selesai</button>' +
+      '    </div>' +
+      '  </div>' +
+      '</div>';
+
+    function showRepSlide(n) {
+      reportEl.querySelectorAll('.nrep-slide').forEach(function (s) { s.classList.remove('is-active'); });
+      document.getElementById('nrep-slide-' + n).classList.add('is-active');
+    }
+
+    function exitReportToFaq() {
+      reportEl.classList.remove('is-active');
+      controlsEl.style.display = 'flex';
+      bodyEl.style.display = 'flex';
+      footerBarEl.style.display = 'flex';
+    }
+
+    document.getElementById('nrep-no-btn').addEventListener('click', exitReportToFaq);
+    document.getElementById('nrep-yes-btn').addEventListener('click', function () { showRepSlide(2); });
+    document.getElementById('nrep-back1-btn').addEventListener('click', function () { showRepSlide(1); });
+    document.getElementById('nrep-done-faq').addEventListener('click', exitReportToFaq);
+    document.getElementById('nrep-done-close').addEventListener('click', function () { exitReportToFaq(); closeFaqModal(); });
+
+    var repCatBtn = document.getElementById('nrep-cat-btn');
+    var repCatLabel = document.getElementById('nrep-cat-label');
+    var repCatMenu = document.getElementById('nrep-cat-menu');
+    reportCats.forEach(function (cName, idx) {
+      var p = document.createElement('button');
+      p.type = 'button';
+      p.className = 'nfaq-filter-opt' + (idx === 0 ? ' is-active' : '');
+      p.innerHTML = '<span>' + cName + '</span>' + (idx === 0 ? '<span>&#10003;</span>' : '');
+      p.addEventListener('click', function () {
+        selectedCat = cName;
+        repCatLabel.textContent = cName;
+        repCatMenu.querySelectorAll('.nfaq-filter-opt').forEach(function (x) {
+          x.classList.remove('is-active');
+          var t = x.querySelectorAll('span')[1];
+          if (t) t.remove();
+        });
+        p.classList.add('is-active');
+        var chk = document.createElement('span');
+        chk.innerHTML = '&#10003;';
+        p.appendChild(chk);
+        repCatMenu.classList.remove('is-open');
+      });
+      repCatMenu.appendChild(p);
+    });
+    repCatBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      repCatMenu.classList.toggle('is-open');
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#nrep-cat-wrap')) repCatMenu.classList.remove('is-open');
+    });
+
+    var fileInput = document.getElementById('nrep-file-input');
+    var dropzone = document.getElementById('nrep-dropzone');
+    var previewWrap = document.getElementById('nrep-preview-wrap');
+    var previewImg = document.getElementById('nrep-preview-img');
+    var previewName = document.getElementById('nrep-preview-name');
+
+    function handleFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        screenshotBase64 = ev.target.result || '';
+        previewImg.src = screenshotBase64;
+        previewName.textContent = file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
+        dropzone.style.display = 'none';
+        previewWrap.classList.add('is-visible');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    dropzone.addEventListener('click', function () { fileInput.click(); });
+    dropzone.addEventListener('dragover', function (e) { e.preventDefault(); });
+    dropzone.addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+    fileInput.addEventListener('change', function () { if (fileInput.files[0]) handleFile(fileInput.files[0]); });
+    document.getElementById('nrep-remove-img').addEventListener('click', function () {
+      screenshotBase64 = '';
+      fileInput.value = '';
+      previewWrap.classList.remove('is-visible');
+      dropzone.style.display = 'block';
+    });
+
+    var submitBtn = document.getElementById('nrep-submit-btn');
+    var errEl = document.getElementById('nrep-err');
+    submitBtn.addEventListener('click', function () {
+      var desc = (document.getElementById('nrep-desc').value || '').trim();
+      errEl.style.display = 'none';
+      if (desc.length < 10) {
+        errEl.textContent = 'Harap isi deskripsi permasalahan minimal 10 karakter.';
+        errEl.style.display = 'block';
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim...';
+      fetch('/api/support/report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          category: selectedCat,
+          description: desc,
+          page_url: window.location.href,
+          screenshot: screenshotBase64
+        })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Kirim Laporan &rarr;';
+          if (res && res.success) {
+            document.getElementById('nrep-ticket-id').textContent = '#' + res.ticket_id;
+            showRepSlide(3);
+          } else {
+            errEl.textContent = (res && res.error) || 'Gagal mengirim laporan.';
+            errEl.style.display = 'block';
+          }
+        })
+        .catch(function () {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Kirim Laporan &rarr;';
+          errEl.textContent = 'Terjadi kesalahan jaringan. Coba lagi.';
+          errEl.style.display = 'block';
+        });
+    });
+  }
+
+  document.getElementById('nfaq-open-report-btn').addEventListener('click', openReportFlow);
 
   function renderFaqList() {
     var q = (searchEl.value || '').trim().toLowerCase();

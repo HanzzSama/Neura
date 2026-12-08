@@ -15,3 +15,5 @@ def register_routes(app: Flask):
     register_api_routes(app)
     register_admin_routes(app)
     register_web_routes(app)
+    from app.Http.Controllers.Shared.support_routes import support_bp
+    app.register_blueprint(support_bp)
