@@ -10,7 +10,7 @@
 [![Architecture](https://img.shields.io/badge/architecture-Clean%20Architecture-00A86B?style=flat-square)](https://github.com/HanzzSama/Neura)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Flask](https://img.shields.io/badge/Flask-3.0%2B-000000?style=flat-square&logo=flask)](https://flask.palletsprojects.com)
-[![MySQL](https://img.shields.io/badge/Database-MySQL%208.4%20(Laragon)-00758F?style=flat-square&logo=mysql&logoColor=white)](https://laragon.org)
+[![MySQL](<https://img.shields.io/badge/Database-MySQL%208.4%20(Laragon)-00758F?style=flat-square&logo=mysql&logoColor=white>)](https://laragon.org)
 [![XGBoost](https://img.shields.io/badge/XGBoost-Gradient%20Boosting-FF6600?style=flat-square)](https://xgboost.readthedocs.io)
 [![CLI](https://img.shields.io/badge/CLI%20Tool-nterli.py-6366F1?style=flat-square)](nterli.py)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
@@ -45,11 +45,11 @@
 
 ## 🎯 Tentang Platform
 
-**Neura AI** (Codename: _Iris_, v2.0.0) adalah infrastruktur kecerdasan buatan klinis yang dirancang khusus untuk mendukung evaluasi dini risiko penyakit Alzheimer. Platform ini mengintegrasikan model *gradient boosting* XGBoost 25 trees dengan evaluasi pohon murni CPU-only (*PureTreeEvaluator*) yang terlatih pada 2.149 rekam medis dengan **32 biomarker multimodal**, mencapai akurasi prediksi **94.4%** dan ROC-AUC **0.933**.
+**Neura AI** (Codename: _Iris_, v2.0.0) adalah infrastruktur kecerdasan buatan klinis yang dirancang khusus untuk mendukung evaluasi dini risiko penyakit Alzheimer. Platform ini mengintegrasikan model _gradient boosting_ XGBoost 25 trees dengan evaluasi pohon murni CPU-only (_PureTreeEvaluator_) yang terlatih pada 2.149 rekam medis dengan **32 biomarker multimodal**, mencapai akurasi prediksi **94.4%** dan ROC-AUC **0.933**.
 
 Neura AI dirancang dengan standar **Clean Architecture Modular** yang terpisah jelas antara controller HTTP, service domain (ML, LLM, Database, Voice, Notification), model relasional data, konfigurasi terpusat, dan penyimpanan persisten:
 
-- **Landing Page Editorial:** Desain editorial bernuansa *Warm Linen* (`#FAF9F5`) dan *Terracotta* (`#D97757`) dengan efek parallax scroll halus.
+- **Landing Page Editorial:** Desain editorial bernuansa _Warm Linen_ (`#FAF9F5`) dan _Terracotta_ (`#D97757`) dengan efek parallax scroll halus.
 - **Workspace AI Interaktif:** Antarmuka obrolan klinis berkelas dengan panel analitik probabilitas, visualisasi biomarker, dan export dokumen resmi nakes.
 - **Basis Data Relasional MySQL (Laragon):** Penyimpanan terpusat pada `neura_db` dengan integritas foreign key antara pasien, rekam medis, dokter spesialis, riwayat inferensi, dan publikasi riset.
 - **Admin Database Canvas:** Visualisasi kanvas entitas relasional interaktif untuk memonitor isi tabel, skema kolom, dan rekaman data secara real-time.
@@ -61,16 +61,18 @@ Neura AI dirancang dengan standar **Clean Architecture Modular** yang terpisah j
 ## ✨ Fitur Utama
 
 ### 🤖 Kecerdasan Buatan & Machine Learning
-| Fitur | Spesifikasi Teknis |
-| :--- | :--- |
-| **Model Inti** | XGBoost Gradient Boosting (25 Decision Trees) |
-| **Inference Engine** | `PureTreeEvaluator` (Evaluasi simpul pohon murni Python CPU-only tanpa dependensi C++ biner) |
-| **Align Model ML** | Pemetaan logit $z = \sum_{t=1}^{25} \text{score}_t - 0.05$ dengan aktivasi sigmoid $P = \frac{1}{1 + e^{-z}}$ |
-| **Input Biomarker** | 32 biomarker multimodal klinis (MMSE, ADL, memori, kardiovaskular, lab darah) |
-| **Dataset Primer** | 2.149 baris rekam medis kohort Alzheimer (`database/datasets/alzheimers_disease_data.csv`) |
-| **Performa Prediksi** | Akurasi: **94.4%** \| ROC-AUC: **0.933** \| Latensi inferensi: **< 50ms** |
+
+| Fitur                 | Spesifikasi Teknis                                                                                            |
+| :-------------------- | :------------------------------------------------------------------------------------------------------------ |
+| **Model Inti**        | XGBoost Gradient Boosting (25 Decision Trees)                                                                 |
+| **Inference Engine**  | `PureTreeEvaluator` (Evaluasi simpul pohon murni Python CPU-only tanpa dependensi C++ biner)                  |
+| **Align Model ML**    | Pemetaan logit $z = \sum_{t=1}^{25} \text{score}_t - 0.05$ dengan aktivasi sigmoid $P = \frac{1}{1 + e^{-z}}$ |
+| **Input Biomarker**   | 32 biomarker multimodal klinis (MMSE, ADL, memori, kardiovaskular, lab darah)                                 |
+| **Dataset Primer**    | 2.149 baris rekam medis kohort Alzheimer (`database/datasets/alzheimers_disease_data.csv`)                    |
+| **Performa Prediksi** | Akurasi: **94.4%** \| ROC-AUC: **0.933** \| Latensi inferensi: **< 50ms**                                     |
 
 ### 🏥 Layanan Klinis & Telemedisin
+
 - **Penerbitan Dokumen Resmi Konsultasi:** Otomatisasi generate dokumen ringkasan klinis berformat PDF / lembar cetak dengan ID rujukan nakes unik (format `NKS-YY-XXXX-ALZ`).
 - **Verifikasi Rekam Medis Dokter:** Validasi 1-klik bagi dokter spesialis neurologi untuk mereview skor probabilitas risiko dan mencantumkan tanda tangan verifikasi digital.
 - **Eksplorasi Kanvas Basis Data:** Inspeksi visual 9 tabel & entitas data (MySQL + Data Lake CSV) dengan drawer inspektor rekaman JSON dinamis.
@@ -224,6 +226,7 @@ Database utama Neura berjalan di server **MySQL 8.4 (Laragon)** pada port `3306`
 ```
 
 ### 7 Tabel Utama:
+
 1. **`users`**: Menyimpan kredensial identitas pengguna, dokter, dan administrator dengan proteksi role-based access control (RBAC).
 2. **`user_profiles`**: Menyimpan 32 parameter biomarker medis, riwayat demografi, dan 7 gejala kognitif spesifik.
 3. **`nakes`**: Menyimpan data dokter spesialis neurologi terverifikasi (nomor STR, nomor SIP, rumah sakit, spesialisasi).
@@ -267,17 +270,20 @@ python nterli.py test
 Ikuti langkah-langkah di bawah ini untuk menyiapkan dan menjalankan Neura AI di komputer lokal Anda:
 
 ### 1. Prasyarat Sistem
-* **Python 3.10, 3.11, atau 3.12** terpasang dan terdaftar di PATH.
-* **MySQL Server** (direkomendasikan menggunakan **Laragon**, XAMPP, atau MySQL Community Server pada port default `3306`).
-* **Git** untuk version control.
+
+- **Python 3.10, 3.11, atau 3.12** terpasang dan terdaftar di PATH.
+- **MySQL Server** (direkomendasikan menggunakan **Laragon**, XAMPP, atau MySQL Community Server pada port default `3306`).
+- **Git** untuk version control.
 
 ### 2. Clone Repository
+
 ```bash
 git clone https://github.com/HanzzSama/Neura.git
 cd Neura
 ```
 
 ### 3. Buat & Aktifkan Virtual Environment
+
 ```powershell
 # Windows (PowerShell)
 python -m venv venv
@@ -290,18 +296,22 @@ source venv/bin/activate
 
 > [!TIP]
 > Jika PowerShell menolak eksekusi script, jalankan perintah berikut sekali saja:
+>
 > ```powershell
 > Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 > ```
 
 ### 4. Instal Dependensi Python
+
 ```bash
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
 ### 5. Konfigurasi Environment (`.env`)
+
 Salin file `.env.example` menjadi `.env`:
+
 ```bash
 # Windows
 copy .env.example .env
@@ -309,7 +319,9 @@ copy .env.example .env
 # Linux / macOS
 cp .env.example .env
 ```
+
 Buka file `.env` dan pastikan konfigurasi MySQL Anda sesuai:
+
 ```ini
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -320,7 +332,9 @@ DB_PASSWORD=
 ```
 
 ### 6. Migrasi & Seeding Database
+
 Nyalakan MySQL di Laragon, kemudian jalankan perintah:
+
 ```bash
 # Buat tabel relasional di neura_db
 python nterli.py migrate
@@ -330,10 +344,13 @@ python nterli.py seed
 ```
 
 ### 7. Verifikasi Status Sistem
+
 ```bash
 python nterli.py status
 ```
+
 Output sukses akan menampilkan:
+
 ```
 ============================================================
 📊 NEURA SYSTEM STATUS CHECK (NTERLI)
@@ -345,15 +362,18 @@ GGUF LLM Models:          🟢 Siap Digunakan
 ```
 
 ### 8. Jalankan Server Web
+
 ```bash
 python nterli.py serve
 # atau
 python server.py
 ```
+
 Buka peramban (browser) dan akses:
-* **Landing Page:** [http://localhost:5000/](http://localhost:5000/)
-* **Workspace AI:** [http://localhost:5000/app](http://localhost:5000/app)
-* **Admin Database Canvas:** [http://localhost:5000/struktur](http://localhost:5000/struktur)
+
+- **Landing Page:** [http://localhost:5000/](http://localhost:5000/)
+- **Workspace AI:** [http://localhost:5000/app](http://localhost:5000/app)
+- **Admin Database Canvas:** [http://localhost:5000/struktur](http://localhost:5000/struktur)
 
 ---
 
@@ -362,7 +382,9 @@ Buka peramban (browser) dan akses:
 Neura AI dirancang secara modular sehingga Anda dapat menginstal dependensi pustaka Python secara **fleksibel sesuai dengan modul fitur yang ingin Anda gunakan**:
 
 ### 1. Instalasi Standar Produksi (All-In-One)
+
 Jika Anda ingin menjalankan seluruh fitur platform utama secara langsung tanpa memilah paket:
+
 ```bash
 pip install -r requirements.txt
 ```
@@ -372,7 +394,9 @@ pip install -r requirements.txt
 ### 2. Instalasi Modular Berdasarkan Kebutuhan (Tiered Installation)
 
 #### 🔹 Paket A: Core Web, Database & Machine Learning (Wajib)
+
 Hanya untuk menjalankan Web Server, Antarmuka Pengguna, Koneksi MySQL Laragon, dan Model Inferensi Prediksi Alzheimer (XGBoost 25 Trees):
+
 ```bash
 pip install flask>=3.0.0 flask-cors>=4.0.0 flask-session>=0.8.0 \
             pymysql>=1.1.0 cryptography>=41.0.0 \
@@ -381,7 +405,9 @@ pip install flask>=3.0.0 flask-cors>=4.0.0 flask-session>=0.8.0 \
 ```
 
 #### 🔹 Paket B: Voice AI Agent & WebRTC Telemedisin (Opsional)
+
 Diperlukan apabila Anda ingin mengaktifkan agen asisten suara real-time berbasis WebRTC, deteksi suara manusia (Silero VAD), Deepgram STT, dan penalaran OpenAI:
+
 ```bash
 pip install livekit>=1.1.20 livekit-api>=1.2.2 livekit-agents>=1.8.8 \
             livekit-plugins-silero>=1.8.8 livekit-plugins-deepgram>=1.8.8 \
@@ -389,30 +415,35 @@ pip install livekit>=1.1.20 livekit-api>=1.2.2 livekit-agents>=1.8.8 \
 ```
 
 #### 🔹 Paket C: Model Bahasa Generatif Lokal / Offline LLM (Opsional)
+
 Diperlukan untuk menjalankan model biner Llama 3.2 1B (`storage/modelsLLM/*.gguf`) secara offline di komputer lokal tanpa API eksternal:
 
-* **Mode CPU Standar (Windows / macOS / Linux):**
+- **Mode CPU Standar (Windows / macOS / Linux):**
   ```bash
   pip install llama-cpp-python>=0.3.0
   ```
-* **Mode Akselerasi GPU CUDA (NVIDIA GPU di Windows PowerShell):**
+- **Mode Akselerasi GPU CUDA (NVIDIA GPU di Windows PowerShell):**
   ```powershell
   $env:CMAKE_ARGS="-DGGML_CUDA=on"
   pip install llama-cpp-python --force-reinstall --no-cache-dir
   ```
-* **Mode Akselerasi Metal (macOS Apple Silicon M1/M2/M3/M4):**
+- **Mode Akselerasi Metal (macOS Apple Silicon M1/M2/M3/M4):**
   ```bash
   CMAKE_ARGS="-DGGML_METAL=on" pip install llama-cpp-python
   ```
 
 #### 🔹 Paket D: Deep Learning & Neural Network Riset (Opsional)
+
 Diperlukan jika Anda ingin bereksperimen dengan model deep learning multi-layer perceptron (Keras 3 / TensorFlow):
+
 ```bash
 pip install tensorflow>=2.13.0 matplotlib>=3.7.0
 ```
 
 #### 🔹 Paket E: Pengembang, Pengujian Otomatis & Code Quality (Development)
+
 Diperlukan bagi kontributor atau pengembang yang ingin menjalankan automated testing, linting, formatting, atau Jupyter Notebook:
+
 ```bash
 pip install -r requirements-dev.txt
 # atau secara mandiri:
@@ -423,12 +454,12 @@ pip install pytest pytest-cov black flake8 isort mypy jupyter ipykernel
 
 ### 3. Tips Mengatasi Kendala Instalasi di Windows
 
-| Gejala Error | Penyebab Utama | Solusi Praktis |
-| :--- | :--- | :--- |
-| `Microsoft Visual C++ 14.0 or greater is required` | Kompilasi paket biner C++ seperti `llama-cpp-python` membutuhkan compiler | Unduh dan pasang **Visual Studio Build Tools** dari [visualstudio.microsoft.com](https://visualstudio.microsoft.com/visual-cpp-build-tools/) dengan mencentang *"Desktop development with C++"*. Atau gunakan *pre-built wheel* `pip install llama-cpp-python --prefer-binary`. |
-| `SSL: CERTIFICATE_VERIFY_FAILED` | Sertifikat Python root belum terbarui di sistem | Jalankan perintah `pip install --upgrade certifi` atau gunakan flag `--trusted-host pypi.org --trusted-host files.pythonhosted.org`. |
-| `Filenames too long` / Error Path Windows | Limit 260 karakter path Windows | Buka PowerShell administrator dan jalankan: `git config --system core.longpaths true` serta aktifkan *LongPathsEnabled* di Registry. |
-| `pip cache corrupt / checksum mismatch` | Cache download paket rusak | Bersihkan cache pip: `pip cache purge` lalu instal ulang. |
+| Gejala Error                                       | Penyebab Utama                                                            | Solusi Praktis                                                                                                                                                                                                                                                                  |
+| :------------------------------------------------- | :------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Microsoft Visual C++ 14.0 or greater is required` | Kompilasi paket biner C++ seperti `llama-cpp-python` membutuhkan compiler | Unduh dan pasang **Visual Studio Build Tools** dari [visualstudio.microsoft.com](https://visualstudio.microsoft.com/visual-cpp-build-tools/) dengan mencentang _"Desktop development with C++"_. Atau gunakan _pre-built wheel_ `pip install llama-cpp-python --prefer-binary`. |
+| `SSL: CERTIFICATE_VERIFY_FAILED`                   | Sertifikat Python root belum terbarui di sistem                           | Jalankan perintah `pip install --upgrade certifi` atau gunakan flag `--trusted-host pypi.org --trusted-host files.pythonhosted.org`.                                                                                                                                            |
+| `Filenames too long` / Error Path Windows          | Limit 260 karakter path Windows                                           | Buka PowerShell administrator dan jalankan: `git config --system core.longpaths true` serta aktifkan _LongPathsEnabled_ di Registry.                                                                                                                                            |
+| `pip cache corrupt / checksum mismatch`            | Cache download paket rusak                                                | Bersihkan cache pip: `pip cache purge` lalu instal ulang.                                                                                                                                                                                                                       |
 
 ---
 
@@ -436,51 +467,54 @@ pip install pytest pytest-cov black flake8 isort mypy jupyter ipykernel
 
 Tabel variabel lingkungan yang didukung:
 
-| Variabel | Default | Deskripsi |
-| :--- | :--- | :--- |
-| `NEURA_ENV` | `development` | Mode aplikasi (`development` / `production`) |
-| `SECRET_KEY` | *(acak)* | Kunci enkripsi sesi Flask |
-| `DB_HOST` | `127.0.0.1` | Alamat host server MySQL Laragon |
-| `DB_PORT` | `3306` | Port koneksi MySQL |
-| `DB_DATABASE` | `neura_db` | Nama database utama |
-| `DB_USERNAME` | `root` | Username MySQL |
-| `DB_PASSWORD` | `""` | Password MySQL |
-| `SMTP_EMAIL` | `""` | Alamat Gmail untuk pengiriman 2FA OTP |
-| `SMTP_PASSWORD` | `""` | App Password Gmail (16 karakter) |
-| `LIVEKIT_URL` | `""` | URL WebSocket LiveKit Cloud |
-| `LIVEKIT_API_KEY` | `""` | Kunci akses API LiveKit |
-| `LIVEKIT_API_SECRET` | `""` | Secret akses API LiveKit |
-| `OPENAI_API_KEY` | `""` | Kunci API OpenAI untuk penalaran klinis suara |
-| `DEEPGRAM_API_KEY` | `""` | Kunci API Deepgram untuk Speech-to-Text ultra cepat |
+| Variabel             | Default       | Deskripsi                                           |
+| :------------------- | :------------ | :-------------------------------------------------- |
+| `NEURA_ENV`          | `development` | Mode aplikasi (`development` / `production`)        |
+| `SECRET_KEY`         | _(acak)_      | Kunci enkripsi sesi Flask                           |
+| `DB_HOST`            | `127.0.0.1`   | Alamat host server MySQL Laragon                    |
+| `DB_PORT`            | `3306`        | Port koneksi MySQL                                  |
+| `DB_DATABASE`        | `neura_db`    | Nama database utama                                 |
+| `DB_USERNAME`        | `root`        | Username MySQL                                      |
+| `DB_PASSWORD`        | `""`          | Password MySQL                                      |
+| `SMTP_EMAIL`         | `""`          | Alamat Gmail untuk pengiriman 2FA OTP               |
+| `SMTP_PASSWORD`      | `""`          | App Password Gmail (16 karakter)                    |
+| `LIVEKIT_URL`        | `""`          | URL WebSocket LiveKit Cloud                         |
+| `LIVEKIT_API_KEY`    | `""`          | Kunci akses API LiveKit                             |
+| `LIVEKIT_API_SECRET` | `""`          | Secret akses API LiveKit                            |
+| `OPENAI_API_KEY`     | `""`          | Kunci API OpenAI untuk penalaran klinis suara       |
+| `DEEPGRAM_API_KEY`   | `""`          | Kunci API Deepgram untuk Speech-to-Text ultra cepat |
 
 ---
 
 ## 🔌 REST API Endpoints
 
 ### 1. Halaman Web (Web Blueprint)
-| Method | Endpoint | Keterangan |
-| :--- | :--- | :--- |
-| `GET` | `/` atau `/welcome` | Landing Page Editorial & Auth Modal |
-| `GET` | `/app` atau `/chat` | Workspace Chat Pasien & Analitik Probabilitas |
-| `GET` | `/struktur` | Visualisasi Kanvas Database & Koleksi Relasional |
-| `GET` | `/verify-email` | Halaman Validasi Tautan Verifikasi Email |
+
+| Method | Endpoint            | Keterangan                                       |
+| :----- | :------------------ | :----------------------------------------------- |
+| `GET`  | `/` atau `/welcome` | Landing Page Editorial & Auth Modal              |
+| `GET`  | `/app` atau `/chat` | Workspace Chat Pasien & Analitik Probabilitas    |
+| `GET`  | `/struktur`         | Visualisasi Kanvas Database & Koleksi Relasional |
+| `GET`  | `/verify-email`     | Halaman Validasi Tautan Verifikasi Email         |
 
 ### 2. Inferensi Prediksi & Layanan Medis
-| Method | Endpoint | Deskripsi |
-| :--- | :--- | :--- |
-| `POST` | `/api/predict` | Menerima 32 biomarker dan menghasilkan skor probabilitas risiko Alzheimer |
-| `POST` | `/api/consultation/generate` | Menerbitkan rekam medis konsultasi resmi dengan ID Nakes |
-| `GET` | `/api/consultation/<code>` | Mengambil rincian rekam medis berdasarkan kode konsultasi dokter |
-| `POST` | `/api/chat` | Memproses dialog interaktif berbasis intent klinis Alzheimer |
+
+| Method | Endpoint                     | Deskripsi                                                                 |
+| :----- | :--------------------------- | :------------------------------------------------------------------------ |
+| `POST` | `/api/predict`               | Menerima 32 biomarker dan menghasilkan skor probabilitas risiko Alzheimer |
+| `POST` | `/api/consultation/generate` | Menerbitkan rekam medis konsultasi resmi dengan ID Nakes                  |
+| `GET`  | `/api/consultation/<code>`   | Mengambil rincian rekam medis berdasarkan kode konsultasi dokter          |
+| `POST` | `/api/chat`                  | Memproses dialog interaktif berbasis intent klinis Alzheimer              |
 
 ### 3. Layanan Admin & Database Canvas
-| Method | Endpoint | Deskripsi |
-| :--- | :--- | :--- |
-| `GET` | `/api/database/collections` | Mengambil daftar 9 tabel/entitas relasional beserta `COUNT(*)` riil dari MySQL |
-| `GET` | `/api/database/collection/<col>/docs` | Mengambil skema kolom dan baris rekaman tabel MySQL |
-| `GET` | `/api/database/online-users` | Mengambil daftar pengguna & dokter aktif untuk kanvas |
-| `POST` | `/api/admin/send-otp` | Menerbitkan kode 2FA OTP ke email asli administrator |
-| `POST` | `/api/admin/verify-otp` | Memverifikasi OTP dan membuat token sesi admin terenkripsi |
+
+| Method | Endpoint                              | Deskripsi                                                                      |
+| :----- | :------------------------------------ | :----------------------------------------------------------------------------- |
+| `GET`  | `/api/database/collections`           | Mengambil daftar 9 tabel/entitas relasional beserta `COUNT(*)` riil dari MySQL |
+| `GET`  | `/api/database/collection/<col>/docs` | Mengambil skema kolom dan baris rekaman tabel MySQL                            |
+| `GET`  | `/api/database/online-users`          | Mengambil daftar pengguna & dokter aktif untuk kanvas                          |
+| `POST` | `/api/admin/send-otp`                 | Menerbitkan kode 2FA OTP ke email asli administrator                           |
+| `POST` | `/api/admin/verify-otp`               | Memverifikasi OTP dan membuat token sesi admin terenkripsi                     |
 
 ---
 
@@ -502,27 +536,29 @@ Akun Administrator Neura dilindungi melalui verifikasi lapis ganda berbasis OTP 
 
 Di dalam Workspace AI ([http://localhost:5000/app](http://localhost:5000/app)), Anda dapat mengetikkan perintah cepat:
 
-| Perintah | Fungsi |
-| :--- | :--- |
-| `/status` | Memeriksa status kesehatan server, model ML, dan database |
-| `/profile` | Membuka drawer input data diri dan formulir 32 biomarker |
-| `/predict` | Memulai inferensi risiko Alzheimer berdasarkan data aktif |
-| `/dokumen` | Membuka lembar Dokumen Hasil Konsultasi & Kode Nakes |
-| `/train [N]` | Melatih model XGBoost selama N ronde di latar belakang |
-| `/eval` | Menampilkan metrik evaluasi model (Akurasi, F1, ROC-AUC) |
-| `/voice` | Memulai panggilan audio dua arah dengan asisten suara WebRTC |
-| `/help` | Menampilkan daftar seluruh perintah bantuan |
+| Perintah     | Fungsi                                                       |
+| :----------- | :----------------------------------------------------------- |
+| `/status`    | Memeriksa status kesehatan server, model ML, dan database    |
+| `/profile`   | Membuka drawer input data diri dan formulir 32 biomarker     |
+| `/predict`   | Memulai inferensi risiko Alzheimer berdasarkan data aktif    |
+| `/dokumen`   | Membuka lembar Dokumen Hasil Konsultasi & Kode Nakes         |
+| `/train [N]` | Melatih model XGBoost selama N ronde di latar belakang       |
+| `/eval`      | Menampilkan metrik evaluasi model (Akurasi, F1, ROC-AUC)     |
+| `/voice`     | Memulai panggilan audio dua arah dengan asisten suara WebRTC |
+| `/help`      | Menampilkan daftar seluruh perintah bantuan                  |
 
 ---
 
 ## 📊 Dataset & Model Machine Learning
 
 ### Sumber Data Primer
-* **Berkas:** `database/datasets/alzheimers_disease_data.csv`
-* **Volume:** 2.149 baris rekam medis pasien dengan 35 kolom data.
-* **Kategori Biomarker:** Demografi (Usia, Gender, Edukasi), Penilaian Kognitif (MMSE, ADL, Fungsional), Pemeriksaan Klinis (Tekanan Darah, Kolesterol, BMI), dan Riwayat Medis (Diabetes, Hipertensi, Genetik).
+
+- **Berkas:** `database/datasets/alzheimers_disease_data.csv`
+- **Volume:** 2.149 baris rekam medis pasien dengan 35 kolom data.
+- **Kategori Biomarker:** Demografi (Usia, Gender, Edukasi), Penilaian Kognitif (MMSE, ADL, Fungsional), Pemeriksaan Klinis (Tekanan Darah, Kolesterol, BMI), dan Riwayat Medis (Diabetes, Hipertensi, Genetik).
 
 ### Pure Python Tree Evaluator (Zero Native Overhead)
+
 Model XGBoost dieksekusi secara deterministik menggunakan file checkpoint JSON (`storage/checkpoints/xgboost_alzheimers.json`) dengan traversal pohon biner murni:
 $$\text{Logit } z = \sum_{t=1}^{25} \text{LeafScore}_t(x) - 0.05$$
 $$\text{Probabilitas } P(\text{Alzheimer}) = \frac{1}{1 + e^{-z}}$$
@@ -532,20 +568,24 @@ $$\text{Probabilitas } P(\text{Alzheimer}) = \frac{1}{1 + e^{-z}}$$
 ## 🤖 Neura LLM — Model Generatif Lokal
 
 Neura mendukung penalaran generatif lokal berbasis **Llama 3.2 1B Instruct (GGUF)** yang disimpan di:
+
 ```
 storage/modelsLLM/llama-3.2-1b-instruct-q4_k_m.gguf
 ```
-* **Format:** GGUF 4-bit Quantized (`q4_k_m`)
-* **Eksekusi:** 100% CPU lokal melalui `llama-cpp-python` tanpa memerlukan koneksi internet.
+
+- **Format:** GGUF 4-bit Quantized (`q4_k_m`)
+- **Eksekusi:** 100% CPU lokal melalui `llama-cpp-python` tanpa memerlukan koneksi internet.
 
 ---
 
 ## 🎙️ Voice AI Agent (WebRTC LiveKit)
 
 Untuk menjalankan asisten suara klinis:
+
 ```bash
 python voice_agent.py dev
 ```
+
 Fitur ini memanfaatkan arsitektur WebRTC real-time dengan latensi percakapan di bawah 1.5 detik.
 
 ---
@@ -553,6 +593,7 @@ Fitur ini memanfaatkan arsitektur WebRTC real-time dengan latensi percakapan di 
 ## 🌿 Git — Push, Pull & Kolaborasi
 
 Praktik standar kolaborasi tim:
+
 ```bash
 # 1. Cek perubahan lokal
 git status
@@ -574,12 +615,12 @@ git push origin main
 
 ## 🔧 Troubleshooting
 
-| Kendala | Kemungkinan Penyebab | Tindakan Penyelesaian |
-| :--- | :--- | :--- |
-| `Can't connect to MySQL server on '127.0.0.1:3306'` | Server MySQL belum dinyalakan | Pastikan Laragon/MySQL sudah di-*Start* pada port 3306. |
-| `Unknown database 'neura_db'` | Database belum dibuat | Buat database dengan nama `neura_db` lalu jalankan `python nterli.py migrate`. |
-| `ModuleNotFoundError: No module named 'flask'` | Virtual environment belum aktif | Jalankan `.\venv\Scripts\Activate.ps1` terlebih dahulu. |
-| `xgboost_alzheimers.json not found` | Checkpoint belum ada | Jalankan perintah `python nterli.py train` untuk melatih model. |
+| Kendala                                             | Kemungkinan Penyebab            | Tindakan Penyelesaian                                                          |
+| :-------------------------------------------------- | :------------------------------ | :----------------------------------------------------------------------------- |
+| `Can't connect to MySQL server on '127.0.0.1:3306'` | Server MySQL belum dinyalakan   | Pastikan Laragon/MySQL sudah di-_Start_ pada port 3306.                        |
+| `Unknown database 'neura_db'`                       | Database belum dibuat           | Buat database dengan nama `neura_db` lalu jalankan `python nterli.py migrate`. |
+| `ModuleNotFoundError: No module named 'flask'`      | Virtual environment belum aktif | Jalankan `.\venv\Scripts\Activate.ps1` terlebih dahulu.                        |
+| `xgboost_alzheimers.json not found`                 | Checkpoint belum ada            | Jalankan perintah `python nterli.py train` untuk melatih model.                |
 
 ---
 
@@ -587,13 +628,13 @@ git push origin main
 
 Platform **Neura AI** dikembangkan dan dikelola oleh **Neura Health AI Team**:
 
-* **Haidar Rifky A.** — *Lead System Architect & Core AI* (`hanzz@neura.dr.id`)
-* **Syafiq Ahmad A.** — *System Administrator* (`jkmaiden@neura.dr.id`)
-* **Muhammad Hasanudin** — *System Administrator* (`maman@neura.dr.id`)
-* **Muhammad Khoir Luqman** — *System Administrator* (`muhammadhasan.cg@neura.dr.id`)
-* **Bahtiar Dzikrul Redjeb** — *System Administrator* (`mychel09@neura.dr.id`)
-* **Andika Putra S.** — *System Administrator* (`jester19@neura.dr.id`)
-* **Ridho Romadhani** — *System Administrator* (`tsaritsaanastasya@neura.dr.id`)
+- **Haidar Rifky A.** — _Lead System Architect & Core AI_ (`hanzz@neura.dr.id`)
+- **Syafiq Ahmad A.** — _System Administrator_ (`jkmaiden@neura.dr.id`)
+- **Muhammad Hasanudin** — _System Administrator_ (`maman@neura.dr.id`)
+- **Muhammad Khoir Luqman** — _System Administrator_ (`muhammadhasan.cg@neura.dr.id`)
+- **Bahtiar Dzikrul Redjeb** — _System Administrator_ (`mychel09@neura.dr.id`)
+- **Andika Putra S.** — _System Administrator_ (`jester19@neura.dr.id`)
+- **Ridho Romadhani** — _System Administrator_ (`tsaritsaanastasya@neura.dr.id`)
 
 ---
 
@@ -603,7 +644,7 @@ Proyek ini dilisensikan di bawah lisensi terbuka **MIT License**. Lihat file [LI
 
 <div align="center">
 
-**Neura AI** — *Inovasi Kecerdasan Buatan Medis untuk Deteksi Dini Alzheimer.*  
+**Neura AI** — _Inovasi Kecerdasan Buatan Medis untuk Deteksi Dini Alzheimer._  
 Dibuat dengan dedikasi tinggi oleh **Neura Health AI Team** © 2026
 
 </div>

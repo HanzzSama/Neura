@@ -59,62 +59,104 @@ def cmd_serve(args):
 
 
 def cmd_migrate(args):
-    print("\n[Nterli] Running Database Migrations...")
+    from rich.console import Console
+    from rich.panel import Panel
+    from rich.table import Table
+    from rich import box
     from app.Services.Database.DatabaseManager import init_database
-    success, msg = init_database()
-    if success:
-        print(f"✅ Success: {msg}\n")
-    else:
-        print(f"❌ Failed: {msg}\n")
+
+    console = Console()
+    console.print("\n[bold #D97757]NTERLI[/bold #D97757] [dim]›[/dim] [bold white]Database Migration[/bold white]")
+    with console.status("[cyan]Menjalankan migrasi skema database MySQL...[/cyan]", spinner="dots"):
+        success, msg = init_database()
+
+    tbl = Table(box=box.ROUNDED, border_style="bright_black", show_header=True, header_style="bold white")
+    tbl.add_column("Komponen", style="cyan", no_wrap=True)
+    tbl.add_column("Status", style="bold")
+    tbl.add_column("Detail", style="dim")
+    tbl.add_row(
+        "MySQL Schema",
+        "[green]SUCCESS[/green]" if success else "[red]FAILED[/red]",
+        str(msg),
+    )
+    console.print(Panel(tbl, title="[bold #D97757]Migration Report[/bold #D97757]", border_style="bright_black", box=box.ROUNDED))
+    if not success:
         sys.exit(1)
 
 
 def cmd_seed(args):
-    print("\n[Nterli] Seeding Database...")
-    try:
-        from database.seeders.DatabaseSeeder import run_seeder
-        run_seeder()
-    except ImportError:
-        # Fallback to direct script import
-        import runpy
-        runpy.run_path(str(PROJECT_ROOT / "database" / "seeders" / "DatabaseSeeder.py"))
-    print("✅ Database seeding complete.\n")
+    from rich.console import Console
+    from rich.panel import Panel
+    from rich.table import Table
+    from rich import box
+
+    console = Console()
+    console.print("\n[bold #D97757]NTERLI[/bold #D97757] [dim]›[/dim] [bold white]Database Seeder[/bold white]")
+    with console.status("[cyan]Mengisi data awal & akun default...[/cyan]", spinner="dots"):
+        try:
+            from database.seeders.DatabaseSeeder import run_seeder
+            run_seeder()
+        except ImportError:
+            import runpy
+            runpy.run_path(str(PROJECT_ROOT / "database" / "seeders" / "DatabaseSeeder.py"))
+
+    tbl = Table(box=box.ROUNDED, border_style="bright_black", show_header=True, header_style="bold white")
+    tbl.add_column("Seeder", style="cyan")
+    tbl.add_column("Status", style="bold green")
+    tbl.add_row("DatabaseSeeder", "COMPLETED")
+    console.print(Panel(tbl, title="[bold #D97757]Seeding Report[/bold #D97757]", border_style="bright_black", box=box.ROUNDED))
 
 
 def cmd_train_xgboost(args):
-    print("\n[Nterli] Starting XGBoost Training Pipeline (modelML.rmp spec)...")
+    from rich.console import Console
+    from rich.panel import Panel
+    from rich.table import Table
+    from rich import box
     from app.Services.ML.XGBoostTrainerService import XGBoostTrainerService
-    metrics = XGBoostTrainerService.train()
-    print("\n✅ Training Complete!")
-    print(f"   Accuracy: {metrics.get('test_accuracy', 0)*100:.2f}%")
-    print(f"   10-Fold CV AUC: {metrics.get('ten_fold_cv_auc', 0)*100:.2f}%\n")
+
+    console = Console()
+    console.print("\n[bold #D97757]NTERLI[/bold #D97757] [dim]›[/dim] [bold white]XGBoost Training Pipeline (modelML.rmp spec)[/bold white]")
+    with console.status("[cyan]Melatih model XGBoost pada dataset 32 biomarker...[/cyan]", spinner="dots"):
+        metrics = XGBoostTrainerService.train()
+
+    tbl = Table(box=box.ROUNDED, border_style="bright_black", show_header=True, header_style="bold white")
+    tbl.add_column("Metrik Evaluasi", style="cyan")
+    tbl.add_column("Nilai", style="bold green", justify="right")
+    tbl.add_row("Test Accuracy", f"{metrics.get('test_accuracy', 0) * 100:.2f}%")
+    tbl.add_row("10-Fold CV AUC", f"{metrics.get('ten_fold_cv_auc', 0) * 100:.2f}%")
+    console.print(Panel(tbl, title="[bold #D97757]Training Complete[/bold #D97757]", border_style="bright_black", box=box.ROUNDED))
 
 
 def cmd_status(args):
-    print("\n" + "=" * 60)
-    print("📊 NEURA SYSTEM STATUS CHECK (NTERLI)")
-    print("=" * 60)
-    # Check MySQL
+    from rich.console import Console
+    from rich.panel import Panel
+    from rich.table import Table
+    from rich import box
     from app.Services.Database.DatabaseManager import test_connection
-    connected, msg = test_connection()
-    status_icon = "🟢" if connected else "🔴"
-    print(f"Database MySQL (Laragon): {status_icon} {msg}")
-
-    # Check ML Model
     from config.ml import CHECKPOINTS_DIR
-    model_file = CHECKPOINTS_DIR / "xgboost_alzheimers.json"
-    ml_icon = "🟢" if model_file.exists() else "🔴"
-    print(f"XGBoost Model Checkpoint:  {ml_icon} {model_file.resolve()}")
-
-    # Check LLM Models
     from app.Services.LLM.GGUFBridgeService import scan_available_models
-    llm_models = scan_available_models()
-    llm_icon = "🟢" if llm_models else "🟡"
-    print(f"GGUF LLM Models ({len(llm_models)} found):  {llm_icon}")
-    for m in llm_models:
-        print(f"   • {m['filename']} ({m['size_mb']} MB)")
 
-    print("=" * 60 + "\n")
+    console = Console()
+    connected, msg = test_connection()
+    model_file = CHECKPOINTS_DIR / "xgboost_alzheimers.json"
+    llm_models = scan_available_models()
+
+    tbl = Table(box=box.ROUNDED, border_style="bright_black", show_header=True, header_style="bold white")
+    tbl.add_column("Subsystem", style="cyan", no_wrap=True)
+    tbl.add_column("Status", style="bold", no_wrap=True)
+    tbl.add_column("Detail", style="dim")
+
+    tbl.add_row("Database MySQL", "[green]ONLINE[/green]" if connected else "[red]OFFLINE[/red]", str(msg))
+    tbl.add_row("XGBoost Checkpoint", "[green]READY[/green]" if model_file.exists() else "[red]MISSING[/red]", str(model_file.resolve()))
+    tbl.add_row(
+        "GGUF LLM Models",
+        f"[green]{len(llm_models)} FOUND[/green]" if llm_models else "[yellow]NONE[/yellow]",
+        ", ".join(f"{m['filename']} ({m['size_mb']} MB)" for m in llm_models) if llm_models else "Tidak ada model GGUF lokal",
+    )
+
+    console.print()
+    console.print(Panel(tbl, title="[bold #D97757]NEURA SYSTEM STATUS (NTERLI)[/bold #D97757]", border_style="bright_black", box=box.ROUNDED))
+    console.print()
 
 
 def main():
