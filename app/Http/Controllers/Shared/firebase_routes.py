@@ -121,64 +121,62 @@ def api_about():
 
 
 @shared_bp.route("/api/send-verification-email", methods=["POST"])
+@shared_bp.route("/api/auth/send-verification", methods=["POST"])
 def api_send_verification_email():
     """
-    Generate Firebase email verification link dan kirim custom HTML email
-    via Gmail SMTP.
-
-    Body JSON: { "email": str, "displayName": str, "continueUrl": str (optional), "idToken": str (optional) }
+    Kirim custom HTML email verifikasi via Custom SMTP dengan token kriptografis
+    yang langsung mengarah ke halaman /verify-email?token=...
     """
-    from app.Services.Notification.EmailService import send_verification_email, is_smtp_configured
+    from app.Services.Mail.EmailVerificationService import send_custom_verification_email
 
     body         = request.get_json(silent=True) or {}
     email        = (body.get("email") or "").strip()
     display_name = (body.get("displayName") or email.split("@")[0]).strip()
-    continue_url = (body.get("continueUrl") or "http://localhost:5000/verify-email").strip()
-    id_token     = (body.get("idToken") or "").strip()
+    base_url     = (body.get("baseUrl") or request.host_url or "http://localhost:5000").strip().rstrip("/")
 
     if not email or "@" not in email:
         return jsonify({"success": False, "error": "Email tidak valid."}), 400
 
-    if not is_smtp_configured():
-        return jsonify({
-            "success": False,
-            "error": "SMTP belum dikonfigurasi. Isi SMTP_EMAIL dan SMTP_PASSWORD di .env",
-            "smtp_required": True,
-        }), 503
-
-    verify_link = None
-
-    # Generate official Firebase oobCode link via Firebase Admin SDK
-    fb_auth = get_firebase_admin_auth()
-    if fb_auth:
-        try:
-            from urllib.parse import urlparse, parse_qs, quote
-            action_settings = fb_auth.ActionCodeSettings(
-                url=continue_url,
-                handle_code_in_app=False,
-            )
-            raw_link = fb_auth.generate_email_verification_link(email, action_code_settings=action_settings)
-            parsed_qs = parse_qs(urlparse(raw_link).query)
-            oob_code = (parsed_qs.get("oobCode") or [""])[0]
-            if oob_code:
-                sep = "&" if "?" in continue_url else "?"
-                verify_link = f"{continue_url}{sep}mode=verifyEmail&oobCode={oob_code}&email={quote(email)}"
-            else:
-                verify_link = raw_link
-            logger.info(f"[Neura Email] Berhasil generate link via Firebase Admin SDK untuk {email}")
-        except Exception as e:
-            logger.warning(f"[Firebase Admin] Gagal generate link: {e}")
-
-    # Fail-fast: never send an email with an incomplete link (missing oobCode)
-    if not verify_link:
-        logger.warning(f"[Neura Email] Batal mengirim SMTP ke {email}: gagal membuat tautan verifikasi Firebase (oobCode tidak tersedia).")
-        return jsonify({
-            "success": False,
-            "error": "Gagal membuat tautan verifikasi Firebase di server. Gunakan fallback Firebase Client SDK.",
-            "fallback_client_sdk": True,
-        }), 503
-
-    result = send_verification_email(email, display_name, verify_link)
+    result = send_custom_verification_email(email, display_name, base_url=base_url)
+    if result.get("smtp_required"):
+        return jsonify(result), 503
     status_code = 200 if result.get("success") else 500
     return jsonify(result), status_code
+
+
+@shared_bp.route("/api/auth/verify-token", methods=["POST"])
+def api_verify_email_token():
+    """
+    Validasi token verifikasi custom SMTP dari halaman /verify-email
+    dan tandai akun sebagai email_verified=True di Firebase Admin SDK (jika tersedia).
+    """
+    from app.Services.Mail.EmailVerificationService import verify_token
+
+    body  = request.get_json(silent=True) or {}
+    token = (body.get("token") or "").strip()
+
+    ok, data_or_err = verify_token(token)
+    if not ok:
+        return jsonify({"success": False, "error": data_or_err}), 400
+
+    email = data_or_err.get("email", "")
+    display_name = data_or_err.get("display_name", "")
+
+    # Sinkronkan status email_verified=True ke Firebase Admin SDK jika tersedia
+    fb_auth = get_firebase_admin_auth()
+    if fb_auth and email:
+        try:
+            user = fb_auth.get_user_by_email(email)
+            if not user.email_verified:
+                fb_auth.update_user(user.uid, email_verified=True)
+            logger.info(f"[Custom Verify] Firebase email_verified=True disinkronkan untuk {email}")
+        except Exception as e:
+            logger.warning(f"[Custom Verify] Sinkronisasi Firebase Admin dilewati untuk {email}: {e}")
+
+    return jsonify({
+        "success": True,
+        "email": email,
+        "displayName": display_name,
+        "message": "Email berhasil diverifikasi.",
+    }), 200
 

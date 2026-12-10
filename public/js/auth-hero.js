@@ -1404,72 +1404,28 @@
    * Mengirimkan idToken agar backend bisa generate OOB link resmi dari Firebase.
    */
   function sendCustomVerificationEmail(email, displayName, idToken) {
-    var continueUrl = window.location.origin + '/verify-email';
-
-    function postEmail(token) {
-      return fetch('/api/send-verification-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: email,
-          displayName: displayName || '',
-          continueUrl: continueUrl,
-          idToken: token || ''
-        })
+    return fetch('/api/auth/send-verification', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: email,
+        displayName: displayName || '',
+        baseUrl: window.location.origin
       })
-        .then(function (res) { return res.json(); })
-        .then(function (data) {
-          if (data && data.success) {
-            console.log('[Neura Email] Email verifikasi "Confirm Email" terkirim via SMTP ke', email);
-            return true;
-          }
-          console.warn('[Neura Email] Gagal kirim via SMTP server:', data && data.error ? data.error : 'Unknown error');
-          return _sendFirebaseVerificationEmail(email);
-        })
-        .catch(function (err) {
-          console.warn('[Neura Email] Server SMTP request failed, fallback ke Firebase Client SDK:', err);
-          return _sendFirebaseVerificationEmail(email);
-        });
-    }
-
-    if (idToken) {
-      return postEmail(idToken);
-    }
-
-    var fb = window.NeuraFirebase;
-    var user = activeVerificationUser || (fb && fb.getAuth() ? fb.getAuth().currentUser : null);
-    if (user && typeof user.getIdToken === 'function') {
-      return user.getIdToken(true).then(function (token) {
-        return postEmail(token);
-      }).catch(function () {
-        return postEmail('');
-      });
-    }
-
-    return postEmail('');
-  }
-
-  function _sendFirebaseVerificationEmail(email) {
-    var fb = window.NeuraFirebase;
-    var auth = fb ? fb.getAuth() : null;
-    var user = activeVerificationUser || (auth ? auth.currentUser : null);
-    if (!user || typeof user.sendEmailVerification !== 'function') {
-      return Promise.resolve(false);
-    }
-    return user.sendEmailVerification({
-      url: window.location.origin + '/verify-email'
-    }).then(function () {
-      console.log('[Neura Email] Email verifikasi terkirim via Firebase Client SDK ke', email || user.email);
-      return true;
-    }).catch(function () {
-      return user.sendEmailVerification().then(function () {
-        console.log('[Neura Email] Email verifikasi terkirim via Firebase Client SDK (default URL) ke', email || user.email);
-        return true;
-      }).catch(function (err) {
-        console.warn('[Neura Email] Gagal kirim via Firebase Client SDK:', err);
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data && data.success) {
+          console.log('[Neura Email] Email verifikasi Custom SMTP terkirim ke', email);
+          return true;
+        }
+        console.warn('[Neura Email] Gagal kirim via Custom SMTP:', data && data.error ? data.error : 'Unknown error');
+        return false;
+      })
+      .catch(function (err) {
+        console.warn('[Neura Email] Request Custom SMTP gagal:', err);
         return false;
       });
-    });
   }
 
   // Fallback demo simulation if Firebase API keys are not yet filled in .env
@@ -2385,7 +2341,11 @@
         if (!user && window.NeuraFirebase && window.NeuraFirebase.getAuth()) {
           user = window.NeuraFirebase.getAuth().currentUser;
         }
-        if (!user) return;
+        var targetEmail = (user && user.email) || (verifyEmailDisplay ? verifyEmailDisplay.textContent.trim() : '');
+        if (!targetEmail || targetEmail.indexOf('@') === -1) {
+          showAlert('Email tujuan tidak ditemukan. Silakan daftar atau masuk ulang.', true);
+          return;
+        }
 
         if (resendCooldownTimer) {
           clearInterval(resendCooldownTimer);
@@ -2401,11 +2361,9 @@
         btnResendVerification.style.opacity = '0.7';
         btnResendVerification.innerHTML = iconSending + 'Mengirim...';
 
-        user.getIdToken(true).then(function (token) {
-          return sendCustomVerificationEmail(user.email, activeVerificationName, token);
-        }).then(function (success) {
+        sendCustomVerificationEmail(targetEmail, activeVerificationName).then(function (success) {
           if (success) {
-            showAlert('Tautan verifikasi "Confirm Email" berhasil dikirim ulang ke ' + user.email, false);
+            showAlert('Tautan verifikasi berhasil dikirim ulang ke ' + targetEmail, false);
             var sec = 60;
             btnResendVerification.style.opacity = '0.85';
             btnResendVerification.style.color = '#4ade80';
