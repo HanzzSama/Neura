@@ -613,14 +613,35 @@ git push origin main
 
 ---
 
-## 🔧 Troubleshooting
+## 🔧 Troubleshooting & Panduan Error Umum
 
-| Kendala                                             | Kemungkinan Penyebab            | Tindakan Penyelesaian                                                          |
-| :-------------------------------------------------- | :------------------------------ | :----------------------------------------------------------------------------- |
-| `Can't connect to MySQL server on '127.0.0.1:3306'` | Server MySQL belum dinyalakan   | Pastikan Laragon/MySQL sudah di-_Start_ pada port 3306.                        |
-| `Unknown database 'neura_db'`                       | Database belum dibuat           | Buat database dengan nama `neura_db` lalu jalankan `python nterli.py migrate`. |
-| `ModuleNotFoundError: No module named 'flask'`      | Virtual environment belum aktif | Jalankan `.\venv\Scripts\Activate.ps1` terlebih dahulu.                        |
-| `xgboost_alzheimers.json not found`                 | Checkpoint belum ada            | Jalankan perintah `python nterli.py train` untuk melatih model.                |
+Pastikan urutan instalasi kontributor selalu mengikuti langkah berikut agar dependensi terpasang di virtual environment yang benar:
+
+```bash
+# 1. Buat & aktifkan virtual environment
+python -m venv venv
+.\venv\Scripts\Activate.ps1   # Windows PowerShell (atau: venv\Scripts\activate.bat di CMD)
+
+# 2. Install seluruh dependensi dari requirements.txt
+pip install --upgrade pip
+pip install -r requirements.txt
+
+# 3. Jalankan migrasi, seeder, dan training model
+python nterli.py migrate
+python nterli.py db:seed
+python nterli.py train:xgboost
+```
+
+| Kendala / Error                                       | Kemungkinan Penyebab                                      | Tindakan Penyelesaian                                                                                               |
+| :---------------------------------------------------- | :-------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------ |
+| `ModuleNotFoundError: No module named 'rich'`         | `requirements.txt` belum diinstal atau `venv` belum aktif | Aktifkan `venv` lalu jalankan `pip install -r requirements.txt` (atau `pip install rich`).                        |
+| `ModuleNotFoundError: No module named 'pymysql'`      | Driver MySQL Python belum terinstal di environment aktif  | Jalankan `pip install pymysql` atau `pip install -r requirements.txt` di dalam `venv`.                              |
+| `ModuleNotFoundError: No module named 'flask'`        | Virtual environment belum aktif                           | Jalankan `.\venv\Scripts\Activate.ps1` terlebih dahulu, lalu `pip install -r requirements.txt`.                     |
+| `pip install -r requirements.txt` gagal (`llama-cpp`) | Compiler C++ tidak tersedia untuk build `llama-cpp-python`| Install **Visual Studio Build Tools (C++ workload)** atau install paket inti tanpa LLM lokal terlebih dahulu.      |
+| `Activate.ps1 cannot be loaded` (PowerShell)          | ExecutionPolicy Windows memblokir skrip lokal             | Jalankan `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` di PowerShell, lalu aktifkan `venv` ulang.           |
+| `Can't connect to MySQL server on '127.0.0.1:3306'`   | Server MySQL belum dinyalakan                             | Pastikan Laragon/MySQL sudah di-_Start_ pada port `3306` dan kredensial `.env` sudah sesuai.                       |
+| `Unknown database 'neura_db'`                         | Database belum dibuat                                     | Jalankan `python nterli.py migrate` (atau buat database `neura_db` secara manual di Laragon/phpMyAdmin).            |
+| `xgboost_alzheimers.json not found`                   | Checkpoint model ML belum dibuat                          | Jalankan perintah `python nterli.py train:xgboost` untuk melatih dan menyimpan checkpoint model.                    |
 
 ---
 
