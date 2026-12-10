@@ -2808,22 +2808,28 @@
                   return;
                 }
 
-                // Email/password user: reload untuk cek status verifikasi terkini
+                // Email/password user: reload untuk cek status verifikasi terkini (Firebase atau Custom SMTP)
                 user.reload().then(function () {
                   var fresh = fb.auth.currentUser;
                   if (fresh && fresh.emailVerified) {
-                    // Sudah verified → redirect ke /app
                     window.location.replace('/app');
-                  } else {
-                    // Belum verified → buka drawer dengan pesan unverified
-                    openAuthCard('login');
-                    showAlert(
-                      '<strong>Wajib Verifikasi Akun!</strong><br>' +
-                      'Silakan verifikasi email ' + (user.email ? '<u>' + user.email + '</u>' : '') + ' terlebih dahulu.',
-                      true,
-                      true
-                    );
+                    return;
                   }
+                  return fetch('/api/auth/check-verified?email=' + encodeURIComponent(user.email || ''))
+                    .then(function (r) { return r.json(); })
+                    .then(function (v) {
+                      if (v && v.verified) {
+                        window.location.replace('/app');
+                      } else {
+                        openAuthCard('login');
+                        showAlert(
+                          '<strong>Wajib Verifikasi Akun!</strong><br>' +
+                          'Silakan verifikasi email ' + (user.email ? '<u>' + user.email + '</u>' : '') + ' terlebih dahulu.',
+                          true,
+                          true
+                        );
+                      }
+                    });
                 }).catch(function () {
                   openAuthCard('login');
                   showAlert(

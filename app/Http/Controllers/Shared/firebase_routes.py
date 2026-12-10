@@ -165,9 +165,9 @@ def api_send_verification_email():
 def api_verify_email_token():
     """
     Validasi token verifikasi custom SMTP dari halaman /verify-email
-    dan tandai akun sebagai email_verified=True di Firebase Admin SDK (jika tersedia).
+    dan tandai akun sebagai email_verified=True di server & Firebase Admin SDK.
     """
-    from app.Services.Mail.EmailVerificationService import verify_token
+    from app.Services.Mail.EmailVerificationService import verify_token, mark_email_verified
 
     body  = request.get_json(silent=True) or {}
     token = (body.get("token") or "").strip()
@@ -178,6 +178,7 @@ def api_verify_email_token():
 
     email = data_or_err.get("email", "")
     display_name = data_or_err.get("display_name", "")
+    mark_email_verified(email)
 
     # Sinkronkan status email_verified=True ke Firebase Admin SDK jika tersedia
     fb_auth = get_firebase_admin_auth()
@@ -196,4 +197,13 @@ def api_verify_email_token():
         "displayName": display_name,
         "message": "Email berhasil diverifikasi.",
     }), 200
+
+
+@shared_bp.route("/api/auth/check-verified", methods=["GET"])
+def api_check_email_verified():
+    """Cek apakah email sudah diverifikasi melalui Custom SMTP."""
+    from app.Services.Mail.EmailVerificationService import is_email_verified
+
+    email = (request.args.get("email") or "").strip().lower()
+    return jsonify({"verified": is_email_verified(email)}), 200
 

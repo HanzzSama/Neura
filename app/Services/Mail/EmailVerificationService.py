@@ -27,6 +27,29 @@ TOKEN_DIR = PROJECT_ROOT / "storage" / "framework" / "sessions"
 TOKEN_TTL_SECONDS = 1800  # 30 minutes
 
 
+def _verified_path(email: str) -> Path:
+    digest = hashlib.sha256(email.strip().lower().encode("utf-8")).hexdigest()[:32]
+    return TOKEN_DIR / f"verified_{digest}.json"
+
+
+def mark_email_verified(email: str) -> None:
+    """Persistently mark an email as verified via Custom SMTP."""
+    if not email:
+        return
+    TOKEN_DIR.mkdir(parents=True, exist_ok=True)
+    _verified_path(email).write_text(
+        json.dumps({"email": email.strip().lower(), "verified_at": time.time()}),
+        encoding="utf-8",
+    )
+
+
+def is_email_verified(email: str) -> bool:
+    """Check if an email has been verified via Custom SMTP."""
+    if not email:
+        return False
+    return _verified_path(email).exists()
+
+
 def _token_path(token: str) -> Path:
     digest = hashlib.sha256(token.encode("utf-8")).hexdigest()[:32]
     return TOKEN_DIR / f"verify_{digest}.json"
