@@ -120,6 +120,23 @@ def api_about():
         return jsonify({"error": "Failed to read about_app.json"}), 500
 
 
+def _resolve_public_base_url(body: dict) -> str:
+    """Resolve dynamic public base URL from client origin, reverse proxy headers, or Flask host_url."""
+    client_base = (body.get("baseUrl") or "").strip().rstrip("/")
+    if client_base.startswith("http://") or client_base.startswith("https://"):
+        return client_base
+
+    fwd_host = (request.headers.get("X-Forwarded-Host") or "").split(",")[0].strip()
+    if fwd_host:
+        fwd_proto = (request.headers.get("X-Forwarded-Proto") or request.scheme or "http").split(",")[0].strip()
+        return f"{fwd_proto}://{fwd_host}".rstrip("/")
+
+    if request.host_url:
+        return request.host_url.rstrip("/")
+
+    return (os.getenv("APP_URL") or "http://localhost:5000").strip().rstrip("/")
+
+
 @shared_bp.route("/api/send-verification-email", methods=["POST"])
 @shared_bp.route("/api/auth/send-verification", methods=["POST"])
 def api_send_verification_email():
@@ -132,7 +149,7 @@ def api_send_verification_email():
     body         = request.get_json(silent=True) or {}
     email        = (body.get("email") or "").strip()
     display_name = (body.get("displayName") or email.split("@")[0]).strip()
-    base_url     = (body.get("baseUrl") or request.host_url or "http://localhost:5000").strip().rstrip("/")
+    base_url     = _resolve_public_base_url(body)
 
     if not email or "@" not in email:
         return jsonify({"success": False, "error": "Email tidak valid."}), 400
