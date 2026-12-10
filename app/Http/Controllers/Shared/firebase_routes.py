@@ -35,19 +35,29 @@ def get_firebase_admin_auth():
 
         if not _firebase_admin_initialized:
             sa_path = os.getenv("FIREBASE_SERVICE_ACCOUNT_PATH", "").strip()
+            project_id = os.getenv("FIREBASE_PROJECT_ID", "").strip()
+            private_key = os.getenv("FIREBASE_PRIVATE_KEY", "").replace("\\n", "\n").strip()
+            client_email = os.getenv("FIREBASE_CLIENT_EMAIL", "").strip()
+
             if sa_path and os.path.exists(sa_path):
                 cred = credentials.Certificate(sa_path)
-            else:
+            elif project_id and private_key and client_email:
                 cred = credentials.Certificate({
                     "type": "service_account",
-                    "project_id": os.getenv("FIREBASE_PROJECT_ID", ""),
+                    "project_id": project_id,
                     "private_key_id": os.getenv("FIREBASE_PRIVATE_KEY_ID", ""),
-                    "private_key": os.getenv("FIREBASE_PRIVATE_KEY", "").replace("\\n", "\n"),
-                    "client_email": os.getenv("FIREBASE_CLIENT_EMAIL", ""),
+                    "private_key": private_key,
+                    "client_email": client_email,
                     "client_id": os.getenv("FIREBASE_CLIENT_ID", ""),
                     "auth_uri": "https://accounts.google.com/o/oauth2/auth",
                     "token_uri": "https://oauth2.googleapis.com/token",
                 })
+            else:
+                logger.warning(
+                    "[Firebase Admin] Kredensial service account tidak ditemukan "
+                    "(file FIREBASE_SERVICE_ACCOUNT_PATH tidak ada dan FIREBASE_PRIVATE_KEY/CLIENT_EMAIL kosong)."
+                )
+                return None
 
             if not firebase_admin._apps:
                 firebase_admin.initialize_app(cred)
@@ -138,64 +148,35 @@ def api_send_verification_email():
 
     verify_link = None
 
-    # Metode 1: Gunakan Firebase REST API jika idToken tersedia (tidak perlu service account)
-    api_key = os.getenv("FIREBASE_API_KEY", "").strip()
-    if id_token and api_key:
+    # Generate official Firebase oobCode link via Firebase Admin SDK
+    fb_auth = get_firebase_admin_auth()
+    if fb_auth:
         try:
-            import requests
-            from urllib.parse import urlparse, parse_qs
-            resp = requests.post(
-                f"https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key={api_key}",
-                json={
-                    "requestType": "VERIFY_EMAIL",
-                    "idToken": id_token,
-                    "returnOobLink": True
-                },
-                timeout=10
+            from urllib.parse import urlparse, parse_qs, quote
+            action_settings = fb_auth.ActionCodeSettings(
+                url=continue_url,
+                handle_code_in_app=False,
             )
-            if resp.status_code == 200:
-                data = resp.json()
-                raw_link = data.get("oobLink", "")
-                if raw_link:
-                    parsed = urlparse(raw_link)
-                    qs = parse_qs(parsed.query)
-                    oob_code = qs.get("oobCode", [""])[0]
-                    if oob_code:
-                        verify_link = f"{continue_url}?mode=verifyEmail&oobCode={oob_code}&email={email}"
-                    else:
-                        verify_link = raw_link
-                    logger.info(f"[Neura Email] Berhasil generate Firebase oobLink via REST API untuk {email}")
+            raw_link = fb_auth.generate_email_verification_link(email, action_code_settings=action_settings)
+            parsed_qs = parse_qs(urlparse(raw_link).query)
+            oob_code = (parsed_qs.get("oobCode") or [""])[0]
+            if oob_code:
+                sep = "&" if "?" in continue_url else "?"
+                verify_link = f"{continue_url}{sep}mode=verifyEmail&oobCode={oob_code}&email={quote(email)}"
             else:
-                logger.warning(f"[Firebase REST sendOobCode] Status {resp.status_code}: {resp.text}")
+                verify_link = raw_link
+            logger.info(f"[Neura Email] Berhasil generate link via Firebase Admin SDK untuk {email}")
         except Exception as e:
-            logger.warning(f"[Firebase REST sendOobCode] Exception: {e}")
+            logger.warning(f"[Firebase Admin] Gagal generate link: {e}")
 
-    # Metode 2: Coba Firebase Admin SDK jika service account tersedia
+    # Fail-fast: never send an email with an incomplete link (missing oobCode)
     if not verify_link:
-        fb_auth = get_firebase_admin_auth()
-        if fb_auth:
-            try:
-                from urllib.parse import urlparse, parse_qs, quote
-                action_settings = fb_auth.ActionCodeSettings(
-                    url=continue_url,
-                    handle_code_in_app=False,
-                )
-                raw_link = fb_auth.generate_email_verification_link(email, action_code_settings=action_settings)
-                parsed_qs = parse_qs(urlparse(raw_link).query)
-                oob_code = (parsed_qs.get("oobCode") or [""])[0]
-                if oob_code:
-                    sep = "&" if "?" in continue_url else "?"
-                    verify_link = f"{continue_url}{sep}mode=verifyEmail&oobCode={oob_code}&email={quote(email)}"
-                else:
-                    verify_link = raw_link
-                logger.info(f"[Neura Email] Berhasil generate link via Firebase Admin SDK untuk {email}")
-            except Exception as e:
-                logger.warning(f"[Firebase Admin] Gagal generate link: {e}")
-
-    # Metode 3: Fallback direct link
-    if not verify_link:
-        verify_link = f"{continue_url}?mode=verifyEmail&email={email}"
-        logger.info(f"[Neura Email] Menggunakan direct fallback link untuk {email}")
+        logger.warning(f"[Neura Email] Batal mengirim SMTP ke {email}: gagal membuat tautan verifikasi Firebase (oobCode tidak tersedia).")
+        return jsonify({
+            "success": False,
+            "error": "Gagal membuat tautan verifikasi Firebase di server. Gunakan fallback Firebase Client SDK.",
+            "fallback_client_sdk": True,
+        }), 503
 
     result = send_verification_email(email, display_name, verify_link)
     status_code = 200 if result.get("success") else 500

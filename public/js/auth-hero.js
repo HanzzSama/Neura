@@ -1419,17 +1419,16 @@
       })
         .then(function (res) { return res.json(); })
         .then(function (data) {
-          if (data.success) {
+          if (data && data.success) {
             console.log('[Neura Email] Email verifikasi "Confirm Email" terkirim via SMTP ke', email);
             return true;
-          } else {
-            console.warn('[Neura Email] Gagal kirim via SMTP server:', data.error);
-            return false;
           }
+          console.warn('[Neura Email] Gagal kirim via SMTP server:', data && data.error ? data.error : 'Unknown error');
+          return _sendFirebaseVerificationEmail(email);
         })
         .catch(function (err) {
-          console.warn('[Neura Email] Server SMTP request failed:', err);
-          return false;
+          console.warn('[Neura Email] Server SMTP request failed, fallback ke Firebase Client SDK:', err);
+          return _sendFirebaseVerificationEmail(email);
         });
     }
 
@@ -1453,11 +1452,23 @@
   function _sendFirebaseVerificationEmail(email) {
     var fb = window.NeuraFirebase;
     var auth = fb ? fb.getAuth() : null;
-    if (!auth || !auth.currentUser) return;
-    auth.currentUser.sendEmailVerification({
+    var user = activeVerificationUser || (auth ? auth.currentUser : null);
+    if (!user || typeof user.sendEmailVerification !== 'function') {
+      return Promise.resolve(false);
+    }
+    return user.sendEmailVerification({
       url: window.location.origin + '/verify-email'
+    }).then(function () {
+      console.log('[Neura Email] Email verifikasi terkirim via Firebase Client SDK ke', email || user.email);
+      return true;
     }).catch(function () {
-      auth.currentUser && auth.currentUser.sendEmailVerification().catch(function () { });
+      return user.sendEmailVerification().then(function () {
+        console.log('[Neura Email] Email verifikasi terkirim via Firebase Client SDK (default URL) ke', email || user.email);
+        return true;
+      }).catch(function (err) {
+        console.warn('[Neura Email] Gagal kirim via Firebase Client SDK:', err);
+        return false;
+      });
     });
   }
 
