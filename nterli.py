@@ -58,41 +58,68 @@ def cmd_serve(args):
     ServerBannerService.render_shutdown()
 
 
+def _run_with_status(message, fn):
+    try:
+        from rich.console import Console
+        console = Console()
+        with console.status(f"[cyan]{message}[/cyan]", spinner="dots"):
+            return fn()
+    except ImportError:
+        print(f"[*] {message}")
+        return fn()
+
+
+def _print_report(title, subtitle, headers, rows, styles=None):
+    try:
+        from rich.console import Console
+        from rich.panel import Panel
+        from rich.table import Table
+        from rich import box
+
+        console = Console()
+        if subtitle:
+            console.print(f"\n[bold #D97757]NTERLI[/bold #D97757] [dim]›[/dim] [bold white]{subtitle}[/bold white]")
+        tbl = Table(box=box.ROUNDED, border_style="bright_black", show_header=True, header_style="bold white")
+        for idx, h in enumerate(headers):
+            st = styles[idx] if styles and idx < len(styles) else {}
+            tbl.add_column(h, **st)
+        for row in rows:
+            tbl.add_row(*[str(c) for c in row])
+        console.print(Panel(tbl, title=f"[bold #D97757]{title}[/bold #D97757]", border_style="bright_black", box=box.ROUNDED))
+    except ImportError:
+        import re
+        strip_tags = lambda s: re.sub(r"\[/?[^\]]+\]", "", str(s))
+        if subtitle:
+            print(f"\nNTERLI > {subtitle}")
+        print(f"=== {title} ===")
+        print(" | ".join(headers))
+        print("-" * 60)
+        for row in rows:
+            print(" | ".join(strip_tags(c) for c in row))
+        print("=" * 60)
+
+
 def cmd_migrate(args):
-    from rich.console import Console
-    from rich.panel import Panel
-    from rich.table import Table
-    from rich import box
     from app.Services.Database.DatabaseManager import init_database
 
-    console = Console()
-    console.print("\n[bold #D97757]NTERLI[/bold #D97757] [dim]›[/dim] [bold white]Database Migration[/bold white]")
-    with console.status("[cyan]Menjalankan migrasi skema database MySQL...[/cyan]", spinner="dots"):
-        success, msg = init_database()
-
-    tbl = Table(box=box.ROUNDED, border_style="bright_black", show_header=True, header_style="bold white")
-    tbl.add_column("Komponen", style="cyan", no_wrap=True)
-    tbl.add_column("Status", style="bold")
-    tbl.add_column("Detail", style="dim")
-    tbl.add_row(
-        "MySQL Schema",
-        "[green]SUCCESS[/green]" if success else "[red]FAILED[/red]",
-        str(msg),
+    success, msg = _run_with_status("Menjalankan migrasi skema database MySQL...", init_database)
+    _print_report(
+        title="Migration Report",
+        subtitle="Database Migration",
+        headers=["Komponen", "Status", "Detail"],
+        rows=[[
+            "MySQL Schema",
+            "[green]SUCCESS[/green]" if success else "[red]FAILED[/red]",
+            str(msg),
+        ]],
+        styles=[{"style": "cyan", "no_wrap": True}, {"style": "bold"}, {"style": "dim"}],
     )
-    console.print(Panel(tbl, title="[bold #D97757]Migration Report[/bold #D97757]", border_style="bright_black", box=box.ROUNDED))
     if not success:
         sys.exit(1)
 
 
 def cmd_seed(args):
-    from rich.console import Console
-    from rich.panel import Panel
-    from rich.table import Table
-    from rich import box
-
-    console = Console()
-    console.print("\n[bold #D97757]NTERLI[/bold #D97757] [dim]›[/dim] [bold white]Database Seeder[/bold white]")
-    with console.status("[cyan]Mengisi data awal & akun default...[/cyan]", spinner="dots"):
+    def _do_seed():
         try:
             from database.seeders.DatabaseSeeder import run_seeder
             run_seeder()
@@ -100,63 +127,59 @@ def cmd_seed(args):
             import runpy
             runpy.run_path(str(PROJECT_ROOT / "database" / "seeders" / "DatabaseSeeder.py"))
 
-    tbl = Table(box=box.ROUNDED, border_style="bright_black", show_header=True, header_style="bold white")
-    tbl.add_column("Seeder", style="cyan")
-    tbl.add_column("Status", style="bold green")
-    tbl.add_row("DatabaseSeeder", "COMPLETED")
-    console.print(Panel(tbl, title="[bold #D97757]Seeding Report[/bold #D97757]", border_style="bright_black", box=box.ROUNDED))
+    _run_with_status("Mengisi data awal & akun default...", _do_seed)
+    _print_report(
+        title="Seeding Report",
+        subtitle="Database Seeder",
+        headers=["Seeder", "Status"],
+        rows=[["DatabaseSeeder", "COMPLETED"]],
+        styles=[{"style": "cyan"}, {"style": "bold green"}],
+    )
 
 
 def cmd_train_xgboost(args):
-    from rich.console import Console
-    from rich.panel import Panel
-    from rich.table import Table
-    from rich import box
     from app.Services.ML.XGBoostTrainerService import XGBoostTrainerService
 
-    console = Console()
-    console.print("\n[bold #D97757]NTERLI[/bold #D97757] [dim]›[/dim] [bold white]XGBoost Training Pipeline (modelML.rmp spec)[/bold white]")
-    with console.status("[cyan]Melatih model XGBoost pada dataset 32 biomarker...[/cyan]", spinner="dots"):
-        metrics = XGBoostTrainerService.train()
-
-    tbl = Table(box=box.ROUNDED, border_style="bright_black", show_header=True, header_style="bold white")
-    tbl.add_column("Metrik Evaluasi", style="cyan")
-    tbl.add_column("Nilai", style="bold green", justify="right")
-    tbl.add_row("Test Accuracy", f"{metrics.get('test_accuracy', 0) * 100:.2f}%")
-    tbl.add_row("10-Fold CV AUC", f"{metrics.get('ten_fold_cv_auc', 0) * 100:.2f}%")
-    console.print(Panel(tbl, title="[bold #D97757]Training Complete[/bold #D97757]", border_style="bright_black", box=box.ROUNDED))
+    metrics = _run_with_status(
+        "Melatih model XGBoost pada dataset 32 biomarker...",
+        XGBoostTrainerService.train,
+    )
+    _print_report(
+        title="Training Complete",
+        subtitle="XGBoost Training Pipeline (modelML.rmp spec)",
+        headers=["Metrik Evaluasi", "Nilai"],
+        rows=[
+            ["Test Accuracy", f"{metrics.get('test_accuracy', 0) * 100:.2f}%"],
+            ["10-Fold CV AUC", f"{metrics.get('ten_fold_cv_auc', 0) * 100:.2f}%"],
+        ],
+        styles=[{"style": "cyan"}, {"style": "bold green", "justify": "right"}],
+    )
 
 
 def cmd_status(args):
-    from rich.console import Console
-    from rich.panel import Panel
-    from rich.table import Table
-    from rich import box
     from app.Services.Database.DatabaseManager import test_connection
     from config.ml import CHECKPOINTS_DIR
     from app.Services.LLM.GGUFBridgeService import scan_available_models
 
-    console = Console()
     connected, msg = test_connection()
     model_file = CHECKPOINTS_DIR / "xgboost_alzheimers.json"
     llm_models = scan_available_models()
 
-    tbl = Table(box=box.ROUNDED, border_style="bright_black", show_header=True, header_style="bold white")
-    tbl.add_column("Subsystem", style="cyan", no_wrap=True)
-    tbl.add_column("Status", style="bold", no_wrap=True)
-    tbl.add_column("Detail", style="dim")
-
-    tbl.add_row("Database MySQL", "[green]ONLINE[/green]" if connected else "[red]OFFLINE[/red]", str(msg))
-    tbl.add_row("XGBoost Checkpoint", "[green]READY[/green]" if model_file.exists() else "[red]MISSING[/red]", str(model_file.resolve()))
-    tbl.add_row(
-        "GGUF LLM Models",
-        f"[green]{len(llm_models)} FOUND[/green]" if llm_models else "[yellow]NONE[/yellow]",
-        ", ".join(f"{m['filename']} ({m['size_mb']} MB)" for m in llm_models) if llm_models else "Tidak ada model GGUF lokal",
+    _print_report(
+        title="NEURA SYSTEM STATUS (NTERLI)",
+        subtitle=None,
+        headers=["Subsystem", "Status", "Detail"],
+        rows=[
+            ["Database MySQL", "[green]ONLINE[/green]" if connected else "[red]OFFLINE[/red]", str(msg)],
+            ["XGBoost Checkpoint", "[green]READY[/green]" if model_file.exists() else "[red]MISSING[/red]", str(model_file.resolve())],
+            [
+                "GGUF LLM Models",
+                f"[green]{len(llm_models)} FOUND[/green]" if llm_models else "[yellow]NONE[/yellow]",
+                ", ".join(f"{m['filename']} ({m['size_mb']} MB)" for m in llm_models) if llm_models else "Tidak ada model GGUF lokal",
+            ],
+        ],
+        styles=[{"style": "cyan", "no_wrap": True}, {"style": "bold", "no_wrap": True}, {"style": "dim"}],
     )
-
-    console.print()
-    console.print(Panel(tbl, title="[bold #D97757]NEURA SYSTEM STATUS (NTERLI)[/bold #D97757]", border_style="bright_black", box=box.ROUNDED))
-    console.print()
 
 
 def main():
