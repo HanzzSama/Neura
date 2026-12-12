@@ -269,30 +269,62 @@ function renderLLMProgressBanner(info) {
     if (banner) banner.remove();
     return;
   }
-  if (!banner) {
-    banner = document.createElement('div');
-    banner.id = 'neura-llm-progress-banner';
-    banner.style.cssText = 'position:fixed;top:76px;right:20px;z-index:9998;min-width:300px;max-width:440px;background:#FFFFFF;border:1px solid #EAE6DC;border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,0.08);font-family:Inter,sans-serif;font-size:12.5px;color:#1F1E1D;';
-    document.body.appendChild(banner);
-  }
+
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   const pct = Math.max(0, Math.min(100, Number(info.progress || 0)));
   const isErr = info.stage === 'error';
   const isReady = info.stage === 'ready';
-  const barColor = isErr ? '#C62828' : (isReady ? '#2E7D32' : '#D97757');
+
+  const bg = isDark ? 'rgba(30, 29, 27, 0.94)' : 'rgba(255, 255, 255, 0.96)';
+  const border = isDark ? '#34322E' : '#EAE6DC';
+  const textMain = isDark ? '#F5F3EE' : '#1F1E1D';
+  const textMuted = isDark ? '#A39F96' : '#63615A';
+  const trackBg = isDark ? '#2A2825' : '#F2EFE9';
+  const accent = isErr ? '#E05252' : (isReady ? '#2E8B57' : '#D97757');
+  const stageLabel = isErr ? 'GAGAL' : (isReady ? 'SIAP' : (info.stage === 'warming_up' ? 'WARM-UP' : 'MEMUAT'));
+
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'neura-llm-progress-banner';
+    document.body.appendChild(banner);
+  }
+
+  banner.style.cssText =
+    'position:fixed;top:76px;right:20px;z-index:9998;width:340px;max-width:calc(100vw - 32px);' +
+    'background:' + bg + ';backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);' +
+    'border:1px solid ' + border + ';border-radius:16px;padding:12px 14px;' +
+    'box-shadow:0 12px 32px rgba(0,0,0,' + (isDark ? '0.35' : '0.09') + ');' +
+    'font-family:Inter,-apple-system,sans-serif;color:' + textMain + ';transition:all 0.25s ease;';
+
+  const iconSvg = isErr
+    ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="' + accent + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
+    : (isReady
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="' + accent + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+      : '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + accent + ';box-shadow:0 0 0 4px rgba(217,119,87,0.2);"></span>');
+
   banner.innerHTML =
-    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:10px;">' +
-      '<span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (info.message || 'Memuat model LLM...') + '</span>' +
-      '<span style="font-weight:700;color:' + barColor + ';">' + (isErr ? 'Error' : pct + '%') + '</span>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
+      '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
+        iconSvg +
+        '<span style="font-size:10px;font-weight:700;letter-spacing:0.06em;padding:2px 7px;border-radius:999px;background:' + (isDark ? 'rgba(255,255,255,0.06)' : '#FAF9F5') + ';border:1px solid ' + border + ';color:' + accent + ';">' + stageLabel + '</span>' +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:8px;">' +
+        '<span style="font-size:12.5px;font-weight:700;color:' + accent + ';font-variant-numeric:tabular-nums;">' + (isErr ? 'Error' : pct + '%') + '</span>' +
+        '<button type="button" aria-label="Tutup" onclick="this.closest(\'#neura-llm-progress-banner\').remove()" style="background:none;border:none;color:' + textMuted + ';cursor:pointer;font-size:15px;line-height:1;padding:2px 4px;border-radius:6px;">&times;</button>' +
+      '</div>' +
     '</div>' +
-    '<div style="width:100%;height:6px;background:#F2EFE9;border-radius:999px;overflow:hidden;">' +
-      '<div style="width:' + pct + '%;height:100%;background:' + barColor + ';transition:width 0.3s ease;"></div>' +
+    '<div style="font-size:12.5px;font-weight:500;color:' + textMain + ';margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="' + (info.message || '') + '">' +
+      (info.message || 'Memuat model LLM...') +
+    '</div>' +
+    '<div style="width:100%;height:6px;background:' + trackBg + ';border-radius:999px;overflow:hidden;">' +
+      '<div style="width:' + pct + '%;height:100%;background:' + accent + ';border-radius:999px;transition:width 0.35s cubic-bezier(0.16,1,0.3,1);"></div>' +
     '</div>';
 
   if (isReady || isErr) {
     setTimeout(function () {
       const el = document.getElementById('neura-llm-progress-banner');
       if (el) el.remove();
-    }, isReady ? 2500 : 5000);
+    }, isReady ? 2800 : 5500);
   }
 }
 
