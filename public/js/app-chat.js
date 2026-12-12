@@ -347,6 +347,12 @@ async function selectLLMModel(filename, e) {
       const resolvedModelName = data.status && (data.status.model_name || data.status.active_model);
       if (data.ok && resolvedModelName) {
         const displayName = parseLLMDisplayName(resolvedModelName);
+        if (_llmProgressTimer) { clearInterval(_llmProgressTimer); _llmProgressTimer = null; }
+        renderLLMProgressBanner({
+          stage: 'ready',
+          progress: 100,
+          message: 'Model ' + displayName + ' siap dijalankan.'
+        });
         window.neuraLLMModelName = displayName;
         window.neuraLLMActiveFile = resolvedModelName;
         try {
@@ -357,6 +363,12 @@ async function selectLLMModel(filename, e) {
           showToast('Model diubah ke: ' + displayName, 'info');
         }
       } else {
+        if (_llmProgressTimer) { clearInterval(_llmProgressTimer); _llmProgressTimer = null; }
+        renderLLMProgressBanner({
+          stage: 'error',
+          progress: 0,
+          message: data.error || 'Gagal memuat model ' + parseLLMDisplayName(filename)
+        });
         if (typeof showToast === 'function') {
           showToast('Gagal memuat model: ' + (data.error || filename), 'error');
         }
