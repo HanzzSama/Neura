@@ -261,6 +261,64 @@ function selectLLMModelByEncoded(encodedFilename, e) {
   return selectLLMModel(filename, e);
 }
 
+let _llmProgressTimer = null;
+
+function renderLLMProgressBanner(info) {
+  let banner = document.getElementById('neura-llm-progress-banner');
+  if (!info || info.stage === 'idle') {
+    if (banner) banner.remove();
+    return;
+  }
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'neura-llm-progress-banner';
+    banner.style.cssText = 'position:fixed;top:76px;right:20px;z-index:9998;min-width:300px;max-width:440px;background:#FFFFFF;border:1px solid #EAE6DC;border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,0.08);font-family:Inter,sans-serif;font-size:12.5px;color:#1F1E1D;';
+    document.body.appendChild(banner);
+  }
+  const pct = Math.max(0, Math.min(100, Number(info.progress || 0)));
+  const isErr = info.stage === 'error';
+  const isReady = info.stage === 'ready';
+  const barColor = isErr ? '#C62828' : (isReady ? '#2E7D32' : '#D97757');
+  banner.innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:10px;">' +
+      '<span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (info.message || 'Memuat model LLM...') + '</span>' +
+      '<span style="font-weight:700;color:' + barColor + ';">' + (isErr ? 'Error' : pct + '%') + '</span>' +
+    '</div>' +
+    '<div style="width:100%;height:6px;background:#F2EFE9;border-radius:999px;overflow:hidden;">' +
+      '<div style="width:' + pct + '%;height:100%;background:' + barColor + ';transition:width 0.3s ease;"></div>' +
+    '</div>';
+
+  if (isReady || isErr) {
+    setTimeout(function () {
+      const el = document.getElementById('neura-llm-progress-banner');
+      if (el) el.remove();
+    }, isReady ? 2500 : 5000);
+  }
+}
+
+function startLLMProgressPolling(initialModelName) {
+  if (_llmProgressTimer) clearInterval(_llmProgressTimer);
+  renderLLMProgressBanner({
+    stage: 'locating',
+    progress: 15,
+    message: 'Memulai inisialisasi ' + parseLLMDisplayName(initialModelName || 'LLM') + '...'
+  });
+  _llmProgressTimer = setInterval(async function () {
+    try {
+      const res = await fetch('/api/llm/status');
+      const data = await res.json();
+      const info = data && data.progress_info;
+      if (info) {
+        renderLLMProgressBanner(info);
+        if (info.stage === 'ready' || info.stage === 'error') {
+          clearInterval(_llmProgressTimer);
+          _llmProgressTimer = null;
+        }
+      }
+    } catch (e) {}
+  }, 800);
+}
+
 /**
  * Pilih model LLM tertentu dari daftar available_models.
  * Panggil API llm-select, lalu switch engine ke LLM.
@@ -278,9 +336,7 @@ async function selectLLMModel(filename, e) {
 
   // Jika file berbeda dari yang aktif → panggil API server
   if (filename && filename !== currentFile) {
-    if (typeof showToast === 'function') {
-      showToast('Memuat model: ' + parseLLMDisplayName(filename) + '...', 'info');
-    }
+    startLLMProgressPolling(filename);
     try {
       const res = await fetch('/api/features/llm-select', {
         method: 'POST',

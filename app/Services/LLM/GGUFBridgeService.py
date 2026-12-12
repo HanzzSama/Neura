@@ -154,6 +154,30 @@ def generate_llm_response(prompt: str, user_name: str = "Pengguna", max_tokens: 
         return f"Terjadi kendala saat memproses respons AI: {str(e)}"
 
 
+_llm_progress = {
+    "stage": "idle",
+    "progress": 0,
+    "message": "Model LLM belum dimuat.",
+    "model_name": None,
+    "error": None,
+}
+
+
+def _set_llm_progress(stage: str, progress: int, message: str, model_name: str | None = None, error: str | None = None):
+    global _llm_progress
+    _llm_progress = {
+        "stage": stage,
+        "progress": max(0, min(100, int(progress))),
+        "message": message,
+        "model_name": model_name or _llm_progress.get("model_name"),
+        "error": error,
+    }
+
+
+def get_llm_progress() -> dict:
+    return dict(_llm_progress)
+
+
 def is_gguf_ready() -> bool:
     return load_llm_instance() is not None
 
@@ -161,11 +185,15 @@ def is_gguf_ready() -> bool:
 def get_llm_status() -> dict:
     models = scan_available_models()
     active_path = get_active_model_path()
+    active_name = Path(active_path).name if active_path else None
+    if _gguf_instance is not None and _llm_progress.get("stage") != "ready":
+        _set_llm_progress("ready", 100, f"Model {active_name or 'LLM'} siap digunakan.", model_name=active_name)
     return {
         "status": _llm_state,
         "is_ready": _gguf_instance is not None,
-        "active_model": Path(active_path).name if active_path else None,
+        "active_model": active_name,
         "available_models": models,
+        "progress_info": get_llm_progress(),
     }
 
 
@@ -174,9 +202,19 @@ def set_active_gguf_model(filename: str) -> dict:
     global _active_model_path, _llm_instance
     models_dir = get_models_dir()
     target = models_dir / str(filename or "").strip()
+    _set_llm_progress("locating", 15, f"Memvalidasi file model {filename}...", model_name=str(filename or ""))
     if not filename or not target.is_file():
-        return {"ok": False, "error": f"Model '{filename}' tidak ditemukan di {models_dir}."}
+        err = f"Model '{filename}' tidak ditemukan di {models_dir}."
+        _set_llm_progress("error", 0, err, model_name=str(filename or ""), error=err)
+        return {"ok": False, "error": err}
     _active_model_path = str(target)
     _llm_instance = None
+    _set_llm_progress("initializing", 45, f"Menginisialisasi runtime & memori untuk {target.name}...", model_name=target.name)
     inst = load_llm_instance()
-    return {"ok": inst is not None, "active_model": target.name, "path": _active_model_path}
+    if inst is not None:
+        _set_llm_progress("warming_up", 85, f"Menyiapkan konteks klinis {target.name}...", model_name=target.name)
+        _set_llm_progress("ready", 100, f"Model {target.name} siap dijalankan.", model_name=target.name)
+        return {"ok": True, "active_model": target.name, "path": _active_model_path}
+    err = f"Gagal memuat model {target.name} ke memori."
+    _set_llm_progress("error", 0, err, model_name=target.name, error=err)
+    return {"ok": False, "active_model": target.name, "path": _active_model_path, "error": err}

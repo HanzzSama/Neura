@@ -321,5 +321,22 @@
     },
     "created_at": "2026-12-08 19:56:44",
     "read": false
+  },
+  {
+    "id": "notif_1797076945359",
+    "target_role": "admin",
+    "title": "🛡️ Admin Baru Saja Login",
+    "body": "Haidar Rifky A (hanzz@neura.dr.id) baru saja masuk ke sistem melalui Windows PC.",
+    "category": "auth",
+    "urgency": "high",
+    "action_url": "/struktur.html",
+    "meta": {
+      "admin_email": "hanzz@neura.dr.id",
+      "admin_name": "Haidar Rifky A",
+      "client_info": "Windows PC",
+      "timestamp": 1797076945.359039
+    },
+    "created_at": "2026-12-12 19:02:25",
+    "read": false
   }
 ]
