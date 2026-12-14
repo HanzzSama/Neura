@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 
 <head>
-  <!-- ═══ Neura Iris Transition Engine: must be FIRST in head for pre-render blocking ═══ -->
+  <!-- â•â•â• Neura Iris Transition Engine: must be FIRST in head for pre-render blocking â•â•â• -->
   <script src="/js/page-transition.js?v=11"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Neura &bull; AI Deteksi &amp; Diagnosis Dini Alzheimer</title>
+  <title>Neura &bull; AI Skrining Risiko Dini Alzheimer</title>
   <meta name="description"
     content="Platform AI klinis mutakhir untuk deteksi dini risiko penyakit Alzheimer berbasis 32 biomarker dan machine learning berakurasi tinggi.">
   <!-- Neura Brand Favicons / Browser Tab Icons -->
@@ -17,6 +17,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css?v=1">
   <link rel="stylesheet" href="/css/welcome.css?v=70">
   <link rel="stylesheet" href="/css/template.css?v=1.2">
   <link rel="stylesheet" href="/css/dynamic-island.css?v=70">
@@ -30,7 +31,7 @@
   <!-- Sub Nav / Minimalist Clinical Announcement Ribbon (Top Ribbon) -->
   <aside class="announcement-bar" id="announcement-bar">
     <div class="announcement-content">
-      <span class="announcement-pill" data-i18n="announcement_pill">✦ RISET KLINIS</span>
+      <span class="announcement-pill" data-i18n="announcement_pill">âœ¦ RISET KLINIS</span>
       <span class="announcement-text" data-i18n="announcement_text">Model Alzheimer tervalidasi dengan 32
         biomarker klinis &bull; Akurasi
         94.4% (ROC-AUC 0.933)</span>
@@ -74,7 +75,7 @@
         <a href="/app" class="nav-status-pill" title="Status Model XGBoost & Evaluasi Klinis">
           <span class="nav-status-dot"></span>
           <span class="nav-status-title">XGBoost 3.x</span>
-          <span class="nav-status-badge">Ready</span>
+          <span class="nav-status-badge">Skrining</span>
         </a>
 
         <!-- Button Masuk (Portal Login / Register Trigger) -->
@@ -89,16 +90,27 @@
         </button>
 
 
-        <!-- Language Selector -->
-        <button class="nav-lang-btn" id="lang-toggle-btn" title="Ganti Bahasa">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="2" y1="12" x2="22" y2="12" />
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-          </svg>
-          <span>ID</span>
-        </button>
+        <!-- Language Selector Dropdown -->
+        <div class="lang-dropdown-wrapper" id="lang-dropdown-wrapper" style="position:relative;display:inline-block;">
+          <button class="nav-lang-btn" id="lang-toggle-btn" title="Ganti Bahasa" aria-haspopup="true" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span>ID</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div id="lang-dropdown-menu" style="display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:170px;background:var(--surface,#FFFFFF);border:1px solid var(--line,#DCD6C8);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(31,30,29,0.12);z-index:300;">
+            <button type="button" class="lang-option-btn" data-lang="ID" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;background:transparent;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--text,#1F1E1D);cursor:pointer;text-align:left;"><span>Indonesia</span><span style="font-size:11px;font-weight:700;color:var(--text-3,#6F6C64);">ID</span></button>
+            <button type="button" class="lang-option-btn" data-lang="EN" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;background:transparent;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--text,#1F1E1D);cursor:pointer;text-align:left;"><span>English</span><span style="font-size:11px;font-weight:700;color:var(--text-3,#6F6C64);">EN</span></button>
+            <button type="button" class="lang-option-btn" data-lang="ZH" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;background:transparent;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--text,#1F1E1D);cursor:pointer;text-align:left;"><span>ä¸­æ–‡ (Chinese)</span><span style="font-size:11px;font-weight:700;color:var(--text-3,#6F6C64);">ZH</span></button>
+            <button type="button" class="lang-option-btn" data-lang="JA" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;background:transparent;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--text,#1F1E1D);cursor:pointer;text-align:left;"><span>æ—¥æœ¬èªž (Japanese)</span><span style="font-size:11px;font-weight:700;color:var(--text-3,#6F6C64);">JA</span></button>
+          </div>
+        </div>
 
         <!-- Mobile Menu Toggle Button -->
         <button class="nav-mobile-toggle" id="nav-mobile-toggle" aria-label="Buka Menu Navigasi">
@@ -122,7 +134,7 @@
         </button>
         <button type="button" class="mobile-login-btn" id="mobile-login-btn" data-i18n="mobile_login">Masuk / Registrasi
           &rarr;</button>
-        <a href="/app" class="mobile-cta-btn" data-i18n="mobile_cta">Mulai Diagnosis Klinis &rarr;</a>
+        <a href="/app" class="mobile-cta-btn" data-i18n="mobile_cta">Cek risiko Alzheimer &rarr;</a>
       </div>
     </div>
   </header>
@@ -140,14 +152,12 @@
           dengan akurasi 94.4% yang telah divalidasi pada 430 rekam medis.
         </p>
         <div class="hero-actions">
-          <a href="/app" class="hero-download-btn">
-            <span data-i18n="hero_cta_btn">Mulai Diagnosis Klinis</span>
+          <a href="/app" class="hero-download-btn" id="hero-dashboard-btn">
+            <span data-i18n="hero_cta_btn">Buka Dashboard</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
             </svg>
           </a>
-          <a href="#hero-right" class="hero-secondary-btn" id="hero-open-auth-btn" data-i18n="hero_sub_btn">Buka
-            Workspace Pasien &rarr;</a>
         </div>
         <div class="hero-tagline-bar">
           <span data-i18n="hero_stats">94.4% AKURASI &bull; ROC-AUC 0.933 &bull; 32 BIOMARKER KLINIS &bull; &lt;1.2s
@@ -159,7 +169,7 @@
     <!-- Right Column: Neural Precision Mapping Visual (Interactive Particle Brain Network) -->
     <div class="hero-right" id="hero-right">
       <canvas id="hero-brain-canvas" class="hero-brain-canvas"
-        aria-label="Jaringan Partikel Otak Neura — Neural Precision Mapping"
+        aria-label="Jaringan Partikel Otak Neura â€” Neural Precision Mapping"
         style="transform:translateZ(0);will-change:transform;contain:paint layout;"></canvas>
       <!-- Interactive Brain Region Tooltip HUD -->
       <div class="brain-tooltip" id="brain-tooltip" aria-hidden="true">
@@ -254,7 +264,7 @@
               <span id="auth-alert-text"></span>
             </div>
             <button type="button" class="auth-alert-close" id="auth-alert-close"
-              aria-label="Tutup notifikasi">✕</button>
+              aria-label="Tutup notifikasi">âœ•</button>
           </div>
 
           <!-- ====================================================================
@@ -392,7 +402,7 @@
 
                 <div class="neura-form-bottom-row" style="justify-content: flex-end;">
                   <button type="button" class="neura-auth-submit-btn" id="register-next-btn" title="Lanjut ke Password">
-                    <span class="submit-btn-label">Lanjut →</span>
+                    <span class="submit-btn-label">Lanjut â†’</span>
                   </button>
                 </div>
               </div>
@@ -438,10 +448,10 @@
 
                 <!-- Bottom Row: Back & Next Button -->
                 <div class="neura-form-bottom-row" style="justify-content: space-between; gap: 10px;">
-                  <button type="button" class="reg-back-btn" id="register-prev-btn">← Kembali</button>
+                  <button type="button" class="reg-back-btn" id="register-prev-btn">â† Kembali</button>
                   <button type="button" class="neura-auth-submit-btn" id="register-next2-btn"
                     title="Lanjut ke Konfirmasi Password">
-                    <span class="submit-btn-label">Lanjut →</span>
+                    <span class="submit-btn-label">Lanjut â†’</span>
                   </button>
                 </div>
               </div>
@@ -471,7 +481,7 @@
                   konfirmasi.</div>
 
                 <div class="neura-form-bottom-row" style="justify-content: space-between; gap: 10px;">
-                  <button type="button" class="reg-back-btn" id="register-prev2-btn">← Kembali</button>
+                  <button type="button" class="reg-back-btn" id="register-prev2-btn">â† Kembali</button>
                   <button type="submit" class="neura-auth-submit-btn" id="register-submit-btn" title="Daftar Akun Baru">
                     <span class="submit-btn-label">Register</span>
                     <span class="auth-btn-spinner"></span>
@@ -494,7 +504,7 @@
                     <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                   </svg>
                 </span>
-                <span id="verify-email-display" style="flex:1;color:#fff;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">—</span>
+                <span id="verify-email-display" style="flex:1;color:#fff;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">â€”</span>
                 <span class="pill-domain-badge">Pending</span>
               </div>
 
@@ -505,7 +515,7 @@
               <div class="neura-form-bottom-row" style="justify-content: space-between; gap: 10px;">
                 <button type="button" class="reg-back-btn" id="btn-resend-verify">Kirim Ulang</button>
                 <button type="button" class="neura-auth-submit-btn" id="btn-check-verified" title="Periksa status verifikasi">
-                  <span class="submit-btn-label">Sudah Verifikasi →</span>
+                  <span class="submit-btn-label">Sudah Verifikasi â†’</span>
                   <span class="auth-btn-spinner"></span>
                 </button>
               </div>
@@ -757,7 +767,7 @@
     <div class="tools-carousel-track" id="tools-carousel-track">
       <!-- Row 1 (slides left on scroll) -->
       <div class="tools-row tools-row-1" id="tools-row-1">
-        <div class="tool-icon-bubble" title="Verified Diagnosis">
+        <div class="tool-icon-bubble" title="Ringkasan Skrining">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
             <path fill-rule="evenodd"
               d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
@@ -859,7 +869,7 @@
           </svg>
         </div>
         <!-- Duplicates for infinite loop -->
-        <div class="tool-icon-bubble" title="Verified Diagnosis">
+        <div class="tool-icon-bubble" title="Ringkasan Skrining">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
             <path fill-rule="evenodd"
               d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
@@ -1090,8 +1100,8 @@
                     </svg>
                   </span>
                 </div>
-                <span class="pipeline-step-sub step-active-sub" data-i18n="pipeline_step6_sub">Laporan diagnosis, skor
-                  risiko 94.4%, &amp; rekomendasi
+                <span class="pipeline-step-sub step-active-sub" data-i18n="pipeline_step6_sub">Hasil skrining risiko
+                  &amp; rekomendasi langkah lanjut
                   klinis diterbitkan</span>
               </div>
             </div>
@@ -1235,7 +1245,7 @@
         <h2 class="product-title" data-i18n="sdk_title">NeuraPet</h2>
         <p class="product-description" data-i18n="sdk_desc">
           Teman AI interaktif yang hidup di Dynamic Island halaman antarmuka Neura. NeuraPet merespons gerakan kursor,
-          berkedip secara alami, menoleh ke arah tetikus, dan bereaksi saat disentuh — menghadirkan pengalaman klinis
+          berkedip secara alami, menoleh ke arah tetikus, dan bereaksi saat disentuh â€” menghadirkan pengalaman klinis
           yang personal dan menyenangkan.
         </p>
       </div>
@@ -1244,7 +1254,7 @@
         <div class="sdk-glow-orb"></div>
         <div class="sdk-card-inner neurapet-inner">
           <div class="neurapet-preview-visual">
-            <!-- NeuraPet Face — Duplicated from Dynamic Island (app page) -->
+            <!-- NeuraPet Face â€” Duplicated from Dynamic Island (app page) -->
             <div class="neurapet-demo-face" id="neurapet-demo-face">
               <svg width="180" height="134" viewBox="0 0 100 76" fill="none" xmlns="http://www.w3.org/2000/svg"
                 class="neurapet-demo-svg" id="neurapet-demo-svg">
@@ -1262,9 +1272,9 @@
 
           </div>
           <div class="neurapet-preview-footer">
-            <div class="sdk-banner-title">NeuraPet · Dynamic Island</div>
+            <div class="sdk-banner-title">NeuraPet Â· Dynamic Island</div>
             <div class="sdk-code-badge">
-              <span class="pip-icon">✦</span> Hover to interact · Click to pet
+              <span class="pip-icon">âœ¦</span> Hover to interact Â· Click to pet
             </div>
           </div>
         </div>
@@ -1371,15 +1381,15 @@
   <section class="blog-section" id="blog">
     <div class="blog-header">
       <h2 class="blog-headline" data-i18n="blog_headline">Riset Klinis &amp; Publikasi Terkini</h2>
-      <a href="/app" class="blog-see-all-btn" data-i18n="blog_see_all">Lihat Semua Riset</a>
+      <a href="#blog" class="blog-see-all-btn" data-i18n="blog_see_all" onclick="openPublicResearchModal(null); return false;">Lihat Semua Riset</a>
     </div>
 
     <div class="blog-carousel-track" id="blog-carousel-track">
       <!-- Card 1: Model XGBoost -->
-      <article class="blog-card" onclick="window.location.href='/app'">
+      <article class="blog-card" onclick="openPublicResearchModal(this)">
         <div class="blog-card-media blog-media-argon">
           <div class="neon-glow-ribbon"></div>
-          <span class="blog-media-badge"><span class="sparkle-google">✦</span> Model Klinis</span>
+          <span class="blog-media-badge"><span class="sparkle-google">âœ¦</span> Model Klinis</span>
         </div>
         <div class="blog-card-content">
           <h3 class="blog-card-title" data-i18n="blog_card1_title">Validasi Akurasi 94.4% Model XGBoost pada Deteksi
@@ -1398,7 +1408,7 @@
       </article>
 
       <!-- Card 2: 32 Biomarkers -->
-      <article class="blog-card" onclick="window.location.href='/app'">
+      <article class="blog-card" onclick="openPublicResearchModal(this)">
         <div class="blog-card-media blog-media-plugin">
           <div class="plugin-mockup-card">
             <div class="plugin-card-title">32 Profil Biomarker Klinis</div>
@@ -1429,10 +1439,10 @@
       </article>
 
       <!-- Card 3: MCI Detection -->
-      <article class="blog-card" onclick="window.location.href='/app'">
+      <article class="blog-card" onclick="openPublicResearchModal(this)">
         <div class="blog-card-media blog-media-flash">
           <div class="neon-glow-brackets">&lt; &gt;</div>
-          <span class="blog-media-badge"><span class="sparkle-google">✦</span> Deteksi MCI</span>
+          <span class="blog-media-badge"><span class="sparkle-google">âœ¦</span> Deteksi MCI</span>
         </div>
         <div class="blog-card-content">
           <h3 class="blog-card-title" data-i18n="blog_card3_title">Mendeteksi Mild Cognitive Impairment Sebelum Gejala
@@ -1451,12 +1461,12 @@
       </article>
 
       <!-- Card 4: Clinical Teamwork -->
-      <article class="blog-card" onclick="window.location.href='/app'">
+      <article class="blog-card" onclick="openPublicResearchModal(this)">
         <div class="blog-card-media blog-media-dive">
           <div class="dive-mini-widget">
             <div class="dive-widget-header">
-              <span>⑂ kolaborasi-medis</span>
-              <span>+ Neura Clinical ⌄</span>
+              <span>â‘‚ kolaborasi-medis</span>
+              <span>+ Neura Clinical âŒ„</span>
             </div>
             <div class="dive-widget-body">
               <span>Clinical Decision Support</span>
@@ -1481,10 +1491,10 @@
       </article>
 
       <!-- Card 5: Cohort Validation -->
-      <article class="blog-card" onclick="window.location.href='/app'">
+      <article class="blog-card" onclick="openPublicResearchModal(this)">
         <div class="blog-card-media blog-media-vision">
           <div class="vision-radial-glow"></div>
-          <span class="blog-media-badge"><span class="sparkle-google">✦</span> Kohort Data</span>
+          <span class="blog-media-badge"><span class="sparkle-google">âœ¦</span> Kohort Data</span>
         </div>
         <div class="blog-card-content">
           <h3 class="blog-card-title" data-i18n="blog_card5_title">Uji Validasi Multimodal pada 430 Rekam Medis Pasien
@@ -1739,7 +1749,7 @@
           <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Akun &amp; Login</span>Bisakah saya menekan tombol Enter untuk langsung submit form?</span>
           <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
-        <div class="neura-faq-a">Ya. Saat semua input pada form <strong>Login</strong> atau pada setiap langkah <strong>Register</strong> (Nama &amp; Email → Password → Confirm Password) sudah terisi, menekan tombol <code>Enter</code> akan otomatis melanjutkan ke langkah berikutnya atau mengirim form.</div>
+        <div class="neura-faq-a">Ya. Saat semua input pada form <strong>Login</strong> atau pada setiap langkah <strong>Register</strong> (Nama &amp; Email â†’ Password â†’ Confirm Password) sudah terisi, menekan tombol <code>Enter</code> akan otomatis melanjutkan ke langkah berikutnya atau mengirim form.</div>
       </div>
 
       <div class="neura-faq-item" data-cat="akun">
@@ -1756,7 +1766,7 @@
           <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Verifikasi Email</span>Email verifikasi belum masuk ke kotak masuk Gmail saya, bagaimana solusinya?</span>
           <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
-        <div class="neura-faq-a">Periksa folder <strong>Spam</strong> atau <strong>Promosi</strong> di Gmail Anda. Jika belum ada setelah 1–2 menit, klik tombol <strong>Kirim Ulang</strong> pada card Verify Email (tombol akan menampilkan tanda <code>✓ Terkirim (60s)</code> sebagai jeda pengiriman ulang).</div>
+        <div class="neura-faq-a">Periksa folder <strong>Spam</strong> atau <strong>Promosi</strong> di Gmail Anda. Jika belum ada setelah 1â€“2 menit, klik tombol <strong>Kirim Ulang</strong> pada card Verify Email (tombol akan menampilkan tanda <code>âœ“ Terkirim (60s)</code> sebagai jeda pengiriman ulang).</div>
       </div>
 
       <div class="neura-faq-item" data-cat="verifikasi">
@@ -1772,7 +1782,7 @@
           <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Verifikasi Email</span>Mengapa saya tidak bisa masuk ke Profile atau Workspace Klinis setelah daftar?</span>
           <svg class="neura-faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
-        <div class="neura-faq-a">Demi keamanan akun, email yang belum terverifikasi otomatis diarahkan ke card <strong>Verify Email</strong>. Setelah Anda mengklik tautan konfirmasi di Gmail, klik <strong>Sudah Verifikasi →</strong> untuk masuk ke Workspace Klinis.</div>
+        <div class="neura-faq-a">Demi keamanan akun, email yang belum terverifikasi otomatis diarahkan ke card <strong>Verify Email</strong>. Setelah Anda mengklik tautan konfirmasi di Gmail, klik <strong>Sudah Verifikasi â†’</strong> untuk masuk ke Workspace Klinis.</div>
       </div>
 
       <!-- 3. Keamanan & Sesi -->
@@ -1832,7 +1842,7 @@
 
     <div style="text-align: center; margin-top: 22px;" id="faq-more-wrap">
       <button type="button" id="faq-show-more-btn" class="neura-faq-tab" style="padding: 10px 24px; font-weight: 600;">
-        Lihat Selengkapnya ↓
+        Lihat Selengkapnya â†“
       </button>
     </div>
 
@@ -1873,7 +1883,7 @@
           if (moreWrap && moreBtn) {
             if (activeCat === 'all' && !q && matched.length > INITIAL_LIMIT) {
               moreWrap.style.display = 'block';
-              moreBtn.textContent = isExpanded ? 'Tampilkan Lebih Sedikit ↑' : 'Lihat Selengkapnya (' + (matched.length - INITIAL_LIMIT) + ' lagi) ↓';
+              moreBtn.textContent = isExpanded ? 'Tampilkan Lebih Sedikit â†‘' : 'Lihat Selengkapnya (' + (matched.length - INITIAL_LIMIT) + ' lagi) â†“';
             } else {
               moreWrap.style.display = 'none';
             }
@@ -2008,7 +2018,7 @@
           <span data-about="legal.rights">Hak Cipta Dilindungi.</span>
         </div>
         <div class="footer-center-tag">
-          <span data-i18n="footer_tag">Model Machine Learning Tervalidasi Klinis • XGBoost 3.x</span>
+          <span data-i18n="footer_tag">Model Machine Learning Tervalidasi Klinis â€¢ XGBoost 3.x</span>
         </div>
         <div class="footer-bottom-links">
           <a href="/privacy-policy" data-i18n="footer_privacy">Kebijakan Privasi</a>
@@ -2070,7 +2080,7 @@
       window.addEventListener('scroll', updateRect, { passive: true });
       updateRect();
 
-      /* ── Eye Gaze Tracking (RAF Throttled, Zero Reflow) ── */
+      /* â”€â”€ Eye Gaze Tracking (RAF Throttled, Zero Reflow) â”€â”€ */
       document.addEventListener('mousemove', function (e) {
         if (!isVisible || !cachedRect) return;
         pendingMouseX = e.clientX;
@@ -2092,7 +2102,7 @@
         head.style.transform = 'rotate(' + clamp(dx * MAX_HEAD, MAX_HEAD) + 'deg)';
       }
 
-      /* ── Periodic Blink (Only when Visible) ── */
+      /* â”€â”€ Periodic Blink (Only when Visible) â”€â”€ */
       let blinkTimer = null;
       function blink() {
         if (!isVisible || document.hidden) return;
@@ -2122,7 +2132,7 @@
         }
       });
 
-      /* ── Squish on Click ── */
+      /* â”€â”€ Squish on Click â”€â”€ */
       face.addEventListener('click', function () {
         face.classList.remove('neurapet-squish');
         void face.offsetWidth; // reflow
@@ -2397,6 +2407,114 @@
   <script src="/js/hero-brain-canvas.js?v=2.0"></script>
   <script src="/js/showcase-video.js?v=1.2"></script>
 <script src="/js/help-fab.js" defer></script>
+  <script>
+    function closePublicResearchModal() {
+      const modal = document.getElementById('neura-public-research-modal');
+      if (!modal || !modal.open) return;
+      modal.style.opacity = '0';
+      modal.style.transform = 'translateY(8px) scale(0.98)';
+      setTimeout(function () {
+        if (modal.open) modal.close();
+      }, 220);
+    }
+
+    function openPublicResearchModal(cardEl) {
+      let modal = document.getElementById('neura-public-research-modal');
+      if (!modal) {
+        modal = document.createElement('dialog');
+        modal.id = 'neura-public-research-modal';
+        modal.style.cssText = 'margin:auto;max-width:680px;width:calc(100vw - 32px);border:1px solid var(--line,#DCD6C8);border-radius:16px;padding:0;overflow:hidden;background:var(--surface,#FFFFFF);color:var(--text,#1F1E1D);box-shadow:0 20px 50px rgba(31,30,29,0.18);font-family:var(--font-sans,Inter,sans-serif);opacity:0;transform:translateY(8px) scale(0.98);transition:opacity var(--motion-layout,280ms) var(--ease,cubic-bezier(0.16,1,0.3,1)),transform var(--motion-layout,280ms) var(--ease,cubic-bezier(0.16,1,0.3,1));';
+        document.body.appendChild(modal);
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closePublicResearchModal();
+        });
+        modal.addEventListener('cancel', function (e) {
+          e.preventDefault();
+          closePublicResearchModal();
+        });
+      }
+
+      const headerHtml =
+        '<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line,#DCD6C8);background:var(--surface,#FFFFFF);">' +
+          '<span style="font-size:15px;font-weight:600;color:var(--text,#1F1E1D);">Riset Klinis &amp; Publikasi Neura AI</span>' +
+          '<button type="button" onclick="closePublicResearchModal()" aria-label="Tutup" style="width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;background:var(--bg,#FAF9F5);border:1px solid var(--line,#DCD6C8);border-radius:8px;font-size:16px;cursor:pointer;color:var(--text-2,#63615A);">&times;</button>' +
+        '</div>';
+
+      if (cardEl) {
+        const title = (cardEl.querySelector('.blog-card-title')?.textContent || 'Ringkasan Riset').trim();
+        const meta = Array.from(cardEl.querySelectorAll('.blog-card-meta span')).map(s => s.textContent.trim()).join(' â€¢ ');
+        const desc = (cardEl.querySelector('.plugin-card-desc')?.textContent || 'Publikasi riset Neura AI mengenai skrining risiko dini Alzheimer berbasis 32 biomarker klinis, kognitif, dan riwayat medis pasien.').trim();
+        modal.innerHTML =
+          headerHtml +
+          '<div style="padding:24px;max-height:70vh;overflow-y:auto;">' +
+            '<button type="button" onclick="openPublicResearchModal(null)" style="display:inline-flex;align-items:center;gap:6px;background:var(--bg,#FAF9F5);border:1px solid var(--line,#DCD6C8);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--text,#1F1E1D);cursor:pointer;margin-bottom:16px;">&larr; Kembali ke Daftar Riset</button>' +
+            '<div style="margin-bottom:10px;"><span style="display:inline-block;padding:4px 10px;border-radius:9999px;background:var(--bg-subtle,#F0EEE6);color:var(--text-2,#63615A);font-size:12px;font-weight:600;">' + (meta || 'Riset Klinis') + '</span></div>' +
+            '<h3 style="font-size:22px;font-weight:600;line-height:1.35;margin:0 0 16px;color:var(--text,#1F1E1D);">' + title + '</h3>' +
+            '<div style="padding:16px;background:var(--bg,#FAF9F5);border:1px solid var(--line,#DCD6C8);border-radius:12px;margin-bottom:18px;">' +
+              '<p style="font-size:15.5px;line-height:1.65;color:var(--text,#1F1E1D);margin:0;">' + desc + '</p>' +
+            '</div>' +
+            '<div style="font-size:14px;font-weight:600;color:var(--text,#1F1E1D);margin-bottom:8px;">Poin Utama Metodologi:</div>' +
+            '<ul style="margin:0 0 18px 18px;padding:0;font-size:15px;line-height:1.65;color:var(--text-2,#63615A);">' +
+              '<li>Evaluasi terstruktur pada 32 biomarker demografi, gaya hidup, riwayat medis, klinis, dan kognitif.</li>' +
+              '<li>Hasil ditujukan sebagai skrining risiko awal untuk membantu diskusi dengan dokter saraf atau geriatri.</li>' +
+            '</ul>' +
+          '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-top:1px solid var(--line,#DCD6C8);background:var(--bg,#FAF9F5);">' +
+            '<span style="font-size:13px;color:var(--text-2,#63615A);">Materi edukasi &amp; riset skrining risiko</span>' +
+            '<button type="button" onclick="openPublicResearchModal(null)" style="background:var(--surface,#FFFFFF);border:1px solid var(--line,#DCD6C8);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--action,#A84B2F);cursor:pointer;">Lihat Semua Riset &rarr;</button>' +
+          '</div>';
+      } else {
+        const cards = Array.from(document.querySelectorAll('#blog-carousel-track .blog-card')).map(function (c, idx) {
+          const t = (c.querySelector('.blog-card-title')?.textContent || '').trim();
+          const m = Array.from(c.querySelectorAll('.blog-card-meta span')).map(s => s.textContent.trim()).join(' â€¢ ');
+          return '<li onclick="openPublicResearchModal(document.querySelectorAll(\'#blog-carousel-track .blog-card\')[' + idx + '])" style="padding:14px;border:1px solid var(--line,#DCD6C8);border-radius:12px;margin-bottom:10px;cursor:pointer;background:var(--bg,#FAF9F5);">' +
+            '<div style="font-size:12px;color:var(--action,#A84B2F);font-weight:600;margin-bottom:4px;">' + m + '</div>' +
+            '<div style="font-size:15.5px;font-weight:600;color:var(--text,#1F1E1D);">' + t + '</div>' +
+          '</li>';
+        }).join('');
+        modal.innerHTML =
+          headerHtml +
+          '<div style="padding:24px;max-height:70vh;overflow-y:auto;">' +
+            '<ul style="list-style:none;padding:0;margin:0;">' + cards + '</ul>' +
+          '</div>' +
+          '<div style="display:flex;justify-content:flex-end;padding:14px 24px;border-top:1px solid var(--line,#DCD6C8);background:var(--bg,#FAF9F5);">' +
+            '<button type="button" onclick="document.getElementById(\'neura-public-research-modal\').close()" style="background:var(--surface,#FFFFFF);border:1px solid var(--line,#DCD6C8);border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--text,#1F1E1D);cursor:pointer;">Tutup</button>' +
+          '</div>';
+      }
+      if (!modal.open) modal.showModal();
+      requestAnimationFrame(function () {
+        modal.style.opacity = '1';
+        modal.style.transform = 'translateY(0) scale(1)';
+      });
+    }
+  </script>
+  <div id="google_translate_element" style="display:none;"></div>
+  <style>
+    .goog-te-banner-frame.skiptranslate,
+    iframe.skiptranslate,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd,
+    .goog-te-gadget-icon,
+    #goog-gt-tt,
+    .goog-te-balloon-frame {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+    }
+    html, body { top: 0 !important; }
+  </style>
+  <script>
+    function googleTranslateElementInit() {
+      if (window.google && google.translate) {
+        new google.translate.TranslateElement({
+          pageLanguage: 'id',
+          includedLanguages: 'id,en,zh-CN,ja',
+          autoDisplay: false
+        }, 'google_translate_element');
+      }
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+  <script src="/js/neura-translate.js" defer></script>
 </body>
 
 </html>

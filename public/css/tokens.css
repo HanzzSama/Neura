@@ -1,0 +1,84 @@
+/* =========================================================
+   Neura AI — Design Tokens (SKILL-VDN.md)
+   Single source of truth for welcome, app, nakes, admin.
+   ========================================================= */
+
+:root {
+  /* Permukaan */
+  --bg:            #FAF9F5; /* warm linen */
+  --bg-subtle:     #F0EEE6;
+  --surface:       #FFFFFF;
+
+  /* Teks */
+  --text:          #1F1E1D; /* 15.8:1 di --bg */
+  --text-2:        #63615A; /*  5.9:1 */
+  --text-3:        #6F6C64; /*  5.0:1, teks terkecil yang boleh pudar */
+
+  /* Aksen */
+  --brand:         #D97757; /* HANYA dekorasi, ilustrasi, titik peta */
+  --action:        #A84B2F; /* tombol dan tautan; putih di atasnya 5.7:1 */
+  --action-hover:  #8F3D25; /* putih di atasnya 7.3:1 */
+
+  /* Status */
+  --success:       #2E7D32;
+  --warning:       #B45309;
+  --danger:        #C62828;
+
+  /* Garis */
+  --line:          #DCD6C8; /* pemisah dekoratif */
+  --line-input:    #8A857A; /* batas input, 3.5:1 */
+
+  /* Spasi */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Bentuk & Lapisan */
+  --radius-control: 8px;    /* input, tombol kecil */
+  --radius-card:    16px;   /* kartu, dialog */
+  --radius-pill:    9999px; /* CTA utama dan chip saja */
+  --shadow-float:   0 12px 32px rgba(31, 30, 29, 0.10);
+
+  --z-sticky: 100;
+  --z-drawer: 200;
+  --z-dialog: 300;
+  --z-toast:  400;
+
+  /* Gerak */
+  --motion-press:  100ms;
+  --motion-ui:     200ms;
+  --motion-layout: 300ms;
+  --ease:          cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="dark"] {
+  --bg:           #21201C;
+  --bg-subtle:    #191815;
+  --surface:      #282622;
+  --text:         #EDEBE6;
+  --text-2:       #A3A099;
+  --text-3:       #9A968D;
+  --brand:        #D97757;
+  --action:       #E8906F;
+  --action-hover: #F0A58A; /* teks tombol: #21201C, 6.7:1 */
+  --success:      #66BB6A;
+  --warning:      #F59E0B;
+  --danger:       #FF6B66;
+  --line:         #44413B;
+  --line-input:   #8A857A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id" data-theme="dark">
 
 <head>
@@ -61,7 +61,7 @@
 
       <div class="topbar-separator"></div>
 
-      <!-- Project Switcher — styled as a proper button/pill with dropdown -->
+      <!-- Project Switcher â€” styled as a proper button/pill with dropdown -->
       <button class="project-pill-dropdown" id="project-dropdown" title="Ganti ruang kerja &amp; tampilan kanvas"
         type="button">
         <span class="project-badge-dot"></span>
@@ -89,7 +89,7 @@
             <div class="dmenu-desc">Topologi makro: Halaman UI, LLM AI, Dataset CSV, Core & Database (Live Packet
               Stream)</div>
           </div>
-          <span class="dmenu-check">✓</span>
+          <span class="dmenu-check">âœ“</span>
         </div>
         <div class="dropdown-menu-item" id="pmenu-item-exp" data-action="exp">
           <div class="dmenu-icon icon-exp">
@@ -154,8 +154,8 @@
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
         <input type="text" id="topbar-search-input" placeholder="Cari modul / berkas... (Ctrl+K)" autocomplete="off">
-        <button class="search-clear-btn" id="search-clear-btn" title="Hapus pencarian">✕</button>
-        <kbd class="search-keycap">⌘K</kbd>
+        <button class="search-clear-btn" id="search-clear-btn" title="Hapus pencarian">âœ•</button>
+        <kbd class="search-keycap">âŒ˜K</kbd>
       </div>
 
       <!-- Filter Dropdown: MODE ARSITEKTUR GENERAL -->
@@ -487,21 +487,21 @@
           <div class="topbar-dropdown-menu export-dropdown-menu" id="export-dropdown-menu">
             <div class="dropdown-menu-header">PILIH FORMAT EKSPOR</div>
             <div class="dropdown-menu-item" id="export-opt-png">
-              <div class="dmenu-icon icon-png">📷</div>
+              <div class="dmenu-icon icon-png">ðŸ“·</div>
               <div class="dmenu-text">
                 <div class="dmenu-title">Gambar Snapshot (PNG)</div>
                 <div class="dmenu-desc">Simpan gambar resolusi tinggi diagram kanvas</div>
               </div>
             </div>
             <div class="dropdown-menu-item" id="export-opt-svg">
-              <div class="dmenu-icon icon-svg">📐</div>
+              <div class="dmenu-icon icon-svg">ðŸ“</div>
               <div class="dmenu-text">
                 <div class="dmenu-title">Vektor Diagram (SVG)</div>
                 <div class="dmenu-desc">Simpan diagram dalam format vektor scalable</div>
               </div>
             </div>
             <div class="dropdown-menu-item" id="export-opt-json">
-              <div class="dmenu-icon icon-json">💾</div>
+              <div class="dmenu-icon icon-json">ðŸ’¾</div>
               <div class="dmenu-text">
                 <div class="dmenu-title">Konfigurasi Tata Letak (JSON)</div>
                 <div class="dmenu-desc">Unduh koordinat posisi node & relasi</div>
@@ -509,7 +509,7 @@
             </div>
             <div class="dropdown-divider"></div>
             <div class="dropdown-menu-item" id="export-opt-copy">
-              <div class="dmenu-icon icon-copy">📋</div>
+              <div class="dmenu-icon icon-copy">ðŸ“‹</div>
               <div class="dmenu-text">
                 <div class="dmenu-title">Salin Ringkasan Struktur</div>
                 <div class="dmenu-desc">Salin daftar modul & relasi ke clipboard (Markdown)</div>
@@ -553,7 +553,7 @@
             </svg>
           </button>
         </div>
-        <div class="tool-btn-wrap" data-tooltip="Hand Tool — Geser Kanvas" data-shortcut="H / Spasi">
+        <div class="tool-btn-wrap" data-tooltip="Hand Tool â€” Geser Kanvas" data-shortcut="H / Spasi">
           <button class="tool-btn" id="tool-pan" data-mode="pan">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path
@@ -561,7 +561,7 @@
             </svg>
           </button>
         </div>
-        <div class="tool-btn-wrap" data-tooltip="Lasso — Pilih Banyak Node" data-shortcut="L">
+        <div class="tool-btn-wrap" data-tooltip="Lasso â€” Pilih Banyak Node" data-shortcut="L">
           <button class="tool-btn" id="tool-lasso" data-mode="lasso">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8l6-6V5a2 2 0 0 0-2-2z" />
@@ -728,7 +728,7 @@
         <span class="conn-dot conn-dot-ml"></span>ML / AI
         <input type="radio" name="conn-type-sel" value="ml" hidden>
       </label>
-      <div class="conn-type-hint">Klik port sumber → port tujuan untuk membuat koneksi</div>
+      <div class="conn-type-hint">Klik port sumber â†’ port tujuan untuk membuat koneksi</div>
     </div>
 
     <!-- LASSO SELECTION BOX (injected on canvas by JS) -->
@@ -1180,13 +1180,13 @@
   </div>
   <aside class="code-preview-drawer" id="code-preview-drawer" aria-label="Pratinjau Kode Berkas">
     <div class="drawer-header">
-      <span class="drawer-header-icon" id="drawer-file-icon">📄</span>
+      <span class="drawer-header-icon" id="drawer-file-icon">ðŸ“„</span>
       <div class="drawer-header-info">
         <h3 class="drawer-file-name" id="drawer-file-name">Pilih berkas...</h3>
-        <p class="drawer-file-path" id="drawer-file-path">—</p>
+        <p class="drawer-file-path" id="drawer-file-path">â€”</p>
       </div>
       <div class="drawer-header-actions">
-        <span class="drawer-lang-badge" id="drawer-lang-badge">—</span>
+        <span class="drawer-lang-badge" id="drawer-lang-badge">â€”</span>
         <button class="drawer-copy-btn" id="btn-drawer-copy" title="Salin Seluruh Kode">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -1239,7 +1239,7 @@
       </span>
       <div class="drawer-header-info">
         <h3 class="drawer-file-name" id="db-drawer-title">Pilih Koleksi...</h3>
-        <p class="drawer-file-path" id="db-drawer-subtitle">—</p>
+        <p class="drawer-file-path" id="db-drawer-subtitle">â€”</p>
       </div>
       <div class="drawer-header-actions">
         <span class="drawer-lang-badge db-type-badge" id="db-drawer-type-badge">MYSQL</span>
@@ -1397,7 +1397,7 @@
             <div class="scaffold-type-grid" id="scaffold-type-grid">
               <label class="scaffold-type-card active" data-type="page">
                 <input type="radio" name="scaffold-node-type" value="page" checked hidden>
-                <div class="type-icon type-icon-cyan">🌐</div>
+                <div class="type-icon type-icon-cyan">ðŸŒ</div>
                 <div class="type-info">
                   <div class="type-title">Page (UI Web)</div>
                   <div class="type-desc">Halaman publik / interaktif umum</div>
@@ -1405,7 +1405,7 @@
               </label>
               <label class="scaffold-type-card" data-type="dashboard">
                 <input type="radio" name="scaffold-node-type" value="dashboard" hidden>
-                <div class="type-icon type-icon-blue">📊</div>
+                <div class="type-icon type-icon-blue">ðŸ“Š</div>
                 <div class="type-info">
                   <div class="type-title">Dashboard</div>
                   <div class="type-desc">Portal kerja dengan metrik</div>
@@ -1413,7 +1413,7 @@
               </label>
               <label class="scaffold-type-card" data-type="auth">
                 <input type="radio" name="scaffold-node-type" value="auth" hidden>
-                <div class="type-icon type-icon-violet">🔐</div>
+                <div class="type-icon type-icon-violet">ðŸ”</div>
                 <div class="type-info">
                   <div class="type-title">Auth &amp; Keamanan</div>
                   <div class="type-desc">Login, register, verifikasi</div>
@@ -1421,7 +1421,7 @@
               </label>
               <label class="scaffold-type-card" data-type="engine">
                 <input type="radio" name="scaffold-node-type" value="engine" hidden>
-                <div class="type-icon type-icon-amber">⚙️</div>
+                <div class="type-icon type-icon-amber">âš™ï¸</div>
                 <div class="type-info">
                   <div class="type-title">Engine / Pipeline</div>
                   <div class="type-desc">Kalkulasi data atau ML hub</div>
@@ -1510,7 +1510,7 @@
         <div style="flex:1;"></div>
         <button class="scaffold-btn scaffold-btn-ghost" id="btn-scaffold-cancel">Batal</button>
         <button class="scaffold-btn scaffold-btn-primary" id="btn-scaffold-next">Lanjut &rarr;</button>
-        <button class="scaffold-btn scaffold-btn-success" id="btn-scaffold-submit" style="display:none;">🚀 Buat Halaman
+        <button class="scaffold-btn scaffold-btn-success" id="btn-scaffold-submit" style="display:none;">ðŸš€ Buat Halaman
           Sekarang</button>
       </div>
     </div>
@@ -1529,6 +1529,7 @@
   <script src="/js/admin-device-guard.js?v=2.0"></script>
   <script src="/js/admin-presence.js?v=2.0"></script>
 <script src="/js/help-fab.js" defer></script>
+  <script src="/js/neura-translate.js" defer></script>
 </body>
 
 </html>

@@ -146,311 +146,50 @@
   // 4. Bilingual Toggle (Indonesian / English Subtitle / Language Engine)
   // -------------------------------------------------------------------------
   const langBtn = document.getElementById('lang-toggle-btn');
-  // Normalize: support both 'ID'/'EN' (legacy) and 'id'/'en' (current app.js format)
+  const langMenu = document.getElementById('lang-dropdown-menu');
+  const langWrapper = document.getElementById('lang-dropdown-wrapper');
   let currentLang = 'ID';
   try {
-    const saved = localStorage.getItem('neura_lang');
-    if (saved && saved.toLowerCase() === 'en') currentLang = 'EN';
-    else currentLang = 'ID';
+    const saved = (localStorage.getItem('neura_lang') || '').toUpperCase();
+    if (['ID', 'EN', 'ZH', 'JA'].includes(saved)) currentLang = saved;
   } catch (e) {
     currentLang = 'ID';
   }
 
-  const translations = {
-    ID: {
-      // Announcement
-      announcement_pill: '✦ RISET KLINIS',
-      announcement_text: 'Model Alzheimer tervalidasi dengan 32 biomarker klinis &bull; Akurasi 94.4% (ROC-AUC 0.933)',
-      announcement_link: 'Pelajari lebih lanjut &rarr;',
-
-      // Main Navigation
-      nav_about: 'Tentang',
-      nav_pipeline: 'Alur Analisis',
-      nav_security: 'Keamanan',
-      nav_specification: 'Spesifikasi',
-      nav_workspace: 'Workspace',
-      nav_login: 'Masuk',
-      btn_consult: 'Mulai Diagnosis',
-
-      // Mobile Drawer
-      mobile_about: 'Tentang Platform',
-      mobile_pipeline: 'Alur Analisis',
-      mobile_security: 'Keamanan Data',
-      mobile_specification: 'Spesifikasi Model',
-      mobile_workspace: 'Buka Workspace',
-      mobile_login: 'Masuk / Registrasi &rarr;',
-      mobile_cta: 'Mulai Diagnosis Klinis &rarr;',
-
-      // Hero Section
-      hero_headline: 'Mendeteksi Alzheimer<br>Lebih Awal,<br>Lebih Tepat.',
-      hero_lead: 'Platform kecerdasan buatan klinis untuk evaluasi dini risiko Alzheimer berbasis 32 biomarker multimodal, dengan akurasi 94.4% yang telah divalidasi pada 430 rekam medis.',
-      hero_cta_btn: 'Mulai Diagnosis Klinis',
-      hero_sub_btn: 'Buka Workspace Pasien &rarr;',
-      hero_stats: '94.4% AKURASI &bull; ROC-AUC 0.933 &bull; 32 BIOMARKER KLINIS &bull; &lt;1.2s INFERENSI',
-
-      // Statement (About)
-      statement_eyebrow: 'TENTANG PLATFORM',
-      statement_heading: 'Neura<br><span class="statement-heading-italic">Cognitive AI</span>',
-      statement_p1: 'Neura adalah sistem kecerdasan buatan klinis mutakhir yang dirancang untuk mendeteksi indikasi awal <strong>Alzheimer, Mild Cognitive Impairment (MCI)</strong>, dan gangguan neurodegeneratif lain sejak stadium paling awal.',
-      statement_p2: 'Didukung oleh arsitektur machine learning <strong>XGBoost</strong> berkecepatan tinggi yang telah dilatih menggunakan parameter biomarker klinis komprehensif, Neura mampu memetakan gejala memori, fungsi eksekutif, dan faktor risiko neurologis secara presisi dengan akurasi mencapai <strong>95.8%</strong>.',
-      statement_p3: 'Tidak seperti pemeriksaan konvensional yang mahal dan lambat, Neura memberikan analisis terstruktur dalam kurang dari 1.2 detik, langsung dari browser Anda.',
-
-      // Product 1: Pipeline
-      pipeline_title: 'Neura Reasoning Pipeline',
-      pipeline_desc: 'Sistem penalaran kognitif transparan dari ekstraksi data hingga hasil klinis. Membaca 32 biomarker, menganalisa korelasi risiko, mengolah parameter mentah, menyusun narasi diagnostik, serta menerbitkan output secara presisi.',
-      pipeline_step1_sub: '32 biomarker klinis &amp; riwayat kognitif MMSE dimuat',
-      pipeline_step2_sub: 'Korelasi multivariat &amp; evaluasi signifikansi klinis',
-      pipeline_step3_sub: 'Inferensi ansambel pohon keputusan XGBoost',
-      pipeline_step4_sub: 'Normalisasi vektor risiko &amp; pemetaan ambang batas',
-      pipeline_step5_sub: 'Sintesis penjelasan medis &amp; rasionalisasi diagnostik',
-      pipeline_step6_sub: 'Laporan diagnosis, skor risiko 94.4%, &amp; rekomendasi klinis diterbitkan',
-
-      // Product 2: Security
-      security_title: 'Neura Data Security',
-      security_desc: 'Perlindungan data medis berstandar klinis dengan enkripsi end-to-end AES-256. Menjamin kerahasiaan rekam medis pasien, anonimisasi biomarker otomatis, serta kepatuhan penuh terhadap regulasi privasi kesehatan HIPAA &amp; GDPR.',
-      sec_heading: 'Zero-Knowledge Clinical Vault',
-      sec_caption: 'Rekam medis terenkripsi langsung di browser lokal sebelum evaluasi biomarker',
-      sec_feat1_title: 'HIPAA Safe Harbor De-Identification',
-      sec_feat1_desc: '18 identifier pasien (nama, NIK, kontak) dihilangkan otomatis sebelum evaluasi',
-      sec_feat2_title: 'Local Browser Memory Sandbox',
-      sec_feat2_desc: 'Inferensi machine learning berjalan lokal di RAM tanpa jejak data di server',
-      sec_feat3_title: 'Cryptographic SHA-256 Checksum',
-      sec_feat3_desc: 'Validasi integritas dataset 32 biomarker secara tamper-proof',
-
-      // Product 3: NeuraPet
-      sdk_title: 'NeuraPet',
-      sdk_desc: 'Teman AI interaktif yang hidup di Dynamic Island antarmuka Neura. NeuraPet merespons gerakan kursor secara real-time, berkedip alami, menoleh acak layaknya makhluk hidup, dan bereaksi elastis saat disentuh — menghadirkan nuansa klinis yang personal dan menyenangkan.',
-
-      // Product 4: CLI
-      cli_title: 'Neura Specification',
-      cli_desc: 'Spesifikasi teknis dan benchmark klinis arsitektur Neura. Divalidasi dengan 32 biomarker neuro-kognitif, akurasi klasifikasi 94.42%, skor ROC-AUC 0.9329, serta latensi inferensi instan pada kohort rekam medis pasien.',
-
-      // Blog
-      blog_headline: 'Riset Klinis &amp; Publikasi Terkini',
-      blog_see_all: 'Lihat Semua Riset',
-      blog_card1_title: 'Validasi Akurasi 94.4% Model XGBoost pada Deteksi Dini Alzheimer',
-      blog_card2_title: 'Peran 32 Biomarker Kritis dalam Deteksi Risiko Demensia',
-      blog_card3_title: 'Mendeteksi Mild Cognitive Impairment Sebelum Gejala Klinis Akut',
-      blog_card4_title: 'AI Sebagai Rekan Analisis Bagi Dokter Spesialis Saraf',
-      blog_card5_title: 'Uji Validasi Multimodal pada 430 Rekam Medis Pasien',
-      blog_read_link: 'Baca riset',
-
-      // Updates / Newsletter
-      sync_title: 'Riset &amp; Publikasi Klinis Neura',
-      sync_sub: 'Dapatkan pembaruan berkala evaluasi 32 biomarker, rilis arsitektur Alzheimer, serta telaah kasus kognitif langsung ke inbox Anda.',
-      sync_pill_all: 'Semua Riset',
-      sync_email_ph: 'Masukkan email institusi atau klinis Anda...',
-      sync_btn: 'Langganan Riset',
-      sync_consent: 'Saya menyetujui <a href="/app">Kebijakan Privasi</a> dan perlindungan data medis Neura. Berhenti langganan kapan saja.',
-
-      // Bottom CTA
-      bottom_headline: 'Mulai Deteksi Dini<br />dengan Neura AI',
-      bottom_btn_white: 'Buka Neura Workspace',
-      bottom_btn_dark: 'Unduh Aplikasi Klinis',
-
-      // Footer
-      footer_desc: 'Infrastruktur kecerdasan buatan klinis untuk deteksi dini risiko Alzheimer dan neurodegenerasi berbasis 32 biomarker multimodal.',
-      footer_copy: '&copy; 2026 Neura Health AI. Hak Cipta Dilindungi.',
-      footer_tag: 'Model Machine Learning Tervalidasi Klinis • XGBoost 3.x',
-      footer_privacy: 'Kebijakan Privasi',
-      footer_terms: 'Syarat Layanan',
-      footer_sec: 'Keamanan Data',
-      footer_col1: 'Platform',
-      footer_link_pipeline: 'Reasoning Pipeline',
-      footer_link_vault: 'Zero-Knowledge Vault',
-      footer_link_neurapet: 'NeuraPet AI Companion',
-      footer_link_cli: 'Terminal Klinis CLI',
-      footer_link_workspace: 'Neura Workspace',
-      footer_col2: 'Model & Riset',
-      footer_link_model: 'Model XGBoost 3.x',
-      footer_link_biomarkers: '32 Biomarker Multimodal',
-      footer_link_validation: 'Kohort Validasi 430 Pasien',
-      footer_link_research: 'Publikasi Riset Klinis',
-      footer_link_dispatch: 'Clinical Dispatch',
-      footer_col3: 'Protokol & Standar',
-      footer_link_hipaa: 'HIPAA Safe Harbor',
-      footer_link_aes: 'Enkripsi AES-256 GCM',
-      footer_link_mmse: 'Protokol Kognitif MMSE',
-      footer_link_ethics: 'Etika & Privasi AI Medis',
-      footer_col4: 'Navigasi & Layanan',
-      footer_link_about: 'Tentang Neura AI',
-      footer_link_download: 'Download Clinical Suite',
-      footer_link_voice: 'Konsultasi Suara AI',
-      footer_link_help: 'Portal Tenaga Medis'
-    },
-    EN: {
-      // Announcement
-      announcement_pill: '✦ CLINICAL RESEARCH',
-      announcement_text: 'Alzheimer model validated across 32 clinical biomarkers &bull; 94.4% Accuracy (ROC-AUC 0.933)',
-      announcement_link: 'Learn more &rarr;',
-
-      // Main Navigation
-      nav_about: 'About',
-      nav_pipeline: 'Pipeline',
-      nav_security: 'Security',
-      nav_specification: 'Specifications',
-      nav_workspace: 'Workspace',
-      nav_login: 'Log in',
-      btn_consult: 'Start Diagnosis',
-
-      // Mobile Drawer
-      mobile_about: 'About Platform',
-      mobile_pipeline: 'Analysis Pipeline',
-      mobile_security: 'Data Security',
-      mobile_specification: 'Model Specifications',
-      mobile_workspace: 'Open Workspace',
-      mobile_login: 'Log in / Register &rarr;',
-      mobile_cta: 'Start Clinical Diagnosis &rarr;',
-
-      // Hero Section
-      hero_headline: "Detecting Alzheimer's<br>Earlier,<br>More Accurately.",
-      hero_lead: "Clinical artificial intelligence platform for early evaluation of Alzheimer's risk powered by 32 multimodal biomarkers, achieving 94.4% accuracy validated across 430 clinical records.",
-      hero_cta_btn: 'Start Clinical Diagnosis',
-      hero_sub_btn: 'Open Patient Workspace &rarr;',
-      hero_stats: '94.4% ACCURACY &bull; ROC-AUC 0.933 &bull; 32 CLINICAL BIOMARKERS &bull; &lt;1.2s INFERENCE',
-
-      // Statement (About)
-      statement_eyebrow: 'ABOUT PLATFORM',
-      statement_heading: 'Neura<br><span class="statement-heading-italic">Cognitive AI</span>',
-      statement_p1: "Neura is a cutting-edge clinical artificial intelligence system engineered to detect early indicators of <strong>Alzheimer's, Mild Cognitive Impairment (MCI)</strong>, and neurodegenerative disorders from their earliest stages.",
-      statement_p2: 'Powered by high-throughput <strong>XGBoost</strong> machine learning architecture trained on comprehensive clinical biomarkers, Neura accurately maps memory impairment, executive function, and neurological risk factors with up to <strong>95.8%</strong> accuracy.',
-      statement_p3: 'Unlike expensive, slow conventional screenings, Neura delivers structured diagnostic evaluations in under 1.2 seconds, directly from your browser.',
-
-      // Product 1: Pipeline
-      pipeline_title: 'Neura Reasoning Pipeline',
-      pipeline_desc: 'Transparent cognitive reasoning workflow from raw data ingestion to clinical conclusions. Ingests 32 biomarkers, assesses risk correlations, processes raw clinical parameters, builds diagnostic narratives, and delivers high-precision insights.',
-      pipeline_step1_sub: '32 clinical biomarkers &amp; MMSE cognitive history loaded',
-      pipeline_step2_sub: 'Multivariate correlation &amp; clinical significance evaluation',
-      pipeline_step3_sub: 'XGBoost decision tree ensemble inference',
-      pipeline_step4_sub: 'Risk vector normalization &amp; threshold mapping',
-      pipeline_step5_sub: 'Medical explanation synthesis &amp; diagnostic rationalization',
-      pipeline_step6_sub: 'Diagnostic report, 94.4% risk score &amp; clinical recommendations published',
-
-      // Product 2: Security
-      security_title: 'Neura Data Security',
-      security_desc: 'Clinical-grade medical data protection with end-to-end AES-256 encryption. Guarantees patient record privacy, automated biomarker anonymization, and full compliance with HIPAA &amp; GDPR healthcare regulations.',
-      sec_heading: 'Zero-Knowledge Clinical Vault',
-      sec_caption: 'Patient records encrypted locally in browser memory before biomarker evaluation',
-      sec_feat1_title: 'HIPAA Safe Harbor De-Identification',
-      sec_feat1_desc: '18 patient identifiers (names, IDs, contacts) automatically stripped prior to inference',
-      sec_feat2_title: 'Local Browser Memory Sandbox',
-      sec_feat2_desc: 'Machine learning inference executes client-side in RAM with zero server data retention',
-      sec_feat3_title: 'Cryptographic SHA-256 Checksum',
-      sec_feat3_desc: 'Tamper-proof dataset integrity validation across all 32 clinical biomarkers',
-
-      // Product 3: NeuraPet
-      sdk_title: 'NeuraPet',
-      sdk_desc: 'An interactive AI companion living inside the Neura Dynamic Island. NeuraPet tracks your cursor in real-time, blinks naturally, performs random saccadic glances like a living creature, and reacts with elastic squish animations when clicked — adding a personal and delightful touch to the clinical experience.',
-
-      // Product 4: CLI
-      cli_title: 'Neura Specifications',
-      cli_desc: 'Technical specifications and clinical benchmarks of the Neura architecture. Validated with 32 neuro-cognitive biomarkers, 94.42% classification accuracy, 0.9329 ROC-AUC score, and instant inference latency across patient cohorts.',
-
-      // Blog
-      blog_headline: 'Clinical Research &amp; Latest Publications',
-      blog_see_all: 'View All Research',
-      blog_card1_title: "Validating 94.4% XGBoost Model Accuracy for Early Alzheimer's Detection",
-      blog_card2_title: 'The Role of 32 Critical Biomarkers in Dementia Risk Assessment',
-      blog_card3_title: 'Detecting Mild Cognitive Impairment Before Acute Clinical Manifestation',
-      blog_card4_title: 'AI as a Clinical Decision Support Partner for Neurologists',
-      blog_card5_title: 'Multimodal Validation Cohort Across 430 Patient Clinical Records',
-      blog_read_link: 'Read study',
-
-      // Updates / Newsletter
-      sync_title: 'Neura Clinical Research &amp; Dispatches',
-      sync_sub: 'Receive periodic updates on 32 biomarker evaluations, Alzheimer architecture releases, and cognitive case reviews directly in your inbox.',
-      sync_pill_all: 'All Research',
-      sync_email_ph: 'Enter your institutional or clinical email...',
-      sync_btn: 'Subscribe to Research',
-      sync_consent: 'I agree to the <a href="/app">Privacy Policy</a> and medical data safeguards of Neura. Unsubscribe at any time.',
-
-      // Bottom CTA
-      bottom_headline: 'Experience Early<br />Detection<br />with Neura AI',
-      bottom_btn_white: 'Open Neura Workspace',
-      bottom_btn_dark: 'Download Clinical Suite',
-
-      // Footer
-      footer_desc: "Clinical AI infrastructure for early-stage Alzheimer's and neurodegenerative risk detection based on 32 multimodal biomarkers.",
-      footer_copy: '&copy; 2026 Neura Health AI. All Rights Reserved.',
-      footer_tag: 'Clinically Validated Machine Learning Architecture • XGBoost 3.x',
-      footer_privacy: 'Privacy Policy',
-      footer_terms: 'Terms of Service',
-      footer_sec: 'Data Security',
-      footer_col1: 'Platform',
-      footer_link_pipeline: 'Reasoning Pipeline',
-      footer_link_vault: 'Zero-Knowledge Vault',
-      footer_link_neurapet: 'NeuraPet AI Companion',
-      footer_link_cli: 'Clinical Terminal CLI',
-      footer_link_workspace: 'Neura Workspace',
-      footer_col2: 'Model & Research',
-      footer_link_model: 'XGBoost 3.x Model',
-      footer_link_biomarkers: '32 Multimodal Biomarkers',
-      footer_link_validation: '430 Patient Validation Cohort',
-      footer_link_research: 'Clinical Research Studies',
-      footer_link_dispatch: 'Clinical Dispatch',
-      footer_col3: 'Protocols & Standards',
-      footer_link_hipaa: 'HIPAA Safe Harbor',
-      footer_link_aes: 'AES-256 GCM Encryption',
-      footer_link_mmse: 'MMSE Cognitive Protocol',
-      footer_link_ethics: 'Medical AI Ethics & Safety',
-      footer_col4: 'Navigation & Services',
-      footer_link_about: 'About Neura AI',
-      footer_link_download: 'Download Clinical Suite',
-      footer_link_voice: 'AI Voice Consultation',
-      footer_link_help: 'Clinician Portal & Support'
-    }
-  };
-
   function setLanguage(lang) {
-    currentLang = lang === 'EN' ? 'EN' : 'ID';
-    try {
-      // Always write lowercase to stay in sync with app.js
-      localStorage.setItem('neura_lang', currentLang === 'EN' ? 'en' : 'id');
-    } catch (e) {
-      // LocalStorage access failsafe
-    }
+    currentLang = window.NeuraTranslate
+      ? window.NeuraTranslate.setLanguage(lang)
+      : (['ID', 'EN', 'ZH', 'JA'].includes(String(lang || 'ID').toUpperCase()) ? String(lang).toUpperCase() : 'ID');
 
     // Update Language Toggle Button in Nav
     if (langBtn) {
-      langBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>${currentLang}</span>`;
-      langBtn.setAttribute('title', currentLang === 'ID' ? 'Ganti Bahasa (Switch to English)' : 'Switch Language (Ganti ke Bahasa Indonesia)');
-      langBtn.classList.add('lang-switched');
-      setTimeout(() => langBtn.classList.remove('lang-switched'), 350);
+      langBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>${currentLang}</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;"><polyline points="6 9 12 15 18 9"/></svg>`;
     }
-
-    // Update Footer language tag
-    document.querySelectorAll('.footer-lang-tag').forEach(tag => {
-      tag.textContent = currentLang;
-    });
-
-    // Translate all elements with data-i18n
-    const dict = translations[currentLang] || translations.ID;
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key] !== undefined) {
-        el.innerHTML = dict[key];
-      }
-    });
-
-    // Translate input placeholders
-    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-      const key = el.getAttribute('data-i18n-ph');
-      if (dict[key] !== undefined) {
-        el.setAttribute('placeholder', dict[key]);
-      }
-    });
-
-    // Update document language attribute
-    document.documentElement.lang = currentLang.toLowerCase();
   }
 
   // Initialize saved or default language
   setLanguage(currentLang);
 
-  if (langBtn) {
-    langBtn.addEventListener('click', function () {
-      const nextLang = currentLang === 'ID' ? 'EN' : 'ID';
-      setLanguage(nextLang);
+  if (langBtn && langMenu) {
+    langBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const isOpen = langMenu.style.display === 'block';
+      langMenu.style.display = isOpen ? 'none' : 'block';
+      langBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+    langMenu.querySelectorAll('.lang-option-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const code = this.getAttribute('data-lang') || 'ID';
+        setLanguage(code);
+        langMenu.style.display = 'none';
+        langBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (langWrapper && !langWrapper.contains(e.target)) {
+        langMenu.style.display = 'none';
+        langBtn.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
@@ -933,7 +672,7 @@
             </div>`;
         }
         case 'neon_code': {
-          const icon = esc(cfg.badgeIcon || '✦');
+          const icon = esc(cfg.badgeIcon || 'âœ¦');
           const badge = esc(cfg.badgeText || 'Deteksi MCI');
           const brackets = esc(cfg.codeBrackets || '< >');
           return `
@@ -943,8 +682,8 @@
             </div>`;
         }
         case 'collab_widget': {
-          const left = esc(cfg.widgetHeaderLeft || '⑂ kolaborasi-medis');
-          const right = esc(cfg.widgetHeaderRight || '+ Neura Clinical ⌄');
+          const left = esc(cfg.widgetHeaderLeft || 'â‘‚ kolaborasi-medis');
+          const right = esc(cfg.widgetHeaderRight || '+ Neura Clinical âŒ„');
           const body = esc(cfg.widgetBodyText || 'Clinical Decision Support');
           return `
             <div class="blog-card-media blog-media-dive">
@@ -955,7 +694,7 @@
             </div>`;
         }
         case 'vision_glow': {
-          const icon = esc(cfg.badgeIcon || '✦');
+          const icon = esc(cfg.badgeIcon || 'âœ¦');
           const badge = esc(cfg.badgeText || 'Kohort Data');
           return `
             <div class="blog-card-media blog-media-vision">
@@ -972,7 +711,7 @@
         }
         case 'badge_glow':
         default: {
-          const icon = esc(cfg.badgeIcon || '✦');
+          const icon = esc(cfg.badgeIcon || 'âœ¦');
           const badge = esc(cfg.badgeText || 'Model Klinis');
           return `
             <div class="blog-card-media blog-media-argon">
@@ -983,6 +722,8 @@
       }
     }
 
+    if (track.children.length > 0) return;
+
     track.innerHTML = items.map(item => {
       const cats = Array.isArray(item.categories) ? item.categories : [item.categories || 'Riset'];
       const catHtml = cats.map(c => `<span>${esc(c)}</span>`).join('');
@@ -991,7 +732,7 @@
       const readText = esc(item.readLinkText || 'Baca riset');
 
       return `
-        <article class="blog-card" onclick="window.location.href='${linkUrl}'">
+        <article class="blog-card" onclick="openPublicResearchModal(this)">
           ${thumbHtml}
           <div class="blog-card-content">
             <h3 class="blog-card-title">${esc(item.title)}</h3>
@@ -1053,7 +794,7 @@
 
     // Strip starts from the leftmost position
     const ROW1_SPEED = 0.35;   // px horizontal shift per px vertical scroll
-    const INITIAL_OFFSET = 0;     // px — start from far left
+    const INITIAL_OFFSET = 0;     // px â€” start from far left
 
     let lastScrollY = window.scrollY;
     let currentX1 = INITIAL_OFFSET;
@@ -1075,7 +816,7 @@
         const rect = b.getBoundingClientRect();
         const bCX = rect.left + rect.width / 2;
         const dist = Math.abs(bCX - viewCX);
-        // Linear interpolation: 0 dist → MAX_SCALE, SCALE_ZONE dist → MIN_SCALE
+        // Linear interpolation: 0 dist â†’ MAX_SCALE, SCALE_ZONE dist â†’ MIN_SCALE
         const t = Math.min(dist / SCALE_ZONE, 1);
         const scale = MAX_SCALE + (MIN_SCALE - MAX_SCALE) * t;
         b.style.transform = `scale(${scale.toFixed(3)})`;
@@ -1427,7 +1168,7 @@
       const vh = window.innerHeight || document.documentElement.clientHeight;
       const isMobile = window.innerWidth <= 768;
 
-      // ── 1. Sync Updates Section Parallax ──
+      // â”€â”€ 1. Sync Updates Section Parallax â”€â”€
       if (syncSection && inView.sync) {
         const rect = syncSection.getBoundingClientRect();
         const raw = (vh - rect.top) / (vh + rect.height);
@@ -1455,7 +1196,7 @@
         }
       }
 
-      // ── 2. Bottom CTA Section Parallax ──
+      // â”€â”€ 2. Bottom CTA Section Parallax â”€â”€
       if (ctaSection && inView.cta) {
         const rect = ctaSection.getBoundingClientRect();
         const raw = (vh - rect.top) / (vh + rect.height);
@@ -1481,7 +1222,7 @@
         }
       }
 
-      // ── 3. Site Footer Parallax ──
+      // â”€â”€ 3. Site Footer Parallax â”€â”€
       if (footerSection && inView.footer) {
         const rect = footerSection.getBoundingClientRect();
         const raw = (vh - rect.top) / (rect.height + 60);

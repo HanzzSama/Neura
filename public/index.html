@@ -1,17 +1,17 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 
 <head>
-  <!-- ═══ Neura Iris Transition Engine: FIRST in head for pre-render blocking ═══ -->
+  <!-- â•â•â• Neura Iris Transition Engine: FIRST in head for pre-render blocking â•â•â• -->
   <script src="/js/page-transition.js?v=11"></script>
-  <!-- Theme Restore — runs before CSS to prevent flash-of-wrong-theme -->
+  <!-- Theme Restore â€” runs before CSS to prevent flash-of-wrong-theme -->
   <script>try { var t = localStorage.getItem('neura_theme_v1'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>&bull; Neura AI</title>
   <meta name="description"
-    content="Neura AI â€” Interactive machine learning assistant powered by TensorFlow, featuring Claude's warm and intuitive interface." />
+    content="Neura AI Ã¢â‚¬â€ Interactive machine learning assistant powered by TensorFlow, featuring Claude's warm and intuitive interface." />
 
   <!-- Neura Brand Favicons / Browser Tab Icons -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -406,7 +406,7 @@
             <span class="status-dot dot-offline" id="sb-status-dot"></span>
             <span id="sb-status-text" style="font-weight:500" data-i18n="checking_model">Checking model...</span>
           </div>
-          <span style="font-size:11px;color:var(--text-muted)">Info ℹ</span>
+          <span style="font-size:11px;color:var(--text-muted)">Info â„¹</span>
         </div>
 
         <div class="user-profile-row">
@@ -554,7 +554,7 @@
       <div class="settings-nav-viewport">
         <div class="settings-slider-track is-root" id="settings-slider-track">
 
-          <!-- ════ LEVEL 1: ROOT MENU LIST ════ -->
+          <!-- â•â•â•â• LEVEL 1: ROOT MENU LIST â•â•â•â• -->
           <div class="settings-view-pane settings-root-pane" id="settings-root-pane">
             <div class="settings-menu-list">
 
@@ -580,7 +580,7 @@
                   </div>
                 </div>
                 <div class="menu-btn-right">
-                  <span class="menu-btn-badge" id="menu-badge-appearance">Terang • ID</span>
+                  <span class="menu-btn-badge" id="menu-badge-appearance">Terang â€¢ ID</span>
                   <svg class="menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="9 18 15 12 9 6" />
@@ -609,7 +609,7 @@
                   </div>
                 </div>
                 <div class="menu-btn-right">
-                  <span class="menu-btn-badge" id="menu-badge-input">Enter • M</span>
+                  <span class="menu-btn-badge" id="menu-badge-input">Enter â€¢ M</span>
                   <svg class="menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="9 18 15 12 9 6" />
@@ -688,7 +688,7 @@
                   </div>
                 </div>
                 <div class="menu-btn-right">
-                  <span class="menu-btn-badge" id="menu-badge-voice">2.5s • Auto</span>
+                  <span class="menu-btn-badge" id="menu-badge-voice">2.5s â€¢ Auto</span>
                   <svg class="menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="9 18 15 12 9 6" />
@@ -824,7 +824,7 @@
             </div>
           </div>
 
-          <!-- ════ LEVEL 2: SUBPANEL VIEWS ════ -->
+          <!-- â•â•â•â• LEVEL 2: SUBPANEL VIEWS â•â•â•â• -->
           <div class="settings-view-pane settings-subpanel-pane" id="settings-subpanel-pane">
 
             <!-- Subpanel 1: Tampilan -->
@@ -873,8 +873,8 @@
                     <div class="settings-row-desc" id="stg-lang-desc">Bahasa antarmuka aplikasi</div>
                   </div>
                   <div class="settings-lang-switcher">
-                    <button class="lang-chip" id="stg-id-btn" onclick="applySettingsLang('id')">🇮🇩 ID</button>
-                    <button class="lang-chip" id="stg-en-btn" onclick="applySettingsLang('en')">🇺🇸 EN</button>
+                    <button class="lang-chip" id="stg-id-btn" onclick="applySettingsLang('id')">ðŸ‡®ðŸ‡© ID</button>
+                    <button class="lang-chip" id="stg-en-btn" onclick="applySettingsLang('en')">ðŸ‡ºðŸ‡¸ EN</button>
                   </div>
                 </div>
               </div>
@@ -1073,7 +1073,7 @@
                   <div class="settings-avatar" id="stg-avatar">H</div>
                   <div class="settings-profile-info">
                     <div class="settings-profile-name" id="stg-profile-name">Hanzz</div>
-                    <div class="settings-profile-email" id="stg-profile-email">—</div>
+                    <div class="settings-profile-email" id="stg-profile-email">â€”</div>
                   </div>
                   <div class="settings-profile-card-actions">
                     <button class="settings-btn-ghost" onclick="openEditProfileModal('info'); closeSettingsPanel()"
@@ -1119,7 +1119,7 @@
                 <div class="settings-row">
                   <div class="settings-row-info">
                     <div class="settings-row-label" id="stg-model-label">Model AI Aktif</div>
-                    <div class="settings-row-desc" id="stg-model-val">—</div>
+                    <div class="settings-row-desc" id="stg-model-val">â€”</div>
                   </div>
                   <button class="settings-btn-ghost" onclick="openModelModal(); closeSettingsPanel()">
                     <span id="stg-change-model">Ganti</span>
@@ -1505,7 +1505,7 @@
         <!-- Chat-identical scroll area -->
         <div class="chat-scroll-area" id="voice-scroll-area">
           <div class="chat-content-container" id="voice-messages-thread" role="log" aria-live="polite">
-            <!-- Messages rendered by JS â€” uses same .message-row classes as normal chat -->
+            <!-- Messages rendered by JS Ã¢â‚¬â€ uses same .message-row classes as normal chat -->
           </div>
         </div>
 
@@ -1553,7 +1553,7 @@
 
 
       <!-- ========================================================================
-         ADMIN ROOM: FILE EXPLORER — STRUKTUR FOLDER
+         ADMIN ROOM: FILE EXPLORER â€” STRUKTUR FOLDER
          ======================================================================== -->
       <div id="admin-room-explorer" class="admin-room admin-room--explorer" style="display:none;" aria-hidden="true">
         <!-- Title Bar (Windows 11) -->
@@ -1776,7 +1776,7 @@
                     <div class="ib-model-separator" id="ib-model-separator">
                       <span>Local LLM</span>
                     </div>
-                    <!-- LLM model list — diisi dinamis oleh checkLLMReadiness() -->
+                    <!-- LLM model list â€” diisi dinamis oleh checkLLMReadiness() -->
                     <div id="ib-llm-model-list">
                       <button type="button" class="qm-item" id="opt-model-llm-0" data-model="llm"
                         data-llm-file="gemma-2-2b-it-q4_k_m.gguf"
@@ -2112,7 +2112,7 @@
                   <div style="display:grid; grid-template-columns: 80px 1fr; gap:10px;">
                     <div class="nakes-form-field">
                       <label>Ikon Badge</label>
-                      <input type="text" id="research-badge-icon" value="✦" oninput="updateResearchLivePreview()">
+                      <input type="text" id="research-badge-icon" value="âœ¦" oninput="updateResearchLivePreview()">
                     </div>
                     <div class="nakes-form-field">
                       <label>Teks Badge</label>
@@ -2153,11 +2153,11 @@
                   <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:8px;">
                     <div class="nakes-form-field">
                       <label>Tag Kiri Header</label>
-                      <input type="text" id="research-widget-left" value="⑂ kolaborasi-medis" oninput="updateResearchLivePreview()">
+                      <input type="text" id="research-widget-left" value="â‘‚ kolaborasi-medis" oninput="updateResearchLivePreview()">
                     </div>
                     <div class="nakes-form-field">
                       <label>Tag Kanan Header</label>
-                      <input type="text" id="research-widget-right" value="+ Neura Clinical ⌄" oninput="updateResearchLivePreview()">
+                      <input type="text" id="research-widget-right" value="+ Neura Clinical âŒ„" oninput="updateResearchLivePreview()">
                     </div>
                   </div>
                   <div class="nakes-form-field">
@@ -2222,7 +2222,7 @@
             <!-- KANAN: Real-time Live Preview Card -->
             <div class="research-preview-column" style="width:310px; flex-shrink:0;">
               <div style="font-size:11.5px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;">
-                ✦ LIVE PREVIEW (TAMPILAN WELCOME)
+                âœ¦ LIVE PREVIEW (TAMPILAN WELCOME)
               </div>
               <div id="research-live-preview-box" class="blog-card" style="width:100%; max-width:310px; margin:0; pointer-events:none; box-shadow:0 12px 30px rgba(0,0,0,0.18);">
                 <!-- Konten dinamis di-render oleh updateResearchLivePreview() -->
@@ -2286,7 +2286,7 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </span>
               </div>
-              <div class="nakes-kpi-val" id="kpi-nakes-total">—</div>
+              <div class="nakes-kpi-val" id="kpi-nakes-total">â€”</div>
               <div class="nakes-kpi-desc">Akumulasi seluruh skrining pasien</div>
             </div>
 
@@ -2297,7 +2297,7 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 </span>
               </div>
-              <div class="nakes-kpi-val" id="kpi-nakes-pending" style="color:#f59e0b">—</div>
+              <div class="nakes-kpi-val" id="kpi-nakes-pending" style="color:#f59e0b">â€”</div>
               <div class="nakes-kpi-desc">Belum divalidasi dokter spesialis</div>
             </div>
 
@@ -2308,8 +2308,8 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 </span>
               </div>
-              <div class="nakes-kpi-val" id="kpi-nakes-high-risk" style="color:#ef4444">—</div>
-              <div class="nakes-kpi-desc">Probabilitas ≥ 70% atau defisit nyata</div>
+              <div class="nakes-kpi-val" id="kpi-nakes-high-risk" style="color:#ef4444">â€”</div>
+              <div class="nakes-kpi-desc">Probabilitas â‰¥ 70% atau defisit nyata</div>
             </div>
 
             <div class="nakes-kpi-card">
@@ -2319,7 +2319,7 @@
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 </span>
               </div>
-              <div class="nakes-kpi-val" id="kpi-nakes-validated" style="color:#10b981">—</div>
+              <div class="nakes-kpi-val" id="kpi-nakes-validated" style="color:#10b981">â€”</div>
               <div class="nakes-kpi-desc">Memiliki tanda tangan digital resmi</div>
             </div>
           </div>
@@ -2338,7 +2338,7 @@
               </select>
               <select id="nakes-filter-risk" class="nakes-select" onchange="filterNakesConsultationsByRisk(this.value)">
                 <option value="all">Semua Tingkat Risiko</option>
-                <option value="high">Risiko Tinggi (≥ 70%)</option>
+                <option value="high">Risiko Tinggi (â‰¥ 70%)</option>
                 <option value="moderate">Risiko Sedang (40 - 69%)</option>
                 <option value="low">Risiko Rendah (&lt; 40%)</option>
               </select>
@@ -2740,7 +2740,7 @@
             <div class="password-strength-bar">
               <div class="password-strength-fill" id="pwd-strength-fill"></div>
             </div>
-            <div class="password-strength-label" id="pwd-strength-label">Kekuatan Sandi: —</div>
+            <div class="password-strength-label" id="pwd-strength-label">Kekuatan Sandi: â€”</div>
           </div>
 
           <div class="profile-update-actions-footer">
@@ -2965,7 +2965,7 @@
         <div class="password-strength-bar">
           <div class="password-strength-fill" id="pwd-strength-fill"></div>
         </div>
-        <div class="password-strength-label" id="pwd-strength-label">Kekuatan Sandi: —</div>
+        <div class="password-strength-label" id="pwd-strength-label">Kekuatan Sandi: â€”</div>
       </div>
 
       <div class="profile-update-actions-footer">
@@ -3040,6 +3040,7 @@
   <script src="/js/admin-presence.js?v=1.0"></script>
 
 <script src="/js/help-fab.js" defer></script>
+  <script src="/js/neura-translate.js" defer></script>
 </body>
 
 </html>

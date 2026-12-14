@@ -1474,11 +1474,23 @@
         openAuthCard('welcome');
       });
     }
-    var heroSecondaryBtn = document.getElementById('hero-open-auth-btn');
-    if (heroSecondaryBtn) {
-      heroSecondaryBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        openAuthCard('welcome');
+    var heroDashboardBtn = document.getElementById('hero-dashboard-btn');
+    if (heroDashboardBtn) {
+      heroDashboardBtn.addEventListener('click', function (e) {
+        var fbAuth = window.NeuraFirebase && window.NeuraFirebase.getAuth ? window.NeuraFirebase.getAuth() : null;
+        var isLoggedIn = !!(
+          (fbAuth && fbAuth.currentUser) ||
+          localStorage.getItem('neura_admin_session') ||
+          localStorage.getItem('neura_nakes_session')
+        );
+        if (!isLoggedIn) {
+          e.preventDefault();
+          openAuthCard('login');
+          var heroRight = document.getElementById('hero-right');
+          if (heroRight && typeof heroRight.scrollIntoView === 'function') {
+            heroRight.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
       });
     }
 
