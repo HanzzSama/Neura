@@ -847,7 +847,7 @@ a {
 }
 
 /* ==========================================================================
-   Hero Section — Editorial Split Layout
+   Hero Section â€” Editorial Split Layout
    ========================================================================== */
 .hero-section {
   position: relative;
@@ -1015,7 +1015,7 @@ a {
   backface-visibility: hidden;
 }
 
-/* CSS step shapes — hidden since steps are baked into the image */
+/* CSS step shapes â€” hidden since steps are baked into the image */
 .hero-step {
   display: none !important;
 }
@@ -1117,7 +1117,7 @@ a {
   background: rgba(217, 119, 87, 0.12);
   border: 1px solid rgba(217, 119, 87, 0.22);
   padding: 1.5px 7px;
-  border-radius: 20px;
+  border-radius: var(--radius-card, 16px);
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -1245,7 +1245,7 @@ a {
 
 
 /* ==========================================================================
-   Showcase / IDE Window Frame — Silhouette Edition
+   Showcase / IDE Window Frame â€” Silhouette Edition
    ========================================================================== */
 .showcase-section {
   position: relative;
@@ -1256,7 +1256,7 @@ a {
   contain: layout style;
 }
 
-/* ── Window shell (Hardware Accelerated & Paint Isolated) ─────────────── */
+/* â”€â”€ Window shell (Hardware Accelerated & Paint Isolated) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .sil-window {
   background: #191815;
   border-radius: 18px;
@@ -1271,7 +1271,7 @@ a {
   backface-visibility: hidden;
 }
 
-/* ── Title-bar ─────────────────────────────────────────────────────────── */
+/* â”€â”€ Title-bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .sil-titlebar {
   height: 40px;
   background: #1F1E1B;
@@ -1412,7 +1412,7 @@ a {
   transform: translateZ(0);
 }
 
-/* ── Magnetic Smooth Cursor Play Pill (Image 2) ── */
+/* â”€â”€ Magnetic Smooth Cursor Play Pill (Image 2) â”€â”€ */
 .video-cursor-pill {
   position: absolute;
   top: 0;
@@ -1461,7 +1461,7 @@ a {
   letter-spacing: -0.01em;
 }
 
-/* ── Hairline Progress Bar ── */
+/* â”€â”€ Hairline Progress Bar â”€â”€ */
 .video-progress-bar {
   position: absolute;
   bottom: 0;
@@ -1481,7 +1481,7 @@ a {
   transition: width 0.1s linear;
 }
 
-/* ── Corner Mute / Unmute Button ── */
+/* â”€â”€ Corner Mute / Unmute Button â”€â”€ */
 .video-sound-btn {
   position: absolute;
   bottom: 14px;
@@ -2049,7 +2049,7 @@ a {
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid rgba(217, 119, 87, 0.3);
   box-shadow: 0 -8px 30px rgba(138, 148, 255, 0.16), 0 8px 32px rgba(244, 114, 82, 0.18), 0 1px 3px rgba(0, 0, 0, 0.04);
-  border-radius: 20px;
+  border-radius: var(--radius-card, 16px);
   padding: 13px 20px 11px;
   display: flex;
   flex-direction: column;
@@ -2240,15 +2240,449 @@ a {
 }
 
 /* ==========================================================================
-   Tentang Platform / Editorial Two-Column Description
+   Docker-Style Sticky Accordion + Scrolling Visual Cards (.neura-showcase-section)
+   ========================================================================== */
+.neura-showcase-section {
+  max-width: 100%;
+  margin: 88px auto 112px;
+  padding: 24px 0 0;
+}
+
+.neura-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.neura-sticky-col {
+  position: sticky;
+  top: 96px;
+}
+
+.neura-eyebrow {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--line, #DCD6C8);
+  border-radius: var(--radius-control, 8px);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2, #63615A);
+  background: var(--surface, #FFFFFF);
+  margin-bottom: 16px;
+}
+
+.neura-showcase-heading {
+  font-family: var(--font-serif, 'Newsreader', serif);
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text, #1F1E1D);
+  margin: 0 0 32px;
+}
+
+.neura-acc-list {
+  border-top: 1px solid var(--line, #DCD6C8);
+}
+
+.neura-acc-item {
+  border-bottom: 1px solid var(--line, #DCD6C8);
+  padding: 18px 0;
+  position: relative;
+}
+
+.neura-acc-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-2, #63615A);
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--motion-ui, 200ms) var(--ease, ease);
+}
+
+.neura-acc-item.is-active .neura-acc-trigger {
+  color: var(--text, #1F1E1D);
+}
+
+.neura-acc-body {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+  transition: max-height 550ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+              margin-top 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neura-acc-item.is-active .neura-acc-body {
+  max-height: 220px;
+  opacity: 1;
+  margin-top: 10px;
+}
+
+.neura-acc-body p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-2, #63615A);
+  margin: 0 0 14px;
+}
+
+.neura-acc-link {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid var(--line, #DCD6C8);
+  border-radius: var(--radius-control, 8px);
+  background: var(--surface, #FFFFFF);
+  color: var(--text, #1F1E1D);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--motion-ui, 200ms) ease, color var(--motion-ui, 200ms) ease;
+}
+
+.neura-acc-link:hover {
+  border-color: var(--action, #A84B2F);
+  color: var(--action, #A84B2F);
+}
+
+.neura-acc-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0;
+  background: var(--action, #A84B2F);
+  transition: width 80ms linear;
+}
+
+.neura-cards-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.neura-visual-card {
+  background: #1B1A18;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border-radius: var(--radius-card, 16px);
+  padding: 32px;
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #FAF9F5;
+  border: 1px solid #2E2C28;
+}
+
+.neura-vc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.neura-vc-header h3 {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  color: #FAF9F5;
+}
+
+.neura-vc-btn {
+  padding: 6px 12px;
+  border: 1px solid #3D3A35;
+  border-radius: var(--radius-control, 8px);
+  color: #EDEBE6;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.04);
+  white-space: nowrap;
+}
+
+.neura-vc-btn:hover {
+  border-color: var(--brand, #D97757);
+  color: #FFFFFF;
+}
+
+.neura-vc-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.neura-depth-layer {
+  background: #24221F;
+  border: 1px solid #383530;
+  border-radius: var(--radius-control, 8px);
+  padding: 16px 18px;
+}
+
+.neura-depth-layer.layer-2 {
+  margin-left: 18px;
+  opacity: 0.78;
+}
+
+.neura-depth-layer.layer-3 {
+  margin-left: 36px;
+  opacity: 0.48;
+}
+
+.layer-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #FAF9F5;
+  margin-bottom: 10px;
+}
+
+.layer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.layer-chip {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill, 9999px);
+  background: #1B1A18;
+  border: 1px solid #3D3A35;
+  font-size: 12px;
+  color: #D5D1C8;
+}
+
+/* Telemetric & Interactive Card Thumbnails */
+.tele-pipeline {
+  gap: 0;
+}
+
+.tele-node {
+  background: #24221F;
+  border: 1px solid #383530;
+  border-radius: var(--radius-control, 8px);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+
+.tele-node:hover,
+.tele-node--active {
+  border-color: var(--brand, #D97757);
+  transform: translateX(4px);
+}
+
+.tele-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--brand, #D97757);
+}
+
+.tele-node strong {
+  font-size: 15px;
+  color: #FAF9F5;
+}
+
+.tele-sub {
+  font-size: 12.5px;
+  color: #A3A099;
+}
+
+.tele-connector {
+  height: 18px;
+  display: flex;
+  justify-content: flex-start;
+  padding-left: 24px;
+}
+
+.tele-connector span {
+  width: 2px;
+  height: 100%;
+  background: #3D3A35;
+}
+
+.tele-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  padding: 20px;
+  background: #24221F;
+  border: 1px solid #383530;
+  border-radius: var(--radius-control, 8px);
+}
+
+.tele-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #383530;
+  justify-self: center;
+  transition: transform 150ms ease, background 150ms ease;
+  cursor: pointer;
+}
+
+.tele-dot.is-hot {
+  background: var(--brand, #D97757);
+}
+
+.tele-dot:hover {
+  transform: scale(1.35);
+  background: #FAF9F5;
+}
+
+.tele-roc-box {
+  background: #24221F;
+  border: 1px solid #383530;
+  border-radius: var(--radius-control, 8px);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.tele-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.tele-stat-item {
+  background: #24221F;
+  border: 1px solid #383530;
+  border-radius: var(--radius-control, 8px);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tele-stat-label {
+  font-size: 12px;
+  color: #A3A099;
+}
+
+.tele-stat-item strong {
+  font-size: 18px;
+  color: #FAF9F5;
+}
+
+.neura-card-abstract {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    repeating-linear-gradient(135deg, rgba(217, 119, 87, 0.05) 0, rgba(217, 119, 87, 0.05) 1px, transparent 1px, transparent 22px),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: auto, 16px 16px;
+}
+
+.tele-abstract-rings {
+  position: relative;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.tele-abstract-rings .ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(217, 119, 87, 0.35);
+}
+
+.tele-abstract-rings .r1 { width: 64px; height: 64px; border-style: solid; border-color: rgba(217, 119, 87, 0.6); }
+.tele-abstract-rings .r2 { width: 104px; height: 104px; }
+.tele-abstract-rings .r3 { width: 144px; height: 144px; border-color: rgba(255, 255, 255, 0.12); }
+
+.tele-scatter-box {
+  background: #24221F;
+  border: 1px solid #383530;
+  border-radius: var(--radius-control, 8px);
+  padding: 16px 18px;
+}
+
+.tele-scatter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.tele-scatter-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #FAF9F5;
+  margin-top: 2px;
+}
+
+.tele-scatter-legend {
+  display: flex;
+  gap: 10px;
+  font-size: 11px;
+  color: #D5D1C8;
+}
+
+.tele-scatter-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tele-scatter-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.tele-scatter-svg circle {
+  transition: r 150ms ease, opacity 150ms ease;
+  cursor: pointer;
+}
+
+.tele-scatter-svg circle:hover {
+  r: 6;
+}
+
+.tele-scatter-foot {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #A3A099;
+}
+
+@media (max-width: 960px) {
+  .neura-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .neura-sticky-col {
+    position: static;
+  }
+  .neura-visual-card {
+    min-height: 280px;
+    padding: 20px;
+  }
+  .neura-depth-layer.layer-2 { margin-left: 10px; }
+  .neura-depth-layer.layer-3 { margin-left: 20px; }
+}
    ========================================================================== */
 .statement-section {
-  max-width: 1240px;
-  margin: 0 auto 130px;
-  padding: 0;
+  max-width: 1200px;
+  margin: 0 auto 96px;
+  padding: 0 24px;
 }
 
 .statement-container {
+  max-width: 1200px;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: 340px 1fr;
   gap: 72px;
@@ -2406,7 +2840,7 @@ a {
 .cli-card-preview {
   height: 640px;
   min-height: 640px;
-  border-radius: 40px;
+  border-radius: var(--radius-card, 16px);
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
@@ -2985,7 +3419,7 @@ a {
   background: rgba(33, 32, 28, 0.88);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
+  border-radius: var(--radius-card, 16px);
   overflow: hidden;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   text-align: left;
@@ -3074,7 +3508,7 @@ a {
   gap: 14px;
 }
 
-/* ── NeuraPet Demo Face (mirrors .bot-face-large from dynamic-island.css) ── */
+/* â”€â”€ NeuraPet Demo Face (mirrors .bot-face-large from dynamic-island.css) â”€â”€ */
 .neurapet-demo-face {
   width: 180px;
   height: 134px;
@@ -3173,7 +3607,7 @@ a {
   gap: 6px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
+  border-radius: var(--radius-card, 16px);
   padding: 4px 12px 4px 9px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
@@ -3536,7 +3970,7 @@ a {
 .blog-card-media {
   width: 100%;
   height: 270px;
-  border-radius: 20px;
+  border-radius: var(--radius-card, 16px);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -3797,7 +4231,7 @@ a {
 
 .bottom-cta-container {
   background: #111114;
-  border-radius: 44px;
+  border-radius: var(--radius-card, 16px);
   height: 560px;
   min-height: 560px;
   padding: 72px 84px;
@@ -4213,7 +4647,7 @@ a {
 .sync-updates-card {
   position: relative;
   background: #FFFFFF;
-  border-radius: 36px;
+  border-radius: var(--radius-card, 16px);
   border: 1px solid var(--color-border);
   padding: 84px 48px 72px;
   text-align: center;
@@ -4517,7 +4951,7 @@ a {
   .cli-card-preview {
     height: auto;
     min-height: 440px;
-    border-radius: 28px;
+    border-radius: var(--radius-card, 16px);
   }
 
   .neurapet-preview-visual {
@@ -4546,7 +4980,7 @@ a {
     height: auto;
     min-height: 460px;
     padding: 60px 28px;
-    border-radius: 28px;
+    border-radius: var(--radius-card, 16px);
   }
 
   .mockup-chat-box,
