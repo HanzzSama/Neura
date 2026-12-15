@@ -901,10 +901,11 @@
       const maxOffsetY = isMobile ? 48 : 100;
 
       const scale = minScale + (1 - minScale) * eased;
-      const rotateX = (1 - eased) * maxTilt;
       const translateY = (1 - eased) * maxOffsetY;
+      const opacity = 0.72 + eased * 0.28;
 
-      appWindowFrame.style.transform = `perspective(1200px) translateY(${translateY.toFixed(2)}px) scale(${scale.toFixed(4)}) rotateX(${rotateX.toFixed(2)}deg)`;
+      appWindowFrame.style.transform = `translateY(${translateY.toFixed(2)}px) scale(${scale.toFixed(4)})`;
+      appWindowFrame.style.opacity = opacity.toFixed(3);
 
       // Dynamic cinematic depth shadow expanding on approach
       const shadowSpread = 20 + eased * 68;

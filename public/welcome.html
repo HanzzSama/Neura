@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -115,12 +115,10 @@
               style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;background:transparent;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--text,#1F1E1D);cursor:pointer;text-align:left;"><span>English</span><span
                 style="font-size:11px;font-weight:700;color:var(--text-3,#6F6C64);">EN</span></button>
             <button type="button" class="lang-option-btn" data-lang="ZH"
-              style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;background:transparent;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--text,#1F1E1D);cursor:pointer;text-align:left;"><span>&#9662;
-                (Chinese)</span><span
+              style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;background:transparent;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--text,#1F1E1D);cursor:pointer;text-align:left;"><span>&#20013;&#25991; (Chinese)</span><span
                 style="font-size:11px;font-weight:700;color:var(--text-3,#6F6C64);">ZH</span></button>
             <button type="button" class="lang-option-btn" data-lang="JA"
-              style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;background:transparent;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--text,#1F1E1D);cursor:pointer;text-align:left;"><span>&#9662;
-                (Japanese)</span><span
+              style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;background:transparent;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--text,#1F1E1D);cursor:pointer;text-align:left;"><span>&#26085;&#26412;&#35486; (Japanese)</span><span
                 style="font-size:11px;font-weight:700;color:var(--text-3,#6F6C64);">JA</span></button>
           </div>
         </div>
@@ -1647,11 +1645,6 @@
 
     <div class="neura-faq-2col">
       <div class="neura-faq-left-sticky">
-        <svg class="faq-abstract-bg" viewBox="0 0 240 240" fill="none" aria-hidden="true">
-          <circle cx="120" cy="120" r="96" stroke="#D97757" stroke-width="1" stroke-dasharray="4 6"/>
-          <circle cx="120" cy="120" r="62" stroke="#DCD6C8" stroke-width="1"/>
-          <path d="M24 120 H216" stroke="#DCD6C8" stroke-width="1" stroke-dasharray="2 6"/>
-        </svg>
         <div class="neura-faq-header">
       <span class="neura-faq-badge">Pusat Bantuan &amp; FAQ</span>
       <h2 class="neura-faq-title" id="faq-heading">Pertanyaan yang Sering Diajukan</h2>
@@ -2620,6 +2613,49 @@
         }
       }, { passive: true });
       syncActiveOnScroll();
+    })();
+  </script>
+  <script>
+    (function () {
+      const target = document.querySelector('#about .statement-heading-italic');
+      if (!target) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const phrases = [
+        'Cognitive AI',
+        'Early Screening',
+        '32 Biomarkers',
+        'Clinical Insights',
+        'Risk Assessment'
+      ];
+      let pIdx = 0;
+      let cIdx = 0;
+      let deleting = false;
+
+      function tick() {
+        const word = phrases[pIdx];
+        if (!deleting) {
+          cIdx++;
+          target.textContent = word.slice(0, cIdx);
+          if (cIdx >= word.length) {
+            deleting = true;
+            setTimeout(tick, 1600);
+            return;
+          }
+          setTimeout(tick, 75);
+        } else {
+          cIdx--;
+          target.textContent = word.slice(0, cIdx) || '\u00A0';
+          if (cIdx <= 0) {
+            deleting = false;
+            pIdx = (pIdx + 1) % phrases.length;
+            setTimeout(tick, 320);
+            return;
+          }
+          setTimeout(tick, 42);
+        }
+      }
+
+      tick();
     })();
   </script>
 </body>
