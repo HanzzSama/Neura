@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css?v=1">
-  <link rel="stylesheet" href="/css/welcome.css?v=86">
+  <link rel="stylesheet" href="/css/welcome.css?v=88">
   <link rel="stylesheet" href="/css/template.css?v=1.2">
   <link rel="stylesheet" href="/css/dynamic-island.css?v=70">
   <link rel="stylesheet" href="/css/smooth-scroll.css?v=44">
@@ -940,7 +940,7 @@
   </section>
 
   <!-- Tentang Platform / Editorial Two-Column Description -->
-  <section class="statement-section" id="about">
+  <section class="statement-section" id="about" style="min-height: 100vh; display: flex; align-items: center;">
     <div class="statement-container">
       <div class="statement-left-col">
         <span class="statement-eyebrow" data-i18n="statement_eyebrow">TENTANG PLATFORM</span>
@@ -982,6 +982,7 @@
 
     <!-- 2. Docker-Style Sticky Accordion + Scrolling Visual Cards -->
     <section class="neura-showcase-section" id="security">
+      <div class="neura-showcase-bg" id="neura-showcase-bg" aria-hidden="true"></div>
       <div class="neura-showcase-grid">
         <div class="neura-sticky-col">
           <span class="neura-eyebrow">Arsitektur &amp; Kepercayaan</span>
@@ -1377,204 +1378,281 @@
        SECTION: FAQ & HELP CENTER (6 KATEGORI)
        ==================================================================== -->
   <section id="faq-section" class="neura-faq-section" aria-labelledby="faq-heading">
-    <style>
+        <style>
       .neura-faq-section {
-        max-width: 1040px;
+        max-width: 1280px;
         margin: 0 auto;
-        padding: 72px 24px 84px;
+        padding: 96px 24px 112px;
+        position: relative;
+      }
+
+      .neura-faq-2col {
+        display: grid;
+        grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+        gap: 72px;
+        align-items: start;
+      }
+
+      .neura-faq-left-sticky {
+        position: sticky;
+        top: 96px;
+        padding: 12px 0;
+      }
+
+      .faq-abstract-bg {
+        position: absolute;
+        top: -24px;
+        left: -32px;
+        width: 240px;
+        height: 240px;
+        pointer-events: none;
+        opacity: 0.45;
+        z-index: 0;
+      }
+
+      .faq-editorial-index {
+        font-family: var(--font-serif, 'Newsreader', serif);
+        font-size: clamp(3rem, 5vw, 4.5rem);
+        font-weight: 400;
+        line-height: 1;
+        color: var(--brand, #D97757);
+        opacity: 0.85;
+        margin-bottom: 12px;
+        position: relative;
+        z-index: 1;
+        transition: transform 260ms var(--ease, ease), opacity 260ms ease;
       }
 
       .neura-faq-header {
-        text-align: center;
-        margin-bottom: 32px;
+        text-align: left;
+        margin-bottom: 28px;
+        position: relative;
+        z-index: 1;
       }
 
       .neura-faq-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 5px 14px;
-        border-radius: 999px;
+        display: inline-block;
         font-size: 12px;
         font-weight: 600;
-        background: rgba(217, 119, 87, 0.12);
-        color: #D97757;
-        margin-bottom: 12px;
+        letter-spacing: 0.06em;
+        color: var(--action, #A84B2F);
+        margin-bottom: 10px;
       }
 
       .neura-faq-title {
-        font-size: clamp(1.65rem, 3vw, 2.2rem);
-        font-weight: 700;
-        color: #1F1E1C;
-        margin: 0 0 10px;
+        font-family: var(--font-serif, 'Newsreader', serif);
+        font-size: clamp(2rem, 3.2vw, 2.75rem);
+        font-weight: 500;
+        line-height: 1.15;
+        color: var(--text, #1F1E1D);
+        margin: 0 0 14px;
       }
 
-      .neura-faq-sub {
-        color: #6B655E;
-        font-size: 15px;
-        max-width: 620px;
-        margin: 0 auto;
+      .neura-faq-subtitle {
+        font-size: 15.5px;
+        line-height: 1.6;
+        color: var(--text-2, #63615A);
+        margin: 0;
       }
 
       .neura-faq-controls {
+        position: relative;
+        z-index: 1;
         display: flex;
         flex-direction: column;
         gap: 16px;
-        margin-bottom: 28px;
       }
 
       .neura-faq-search-wrap {
         position: relative;
-        max-width: 520px;
         width: 100%;
-        margin: 0 auto;
-      }
-
-      .neura-faq-search {
-        width: 100%;
-        padding: 12px 16px 12px 42px;
-        border-radius: 999px;
-        border: 1px solid rgba(31, 30, 28, 0.14);
-        background: #FFFFFF;
-        font-size: 14px;
-        color: #1F1E1C;
-        outline: none;
-        transition: border-color 0.2s, box-shadow 0.2s;
-      }
-
-      .neura-faq-search:focus {
-        border-color: #D97757;
-        box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.14);
       }
 
       .neura-faq-search-icon {
         position: absolute;
-        left: 15px;
+        left: 2px;
         top: 50%;
         transform: translateY(-50%);
-        color: #8A837A;
+        color: var(--text-3, #6F6C64);
         pointer-events: none;
+      }
+
+      .neura-faq-search {
+        width: 100%;
+        padding: 12px 12px 12px 28px;
+        border: none;
+        border-bottom: 1.5px solid var(--line, #DCD6C8);
+        border-radius: 0;
+        background: transparent;
+        font-family: var(--font-sans, 'Inter', sans-serif);
+        font-size: 16px;
+        color: var(--text, #1F1E1D);
+        outline: none;
+        transition: border-color 200ms ease;
+      }
+
+      .neura-faq-search:focus {
+        border-bottom-color: var(--action, #A84B2F);
       }
 
       .neura-faq-tabs {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
         gap: 8px;
       }
 
       .neura-faq-tab {
-        padding: 7px 15px;
-        border-radius: 999px;
-        border: 1px solid rgba(31, 30, 28, 0.12);
-        background: #FFFFFF;
-        color: #57524C;
+        padding: 6px 14px;
+        border-radius: var(--radius-pill, 9999px);
+        border: 1px solid var(--line, #DCD6C8);
+        background: transparent;
+        color: var(--text-2, #63615A);
         font-size: 13px;
         font-weight: 500;
         cursor: pointer;
-        transition: all 0.2s;
+        transition: all 180ms ease;
       }
 
       .neura-faq-tab:hover {
-        border-color: #D97757;
-        color: #D97757;
+        border-color: var(--text, #1F1E1D);
+        color: var(--text, #1F1E1D);
       }
 
       .neura-faq-tab.is-active {
-        background: #1F1E1C;
-        color: #FFFFFF;
-        border-color: #1F1E1C;
+        background: var(--text, #1F1E1D);
+        border-color: var(--text, #1F1E1D);
+        color: var(--bg, #FAF9F5);
+      }
+
+      .neura-faq-right-col {
+        padding-top: 24px;
       }
 
       .neura-faq-list {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+        border-top: 1px solid var(--line, #DCD6C8);
+      }
+
+      #faq-list.is-limited .neura-faq-item:nth-child(n+7) {
+        display: none;
       }
 
       .neura-faq-item {
-        background: #FFFFFF;
-        border: 1px solid rgba(31, 30, 28, 0.1);
-        border-radius: 16px;
-        overflow: hidden;
-        transition: border-color 0.2s, box-shadow 0.2s;
+        border-bottom: 1px solid var(--line, #DCD6C8);
+        position: relative;
+        transition: transform 280ms var(--ease, cubic-bezier(0.16, 1, 0.3, 1));
+        will-change: transform;
       }
 
-      .neura-faq-item.is-open {
-        border-color: rgba(217, 119, 87, 0.45);
-        box-shadow: 0 8px 24px rgba(31, 30, 28, 0.05);
+      .neura-faq-item::before {
+        content: "";
+        position: absolute;
+        left: -16px;
+        top: 18px;
+        bottom: 18px;
+        width: 3px;
+        border-radius: 999px;
+        background: var(--action, #A84B2F);
+        transform: scaleY(0);
+        transition: transform 260ms var(--ease, ease);
+      }
+
+      .neura-faq-item:hover::before,
+      .neura-faq-item.is-open::before {
+        transform: scaleY(1);
       }
 
       .neura-faq-q {
         width: 100%;
-        text-align: left;
-        background: transparent;
+        background: none;
         border: none;
-        padding: 16px 20px;
+        padding: 24px 0;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: space-between;
-        gap: 12px;
+        gap: 16px;
+        text-align: left;
         cursor: pointer;
-        font-size: 15px;
+        color: var(--text, #1F1E1D);
+        font-family: var(--font-sans, 'Inter', sans-serif);
+        font-size: 17px;
         font-weight: 600;
-        color: #1F1E1C;
+        line-height: 1.45;
       }
 
       .neura-faq-cat-pill {
-        font-size: 11px;
+        display: inline-block;
+        font-size: 11.5px;
         font-weight: 600;
-        padding: 2px 9px;
-        border-radius: 999px;
-        background: rgba(217, 119, 87, 0.1);
-        color: #C45D3E;
-        margin-right: 8px;
-        white-space: nowrap;
-      }
-
-      .neura-faq-q-text {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 4px;
+        color: var(--action, #A84B2F);
+        margin-right: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
       }
 
       .neura-faq-chevron {
         flex-shrink: 0;
-        transition: transform 0.2s;
-        color: #7A736A;
+        margin-top: 4px;
+        color: var(--text-3, #6F6C64);
+        transition: transform 260ms var(--ease, ease), color 200ms ease;
       }
 
       .neura-faq-item.is-open .neura-faq-chevron {
         transform: rotate(180deg);
-        color: #D97757;
+        color: var(--action, #A84B2F);
       }
 
       .neura-faq-a {
-        display: none;
-        padding: 0 20px 16px;
-        font-size: 14px;
-        line-height: 1.6;
-        color: #57524C;
-        border-top: 1px solid rgba(31, 30, 28, 0.06);
-        padding-top: 12px;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 360ms var(--ease, ease), opacity 260ms ease, padding 260ms ease;
       }
 
       .neura-faq-item.is-open .neura-faq-a {
-        display: block;
+        max-height: 420px;
+        opacity: 1;
+        padding-bottom: 24px;
+      }
+
+      .neura-faq-a p {
+        font-size: 15.5px;
+        line-height: 1.7;
+        color: var(--text-2, #63615A);
+        margin: 0;
       }
 
       .neura-faq-empty {
-        text-align: center;
-        padding: 28px;
-        color: #7A736A;
-        font-size: 14px;
         display: none;
+        padding: 32px 0;
+        font-size: 15px;
+        color: var(--text-2, #63615A);
+      }
+
+      @media (max-width: 960px) {
+        .neura-faq-2col {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .neura-faq-left-sticky {
+          position: static;
+        }
+        .neura-faq-right-col {
+          padding-top: 0;
+        }
+        .neura-faq-item::before {
+          left: -10px;
+        }
       }
     </style>
 
-    <div class="neura-faq-header">
+    <div class="neura-faq-2col">
+      <div class="neura-faq-left-sticky">
+        <svg class="faq-abstract-bg" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+          <circle cx="120" cy="120" r="96" stroke="#D97757" stroke-width="1" stroke-dasharray="4 6"/>
+          <circle cx="120" cy="120" r="62" stroke="#DCD6C8" stroke-width="1"/>
+          <path d="M24 120 H216" stroke="#DCD6C8" stroke-width="1" stroke-dasharray="2 6"/>
+        </svg>
+        <div class="neura-faq-header">
       <span class="neura-faq-badge">Pusat Bantuan &amp; FAQ</span>
       <h2 class="neura-faq-title" id="faq-heading">Pertanyaan yang Sering Diajukan</h2>
       <p class="neura-faq-sub">Panduan cepat untuk kendala login, verifikasi email, keamanan sesi, konsultasi 32
@@ -1601,9 +1679,11 @@
         <button type="button" class="neura-faq-tab" data-cat="nakes">Nakes &amp; Admin</button>
         <button type="button" class="neura-faq-tab" data-cat="teknis">Teknis</button>
       </div>
-    </div>
+      </div>
+      </div>
 
-    <div class="neura-faq-list" id="faq-list">
+    <div class="neura-faq-right-col">
+      <div class="neura-faq-list" id="faq-list">
       <!-- 1. Akun & Login -->
       <div class="neura-faq-item" data-cat="akun">
         <button type="button" class="neura-faq-q">
@@ -1792,24 +1872,27 @@
         Lihat Selengkapnya &#9662;
       </button>
     </div>
+    </div>
+    </div>
 
     <script>
       (function () {
-        var INITIAL_LIMIT = 4;
+        var INITIAL_LIMIT = 6;
         var isExpanded = false;
+        var activeCat = 'all';
+        var faqListEl = document.getElementById('faq-list');
         var tabs = document.querySelectorAll('#faq-category-tabs .neura-faq-tab');
         var items = document.querySelectorAll('#faq-list .neura-faq-item');
         var searchInput = document.getElementById('faq-search-input');
         var emptyState = document.getElementById('faq-empty-state');
         var moreWrap = document.getElementById('faq-more-wrap');
         var moreBtn = document.getElementById('faq-show-more-btn');
-        var activeCat = 'all';
 
         function filterFaq() {
           var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
           var matched = [];
           items.forEach(function (item) {
-            var cat = item.getAttribute('data-cat');
+            var cat = item.getAttribute('data-cat') || '';
             var text = item.textContent.toLowerCase();
             var matchCat = (activeCat === 'all' || cat === activeCat);
             var matchSearch = (!q || text.indexOf(q) !== -1);
@@ -1821,27 +1904,16 @@
           });
 
           var useLimit = (activeCat === 'all' && !q && !isExpanded);
+          if (faqListEl) faqListEl.classList.toggle('is-limited', useLimit);
           matched.forEach(function (item, idx) {
             item.style.display = (!useLimit || idx < INITIAL_LIMIT) ? 'block' : 'none';
           });
-
-          if (emptyState) emptyState.style.display = matched.length === 0 ? 'block' : 'none';
-
-          if (moreWrap && moreBtn) {
-            if (activeCat === 'all' && !q && matched.length > INITIAL_LIMIT) {
-              moreWrap.style.display = 'block';
-              moreBtn.textContent = isExpanded ? 'Tampilkan Lebih Sedikit &#9662; : 'Lihat Selengkapnya (' + (matched.length - INITIAL_LIMIT) + ' lagi) &#9662;
-            } else {
-              moreWrap.style.display = 'none';
-            }
+          if (moreWrap) {
+            moreWrap.style.display = (activeCat === 'all' && !q && matched.length > INITIAL_LIMIT) ? 'block' : 'none';
           }
-        }
-
-        if (moreBtn) {
-          moreBtn.addEventListener('click', function () {
-            isExpanded = !isExpanded;
-            filterFaq();
-          });
+          if (emptyState) {
+            emptyState.style.display = matched.length === 0 ? 'block' : 'none';
+          }
         }
 
         tabs.forEach(function (tab) {
@@ -1857,15 +1929,25 @@
           searchInput.addEventListener('input', filterFaq);
         }
 
-        items.forEach(function (item) {
-          var btn = item.querySelector('.neura-faq-q');
-          if (!btn) return;
-          btn.addEventListener('click', function () {
-            var isOpen = item.classList.contains('is-open');
-            items.forEach(function (other) { other.classList.remove('is-open'); });
-            if (!isOpen) item.classList.add('is-open');
+        if (moreBtn) {
+          moreBtn.addEventListener('click', function () {
+            isExpanded = !isExpanded;
+            moreBtn.innerHTML = isExpanded ? 'Tampilkan Lebih Sedikit &#9652;' : 'Lihat Selengkapnya &#9662;';
+            filterFaq();
           });
-        });
+        }
+
+        if (faqListEl) {
+          faqListEl.addEventListener('click', function (e) {
+            var qBtn = e.target.closest('.neura-faq-q');
+            if (!qBtn) return;
+            var item = qBtn.closest('.neura-faq-item');
+            if (!item) return;
+            var wasOpen = item.classList.contains('is-open');
+            items.forEach(function (it) { it.classList.remove('is-open'); });
+            if (!wasOpen) item.classList.add('is-open');
+          });
+        }
 
         filterFaq();
       })();
@@ -2505,6 +2587,12 @@
           }
         });
         const stickyCol = document.querySelector('.neura-sticky-col');
+        const showcaseSec = document.getElementById('security');
+        if (showcaseSec) {
+          const sr = showcaseSec.getBoundingClientRect();
+          const inZone = sr.top <= window.innerHeight * 0.45 && sr.bottom >= window.innerHeight * 0.35;
+          showcaseSec.classList.toggle('is-bg-full', inZone);
+        }
         const isStickyActive = !stickyCol || stickyCol.getBoundingClientRect().top <= 98;
         setActive(bestIdx);
         cards.forEach(function (card, idx) {
