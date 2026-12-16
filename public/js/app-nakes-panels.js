@@ -294,36 +294,32 @@
       return `
         <tr class="nakes-table-row">
           <td>
-            <div class="nakes-cell-code">
-              <span class="nakes-code-tag">${nakesCode}</span>
-            </div>
-          </td>
-          <td>
-            <div class="nakes-cell-date">${dateStr}</div>
-          </td>
-          <td>
-            <div class="nakes-cell-patient">
+            <div class="nakes-cell-patient" style="gap:12px;">
               <div class="nakes-avatar-pill">${pName.charAt(0).toUpperCase()}</div>
-              <div>
-                <div class="nakes-patient-name">${escapeHtml(pName)}</div>
-                <div class="nakes-patient-meta">${pAge} • ${escapeHtml(pGender)}</div>
+              <div style="min-width:0;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="nakes-patient-name">${escapeHtml(pName)}</span>
+                  <span class="nakes-patient-meta" style="font-size:11.5px;">${pAge} • ${escapeHtml(pGender)}</span>
+                </div>
+                <div style="font-family:monospace;font-size:11px;color:#8E877E;margin-top:3px;">
+                  <span style="color:#E8906F;">${nakesCode}</span> &bull; ${dateStr}
+                </div>
               </div>
             </div>
           </td>
           <td>
-            <div class="nakes-cell-scores">
-              <span>MMSE: <strong style="color:${mmseColor}">${mmse}</strong>/30</span>
-              <span class="nakes-sub-score">ADL: ${adl}/10</span>
+            <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-start;">
+              <div style="font-size:12px;color:#A8A095;">
+                MMSE <strong style="color:${mmseColor}">${mmse}</strong>/30 &bull; ADL <strong>${adl}</strong>/10
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                ${riskBadge}
+                ${statusBadge}
+              </div>
             </div>
           </td>
-          <td>
-            ${riskBadge}
-          </td>
-          <td>
-            ${statusBadge}
-          </td>
           <td style="text-align:right">
-            <div class="nakes-action-group">
+            <div class="nakes-action-group" style="justify-content:flex-end;">
               <button type="button" class="nakes-action-btn primary" onclick="openNakesReviewFromInbox('${nakesCode}')" title="Telaah & Validasi Klinis Pasien">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 <span>Telaah</span>

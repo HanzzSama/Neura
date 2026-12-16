@@ -42,6 +42,155 @@
     }
   </style>
   <link rel="stylesheet" href="/css/tokens.css?v=1" />
+  <style id="nakes-hub-inbox-theme">
+    #nakes-room-inbox {
+      background: #161513 !important;
+      color: #EDEBE6 !important;
+      height: 100% !important;
+      max-height: 100vh !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+    }
+    #nakes-room-inbox .nakes-room-body {
+      overflow-y: visible !important;
+      padding-bottom: 48px !important;
+    }
+    #nakes-room-inbox .admin-room-header {
+      background: #161513 !important;
+      border-bottom: 1px solid #2A2824 !important;
+      padding: 18px 24px !important;
+    }
+    #nakes-room-inbox .admin-room-back-btn,
+    #nakes-room-inbox .admin-room-action-btn {
+      background: #211F1C !important;
+      border: 1px solid #34322E !important;
+      border-radius: 999px !important;
+      color: #EDEBE6 !important;
+      transition: all 0.2s ease !important;
+    }
+    #nakes-room-inbox .admin-room-back-btn:hover,
+    #nakes-room-inbox .admin-room-action-btn:hover {
+      border-color: #E8906F !important;
+      color: #E8906F !important;
+      background: rgba(232, 144, 111, 0.08) !important;
+    }
+    #nakes-room-inbox .nakes-kpi-card {
+      background: #1B1A18 !important;
+      border: 1px solid #2D2B27 !important;
+      border-radius: 16px !important;
+      padding: 18px 20px !important;
+      transition: border-color 0.2s ease, transform 0.2s ease !important;
+    }
+    #nakes-room-inbox .nakes-kpi-card:hover {
+      border-color: rgba(232, 144, 111, 0.45) !important;
+      transform: translateY(-2px);
+    }
+    #nakes-room-inbox .nakes-kpi-label {
+      color: #9E978E !important;
+      font-size: 11px !important;
+      letter-spacing: 0.06em !important;
+      text-transform: uppercase !important;
+    }
+    #nakes-room-inbox .nakes-kpi-val {
+      font-size: 28px !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.02em !important;
+    }
+    #nakes-room-inbox .nakes-filter-bar,
+    #nakes-room-inbox .nakes-toolbar {
+      background: transparent !important;
+      border: none !important;
+      padding: 4px 0 12px 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      flex-wrap: wrap !important;
+    }
+    #nakes-room-inbox .nakes-search-box,
+    #nakes-room-inbox .nakes-filter-bar > div:first-child {
+      background: rgba(255, 255, 255, 0.03) !important;
+      border: 1px solid rgba(255, 255, 255, 0.07) !important;
+      border-radius: 999px !important;
+      padding: 2px 14px !important;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    #nakes-room-inbox .nakes-search-box:focus-within,
+    #nakes-room-inbox .nakes-filter-bar > div:first-child:focus-within {
+      background: rgba(232, 144, 111, 0.05) !important;
+      border-color: rgba(232, 144, 111, 0.5) !important;
+      box-shadow: 0 0 0 3px rgba(232, 144, 111, 0.1) !important;
+    }
+    #nakes-room-inbox input {
+      background: transparent !important;
+      border: none !important;
+      color: #EDEBE6 !important;
+      font-size: 13px !important;
+      outline: none !important;
+    }
+    #nakes-room-inbox select {
+      background: rgba(255, 255, 255, 0.03) !important;
+      border: 1px solid rgba(255, 255, 255, 0.07) !important;
+      border-radius: 999px !important;
+      padding: 8px 16px !important;
+      color: #D6D1C9 !important;
+      font-size: 12.5px !important;
+      cursor: pointer !important;
+      transition: all 0.2s ease !important;
+    }
+    #nakes-room-inbox select:hover,
+    #nakes-room-inbox select:focus {
+      border-color: rgba(232, 144, 111, 0.45) !important;
+      color: #EDEBE6 !important;
+      background: rgba(232, 144, 111, 0.06) !important;
+      outline: none !important;
+    }
+    #nakes-room-inbox .nakes-count-pill,
+    #nakes-room-inbox .nakes-filter-bar > div:last-child {
+      background: transparent !important;
+      border: none !important;
+      color: #8E877E !important;
+      font-family: monospace !important;
+      font-size: 11.5px !important;
+      letter-spacing: 0.03em !important;
+    }
+    #nakes-room-inbox .nakes-table-wrap {
+      background: #1B1A18 !important;
+      border: 1px solid #2D2B27 !important;
+      border-radius: 16px !important;
+      overflow-y: auto !important;
+      overflow-x: auto !important;
+      max-height: 62vh !important;
+    }
+    #nakes-room-inbox table {
+      background: transparent !important;
+      border: none !important;
+      width: 100% !important;
+    }
+    #nakes-room-inbox thead {
+      display: none !important;
+    }
+    #nakes-room-inbox tbody tr {
+      background: transparent !important;
+      border-bottom: 1px solid #262421 !important;
+      transition: background 0.15s ease !important;
+    }
+    #nakes-room-inbox tbody tr:last-child {
+      border-bottom: none !important;
+    }
+    #nakes-room-inbox tbody tr:hover {
+      background: #22201D !important;
+    }
+    #nakes-room-inbox tbody td {
+      padding: 14px 18px !important;
+      border: none !important;
+      vertical-align: middle !important;
+    }
+    #nakes-room-inbox tbody td button {
+      border-radius: 999px !important;
+      padding: 5px 14px !important;
+      font-size: 11.5px !important;
+    }
+  </style>
 </head>
 
 <body>
@@ -299,23 +448,6 @@
               </div>
               <span class="ml-tag" style="background:rgba(217,119,87,0.15);color:var(--accent-terracotta);border-color:rgba(217,119,87,0.3)">HUB</span>
             </a>
-
-            <!-- 1. Daftar Konsultasi Pasien -->
-            <button class="ml-command-item nakes-menu-item" id="sidebar-nakes-inbox-link"
-              onclick="switchNakesRoom('inbox')" title="Daftar Hasil Konsultasi & Skrining Pasien">
-              <div class="admin-item-label">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                  <polyline points="10 9 9 9 8 9"></polyline>
-                </svg>
-                <span data-i18n="nav_nakes_inbox">Daftar Konsultasi</span>
-              </div>
-              <span class="ml-tag" style="background:rgba(16,185,129,0.15);color:#10b981;border-color:rgba(16,185,129,0.3)">PASIEN</span>
-            </button>
 
             <!-- 2. Pemeriksaan Dokumen Cepat -->
             <button class="ml-command-item nakes-menu-item" id="sidebar-nakes-lookup-link"
@@ -2352,7 +2484,7 @@
                 </span>
               </div>
               <div class="nakes-kpi-val" id="kpi-nakes-high-risk" style="color:#ef4444">—</div>
-              <div class="nakes-kpi-desc">Probabilitas â‰¥ 70% atau defisit nyata</div>
+              <div class="nakes-kpi-desc">Probabilitas &ge; 70% atau defisit nyata</div>
             </div>
 
             <div class="nakes-kpi-card">
@@ -3130,7 +3262,6 @@
   <script src="/js/app-nakes-patient.js?v=7.5"></script>
   <script src="/js/app-nakes-history.js?v=7.3"></script>
   <script src="/js/app-nakes.js?v=7.3"></script>
-  <script src="/js/app-nakes-panels.js?v=1.1"></script>
 
   <!-- Neura Modular Architecture: 4. Role Admin (Administrator & ML) -->
   <script src="/js/app-admin-auth.js?v=7.3"></script>
