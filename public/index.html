@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 
 <head>
@@ -1358,17 +1358,28 @@
         </div>
 
         <div class="top-nav-right">
-          <!-- Button Translate / Language Selector (Capsule / Pill) -->
-          <button class="top-nav-lang-btn" id="app-lang-toggle-btn" title="Ganti Bahasa / Switch Language"
-            onclick="toggleAppLanguage()">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="2" y1="12" x2="22" y2="12" />
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-            <span id="app-lang-label">ID</span>
-          </button>
+          <!-- Button Translate / Language Selector Dropdown -->
+          <div id="app-lang-dropdown-wrapper" style="position:relative;display:inline-block;">
+            <button class="top-nav-lang-btn" id="app-lang-toggle-btn" title="Ganti Bahasa / Switch Language"
+              onclick="var m=document.getElementById('app-lang-dropdown-menu');if(m){m.style.display=m.style.display==='block'?'none':'block';}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span id="app-lang-label">ID</span>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div id="app-lang-dropdown-menu" style="display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:170px;background:var(--color-surface,#FFFFFF);border:1px solid var(--color-border,#DCD6C8);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(31,30,29,0.12);z-index:500;">
+              <button type="button" onclick="window.NeuraTranslate&&NeuraTranslate.setLanguage('ID');document.getElementById('app-lang-label').textContent='ID';document.getElementById('app-lang-dropdown-menu').style.display='none';" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;background:transparent;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--color-text,#1F1E1D);cursor:pointer;text-align:left;"><span>Indonesia</span><span style="font-size:11px;font-weight:700;opacity:0.65;">ID</span></button>
+              <button type="button" onclick="window.NeuraTranslate&&NeuraTranslate.setLanguage('EN');document.getElementById('app-lang-label').textContent='EN';document.getElementById('app-lang-dropdown-menu').style.display='none';" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;background:transparent;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--color-text,#1F1E1D);cursor:pointer;text-align:left;"><span>English</span><span style="font-size:11px;font-weight:700;opacity:0.65;">EN</span></button>
+              <button type="button" onclick="window.NeuraTranslate&&NeuraTranslate.setLanguage('ZH');document.getElementById('app-lang-label').textContent='ZH';document.getElementById('app-lang-dropdown-menu').style.display='none';" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;background:transparent;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--color-text,#1F1E1D);cursor:pointer;text-align:left;"><span>&#20013;&#25991; (Chinese)</span><span style="font-size:11px;font-weight:700;opacity:0.65;">ZH</span></button>
+              <button type="button" onclick="window.NeuraTranslate&&NeuraTranslate.setLanguage('JA');document.getElementById('app-lang-label').textContent='JA';document.getElementById('app-lang-dropdown-menu').style.display='none';" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:none;background:transparent;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--color-text,#1F1E1D);cursor:pointer;text-align:left;"><span>&#26085;&#26412;&#35486; (Japanese)</span><span style="font-size:11px;font-weight:700;opacity:0.65;">JA</span></button>
+            </div>
+          </div>
 
           <button class="nav-icon-btn" title="Start new chat" onclick="startNewChat()">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -2377,6 +2388,67 @@
      MODEL ARCHITECTURE MODAL
      ========================================================================== -->
   <div class="modal-overlay" id="model-modal" onclick="closeModelModalOnBackdrop(event)">
+    <style>
+      #model-modal {
+        justify-content: flex-end !important;
+        align-items: center !important;
+        padding: 24px !important;
+      }
+      #model-modal .claude-modal {
+        width: max-content;
+        min-width: 460px;
+        max-width: min(640px, calc(100vw - 48px));
+        height: calc(100vh - 48px);
+        max-height: 760px;
+        border-radius: 16px;
+        border: 1px solid #DCD6C8;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      #model-modal .modal-header {
+        padding: 20px 24px;
+        margin-bottom: 0;
+        border-bottom: 1px solid #DCD6C8;
+        background-color: #FAF9F5;
+        background-image: radial-gradient(rgba(217, 119, 87, 0.14) 1px, transparent 1px);
+        background-size: 14px 14px;
+        flex-shrink: 0;
+      }
+      #model-modal .claude-modal > div:nth-child(2) {
+        padding: 20px 24px 12px !important;
+        margin-bottom: 0 !important;
+      }
+      #model-modal .claude-modal > div:not(.modal-header) {
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+        box-sizing: border-box;
+      }
+      #model-modal table {
+        width: calc(100% - 48px);
+        margin: 0 24px;
+        table-layout: fixed;
+        border-collapse: collapse;
+      }
+      #model-modal td {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        vertical-align: top;
+        padding: 10px 0;
+      }
+      #model-modal td:first-child {
+        width: 34%;
+        color: #63615A;
+      }
+      #model-modal .modal-close-footer-btn,
+      #model-modal button[onclick="closeModelModal()"]:not(.modal-close-btn) {
+        background: #A84B2F !important;
+        border-radius: 8px !important;
+        margin: 16px 24px 20px;
+      }
+    </style>
     <div class="claude-modal">
       <div class="modal-header">
         <div style="display:flex;align-items:center;gap:8px">
