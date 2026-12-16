@@ -445,6 +445,28 @@
                   <span class="dot-menu-label" id="dot-edit-profile-label">Edit Profil &amp; Password</span>
                 </button>
 
+                <!-- Export Dokumen Pasien -->
+                <button class="dot-menu-item" id="dot-export-doc-btn" role="menuitem"
+                  onclick="exportPatientDocument(); closeUserDotMenu()">
+                  <span class="dot-menu-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                  </span>
+                  <span class="dot-menu-label">Export Dokumen Pasien</span>
+                </button>
+
+                <!-- Import Dokumen Pasien -->
+                <button class="dot-menu-item" id="dot-import-doc-btn" role="menuitem"
+                  onclick="document.getElementById('neura-import-doc-input').click(); closeUserDotMenu()">
+                  <span class="dot-menu-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                  </span>
+                  <span class="dot-menu-label">Import Dokumen Pasien</span>
+                </button>
+
                 <!-- Translate -->
                 <button class="dot-menu-item" id="dot-lang-btn" role="menuitem"
                   onclick="toggleAppLanguage(); closeUserDotMenu()">
@@ -3124,6 +3146,70 @@
 
 <script src="/js/help-fab.js" defer></script>
   <script src="/js/neura-translate.js" defer></script>
+  <input type="file" id="neura-import-doc-input" accept=".json" style="display:none;" onchange="handleImportPatientDocument(this)" />
+  <script>
+    function exportPatientDocument() {
+      const keys = ['neura_user_profile', 'neura_patient_data', 'neura_biomarkers', 'neura_last_consultation'];
+      const data = {};
+      keys.forEach(function (k) {
+        try {
+          const val = localStorage.getItem(k);
+          if (val !== null) data[k] = JSON.parse(val);
+        } catch (e) {
+          const raw = localStorage.getItem(k);
+          if (raw !== null) data[k] = raw;
+        }
+      });
+      const bundle = {
+        schema: 'neura_patient_bundle_v1',
+        exported_at: new Date().toISOString(),
+        data: data
+      };
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'neura-dokumen-pasien-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      if (typeof showToast === 'function') {
+        showToast('Dokumen pasien berhasil diekspor (.json).', 'info');
+      }
+    }
+
+    function handleImportPatientDocument(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || parsed.schema !== 'neura_patient_bundle_v1' || !parsed.data) {
+            throw new Error('Format file bukan dokumen pasien Neura AI yang valid.');
+          }
+          Object.keys(parsed.data).forEach(function (k) {
+            const val = parsed.data[k];
+            localStorage.setItem(k, typeof val === 'string' ? val : JSON.stringify(val));
+          });
+          if (typeof showToast === 'function') {
+            showToast('Dokumen pasien berhasil diimpor! Memuat ulang...', 'info');
+          }
+          setTimeout(function () { window.location.reload(); }, 900);
+        } catch (err) {
+          if (typeof showToast === 'function') {
+            showToast('Gagal impor: ' + (err.message || 'File tidak valid'), 'error');
+          } else {
+            alert('Gagal impor: ' + (err.message || 'File tidak valid'));
+          }
+        } finally {
+          input.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+  </script>
 </body>
 
 </html>

@@ -143,3 +143,29 @@ input, textarea, select {
   background: var(--action) !important;
   color: #21201C !important;
 }
+
+/* Premium Natural Terracotta Ambient Glow on Chat Input Box */
+.input-box,
+.chat-input-box {
+  border-color: var(--line) !important;
+  box-shadow: 0 6px 24px rgba(31, 30, 29, 0.06), 0 0 0 1px rgba(217, 119, 87, 0.12) !important;
+  transition: box-shadow 320ms var(--ease), border-color 240ms var(--ease) !important;
+}
+
+.input-box::before,
+.input-box::after,
+.chat-input-box::before,
+.chat-input-box::after {
+  display: none !important;
+}
+
+.input-box:hover,
+.chat-input-box:hover {
+  box-shadow: 0 10px 30px rgba(217, 119, 87, 0.14), 0 0 0 1px rgba(217, 119, 87, 0.35) !important;
+}
+
+.input-box:focus-within,
+.chat-input-box:focus-within {
+  border-color: var(--action) !important;
+  box-shadow: 0 14px 38px rgba(217, 119, 87, 0.22), 0 0 0 1.5px var(--action) !important;
+}
