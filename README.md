@@ -568,8 +568,8 @@ Di dalam Workspace AI ([http://localhost:5000/app](http://localhost:5000/app)), 
 ### 2. Pembagian Dataset (80% Training & 20% Testing) dengan Python
 
 Dari **2.149 baris** dataset original, data dibagi secara *stratified* agar proporsi kelas `Diagnosis` (`0` vs `1`) tetap seimbang di kedua subset:
-- **80% Data Latih (`alzheimers_training.csv`):** **1.719 baris** (untuk melatih model & 10-Fold Cross-Validation).
-- **20% Data Uji (`alzheimers_testing.csv`):** **430 baris** (untuk mengukur akurasi & ROC-AUC pada data yang belum pernah dilihat model).
+- **80% Data Latih (`database/datasets/alzheimers_training.csv`):** **1.719 baris** (untuk melatih model & 10-Fold Cross-Validation).
+- **20% Data Uji (`database/datasets/alzheimers_testing.csv`):** **430 baris** (untuk mengukur akurasi & ROC-AUC pada data yang belum pernah dilihat model).
 
 ```python
 import pandas as pd
