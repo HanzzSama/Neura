@@ -10,9 +10,9 @@ from typing import Any, Dict, List, Optional
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 AVAILABLE_MODELS = [
-    {"id": "llama-3.2-1b", "name": "Llama 3.2 1B", "desc": "Model LLM default Neura untuk konsultasi cepat"},
-    {"id": "gemma-2-2b", "name": "Gemma 2 2B", "desc": "Model LLM ringan untuk penalaran klinis & edukasi"},
-    {"id": "neura-offline", "name": "Neura Clinical Offline", "desc": "Mode lokal tanpa koneksi API"},
+    {"id": "neura-dataset", "name": "Neura Chat Dataset (Default)", "desc": "Cepat & ringan berbasis dataset klinis lokal"},
+    {"id": "llama-3.2-1b", "name": "Llama 3.2 1B (GGUF LLM)", "desc": "Jawaban luas dengan model generatif lokal"},
+    {"id": "gemma-2-2b", "name": "Gemma 2 2B (GGUF LLM)", "desc": "Penalaran klinis mendalam dengan GGUF lokal"},
 ]
 
 
@@ -54,7 +54,7 @@ class NeuraSDK:
         if not selected:
             return None
         self.active_model = selected
-        if selected["id"] != "neura-offline":
+        if selected["id"] != "neura-dataset":
             try:
                 from app.Services.LLM.GGUFBridgeService import scan_available_models, set_active_gguf_model
 
@@ -128,34 +128,72 @@ class NeuraSDK:
             "probability_positive_pct": round(prob * 100, 2),
         }
 
+    def _match_chat_dataset(self, prompt: str) -> Optional[str]:
+        low = prompt.lower().strip()
+        words = [w for w in low.split() if len(w) > 2]
+        for rel in ("database/datasets/chat_dataset.json", "datasets/chat_dataset.json"):
+            p = self.root_dir / rel
+            if not p.exists():
+                continue
+            try:
+                data = json.loads(p.read_text(encoding="utf-8", errors="ignore"))
+                items = data if isinstance(data, list) else data.get("intents", data.get("data", []))
+                best_reply = None
+                best_score = 0
+                for item in items:
+                    patterns = item.get("patterns") or ([item["question"]] if "question" in item else [])
+                    responses = item.get("responses") or ([item["answer"]] if "answer" in item else [])
+                    if not patterns or not responses:
+                        continue
+                    for pat in patterns:
+                        pl = str(pat).lower()
+                        score = sum(1 for w in words if w in pl)
+                        if pl in low or low in pl:
+                            score += 3
+                        if score > best_score:
+                            best_score = score
+                            best_reply = str(responses[0])
+                if best_reply and best_score > 0:
+                    return best_reply
+            except Exception:
+                pass
+        return None
+
     def chat(self, prompt: str) -> str:
-        """Send a chat message using local GGUFBridgeService (no external API)."""
+        """Use local chat dataset by default; switch to GGUF LLM via /model 2 or /model 3."""
         self.history.append({"role": "user", "content": prompt})
-        if self.active_model["id"] != "neura-offline":
+        if self.active_model["id"] != "neura-dataset":
             try:
                 from app.Services.LLM.GGUFBridgeService import generate_llm_response
 
-                reply = generate_llm_response(prompt, user_name="Pengguna CLI")
+                constrained_prompt = (
+                    "[ATURAN KETAT: Kamu adalah Neura AI, asisten klinis khusus penyakit Alzheimer, demensia, "
+                    "dan skrining kognitif (MMSE, ADL, biomarker). JANGAN membahas topik di luar Alzheimer atau "
+                    "kesehatan kognitif. Jika pertanyaan di luar topik tersebut, tolak dengan sopan dan arahkan "
+                    "kembali ke topik Alzheimer.]\n\nPertanyaan Pengguna: " + prompt
+                )
+                reply = generate_llm_response(constrained_prompt, user_name="Pengguna CLI")
                 if reply:
                     self.history.append({"role": "assistant", "content": reply})
                     return reply
             except Exception as exc:
                 return f"[{self.active_model['name']} Local Error] {exc}"
 
+        ds_reply = self._match_chat_dataset(prompt)
+        if ds_reply:
+            self.history.append({"role": "assistant", "content": ds_reply})
+            return ds_reply
+
         low = prompt.lower().strip()
         if low in ("hi", "halo", "hello", "hai", "pagi", "siang", "sore", "malam"):
             reply = (
-                f"Halo! Saya Neura AI ({self.active_model['name']}). "
-                "Ada yang bisa saya bantu terkait skrining Alzheimer atau analisis data?"
+                "Halo! Saya Neura AI (Mode Dataset Chat Lokal). "
+                "Ketik pertanyaan seputar Alzheimer, atau ketik /model 2 / /model 3 untuk beralih ke GGUF LLM."
             )
-        elif "mmse" in low:
-            reply = "MMSE (Mini-Mental State Examination) adalah skor kognitif 0–30; skor < 24 mengindikasikan gangguan kognitif."
-        elif "alzheimer" in low:
-            reply = "Neura menggunakan XGBoost Classifier (32 biomarker klinis) untuk skrining dini risiko Alzheimer."
         else:
             reply = (
-                f"[{self.active_model['name']}] Pertanyaan diterima: \"{prompt}\". "
-                "Anda juga bisa menjalankan /status, /eval, /data_summary, atau /predict."
+                f"Topik \"{prompt}\" belum ada di dataset chat lokal. "
+                "Ingin jawaban lebih luas? Ketik /model 2 (Llama 3.2 1B) atau /model 3 (Gemma 2 2B) untuk beralih ke GGUF LLM."
             )
         self.history.append({"role": "assistant", "content": reply})
         return reply
