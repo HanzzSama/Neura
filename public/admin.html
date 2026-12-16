@@ -40,8 +40,8 @@
       gap: 24px;
       align-content: start;
     }
-    #hub-welcome-banner { order: 0; }
-    #hub-dataset-bento-section { order: 1; }
+    #hub-welcome-banner { order: -1 !important; }
+    #hub-dataset-bento-section { order: 0 !important; }
     #hub-telemetry-bento-section { order: 2; }
     #hub-ai-bento-section { order: 3; }
     #hub-analytics-intelligence-section { order: 4; }
@@ -73,10 +73,11 @@
       user-select: none;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: flex-start;
+      gap: 14px;
     }
     .hub-section-chevron {
+      margin-left: auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -93,6 +94,110 @@
     }
     .hub-section.is-collapsed > :not(.hub-section-head) {
       display: none !important;
+    }
+    #admin-user-reports-panel #admin-reports-list > * {
+      background: #1B1A18 !important;
+      background-color: #1B1A18 !important;
+      border-color: #34322E !important;
+      color: #EDEBE6 !important;
+    }
+    #admin-user-reports-panel #admin-reports-list > * > div:first-child {
+      background: #252320 !important;
+      background-color: #252320 !important;
+      border-color: #34322E !important;
+      color: #A8A095 !important;
+    }
+    #admin-user-reports-panel #admin-reports-list > * span:first-child {
+      color: #EDEBE6 !important;
+    }
+    #admin-user-reports-panel #admin-reports-list > * span:nth-child(2) {
+      background: #252320 !important;
+      color: #A8A095 !important;
+      border-color: #34322E !important;
+    }
+    #admin-user-reports-panel #admin-reports-list > * p,
+    #admin-user-reports-panel #admin-reports-list > * div {
+      color: #A3A099 !important;
+    }
+    #admin-user-reports-panel #admin-reports-list button {
+      background: #282622 !important;
+      background-color: #282622 !important;
+      border-color: #44413B !important;
+      color: #EDEBE6 !important;
+    }
+    #admin-user-reports-panel #admin-reports-list button:hover {
+      border-color: #E8906F !important;
+      color: #E8906F !important;
+    }
+    #admin-report-detail-modal > div,
+    [id*="report-detail"] > div,
+    #admin-report-modal-backdrop > div {
+      background: #1B1A18 !important;
+      background-color: #1B1A18 !important;
+      border-color: #34322E !important;
+      color: #EDEBE6 !important;
+    }
+    #admin-report-modal-backdrop > div > div:first-child,
+    #admin-report-modal-backdrop > div > div:last-child {
+      border-color: #2B2926 !important;
+    }
+    #admin-report-modal-backdrop strong,
+    #admin-report-modal-backdrop label {
+      color: #EDEBE6 !important;
+    }
+    #admin-report-modal-backdrop span {
+      background: #252320 !important;
+      color: #A8A095 !important;
+    }
+    #adm-rep-desc {
+      background: #22201D !important;
+      background-color: #22201D !important;
+      border-color: #34322E !important;
+      color: #EDEBE6 !important;
+    }
+    #adm-rep-reply-text {
+      background: #141311 !important;
+      background-color: #141311 !important;
+      border-color: #34322E !important;
+      color: #EDEBE6 !important;
+    }
+    #adm-rep-reply-text::placeholder {
+      color: #7D766D !important;
+    }
+    #adm-rep-close,
+    #adm-rep-cancel {
+      background: #252320 !important;
+      background-color: #252320 !important;
+      border-color: #34322E !important;
+      color: #EDEBE6 !important;
+    }
+    #adm-rep-close:hover,
+    #adm-rep-cancel:hover {
+      border-color: #E8906F !important;
+      color: #E8906F !important;
+    }
+    #adm-rep-send {
+      background: #E8906F !important;
+      background-color: #E8906F !important;
+      color: #161513 !important;
+      border-color: transparent !important;
+    }
+    #adm-rep-send:hover {
+      background: #D97757 !important;
+      background-color: #D97757 !important;
+    }
+    }
+    #admin-report-detail-modal *,
+    [id*="report-detail"] * {
+      color: #EDEBE6;
+      border-color: #34322E;
+    }
+    #admin-report-detail-modal input,
+    #admin-report-detail-modal textarea,
+    #admin-report-detail-modal select {
+      background: #282622 !important;
+      border: 1px solid #44413B !important;
+      color: #EDEBE6 !important;
     }
   </style>
 </head>
@@ -1428,49 +1533,98 @@
   <div id="admin-reports-list" style="display:flex;flex-direction:column;gap:10px;">
     <div style="font-size:13px;color:#8A837A;">Memuat laporan...</div>
   </div>
+  <div id="admin-reports-pagination" style="display:none;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #2B2926;font-size:12px;color:#A8A095;">
+    <span id="admin-reports-page-info"></span>
+    <div style="display:flex;gap:8px;">
+      <button type="button" id="admin-reports-prev" style="padding:5px 12px;border-radius:8px;border:1px solid #34322E;background:#252320;color:#EDEBE6;font-size:12px;cursor:pointer;">&larr; Prev</button>
+      <button type="button" id="admin-reports-next" style="padding:5px 12px;border-radius:8px;border:1px solid #34322E;background:#252320;color:#EDEBE6;font-size:12px;cursor:pointer;">Next &rarr;</button>
+    </div>
+  </div>
 </section>
 <script>
 (function () {
+  var allReports = [];
+  var currentPage = 1;
+  var perPage = 5;
+
+  function renderAdminReportsPage() {
+    var listEl = document.getElementById('admin-reports-list');
+    var pagEl = document.getElementById('admin-reports-pagination');
+    var infoEl = document.getElementById('admin-reports-page-info');
+    var prevBtn = document.getElementById('admin-reports-prev');
+    var nextBtn = document.getElementById('admin-reports-next');
+    if (!listEl) return;
+
+    var total = allReports.length;
+    var totalPages = Math.max(1, Math.ceil(total / perPage));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    var start = (currentPage - 1) * perPage;
+    var pageItems = allReports.slice(start, start + perPage);
+
+    listEl.innerHTML = '';
+    pageItems.forEach(function (rep) {
+      var card = document.createElement('div');
+      card.style.cssText = 'border:1px solid rgba(31,30,28,0.08);border-radius:12px;padding:14px 16px;background:#FFFFFF;display:flex;gap:14px;align-items:center;';
+      var thumbHtml = rep.screenshot_data
+        ? '<a href="' + rep.screenshot_data + '" target="_blank" title="Lihat lampiran" style="flex-shrink:0;"><img src="' + rep.screenshot_data + '" alt="Lampiran" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid rgba(31,30,28,0.1);display:block;" /></a>'
+        : '<div style="width:44px;height:44px;border-radius:8px;background:#F4F3EF;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#6B655E;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>';
+      card.innerHTML =
+        thumbHtml +
+        '<div style="flex:1;min-width:0;">' +
+        '  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
+        '    <span style="font-size:13px;font-weight:600;color:#1F1E1C;">' + (rep.category || 'Lainnya') + '</span>' +
+        '    <span style="font-family:monospace;font-size:11px;padding:1px 7px;border-radius:6px;background:#F4F3EF;color:#6B655E;">#' + (rep.ticket_id || '-') + '</span>' +
+        (rep.status === 'resolved' ? '<span style="font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:6px;background:rgba(46,125,50,0.12);color:#2E7D32;">Dibalas</span>' : '') +
+        '    <span style="font-size:11px;color:#8A837A;">' + (rep.created_at ? rep.created_at.replace('T', ' ').slice(0, 16) : '') + '</span>' +
+        '  </div>' +
+        '  <div class="nrep-admin-desc" style="font-size:12.5px;line-height:1.45;color:#6B655E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>' +
+        '</div>' +
+        '<button type="button" class="nrep-view-btn" style="flex-shrink:0;padding:5px 12px;border-radius:8px;border:1px solid rgba(31,30,28,0.12);background:#FFFFFF;color:#1F1E1C;font-size:12px;font-weight:500;cursor:pointer;">View</button>';
+      card.querySelector('.nrep-admin-desc').textContent = rep.description || '';
+      card.querySelector('.nrep-view-btn').addEventListener('click', function () {
+        openAdminReportModal(rep);
+      });
+      listEl.appendChild(card);
+    });
+
+    if (pagEl) {
+      pagEl.style.display = total > perPage ? 'flex' : 'none';
+      if (infoEl) infoEl.textContent = 'Halaman ' + currentPage + ' dari ' + totalPages + ' (' + total + ' laporan)';
+      if (prevBtn) {
+        prevBtn.disabled = currentPage <= 1;
+        prevBtn.style.opacity = currentPage <= 1 ? '0.4' : '1';
+        prevBtn.onclick = function () { if (currentPage > 1) { currentPage--; renderAdminReportsPage(); } };
+      }
+      if (nextBtn) {
+        nextBtn.disabled = currentPage >= totalPages;
+        nextBtn.style.opacity = currentPage >= totalPages ? '0.4' : '1';
+        nextBtn.onclick = function () { if (currentPage < totalPages) { currentPage++; renderAdminReportsPage(); } };
+      }
+    }
+  }
+
   function loadAdminReports() {
     var listEl = document.getElementById('admin-reports-list');
     var countEl = document.getElementById('admin-reports-count');
+    var pagEl = document.getElementById('admin-reports-pagination');
     if (!listEl) return;
     fetch('/api/support/reports', { credentials: 'same-origin' })
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        var reports = (data && data.reports) || [];
-        if (countEl) countEl.textContent = reports.length;
-        if (!reports.length) {
+        allReports = (data && data.reports) || [];
+        if (countEl) countEl.textContent = allReports.length;
+        if (!allReports.length) {
+          if (pagEl) pagEl.style.display = 'none';
           listEl.innerHTML = '<div style="font-size:13px;color:#8A837A;padding:12px 0;">Belum ada laporan masalah dari pengguna.</div>';
           return;
         }
-        listEl.innerHTML = '';
-        reports.forEach(function (rep) {
-          var card = document.createElement('div');
-          card.style.cssText = 'border:1px solid rgba(31,30,28,0.08);border-radius:12px;padding:14px 16px;background:#FFFFFF;display:flex;gap:14px;align-items:center;';
-          var thumbHtml = rep.screenshot_data
-            ? '<a href="' + rep.screenshot_data + '" target="_blank" title="Lihat lampiran" style="flex-shrink:0;"><img src="' + rep.screenshot_data + '" alt="Lampiran" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid rgba(31,30,28,0.1);display:block;" /></a>'
-            : '<div style="width:44px;height:44px;border-radius:8px;background:#F4F3EF;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#6B655E;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>';
-          card.innerHTML =
-            thumbHtml +
-            '<div style="flex:1;min-width:0;">' +
-            '  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">' +
-            '    <span style="font-size:13px;font-weight:600;color:#1F1E1C;">' + (rep.category || 'Lainnya') + '</span>' +
-            '    <span style="font-family:monospace;font-size:11px;padding:1px 7px;border-radius:6px;background:#F4F3EF;color:#6B655E;">#' + (rep.ticket_id || '-') + '</span>' +
-            (rep.status === 'resolved' ? '<span style="font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:6px;background:rgba(46,125,50,0.12);color:#2E7D32;">Dibalas</span>' : '') +
-            '    <span style="font-size:11px;color:#8A837A;">' + (rep.created_at ? rep.created_at.replace('T', ' ').slice(0, 16) : '') + '</span>' +
-            '  </div>' +
-            '  <div class="nrep-admin-desc" style="font-size:12.5px;line-height:1.45;color:#6B655E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>' +
-            '</div>' +
-            '<button type="button" class="nrep-view-btn" style="flex-shrink:0;padding:5px 12px;border-radius:8px;border:1px solid rgba(31,30,28,0.12);background:#FFFFFF;color:#1F1E1C;font-size:12px;font-weight:500;cursor:pointer;">View</button>';
-          card.querySelector('.nrep-admin-desc').textContent = rep.description || '';
-          card.querySelector('.nrep-view-btn').addEventListener('click', function () {
-            openAdminReportModal(rep);
-          });
-          listEl.appendChild(card);
-        });
+        currentPage = 1;
+        renderAdminReportsPage();
       })
       .catch(function () {
+        if (pagEl) pagEl.style.display = 'none';
         listEl.innerHTML = '<div style="font-size:13px;color:#C62828;">Gagal memuat laporan pengguna.</div>';
       });
   }

@@ -11,6 +11,9 @@ function isCurrentUserAdmin() {
       sessionStorage.getItem('neura_admin_session') === 'true';
     if (isAdminAuth) return true;
 
+    const rawRole = (localStorage.getItem('neura_user_role') || '').toLowerCase().trim();
+    if (rawRole === 'admin' || rawRole === 'administrator') return true;
+
     const rawUser = localStorage.getItem('neura_auth_user');
     if (rawUser) {
       const u = JSON.parse(rawUser);
@@ -279,3 +282,42 @@ window.getCurrentUserRole = getCurrentUserRole;
 window.syncUserProfileUI = syncUserProfileUI;
 window.initAuthListeners = initAuthListeners;
 window.handleLogout = handleLogout;
+
+function syncHubButtonByRole() {
+  try {
+    const isAdmin = typeof isCurrentUserAdmin === 'function' && isCurrentUserAdmin();
+    const isNakes = typeof isCurrentUserNakes === 'function' && isCurrentUserNakes();
+    const dashLink = document.getElementById('sidebar-dashboard-link');
+    if (dashLink) {
+      if (isAdmin) {
+        dashLink.setAttribute('href', '/admin');
+        dashLink.setAttribute('title', 'Buka Dashboard & Admin Hub');
+        const label = dashLink.querySelector('span[data-i18n="nav_dashboard"]');
+        if (label) label.textContent = 'Admin Hub';
+        dashLink.style.setProperty('display', 'flex', 'important');
+      } else if (isNakes) {
+        dashLink.setAttribute('href', '/nakes');
+        dashLink.setAttribute('title', 'Buka Nakes Hub');
+        const label = dashLink.querySelector('span[data-i18n="nav_dashboard"]');
+        if (label) label.textContent = 'Nakes Hub';
+        dashLink.style.setProperty('display', 'flex', 'important');
+      } else {
+        dashLink.style.setProperty('display', 'none', 'important');
+      }
+    }
+    const adminSection = document.getElementById('admin-menu-dropdown-section');
+    if (adminSection) {
+      adminSection.style.setProperty('display', isAdmin ? 'block' : 'none', 'important');
+    }
+    const adminHubLink = document.getElementById('sidebar-admin-hub-link');
+    if (adminHubLink) {
+      adminHubLink.style.setProperty('display', isAdmin ? 'flex' : 'none', 'important');
+    }
+  } catch (e) { }
+}
+window.syncHubButtonByRole = syncHubButtonByRole;
+if (typeof document !== 'undefined') {
+  syncHubButtonByRole();
+  document.addEventListener('DOMContentLoaded', syncHubButtonByRole);
+  window.addEventListener('load', syncHubButtonByRole);
+}

@@ -24,11 +24,11 @@ function syncAdminNavVisibility() {
     ];
     adminNavIds.forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.style.display = isAdmin ? 'flex' : 'none';
+      if (el) el.style.setProperty('display', isAdmin ? 'flex' : 'none', 'important');
     });
     const adminSection = document.getElementById('admin-menu-dropdown-section');
     if (adminSection) {
-      adminSection.style.display = isAdmin ? 'block' : 'none';
+      adminSection.style.setProperty('display', isAdmin ? 'block' : 'none', 'important');
     }
     if (typeof syncNakesNavVisibility === 'function') {
       syncNakesNavVisibility();

@@ -483,6 +483,9 @@ function isCurrentUserAdmin() {
       sessionStorage.getItem('neura_admin_session') === 'true';
     if (isAdminAuth) return true;
 
+    const rawRole = (localStorage.getItem('neura_user_role') || '').toLowerCase().trim();
+    if (rawRole === 'admin' || rawRole === 'administrator') return true;
+
     const rawUser = localStorage.getItem('neura_auth_user');
     if (rawUser) {
       const u = JSON.parse(rawUser);
@@ -510,6 +513,9 @@ function getCurrentUserRole() {
       if (lower === 'nakes' || lower === 'dokter') return 'Nakes';
       if (lower === 'user' || lower === 'pasien') return 'User';
     }
+    const rawRole = (localStorage.getItem('neura_user_role') || '').toLowerCase().trim();
+    if (rawRole === 'admin' || rawRole === 'administrator') return true;
+
     const rawUser = localStorage.getItem('neura_auth_user');
     if (rawUser) {
       const u = JSON.parse(rawUser);
@@ -7563,16 +7569,24 @@ function syncAdminNavVisibility() {
     ];
     adminNavIds.forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.style.display = isAdmin ? 'flex' : 'none';
+      if (el) el.style.setProperty('display', isAdmin ? 'flex' : 'none', 'important');
     });
     const adminSection = document.getElementById('admin-menu-dropdown-section');
     if (adminSection) {
-      adminSection.style.display = isAdmin ? 'block' : 'none';
+      adminSection.style.setProperty('display', isAdmin ? 'block' : 'none', 'important');
     }
     if (typeof syncNakesNavVisibility === 'function') {
       syncNakesNavVisibility();
     }
   } catch (e) { }
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', function () {
+    if (typeof syncAdminNavVisibility === 'function') syncAdminNavVisibility();
+  });
+  window.addEventListener('load', function () {
+    if (typeof syncAdminNavVisibility === 'function') syncAdminNavVisibility();
+  });
 }
 window.syncAdminNavVisibility = syncAdminNavVisibility;
 
