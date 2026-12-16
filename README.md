@@ -628,6 +628,19 @@ print(f"Total: {len(df)} | Train (80%): {len(X_train)} | Test (20%): {len(X_test
 - **Feature Selection:** Dari 35 kolom asli, 3 kolom non-prediktif (`PatientID`, `Diagnosis`, `DoctorInCharge`) dibuang agar tidak terjadi *data leakage*, menyisakan **32 fitur biomarker** yang diberi bobot kontribusi otomatis oleh **XGBoost Feature Importance** (*gain*).
 - **Performa & Bantuan Evaluasi:** Inferensi di web menggunakan **Pure Python Tree Evaluator** yang membaca struktur pohon JSON langsung di memori tanpa beban *native runtime* (`< 1.2 detik` per pasien), serta divalidasi dengan **10-Fold Stratified Cross-Validation** untuk mencegah *overfitting*.
 
+### 6. Alasan Pemilihan Metode & Parameter
+
+- **Mengapa Pembagian 80% Training / 20% Testing (`stratify=y`, `random_state=42`)?**
+  Rasio `80:20` memberikan cukup data latih (1.719 baris) agar model menangkap pola 32 biomarker, sekaligus menyisakan 430 baris data uji yang representatif. Parameter `stratify=y` memastikan proporsi kelas positif (`1`) dan negatif (`0`) tetap identik di kedua subset, sedangkan `random_state=42` menjamin hasil pembagian konsisten saat dijalankan ulang.
+- **Mengapa Menggunakan XGBoost (`n_estimators=25`, `max_depth=5`, `learning_rate=0.15`)?**
+  Data klinis berbentuk tabular dengan kombinasi fitur numerik dan biner sangat cocok untuk *Gradient Boosted Decision Trees*. Kedalaman `max_depth=5` cukup untuk menangkap interaksi antar-biomarker (misalnya usia × skor MMSE) tanpa menghafal noise (*overfitting*), sementara `25` pohon menjaga ukuran model tetap ringan.
+- **Mengapa Membuang `PatientID`, `Diagnosis`, dan `DoctorInCharge`?**
+  `PatientID` dan `DoctorInCharge` adalah pengenal administratif yang tidak memiliki hubungan biologis dengan penyakit; jika disertakan, model berisiko mengalami *data leakage* (menghafal ID, bukan pola medis).
+- **Mengapa Menggunakan 10-Fold Stratified Cross-Validation?**
+  Menguji model pada 10 lipatan berbeda memastikan performa (`95.21%` rata-rata akurasi CV) stabil dan tidak hanya kebetulan bagus pada satu pembagian data saja.
+- **Mengapa Pure Python Tree Evaluator (JSON) untuk Web Runtime?**
+  Mengevaluasi pohon keputusan langsung dari `storage/checkpoints/xgboost_alzheimers.json` menghilangkan ketergantungan *library* C++/OpenMP saat inferensi web, sehingga lebih stabil, cepat (`< 1.2 detik`), dan mudah di-deploy.
+
 ---
 
 ## 🤖 Neura LLM — Model Generatif Lokal
