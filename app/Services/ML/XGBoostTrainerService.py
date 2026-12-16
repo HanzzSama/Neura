@@ -71,10 +71,7 @@ class XGBoostTrainerService:
         y = df_clean[target_col]
         feature_names = list(X.columns)
 
-        # Grid search persis modelML.rmp:
-        # learning_rate in [0.1; 0.2; 10; linear] (11 steps) & max_depth in [4, 5]
-        # 10-Fold Stratified Cross-Validation, rounds=25, gamma=0.0, min_child_weight=1.0,
-        # subsample=1.0, colsample_bytree=1.0, reg_lambda=1.0, reg_alpha=0.0
+        # Grid search hyperparameter (learning_rate 0.10-0.20, max_depth 4-5) dengan 10-Fold CV
         lr_values = [round(0.1 + 0.01 * i, 2) for i in range(11)]
         param_grid = [
             {"learning_rate": lr, "max_depth": md}
@@ -126,7 +123,7 @@ class XGBoostTrainerService:
 
         logger.info(f"[XGBoostTrainer] Best params: {best_params} | 10-fold CV Acc: {best_acc:.4f}, AUC: {best_auc:.4f}")
 
-        # Final 80/20 Stratified Holdout Evaluation (random_state=2001)
+        # Evaluasi akhir pada 20% data uji (80/20 stratified split)
         X_train, X_test, y_train, y_test = train_test_split(
             X, y, test_size=0.20, stratify=y, random_state=random_state
         )
@@ -187,7 +184,7 @@ class XGBoostTrainerService:
         with open(metrics_out, "w", encoding="utf-8") as f:
             json.dump(metrics, f, indent=2)
 
-        # Mirror to public/ for backward compatibility if present
+        # Salin ke public/ jika folder tersedia
         pub_ckpt = Path("public/checkpoints/xgboost_alzheimers.json")
         pub_rep = Path("public/reports/alzheimers_xgboost_metrics.json")
         if pub_ckpt.parent.exists():
@@ -204,7 +201,7 @@ class XGBoostTrainerService:
         dataset_csv: str = str(ALZHEIMER_DATASET_CSV),
         save_model_path: str = str(CHECKPOINTS_DIR / "xgboost_alzheimers.json")
     ):
-        """Implementasi 2: Algoritma XGBoost Lengkap persis dari implementations.txt Bagian 3."""
+        """Pipeline alternatif XGBoost dengan penyeimbangan kelas otomatis."""
         if not os.path.exists(dataset_csv):
             dataset_csv = "datasets/alzheimers_disease_data.csv"
 
