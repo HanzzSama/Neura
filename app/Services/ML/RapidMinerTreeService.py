@@ -2,7 +2,7 @@
 app/Services/ML/RapidMinerTreeService.py
 ========================================
 Implementasi Pohon Keputusan Asli RapidMiner (Rule Tree Classifier)
-Sesuai Dokumen Spesifikasi: implementations.txt (Bagian 1 & 2) & datasets/modelML.rmp.
+Sesuai Dokumen Spesifikasi: implementations.txt (Bagian 1 & 2) & datasets/alzheimer/modelML.rmp.
 
 Menghasilkan:
 - diagnosis: 0 (Non-Alzheimer) atau 1 (Alzheimer)

@@ -103,7 +103,7 @@ def api_predict():
         patient_input = body.get("input", None)
         mode = body.get("mode", "")
 
-        csv_file = ALZHEIMER_DATASET_CSV if ALZHEIMER_DATASET_CSV.exists() else Path("datasets/alzheimers_disease_data.csv")
+        csv_file = ALZHEIMER_DATASET_CSV if ALZHEIMER_DATASET_CSV.exists() else Path("datasets/alzheimer/alzheimers_disease_data.csv")
         df_raw = pd.read_csv(csv_file)
 
         if patient_input is not None and isinstance(patient_input, dict) and mode != "dataset":

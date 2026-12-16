@@ -16,8 +16,8 @@ DATASETS_DIR = PROJECT_ROOT / "database" / "datasets"
 
 XGBOOST_MODEL_FILE = CHECKPOINTS_DIR / "xgboost_alzheimers.json"
 XGBOOST_METRICS_FILE = REPORTS_DIR / "alzheimers_xgboost_metrics.json"
-ALZHEIMER_DATASET_CSV = DATASETS_DIR / "alzheimers_disease_data.csv"
-MODELML_RMP_FILE = DATASETS_DIR / "modelML.rmp"
+ALZHEIMER_DATASET_CSV = DATASETS_DIR / "alzheimer" / "alzheimers_disease_data.csv"
+MODELML_RMP_FILE = DATASETS_DIR / "alzheimer" / "modelML.rmp"
 
 
 FEATURE_NAMES = [

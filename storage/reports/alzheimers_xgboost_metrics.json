@@ -1,23 +1,24 @@
 {
-  "algorithm": "XGBoost Classifier (modelML.rmp Aligned)",
+  "algorithm": "XGBoost Classifier (model.rmp Aligned)",
   "n_estimators": 25,
-  "max_depth": 5,
-  "learning_rate": 0.15,
-  "ten_fold_cv_accuracy": 0.9521,
-  "ten_fold_cv_auc": 0.9503,
+  "max_depth": 4,
+  "learning_rate": 0.16,
+  "scale_pos_weight": 1.8276,
+  "ten_fold_cv_accuracy": 0.9525,
+  "ten_fold_cv_auc": 0.9498,
   "test_accuracy": 0.9442,
-  "test_precision": 0.9571,
-  "test_recall": 0.8816,
-  "test_f1": 0.9178,
-  "test_roc_auc": 0.9314,
+  "test_precision": 0.9444,
+  "test_recall": 0.8947,
+  "test_f1": 0.9189,
+  "test_roc_auc": 0.9283,
   "confusion_matrix": [
     [
-      272,
-      6
+      270,
+      8
     ],
     [
-      18,
-      134
+      16,
+      136
     ]
   ],
   "feature_names": [

@@ -275,7 +275,7 @@ def sync_admin_to_db(
 def seed_default_admins_and_users() -> int:
     """
     Mengisi otomatis seluruh akun Admin dari config/admin.py
-    dan Nakes dari datasets/nakes_directory.json ke dalam MySQL neura_db.users.
+    dan Nakes dari datasets/system/nakes_directory.json ke dalam MySQL neura_db.users.
     """
     ok, _ = is_mysql_available()
     if not ok:

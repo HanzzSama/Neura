@@ -39,7 +39,7 @@ def _load_stored_consultations():
         except Exception:
             return {}
     # Legacy fallback
-    legacy = Path("datasets/consultations_records.json")
+    legacy = Path("datasets/system/consultations_records.json")
     if legacy.exists():
         try:
             with open(legacy, "r", encoding="utf-8") as f:
@@ -55,7 +55,7 @@ def save_consultations_store():
         with open(CONSULT_FILE, "w", encoding="utf-8") as f:
             json.dump(_consultations_store, f, indent=2, ensure_ascii=False)
         # Mirror to database/datasets/
-        db_path = Path("database/datasets/consultations_records.json")
+        db_path = Path("database/datasets/system/consultations_records.json")
         if db_path.parent.exists():
             with open(db_path, "w", encoding="utf-8") as f:
                 json.dump(_consultations_store, f, indent=2, ensure_ascii=False)
@@ -75,7 +75,7 @@ def _build_consultation_document(patient_input=None, mode="", override_suffix=No
     now_str = now.strftime("%d %B %Y, %H:%M WIB")
 
     predictor = AlzheimersPredictor()
-    csv_file = ALZHEIMER_DATASET_CSV if ALZHEIMER_DATASET_CSV.exists() else Path("datasets/alzheimers_disease_data.csv")
+    csv_file = ALZHEIMER_DATASET_CSV if ALZHEIMER_DATASET_CSV.exists() else Path("datasets/alzheimer/alzheimers_disease_data.csv")
     df_raw = pd.read_csv(csv_file)
 
     if override_suffix and str(override_suffix).isdigit():

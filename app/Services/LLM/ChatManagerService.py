@@ -2,7 +2,7 @@
 app/Services/LLM/ChatManagerService.py
 ======================================
 Manager dataset chat dan knowledge retrieval berbasis kategori untuk Neura AI.
-Membaca dataset/chat_intents.csv atau database/datasets/chat_intents.csv.
+Membaca dataset/chat_intents.csv atau database/datasets/system/chat_intents.csv.
 """
 
 import os
