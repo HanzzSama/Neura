@@ -484,7 +484,7 @@ Tabel variabel lingkungan yang didukung:
 | `OPENAI_API_KEY`     | `""`          | Kunci API OpenAI untuk penalaran klinis suara       |
 | `DEEPGRAM_API_KEY`   | `""`          | Kunci API Deepgram untuk Speech-to-Text ultra cepat |
 
----
+---g
 
 ## 🔌 REST API Endpoints
 
