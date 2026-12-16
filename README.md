@@ -617,6 +617,17 @@ print(f"Total: {len(df)} | Train (80%): {len(X_train)} | Test (20%): {len(X_test
 | **10-Fold CV Accuracy** | `95.21%` | Rata-rata validasi silang 10 lipatan |
 | **F1-Score** | `91.78%` | Keseimbangan Precision (`95.71%`) & Recall (`88.16%`) |
 
+### 5. Lokasi File, Feature Selection & Optimasi Performa
+
+- **Lokasi File Terkait:**
+  - Dataset Original: `database/datasets/alzheimers_disease_data.csv`
+  - Dataset Training (80%) & Testing (20%): `database/datasets/alzheimers_training.csv` & `database/datasets/alzheimers_testing.csv`
+  - Trainer Pipeline: `app/Services/ML/XGBoostTrainerService.py`
+  - Konfigurasi Fitur: `config/ml.py` (`FEATURE_NAMES`, `LABEL_MAPPING`)
+  - Checkpoint & Metrik: `storage/checkpoints/xgboost_alzheimers.json` & `storage/reports/alzheimers_xgboost_metrics.json`
+- **Feature Selection:** Dari 35 kolom asli, 3 kolom non-prediktif (`PatientID`, `Diagnosis`, `DoctorInCharge`) dibuang agar tidak terjadi *data leakage*, menyisakan **32 fitur biomarker** yang diberi bobot kontribusi otomatis oleh **XGBoost Feature Importance** (*gain*).
+- **Performa & Bantuan Evaluasi:** Inferensi di web menggunakan **Pure Python Tree Evaluator** yang membaca struktur pohon JSON langsung di memori tanpa beban *native runtime* (`< 1.2 detik` per pasien), serta divalidasi dengan **10-Fold Stratified Cross-Validation** untuk mencegah *overfitting*.
+
 ---
 
 ## 🤖 Neura LLM — Model Generatif Lokal
