@@ -2401,7 +2401,7 @@
         height: calc(100vh - 48px);
         max-height: 760px;
         border-radius: 16px;
-        border: 1px solid #DCD6C8;
+        border: 1px solid var(--color-border, #DCD6C8);
         overflow-y: auto;
         overflow-x: hidden;
         padding: 0;
@@ -2411,11 +2411,21 @@
       #model-modal .modal-header {
         padding: 20px 24px;
         margin-bottom: 0;
-        border-bottom: 1px solid #DCD6C8;
-        background-color: #FAF9F5;
+        border-bottom: 1px solid var(--color-border, #DCD6C8);
+        background-color: var(--color-bg, #FAF9F5);
         background-image: radial-gradient(rgba(217, 119, 87, 0.14) 1px, transparent 1px);
         background-size: 14px 14px;
         flex-shrink: 0;
+      }
+      [data-theme="dark"] #model-modal .claude-modal {
+        border-color: #44413B;
+      }
+      [data-theme="dark"] #model-modal .modal-header {
+        background-color: #21201C;
+        border-bottom-color: #44413B;
+      }
+      [data-theme="dark"] #model-modal td:first-child {
+        color: #A3A099;
       }
       #model-modal .claude-modal > div:nth-child(2) {
         padding: 20px 24px 12px !important;

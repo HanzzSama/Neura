@@ -8,13 +8,24 @@
 
   const GT_MAP = { ID: 'id', EN: 'en', ZH: 'zh-CN', JA: 'ja' };
 
-  // Inject CSS to hide all Google Translate banners/tooltips
+  // Inject CSS to hide all Google Translate banners/tooltips + theme-aware language dropdown
   const style = document.createElement('style');
   style.textContent =
     '.goog-te-banner-frame.skiptranslate, iframe.skiptranslate, .VIpgJd-ZVi9od-ORHb-OEVmcd, ' +
     '.goog-te-gadget-icon, #goog-gt-tt, .goog-te-balloon-frame, .goog-te-spinner-pos { ' +
     'display: none !important; visibility: hidden !important; height: 0 !important; } ' +
-    'html, body { top: 0 !important; }';
+    'html, body { top: 0 !important; } ' +
+    '#lang-dropdown-menu, #app-lang-dropdown-menu { ' +
+    'background: #FFFFFF !important; border-color: #DCD6C8 !important; color: #1F1E1D !important; } ' +
+    '[data-theme="dark"] #lang-dropdown-menu, [data-theme="dark"] #app-lang-dropdown-menu { ' +
+    'background: #282622 !important; border-color: #44413B !important; color: #EDEBE6 !important; ' +
+    'box-shadow: 0 12px 32px rgba(0,0,0,0.45) !important; } ' +
+    '#lang-dropdown-menu button, #app-lang-dropdown-menu button { ' +
+    'color: inherit !important; transition: background 150ms ease, color 150ms ease !important; } ' +
+    '#lang-dropdown-menu button:hover, #app-lang-dropdown-menu button:hover { ' +
+    'background: rgba(168, 75, 47, 0.10) !important; color: #A84B2F !important; } ' +
+    '[data-theme="dark"] #lang-dropdown-menu button:hover, [data-theme="dark"] #app-lang-dropdown-menu button:hover { ' +
+    'background: rgba(232, 144, 111, 0.14) !important; color: #E8906F !important; }';
   document.head.appendChild(style);
 
   // Inject hidden container
