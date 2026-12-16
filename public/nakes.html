@@ -12,7 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Neura / Nakes Hub</title>
   <meta name="description"
-    content="Neura Nakes Hub â€” Ruang kerja klinis tenaga kesehatan untuk data pasien, dossier rekam medis, analisa 32 biomarker, dan validasi dokter." />
+    content="Neura Nakes Hub — Ruang kerja klinis tenaga kesehatan untuk data pasien, dossier rekam medis, analisa 32 biomarker, dan validasi dokter." />
 
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
@@ -302,14 +302,14 @@
                 <option value="">Memuat daftar pasien...</option>
               </select>
               <div class="nh-switcher-nav">
-                <button type="button" class="bento-pill-btn" id="nh-prev-patient-btn" title="Pasien Sebelumnya">â† Prev</button>
-                <button type="button" class="bento-pill-btn" id="nh-next-patient-btn" title="Pasien Berikutnya">Next â†’</button>
+                <button type="button" class="bento-pill-btn" id="nh-prev-patient-btn" title="Pasien Sebelumnya">← Prev</button>
+                <button type="button" class="bento-pill-btn" id="nh-next-patient-btn" title="Pasien Berikutnya">Next →</button>
               </div>
             </div>
             <div class="nh-switcher-meta" id="nh-switcher-meta">
-              <span class="nh-meta-pill">MMSE: â€”</span>
-              <span class="nh-meta-pill">ADL: â€”</span>
-              <span class="nh-meta-pill">Risiko: â€”</span>
+              <span class="nh-meta-pill">MMSE: —</span>
+              <span class="nh-meta-pill">ADL: —</span>
+              <span class="nh-meta-pill">Risiko: —</span>
               <span class="nh-meta-pill" id="nh-switcher-status-pill">BELUM VALIDASI</span>
             </div>
           </div>
@@ -435,7 +435,7 @@
 
                 <div class="nh-step-footer nh-span-12" style="margin-top:4px;margin-bottom:2px">
                   <span class="nh-step-hint">Langkah 1 dari 6 Â· Periksa ringkasan pasien lalu lanjut ke verifikasi</span>
-                  <button type="button" class="bento-pill-btn bento-pill-btn--accent" data-nh-goto="2">Next: Verifikasi &amp; Validasi â†’</button>
+                  <button type="button" class="bento-pill-btn bento-pill-btn--accent" data-nh-goto="2">Next: Verifikasi &amp; Validasi →</button>
                 </div>
 
                 <!-- Card 3 (12 cols): History Pasien & History Dokumen -->
@@ -530,8 +530,8 @@
                       <div class="nh-pv-group-title">Gaya Hidup &amp; Riwayat Medis</div>
                       <div class="nh-pv-grid">
                         <label class="nh-pv-field"><span>Aktivitas Fisik (jam/mg)</span><input type="number" step="0.1" id="nh-pv-phys" class="nh-pv-input" /></label>
-                        <label class="nh-pv-field"><span>Kualitas Diet (0â€“10)</span><input type="number" step="0.1" id="nh-pv-diet" class="nh-pv-input" /></label>
-                        <label class="nh-pv-field"><span>Kualitas Tidur (0â€“10)</span><input type="number" step="0.1" id="nh-pv-sleep" class="nh-pv-input" /></label>
+                        <label class="nh-pv-field"><span>Kualitas Diet (0–10)</span><input type="number" step="0.1" id="nh-pv-diet" class="nh-pv-input" /></label>
+                        <label class="nh-pv-field"><span>Kualitas Tidur (0–10)</span><input type="number" step="0.1" id="nh-pv-sleep" class="nh-pv-input" /></label>
                         <label class="nh-pv-field"><span>Riwayat Keluarga Alzheimer</span>
                           <select id="nh-pv-fam" class="nh-pv-input">
                             <option value="0">Tidak Ada (0)</option>
@@ -580,7 +580,7 @@
                     <span class="bento-tag" id="nh-doc-audit-tag">AUDIT</span>
                   </div>
                   <div class="nh-audit-strip" id="nh-doc-audit-strip">
-                    <span>Hash Integritas: <strong id="nh-audit-hash">â€”</strong></span>
+                    <span>Hash Integritas: <strong id="nh-audit-hash">—</strong></span>
                     <span>Kelengkapan Biomarker: <strong>32 / 32</strong></span>
                   </div>
                   <div class="nh-symptom-verify-grid" id="nh-symptom-verify-grid">
@@ -593,9 +593,9 @@
                 </article>
               </div>
               <div class="nh-step-footer">
-                <button type="button" class="bento-pill-btn" data-nh-goto="1">â† Kembali: Kode Dokumen</button>
+                <button type="button" class="bento-pill-btn" data-nh-goto="1">← Kembali: Kode Dokumen</button>
                 <div class="nh-step-footer-actions">
-                  <button type="button" class="bento-pill-btn bento-pill-btn--accent" id="nh-step2-next-btn">Simpan Verifikasi &amp; Lanjut Analisa â†’</button>
+                  <button type="button" class="bento-pill-btn bento-pill-btn--accent" id="nh-step2-next-btn">Simpan Verifikasi &amp; Lanjut Analisa →</button>
                 </div>
               </div>
             </section>
@@ -637,8 +637,8 @@
                 </article>
               </div>
               <div class="nh-step-footer">
-                <button type="button" class="bento-pill-btn" data-nh-goto="2">â† Kembali: Verifikasi</button>
-                <button type="button" class="bento-pill-btn bento-pill-btn--accent" data-nh-goto="4">Lanjut: Tindak Lanjut &amp; Obat â†’</button>
+                <button type="button" class="bento-pill-btn" data-nh-goto="2">← Kembali: Verifikasi</button>
+                <button type="button" class="bento-pill-btn bento-pill-btn--accent" data-nh-goto="4">Lanjut: Tindak Lanjut &amp; Obat →</button>
               </div>
             </section>
 
@@ -701,8 +701,8 @@
                 </article>
               </div>
               <div class="nh-step-footer">
-                <button type="button" class="bento-pill-btn" data-nh-goto="3">â† Kembali: Analisa</button>
-                <button type="button" class="bento-pill-btn bento-pill-btn--accent" id="nh-step4-next-btn">Simpan Obat &amp; Lanjut Rekomendasi â†’</button>
+                <button type="button" class="bento-pill-btn" data-nh-goto="3">← Kembali: Analisa</button>
+                <button type="button" class="bento-pill-btn bento-pill-btn--accent" id="nh-step4-next-btn">Simpan Obat &amp; Lanjut Rekomendasi →</button>
               </div>
             </section>
 
@@ -745,14 +745,14 @@
                   <textarea id="nh-triage-notes" class="nh-triage-notes" rows="3"
                     placeholder="Catatan klinis / kesimpulan dokter..."></textarea>
                   <div class="nh-triage-foot">
-                    <span class="nh-wl-code" id="nh-triage-sig">SIG: â€”</span>
+                    <span class="nh-wl-code" id="nh-triage-sig">SIG: —</span>
                     <button type="button" class="bento-pill-btn" id="nh-triage-submit">Sahkan Validasi</button>
                   </div>
                 </article>
               </div>
               <div class="nh-step-footer">
-                <button type="button" class="bento-pill-btn" data-nh-goto="4">â† Kembali: Tindak Lanjut</button>
-                <button type="button" class="bento-pill-btn bento-pill-btn--accent" id="nh-step5-next-btn">Sahkan &amp; Lihat Dokumen Resmi â†’</button>
+                <button type="button" class="bento-pill-btn" data-nh-goto="4">← Kembali: Tindak Lanjut</button>
+                <button type="button" class="bento-pill-btn bento-pill-btn--accent" id="nh-step5-next-btn">Sahkan &amp; Lihat Dokumen Resmi →</button>
               </div>
             </section>
 
@@ -782,7 +782,7 @@
                 </article>
               </div>
               <div class="nh-step-footer">
-                <button type="button" class="bento-pill-btn" data-nh-goto="5">â† Kembali: Rekomendasi</button>
+                <button type="button" class="bento-pill-btn" data-nh-goto="5">← Kembali: Rekomendasi</button>
                 <button type="button" class="bento-pill-btn" data-nh-goto="1">Kembali ke Awal (Step 01)</button>
               </div>
             </section>

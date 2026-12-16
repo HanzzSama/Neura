@@ -3570,7 +3570,7 @@
 
     const avatarsHtml = previews.map(u => {
       const bg = u.color || (u.type === 'admin' ? '#EA580C' : (u.type === 'nakes' ? '#06B6D4' : '#8B5CF6'));
-      const tip = `${escapeHtml(u.name || 'User')} (${escapeHtml(u.role || u.type || 'Aktif')}) â€¢ Online`;
+      const tip = `${escapeHtml(u.name || 'User')} (${escapeHtml(u.role || u.type || 'Aktif')}) • Online`;
       const initials = escapeHtml(u.initials || (u.name ? u.name.substring(0, 2).toUpperCase() : 'US'));
       return `
         <span class="db-online-avatar" style="background:${bg};" title="${tip}">
@@ -7228,7 +7228,7 @@ ${STATE.connections.map(c => `- ${c[0]} --[${c[3] || c[2]}]--> ${c[1]}`).join('\
 
   /* =====================================================================
      19. CONNECT MODE ENGINE
-     Allows user to draw a new edge by clicking source port â†’ target port.
+     Allows user to draw a new edge by clicking source port → target port.
      ===================================================================== */
   let wirePreviewSvg = null;
   let wirePreviewPath = null;

@@ -672,7 +672,7 @@
             </div>`;
         }
         case 'neon_code': {
-          const icon = esc(cfg.badgeIcon || 'âœ¦');
+          const icon = esc(cfg.badgeIcon || '✦');
           const badge = esc(cfg.badgeText || 'Deteksi MCI');
           const brackets = esc(cfg.codeBrackets || '< >');
           return `
@@ -694,7 +694,7 @@
             </div>`;
         }
         case 'vision_glow': {
-          const icon = esc(cfg.badgeIcon || 'âœ¦');
+          const icon = esc(cfg.badgeIcon || '✦');
           const badge = esc(cfg.badgeText || 'Kohort Data');
           return `
             <div class="blog-card-media blog-media-vision">
@@ -711,7 +711,7 @@
         }
         case 'badge_glow':
         default: {
-          const icon = esc(cfg.badgeIcon || 'âœ¦');
+          const icon = esc(cfg.badgeIcon || '✦');
           const badge = esc(cfg.badgeText || 'Model Klinis');
           return `
             <div class="blog-card-media blog-media-argon">
@@ -794,7 +794,7 @@
 
     // Strip starts from the leftmost position
     const ROW1_SPEED = 0.35;   // px horizontal shift per px vertical scroll
-    const INITIAL_OFFSET = 0;     // px â€” start from far left
+    const INITIAL_OFFSET = 0;     // px — start from far left
 
     let lastScrollY = window.scrollY;
     let currentX1 = INITIAL_OFFSET;
@@ -816,7 +816,7 @@
         const rect = b.getBoundingClientRect();
         const bCX = rect.left + rect.width / 2;
         const dist = Math.abs(bCX - viewCX);
-        // Linear interpolation: 0 dist â†’ MAX_SCALE, SCALE_ZONE dist â†’ MIN_SCALE
+        // Linear interpolation: 0 dist → MAX_SCALE, SCALE_ZONE dist → MIN_SCALE
         const t = Math.min(dist / SCALE_ZONE, 1);
         const scale = MAX_SCALE + (MIN_SCALE - MAX_SCALE) * t;
         b.style.transform = `scale(${scale.toFixed(3)})`;

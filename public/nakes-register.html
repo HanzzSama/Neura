@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Neura AI â€” Registrasi Tenaga Kesehatan</title>
+  <title>Neura AI — Registrasi Tenaga Kesehatan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
@@ -553,7 +553,7 @@
               </div>
             </div>
             <div class="cl-nav">
-              <button type="button" class="cl-btn-next" id="nrNext1Btn">Verifikasi &amp; Lanjut â†’</button>
+              <button type="button" class="cl-btn-next" id="nrNext1Btn">Verifikasi &amp; Lanjut →</button>
             </div>
           </div>
 
@@ -582,8 +582,8 @@
               </div>
             </div>
             <div class="cl-nav">
-              <button type="button" class="cl-btn-back" data-prev="1">â† Kembali</button>
-              <button type="button" class="cl-btn-next" data-next="3">Lanjut â†’</button>
+              <button type="button" class="cl-btn-back" data-prev="1">← Kembali</button>
+              <button type="button" class="cl-btn-next" data-next="3">Lanjut →</button>
             </div>
           </div>
 
@@ -612,8 +612,8 @@
               </div>
             </div>
             <div class="cl-nav">
-              <button type="button" class="cl-btn-back" data-prev="2">â† Kembali</button>
-              <button type="button" class="cl-btn-next" data-next="4">Lanjut â†’</button>
+              <button type="button" class="cl-btn-back" data-prev="2">← Kembali</button>
+              <button type="button" class="cl-btn-next" data-next="4">Lanjut →</button>
             </div>
           </div>
 
@@ -642,7 +642,7 @@
               </div>
             </div>
             <div class="cl-nav">
-              <button type="button" class="cl-btn-back" data-prev="3">â† Kembali</button>
+              <button type="button" class="cl-btn-back" data-prev="3">← Kembali</button>
               <button type="submit" class="cl-btn-next" id="nrSubmitBtn">Daftarkan Akun Nakes</button>
             </div>
           </div>
@@ -671,15 +671,15 @@
         </div>
 
         <div class="cl-cred-box">
-          <div class="cl-cred-row"><span>ID Nakes</span><strong id="nrOutId">â€”</strong></div>
-          <div class="cl-cred-row"><span>Nama</span><strong id="nrOutName">â€”</strong></div>
-          <div class="cl-cred-row"><span>Email Neura</span><strong id="nrOutEmail">â€”</strong></div>
-          <div class="cl-cred-row"><span>Kata Sandi</span><strong id="nrOutPwd">â€”</strong></div>
+          <div class="cl-cred-row"><span>ID Nakes</span><strong id="nrOutId">—</strong></div>
+          <div class="cl-cred-row"><span>Nama</span><strong id="nrOutName">—</strong></div>
+          <div class="cl-cred-row"><span>Email Neura</span><strong id="nrOutEmail">—</strong></div>
+          <div class="cl-cred-row"><span>Kata Sandi</span><strong id="nrOutPwd">—</strong></div>
         </div>
 
         <div class="cl-success-actions">
           <button type="button" class="cl-btn-back" id="nrCopyCredBtn">Salin Kredensial</button>
-          <a href="/welcome" class="cl-primary-link">Lanjut ke Halaman Masuk â†’</a>
+          <a href="/welcome" class="cl-primary-link">Lanjut ke Halaman Masuk →</a>
         </div>
       </section>
     </main>
@@ -812,7 +812,7 @@
         elNext1Btn.textContent = "Memverifikasi...";
         const res = await verifyCode(elCodeInput.value);
         elNext1Btn.disabled = false;
-        elNext1Btn.textContent = "Verifikasi & Lanjut â†’";
+        elNext1Btn.textContent = "Verifikasi & Lanjut →";
         if (!res.valid) {
           showFeedback(res.reason);
           elCodeInput.focus();
@@ -906,10 +906,10 @@
           }
           const d = json.data || {};
           createdCreds = d;
-          document.getElementById("nrOutId").textContent = d.id || "â€”";
-          document.getElementById("nrOutName").textContent = d.name || "â€”";
-          document.getElementById("nrOutEmail").textContent = d.nakes_email || "â€”";
-          document.getElementById("nrOutPwd").textContent = d.password || "â€”";
+          document.getElementById("nrOutId").textContent = d.id || "—";
+          document.getElementById("nrOutName").textContent = d.name || "—";
+          document.getElementById("nrOutEmail").textContent = d.nakes_email || "—";
+          document.getElementById("nrOutPwd").textContent = d.password || "—";
           elFormCard.hidden = true;
           elSuccessCard.hidden = false;
         } catch (_) {

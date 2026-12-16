@@ -21,7 +21,7 @@
     "default_frequency": "1x1 tempel",
     "default_duration": "30 hari",
     "category": "Kolinesterase Inhibitor",
-    "usage_count": 7
+    "usage_count": 11
   },
   {
     "name": "Galantamine",
@@ -37,7 +37,7 @@
     "default_frequency": "1x1 sesudah makan",
     "default_duration": "30 hari",
     "category": "Suplemen Neuro",
-    "usage_count": 10
+    "usage_count": 14
   },
   {
     "name": "Amlodipine",
@@ -45,7 +45,7 @@
     "default_frequency": "1x1 pagi",
     "default_duration": "30 hari",
     "category": "Antihipertensi",
-    "usage_count": 6
+    "usage_count": 10
   },
   {
     "name": "Atorvastatin",
@@ -61,7 +61,7 @@
     "default_frequency": "2x1 sesudah makan",
     "default_duration": "30 hari",
     "category": "Metabolik",
-    "usage_count": 5
+    "usage_count": 9
   },
   {
     "name": "Sertraline",

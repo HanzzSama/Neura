@@ -82,3 +82,64 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* SKILL-VDN.md Global Card & Form Compliance */
+input, textarea, select {
+  font-size: max(16px, 1rem);
+}
+
+.progress-fill,
+[class*="progress-fill"],
+[class*="progress-bar"] > div {
+  background: var(--action);
+}
+
+/* Consultation Document Sheet (SKILL-VDN.md W1, W4, T3) */
+.doc-sheet-card,
+.nakes-doc-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background-image: none !important;
+}
+
+.doc-sheet-card h2,
+.doc-sheet-card h3,
+.nakes-doc-card h2,
+.nakes-doc-card h3 {
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+.doc-sheet-card .btn-primary,
+.nakes-doc-card .btn-primary {
+  background: var(--action);
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .doc-sheet-card .btn-primary,
+:root[data-theme="dark"] .nakes-doc-card .btn-primary {
+  background: var(--action);
+  color: #21201C;
+}
+
+.claude-card {
+  border-radius: var(--radius-card) !important;
+  border: 1px solid var(--line) !important;
+  background-image: none !important;
+}
+
+.claude-card::before,
+.claude-card::after {
+  display: none !important;
+}
+
+.claude-btn.primary {
+  background: var(--action) !important;
+  color: #FFFFFF !important;
+  border-radius: var(--radius-control) !important;
+}
+
+:root[data-theme="dark"] .claude-btn.primary {
+  background: var(--action) !important;
+  color: #21201C !important;
+}

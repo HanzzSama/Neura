@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keamanan Data â€” Neura AI</title>
+  <title>Keamanan Data — Neura AI</title>
   <style>
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #FAF8F5; color: #1F1E1C; line-height: 1.7; }
     .doc-nav { position: sticky; top: 0; z-index: 20; background: rgba(250,248,245,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(31,30,28,0.08); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
@@ -31,20 +31,20 @@
     <h1>Keamanan Data (Data Security)</h1>
     <p class="doc-lead">Arsitektur keamanan Neura AI dirancang berdasarkan kerangka kerja <strong>ISO/IEC 27001</strong> dan kontrol pertahanan berlapis (<em>Defense-in-Depth</em>) untuk melindungi data klinis pasien.</p>
 
-    <h2>Pasal 1 â€” Enkripsi &amp; Integritas Kriptografis</h2>
+    <h2>Pasal 1 — Enkripsi &amp; Integritas Kriptografis</h2>
     <ul>
       <li><strong>Enkripsi Transmisi &amp; Penyimpanan:</strong> Menggunakan standar TLS dan protokol enkripsi <strong>AES-256-GCM</strong> untuk menjaga kerahasiaan data klinis.</li>
       <li><strong>Validasi Integritas:</strong> Pemeriksaan <em>checksum</em> kriptografis guna memastikan dataset 32 biomarker tidak mengalami modifikasi tidak sah.</li>
     </ul>
 
-    <h2>Pasal 2 â€” Kontrol Akses &amp; Autentikasi Multi-Lapis</h2>
+    <h2>Pasal 2 — Kontrol Akses &amp; Autentikasi Multi-Lapis</h2>
     <ul>
       <li><strong>Verifikasi Email Wajib:</strong> Akun pasien tidak dapat mengakses Workspace Klinis sebelum email terverifikasi.</li>
       <li><strong>Admin 2FA OTP &amp; RBAC:</strong> Akses Administrator dilindungi verifikasi OTP dua faktor dan pemisahan hak akses berbasis peran (<em>Role-Based Access Control</em>).</li>
       <li><strong>Rate Limiting &amp; Sanitasi Input:</strong> Proteksi otomatis terhadap serangan <em>brute-force</em> (lockout 5 menit setelah 5x gagal) serta filter XSS dan SQL Injection pada seluruh titik masuk.</li>
     </ul>
 
-    <h2>Pasal 3 â€” Manajemen Sesi &amp; Respons Insiden</h2>
+    <h2>Pasal 3 — Manajemen Sesi &amp; Respons Insiden</h2>
     <p>Sesi server yang telah melewati masa berlaku (<em>TTL</em>) dibersihkan secara otomatis. Jika Anda menemukan potensi celah keamanan, segera laporkan melalui fitur <strong>FAQ &rarr; Laporkan Masalah</strong> atau email ke <a href="mailto:support@neura.ai" style="color:#D97757;">support@neura.ai</a>.</p>
 
     <div class="doc-footer">

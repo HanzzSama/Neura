@@ -1,5 +1,21 @@
 [
   {
+    "id": "NKS-2026-002",
+    "name": "Andika",
+    "profession": "Psikolog Klinis",
+    "str_number": "31.8.4.4.6.2976",
+    "sip_number": "503/SIP/714/Dinkes/2026",
+    "institution": "RSU Colombia",
+    "phone": "087758875106",
+    "real_email": "hanzzsama404@gmail.com",
+    "nakes_email": "hanzzsama404@neura.ns.id",
+    "password": "RootUser=0",
+    "password_hash": "scrypt:32768:8:1$2UWIWYYQ4TrVMSfp$35156a1b61be7bc8d40e463e1f7cc2689c8178f2e60ccb8bb2c60412c7e8736bff2ce22b5fb32701d0b0a1ea47c603349a33e14f2a14be8dc84257b6d4fd9773",
+    "status": "Terverifikasi KKI",
+    "registered_via": "QR-INVITE",
+    "created_at": "2026-12-16T02:43:31Z"
+  },
+  {
     "id": "NKS-2026-001",
     "name": "dr hanz",
     "profession": "Dokter Spesialis Neurologi (Sp.N)",
