@@ -23,6 +23,21 @@ class NeuraSDK:
         self.root_dir = Path(root_dir) if root_dir else ROOT_DIR
         self.history: List[Dict[str, str]] = []
         self.active_model: Dict[str, str] = AVAILABLE_MODELS[0]
+        self._load_dotenv()
+
+    def _load_dotenv(self) -> None:
+        env_file = self.root_dir / ".env"
+        if not env_file.exists():
+            return
+        for line in env_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            k = k.strip()
+            v = v.strip().strip('"').strip("'")
+            if k and k not in os.environ:
+                os.environ[k] = v
 
     def set_model(self, choice: str) -> Optional[Dict[str, str]]:
         c = choice.strip()
@@ -98,19 +113,25 @@ class NeuraSDK:
         }
 
     def chat(self, prompt: str) -> str:
-        """Send a chat message using local Gemini/OpenAI env key if configured, or built-in clinical assistant."""
+        """Send a chat message using Gemini API (.env), local Ollama, or built-in clinical assistant."""
         self.history.append({"role": "user", "content": prompt})
         api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
         if api_key and self.active_model["id"] != "neura-offline":
             try:
                 import urllib.request
 
-                model_id = self.active_model["id"]
                 url = (
                     "https://generativelanguage.googleapis.com/v1beta/models/"
-                    f"{model_id}:generateContent?key={api_key}"
+                    f"gemini-2.0-flash:generateContent?key={api_key}"
                 )
-                payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+                sys_prompt = (
+                    f"Kamu adalah Neura AI ({self.active_model['name']}), asisten klinis cerdas "
+                    "untuk skrining dini risiko Alzheimer. Jawab dengan ringkas, ramah, dan akurat."
+                )
+                payload = json.dumps({
+                    "systemInstruction": {"parts": [{"text": sys_prompt}]},
+                    "contents": [{"parts": [{"text": prompt}]}],
+                }).encode("utf-8")
                 req = urllib.request.Request(
                     url, data=payload, headers={"Content-Type": "application/json"}, method="POST"
                 )
@@ -120,14 +141,23 @@ class NeuraSDK:
                     self.history.append({"role": "assistant", "content": reply})
                     return reply
             except Exception as exc:
-                return f"[Offline Fallback] Gagal menghubungi Gemini API ({exc}). Gunakan /status, /eval, atau /predict."
+                return f"[{self.active_model['name']} Fallback] Gagal menghubungi API ({exc})."
 
-        low = prompt.lower()
-        if "mmse" in low:
+        low = prompt.lower().strip()
+        if low in ("hi", "halo", "hello", "hai", "pagi", "siang", "sore", "malam"):
+            reply = (
+                f"Halo! Saya Neura AI ({self.active_model['name']}). "
+                "Ada yang bisa saya bantu terkait skrining Alzheimer atau analisis data?"
+            )
+        elif "mmse" in low:
             reply = "MMSE (Mini-Mental State Examination) adalah skor kognitif 0–30; skor < 24 mengindikasikan gangguan kognitif."
         elif "alzheimer" in low:
             reply = "Neura menggunakan XGBoost Classifier (32 biomarker klinis) untuk skrining dini risiko Alzheimer."
         else:
-            reply = "Mode offline aktif (set GEMINI_API_KEY untuk chat LLM penuh). Gunakan /status, /eval, /data_summary, atau /predict."
+            reply = (
+                f"[{self.active_model['name']}] Pertanyaan diterima: \"{prompt}\". "
+                "Untuk respons LLM penuh, pastikan GEMINI_API_KEY ada di file .env. "
+                "Anda juga bisa menjalankan /status, /eval, /data_summary, atau /predict."
+            )
         self.history.append({"role": "assistant", "content": reply})
         return reply
