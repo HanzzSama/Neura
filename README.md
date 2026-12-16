@@ -594,6 +594,16 @@ X_train, X_test, y_train, y_test = train_test_split(
 print(f"Total: {len(df)} | Train (80%): {len(X_train)} | Test (20%): {len(X_test)}")
 ```
 
+#### Distribusi Kelas & Status Imbalance (`Diagnosis`: `0` = Tidak, `1` = Iya)
+
+Dataset ini tergolong **mildly imbalanced (~64.6% : 35.4%)**, bukan *extreme imbalance*. Karena menggunakan `stratify=y`, rasio kelas `Tidak (0)` dan `Iya (1)` tetap identik di dataset original, training (80%), maupun testing (20%):
+
+| Subset Dataset | Lokasi File | Total Baris | Tidak (`Diagnosis = 0`) | Iya (`Diagnosis = 1`) |
+| :--- | :--- | :---: | :---: | :---: |
+| **Original (100%)** | `database/datasets/alzheimers_disease_data.csv` | `2.149` | `1.389` (`64.63%`) | `760` (`35.37%`) |
+| **Training (80%)** | `database/datasets/alzheimers_training.csv` | `1.719` | `1.111` (`64.63%`) | `608` (`35.37%`) |
+| **Testing (20%)** | `database/datasets/alzheimers_testing.csv` | `430` | `278` (`64.65%`) | `152` (`35.35%`) |
+
 ---
 
 ### 3. Rumus Penyelesaian Step-by-Step
