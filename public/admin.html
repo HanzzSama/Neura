@@ -205,7 +205,6 @@
 <body class="admin-hub-body">
   <div class="hub-shell" id="hub-shell">
 
-    <!-- â•â•â• TOP BAR â•â•â• -->
     <header class="hub-topbar">
       <div class="hub-topbar-left">
         <button class="hub-mobile-menu-btn" id="hub-mobile-menu-btn" title="Menu" aria-label="Toggle Menu">
@@ -278,7 +277,6 @@
 
         <button type="button" class="hub-avatar-pill" id="hub-admin-avatar" title="Profil Administrator" aria-haspopup="true" aria-expanded="false">A</button>
 
-        <!-- Notification Popover -->
         <div class="hub-popover hub-notif-popover" id="hub-notif-popover" role="dialog" aria-label="Notifikasi" hidden>
           <div class="popover-header">
             <div class="popover-title-row">
@@ -301,7 +299,6 @@
           </div>
         </div>
 
-        <!-- Profile View Popover -->
         <div class="hub-popover hub-profile-popover" id="hub-profile-popover" role="dialog" aria-label="Profil Administrator" hidden>
           <div class="profile-hero">
             <div class="profile-avatar-lg" id="profile-avatar-lg">A</div>
@@ -376,10 +373,8 @@
       </div>
     </header>
 
-    <!-- â•â•â• 3-ZONE WORKSPACE â•â•â• -->
     <div class="hub-workspace">
 
-      <!-- SIDEBAR 1: Primary Menu -->
       <aside class="hub-sidebar-1" id="hub-sidebar-1" aria-label="Menu Utama Admin">
         <div class="sb1-scroll">
           <div class="sb1-section-label">Core</div>
@@ -526,7 +521,6 @@
         </div>
       </aside>
 
-      <!-- SIDEBAR 2: Expandable Sub-Menu for Sidebar 1 -->
       <aside class="hub-sidebar-2" id="hub-sidebar-2" aria-label="Sub-menu Sidebar">
         <div class="sb2-inner">
           <div class="sb2-header">
@@ -538,7 +532,7 @@
             </button>
           </div>
           <div class="sb2-list" id="sb2-list">
-            <!-- Populated dynamically by admin-hub.js -->
+            
           </div>
           <div class="sb2-footer">
             <button class="sb2-browse-all" id="sb2-reset-filter">
@@ -553,35 +547,32 @@
         </div>
       </aside>
 
-      <!-- MAIN HUB CONTENT -->
       <main class="hub-main" id="hub-main">
         <div class="hub-content-wrap">
 
-          <!-- Active Filter Pill Bar (only shown when filtered/searched) -->
           <div class="hub-active-bar" id="hub-active-bar" style="display:none;">
             <span class="hub-active-label" id="hub-active-label">Menampilkan semua modul</span>
             <button class="hub-clear-filter-btn" id="hub-clear-filter-btn">Reset Filter</button>
           </div>
 
-          <!-- HERO WELCOME BANNER (Abstract Minimalist Premium) -->
           <section class="hub-welcome-hero" id="hub-welcome-banner" data-section="overview">
-            <!-- Abstract Precision Geometric Drafting Art -->
+            
             <div class="welcome-abstract-art" aria-hidden="true">
               <svg class="welcome-draft-svg" viewBox="0 0 380 160" fill="none">
-                <!-- Concentric ellipses / orbital coordinate geometry -->
+                
                 <ellipse cx="290" cy="80" rx="120" ry="60" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"
                   opacity="0.32" />
                 <ellipse cx="290" cy="80" rx="84" ry="42" stroke="currentColor" stroke-width="1" opacity="0.45" />
                 <ellipse cx="290" cy="80" rx="52" ry="26" stroke="currentColor" stroke-width="1.2" opacity="0.65" />
                 <circle cx="290" cy="80" r="3" fill="#D97757" />
-                <!-- Perspective grid lines -->
+                
                 <line x1="120" y1="80" x2="370" y2="80" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"
                   opacity="0.25" />
                 <line x1="290" y1="10" x2="290" y2="150" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"
                   opacity="0.25" />
                 <line x1="170" y1="30" x2="340" y2="130" stroke="currentColor" stroke-width="1" opacity="0.2" />
                 <line x1="170" y1="130" x2="340" y2="30" stroke="currentColor" stroke-width="1" opacity="0.2" />
-                <!-- Precision coordinate nodes -->
+                
                 <circle cx="238" cy="55" r="2.5" fill="currentColor" opacity="0.55" />
                 <circle cx="335" cy="102" r="2.5" fill="currentColor" opacity="0.55" />
                 <polygon points="290,32 296,42 284,42" stroke="#D97757" stroke-width="1" fill="none" opacity="0.75" />
@@ -618,7 +609,6 @@
             </div>
           </section>
 
-          <!-- SMART INSIGHT STRIP (High-Clarity Live Telemetry) -->
           <div class="hub-insight-strip" id="hub-insight-strip" aria-label="Ringkasan Sistem">
             <button type="button" class="insight-chip" data-bento-open="dataset-original">
               <span class="insight-dot insight-dot--ok"></span>
@@ -642,7 +632,6 @@
             </button>
           </div>
 
-          <!-- DATASET BENTO SECTION -->
           <section class="hub-section hub-bento-section" id="hub-dataset-bento-section" data-section="datasets">
             <div class="hub-section-head" style="margin-bottom: 12px;">
               <h2 class="bento-section-label">Dataset</h2>
@@ -650,7 +639,7 @@
             </div>
 
             <div class="hub-bento-grid">
-              <!-- Left Large Card: Dataset - Original -->
+              
               <div class="bento-card bento-card-original" data-bento-id="dataset-original">
                 <div class="bento-sheet-art" aria-hidden="true">
                   <div class="sheet-head">
@@ -695,7 +684,6 @@
                 </div>
               </div>
 
-              <!-- Right Stacked Cards: Training & Testing -->
               <div class="bento-stack">
                 <button type="button" class="bento-card bento-card-sm" data-bento-open="dataset-training">
                   <div class="bento-sm-orb" aria-hidden="true"></div>
@@ -720,8 +708,7 @@
 
           <div class="hub-divider"></div>
 
-
-          <!-- SECTION: AI ENGINE & NEURA CHAT LAUNCHER (Interactive Bento) -->
+          
           <section class="hub-section" id="hub-ai-bento-section" data-section="datasets">
             <div class="hub-section-head" style="margin-bottom: 12px;">
               <h2 class="bento-section-label">AI Engine &amp; Quick Commands</h2>
@@ -729,7 +716,7 @@
             </div>
 
             <div class="hub-bento-2col">
-              <!-- Card A: AI Engine & Live Training Pulse -->
+              
               <div class="bento-card bento-ai-card">
                 <svg class="ai-sparkline-art" viewBox="0 0 220 70" fill="none" aria-hidden="true">
                   <path d="M4 58 L38 48 L72 52 L106 30 L142 34 L176 16 L216 12" stroke="currentColor" stroke-width="2"
@@ -745,7 +732,6 @@
                   <p class="bento-desc-sm" id="ai-engine-subtitle">XGBoost Classifier &bull; 32 Biomarkers &bull; Ready
                   </p>
 
-                  <!-- Inline Live Progress Bar (shown when training/evaluating) -->
                   <div class="ai-inline-status" id="ai-inline-status" style="display:none;">
                     <div class="ai-inline-status-row">
                       <span id="ai-inline-msg">Memproses...</span>
@@ -764,7 +750,6 @@
                 </div>
               </div>
 
-              <!-- Card B: Neura Chat & Command Launcher -->
               <div class="bento-card bento-chat-card">
                 <div class="chat-wireframe-art" aria-hidden="true">
                   <div class="cw-bubble cw-bubble-1"></div>
@@ -796,8 +781,7 @@
 
           <div class="hub-divider"></div>
 
-
-          <!-- SECTION 1: Platform Ecosystem (3 Abstract Character Cards) -->
+          
           <section class="hub-section" id="hub-platform-section" data-section="platform">
             <div class="hub-section-head">
               <div>
@@ -808,14 +792,13 @@
             </div>
 
             <div class="hub-ecosystem-grid" id="hub-featured-grid">
-              <!-- Populated by admin-hub.js with bespoke abstract art -->
+              
             </div>
           </section>
 
           <div class="hub-divider"></div>
 
-
-          <!-- SECTION: NAKES TELEMETRY & LIVE SYSTEM RADAR -->
+          
           <section class="hub-section" id="hub-telemetry-bento-section" data-section="operations">
             <div class="hub-section-head" style="margin-bottom: 12px;">
               <h2 class="bento-section-label">Telemetry &amp; System Radar</h2>
@@ -823,7 +806,7 @@
             </div>
 
             <div class="hub-bento-2col">
-              <!-- Card C: Nakes & Consultation Ring -->
+              
               <div class="bento-card bento-telemetry-card">
                 <div class="telemetry-ring-wrap">
                   <svg class="telemetry-donut" viewBox="0 0 80 80" aria-hidden="true">
@@ -853,7 +836,6 @@
                 </div>
               </div>
 
-              <!-- Card D: System Health & Active Presence Radar -->
               <div class="bento-card bento-radar-card">
                 <div class="bento-title-row" style="margin-bottom: 10px;">
                   <h3 class="bento-title-sm">System Health &amp; Presence</h3>
@@ -883,17 +865,15 @@
 
           <div class="hub-divider"></div>
 
-
-          <!-- SECTION: ABSTRACT INTELLIGENCE LAB (5 New Abstract Cards: Bento 2 + 3) -->
+          
           <section class="hub-section" id="hub-abstract-lab-section" data-section="datasets">
             <div class="hub-section-head" style="margin-bottom: 12px;">
               <h2 class="bento-section-label">Intelligence &amp; Architecture Lab</h2>
               <span class="hub-link-btn" id="lab-biomarker-hint">Hover bar untuk detail fitur</span>
             </div>
 
-            <!-- Row 1: 1.3fr : 1fr -->
             <div class="lab-bento-top">
-              <!-- Card 1: Biomarker Feature Spectrum -->
+              
               <div class="bento-card lab-card">
                 <div class="bento-title-row">
                   <h3 class="bento-title-sm">Biomarker Feature Spectrum</h3>
@@ -944,7 +924,6 @@
                 </div>
               </div>
 
-              <!-- Card 2: Consultation & NKS Cadence -->
               <div class="bento-card lab-card">
                 <div class="bento-title-row">
                   <h3 class="bento-title-sm">Consultation &amp; NKS Cadence</h3>
@@ -976,9 +955,8 @@
               </div>
             </div>
 
-            <!-- Row 2: 3 Equal Columns -->
             <div class="lab-bento-bottom">
-              <!-- Card 3: Voice & Chat Corpus Wave -->
+              
               <div class="bento-card lab-card lab-card--art">
                 <svg class="sonic-rings-art" viewBox="0 0 120 120" fill="none" aria-hidden="true">
                   <circle cx="95" cy="95" r="24" stroke="currentColor" stroke-width="1.3" />
@@ -996,7 +974,6 @@
                 </div>
               </div>
 
-              <!-- Card 4: Architecture Layer Stack -->
               <div class="bento-card lab-card lab-card--art">
                 <div class="iso-stack-art" aria-hidden="true">
                   <span class="iso-plate iso-plate-3"></span>
@@ -1014,7 +991,6 @@
                 </div>
               </div>
 
-              <!-- Card 5: Admin Security & Audit Matrix -->
               <div class="bento-card lab-card lab-card--art">
                 <div class="sec-matrix-art" aria-hidden="true">
                   <span></span><span class="is-on"></span><span></span><span></span>
@@ -1036,7 +1012,6 @@
 
           <div class="hub-divider"></div>
 
-          <!-- SECTION: ANALYTICS, ACCURACY & LIVE SIMULATOR (4 Interactive Cards) -->
           <section class="hub-section" id="hub-analytics-intelligence-section" data-section="datasets">
             <div class="hub-section-head" style="margin-bottom: 12px;">
               <h2 class="bento-section-label">Analytics, Accuracy &amp; Live Simulator</h2>
@@ -1044,7 +1019,7 @@
             </div>
 
             <div class="analytics-bento-grid">
-              <!-- Card 1: Model Accuracy & Performance Lab (Wide 7-col) -->
+              
               <div class="bento-card analytics-card analytics-card--wide">
                 <div class="analytics-card-head">
                   <div>
@@ -1087,7 +1062,6 @@
                 </div>
               </div>
 
-              <!-- Card 2: Platform Statistics & Clinical Ratio (Compact 5-col) -->
               <div class="bento-card analytics-card analytics-card--compact">
                 <div class="analytics-card-head">
                   <div>
@@ -1138,7 +1112,6 @@
                 </div>
               </div>
 
-              <!-- Card 3: Live Biomarker Inference Simulator (Compact 5-col) -->
               <div class="bento-card analytics-card analytics-card--compact">
                 <div class="analytics-card-head">
                   <div>
@@ -1189,7 +1162,6 @@
                 </div>
               </div>
 
-              <!-- Card 4: System Latency & Activity Pulse (Wide 7-col) -->
               <div class="bento-card analytics-card analytics-card--wide">
                 <svg class="bento-pulse-art" viewBox="0 0 180 48" fill="none" aria-hidden="true">
                   <path d="M0 32 L38 32 L48 16 L58 40 L68 10 L78 36 L88 26 L98 32 L180 32" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
@@ -1242,7 +1214,6 @@
 
           <div class="hub-divider"></div>
 
-          <!-- SECTION: INTERACTIVE TELEMETRY & DATA MATRIX (Nakes-Style Components) -->
           <section class="hub-section" data-section="analytics">
             <div class="hub-section-head">
               <div>
@@ -1252,7 +1223,7 @@
             </div>
 
             <div class="ah-bento-12">
-              <!-- Card 1 (5 cols): Quick Lookup (NKS / Nakes / Dataset) -->
+              
               <article class="bento-card ah-card ah-span-5">
                 <div class="bento-card-header">
                   <div>
@@ -1271,7 +1242,6 @@
                 </div>
               </article>
 
-              <!-- Card 2 (7 cols): Inline Live QR & Nakes Invite Control -->
               <article class="bento-card ah-card ah-span-7">
                 <svg class="ah-card-geo" viewBox="0 0 120 120" fill="none" aria-hidden="true">
                   <rect x="65" y="10" width="44" height="44" rx="6" stroke="currentColor" stroke-dasharray="3 3" />
@@ -1298,7 +1268,6 @@
                 </div>
               </article>
 
-              <!-- Card 3 (5 cols): Model, Platform & Patient Domain Radar -->
               <article class="bento-card ah-card ah-span-5">
                 <svg class="ah-card-geo" viewBox="0 0 120 120" fill="none" aria-hidden="true">
                   <circle cx="100" cy="20" r="44" stroke="currentColor" stroke-dasharray="3 4" />
@@ -1318,7 +1287,6 @@
                 <div id="ah-radar-wrap" class="ah-radar-wrap"></div>
               </article>
 
-              <!-- Card 4 (7 cols): Global Cohort Scatter Matrix -->
               <article class="bento-card ah-card ah-span-7">
                 <div class="bento-card-header">
                   <div>
@@ -1338,7 +1306,6 @@
 
           <div class="hub-divider"></div>
 
-          <!-- SECTION: DATA, CLASS BALANCE & STATISTICAL BREAKDOWN -->
           <section class="hub-section" data-section="datasets">
             <div class="hub-section-head">
               <div>
@@ -1348,7 +1315,7 @@
             </div>
 
             <div class="ah-bento-12">
-              <!-- Card 5 (6 cols): Dataset Split & Class Balance -->
+              
               <article class="bento-card ah-card ah-span-6">
                 <div class="bento-card-header">
                   <div>
@@ -1365,7 +1332,6 @@
                 </div>
               </article>
 
-              <!-- Card 6 (6 cols): Role & Consultation Statistics Breakdown -->
               <article class="bento-card ah-card ah-span-6">
                 <div class="bento-card-header">
                   <div>
@@ -1380,7 +1346,6 @@
                 <div id="ah-stat-breakdown-wrap" class="ah-stack-sm"></div>
               </article>
 
-              <!-- Card 7 (12 cols): XGBoost Feature Importance & Statistical Drivers -->
               <article class="bento-card ah-card ah-span-12">
                 <div class="bento-card-header">
                   <div>
@@ -1400,7 +1365,6 @@
 
           <div class="hub-divider"></div>
 
-          <!-- SECTION 2: Explore Datasets & ML (2-Column Compact Cards) -->
           <section class="hub-section" data-section="datasets">
             <div class="hub-section-head">
               <div>
@@ -1410,14 +1374,13 @@
             </div>
 
             <div class="hub-compact-grid" id="hub-datasets-grid">
-              <!-- Populated by admin-hub.js -->
+              
             </div>
           </section>
 
           <div class="hub-divider"></div>
 
-
-          <!-- SECTION 3: Explore Operations & System (2-Column Compact Cards) -->
+          
           <section class="hub-section" data-section="operations">
             <div class="hub-section-head">
               <div>
@@ -1427,7 +1390,7 @@
             </div>
 
             <div class="hub-compact-grid" id="hub-operations-grid">
-              <!-- Populated by admin-hub.js -->
+              
             </div>
           </section>
 
@@ -1436,7 +1399,6 @@
     </div>
   </div>
 
-  <!-- â•â•â• QUICK PREVIEW SLIDE-OVER DRAWER â•â•â• -->
   <div class="hub-drawer-backdrop" id="hub-drawer-backdrop" aria-hidden="true">
     <aside class="hub-drawer" id="hub-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
       <div class="drawer-header">
@@ -1456,7 +1418,7 @@
       </div>
 
       <div class="drawer-body" id="drawer-body">
-        <!-- Dynamic content -->
+        
       </div>
 
       <div class="drawer-footer" id="drawer-footer">
@@ -1466,7 +1428,6 @@
     </aside>
   </div>
 
-  <!-- â•â•â• GLOBAL COMMAND PALETTE (Ctrl+K) â•â•â• -->
   <div class="cmd-palette-backdrop" id="cmd-palette-backdrop" aria-hidden="true">
     <div class="cmd-palette" role="dialog" aria-modal="true" aria-label="Command Palette">
       <div class="cmd-palette-input-row">
@@ -1479,7 +1440,7 @@
         <kbd class="hub-search-kbd">Esc</kbd>
       </div>
       <div class="cmd-palette-list" id="cmd-palette-list">
-        <!-- Populated by admin-hub.js -->
+        
       </div>
       <div class="cmd-palette-footer">
         <span><kbd>↑↓</kbd> Navigasi</span>
@@ -1489,10 +1450,8 @@
     </div>
   </div>
 
-  <!-- â•â•â• MINIMAL TOAST CONTAINER â•â•â• -->
   <div class="hub-toast-container" id="hub-toast-container" aria-live="polite"></div>
 
-  <!-- â•â•â• LOGOUT CONFIRMATION MODAL â•â•â• -->
   <div class="hub-logout-backdrop" id="hub-logout-backdrop" aria-hidden="true">
     <div class="hub-logout-modal" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
       <div class="logout-modal-head">
@@ -1521,7 +1480,7 @@
   <script src="/js/auth-guard.js?v=1.1"></script>
   <script src="/js/admin-dataset-drawer.js?v=1.2"></script>
   <script src="/js/admin-hub.js?v=1.7"></script>
-<!-- Panel Laporan Masalah User (Admin Hub) -->
+
 <section id="admin-user-reports-panel" class="hub-section" style="margin-top:0;">
   <div class="hub-divider"></div>
   <div class="hub-section-head">

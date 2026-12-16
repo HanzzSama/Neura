@@ -1,7 +1,4 @@
-/**
- * public/js/admin-dataset-drawer.js
- * Slide-over Quick Preview Drawer untuk Dataset, Model ML, Statistik, Nakes, & Sistem.
- */
+
 (function () {
   const backdrop = () => document.getElementById('hub-drawer-backdrop');
   const titleEl = () => document.getElementById('drawer-title');

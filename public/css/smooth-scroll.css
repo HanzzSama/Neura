@@ -1,9 +1,5 @@
-/* ==========================================================================
-   GLOBAL SMOOTH SCROLL & MODERN MINIMALIST SCROLLBAR ENGINE
-   Works across all pages: welcome.html, index.html, modals, and workspaces
-   ========================================================================== */
 
-/* Firefox Standard: Page scrollbar is hidden by default */
+
 html,
 body {
   scrollbar-width: thin;
@@ -11,13 +7,11 @@ body {
   transition: scrollbar-color 0.28s ease;
 }
 
-/* Firefox Standard: Internal scrollable containers keep thin subtle scrollbar */
 *:not(html):not(body) {
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb, rgba(120, 115, 105, 0.25)) transparent;
 }
 
-/* WebKit / Chromium: Page scrollbar width & track */
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
   width: 7px;
@@ -30,7 +24,6 @@ body::-webkit-scrollbar-track {
   background: transparent;
 }
 
-/* WebKit / Chromium: Default page thumb is completely invisible */
 html::-webkit-scrollbar-thumb,
 body::-webkit-scrollbar-thumb {
   background-color: transparent !important;
@@ -40,7 +33,6 @@ body::-webkit-scrollbar-thumb {
   transition: background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* WebKit / Chromium: Internal scrollable containers keep standard subtle thumb */
 *:not(html):not(body)::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -63,10 +55,6 @@ body::-webkit-scrollbar-thumb {
   background-color: var(--scrollbar-thumb-hover, rgba(120, 115, 105, 0.45));
 }
 
-/* ==========================================================================
-   PROXIMITY & ACTIVE SCROLL REVEAL STATE (.scrollbar-revealed)
-   Muncul ketika kursor mendekati pojok kanan layar (<= 60px) atau saat scrolling
-   ========================================================================== */
 html.scrollbar-revealed,
 html.scrollbar-revealed body {
   scrollbar-color: var(--scrollbar-thumb, rgba(120, 115, 105, 0.38)) transparent !important;
@@ -123,10 +111,6 @@ html.lenis:not(:has(.claude-layout)) body {
   pointer-events: none;
 }
 
-/* ==========================================================================
-   Smart Scroll-Reactive Navbar with Smooth Parallax Physics
-   Scoped to landing/content pages only, not affecting app layouts
-   ========================================================================== */
 .site-header,
 body:not(:has(.claude-layout)) .top-nav {
   --nav-parallax-y: 0px;

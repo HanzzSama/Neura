@@ -1,12 +1,5 @@
-/**
- * public/js/app-admin-panels.js
- * ==============================
- * Admin-only panels: Database Viewer, Statistik & Analytics, File Explorer
- */
 
-// ============================================================
-// Admin Menu Dropdown (Accordion)
-// ============================================================
+
 const ADMIN_DROPDOWN_STORAGE_KEY = 'neura_admin_menu_dropdown_collapsed';
 
 function toggleAdminMenuDropdown() {
@@ -45,9 +38,6 @@ if (document.readyState === 'loading') {
   initAdminMenuDropdown();
 }
 
-// ============================================================
-// Room Switching — shows panels inside main-view
-// ============================================================
 const ADMIN_ROOMS = {
   explorer: 'admin-room-explorer',
   research: 'admin-room-research',
@@ -60,7 +50,7 @@ function switchAdminRoom(roomKey) {
   }
   if (window._closeSidebarIfNarrow) window._closeSidebarIfNarrow();
   const mainView = document.querySelector('.main-view');
-  // Hide all admin rooms & nakes rooms
+  
   Object.values(ADMIN_ROOMS).forEach(id => {
     const el = document.getElementById(id);
     if (el) { el.style.display = 'none'; el.setAttribute('aria-hidden', 'true'); }
@@ -69,14 +59,14 @@ function switchAdminRoom(roomKey) {
   if (nakesInbox) { nakesInbox.style.display = 'none'; nakesInbox.setAttribute('aria-hidden', 'true'); }
   if (roomKey === 'chat' || !ADMIN_ROOMS[roomKey]) {
     if (mainView) mainView.classList.remove('admin-room-active');
-    // Highlight no sidebar item as active
+    
     document.querySelectorAll('#sidebar-database-link,#sidebar-files-link,#sidebar-research-admin-link').forEach(el => el.classList.remove('active'));
     return;
   }
   const roomEl = document.getElementById(ADMIN_ROOMS[roomKey]);
   if (roomEl) { roomEl.style.display = 'flex'; roomEl.setAttribute('aria-hidden', 'false'); }
   if (mainView) mainView.classList.add('admin-room-active');
-  // Highlight active sidebar item
+  
   const sidebarMap = {
     database: 'sidebar-database-link',
     explorer: 'sidebar-files-link',
@@ -86,7 +76,6 @@ function switchAdminRoom(roomKey) {
   const activeNav = document.getElementById(sidebarMap[roomKey]);
   if (activeNav) activeNav.classList.add('active');
 
-  // Automatically load data when switching rooms
   if (roomKey === 'database') {
     loadDatabaseCollections();
   } else if (roomKey === 'explorer') {
@@ -97,9 +86,6 @@ function switchAdminRoom(roomKey) {
 }
 window.switchAdminRoom = switchAdminRoom;
 
-// ============================================================
-// DATABASE REDIRECTION (Now integrated into Struktur Canvas)
-// ============================================================
 function openDatabaseModal(col) {
   window.location.href = `/app/struktur?mode=database${col ? '&col=' + encodeURIComponent(col) : ''}`;
 }
@@ -110,9 +96,6 @@ window.switchToDbCollection = function(name) {
 };
 window.refreshDatabaseCollections = function() {};
 
-// ============================================================
-// FILE EXPLORER MODAL
-// ============================================================
 const FILE_TREE = [
   { name: 'public', type: 'folder', children: [
     { name: 'assets', type: 'folder', children: [{ name: 'logo.png', type: 'img' }, { name: 'favicon.ico', type: 'file' }] },
@@ -382,7 +365,6 @@ function closeStatisticsModalOnBackdrop(e) {
   if (e && e.target === e.currentTarget) closeStatisticsModal();
 }
 
-// Expose to window
 window.openDatabaseModal = openDatabaseModal;
 window.openStatisticsModal = openStatisticsModal;
 window.openFileExplorerModal = openFileExplorerModal;

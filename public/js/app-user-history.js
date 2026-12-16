@@ -1,9 +1,4 @@
-/**
- * public/js/app-user-history.js
- * =============================
- * Role: User (Pasien)
- * Riwayat Skrining & Percakapan Konsultasi Pasien.
- */
+
 
 function getUserScreeningHistory() {
   const sessions = window.chatSessions || [];

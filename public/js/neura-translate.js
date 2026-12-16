@@ -1,14 +1,9 @@
-/* =========================================================
-   Neura AI — Global Google Translate Library Bridge
-   Applies full-page translation (ID, EN, ZH, JA) across all pages
-   without any manual translation dataset or visible Google UI.
-   ========================================================= */
+
 (function () {
   if (window.NeuraTranslate) return;
 
   const GT_MAP = { ID: 'id', EN: 'en', ZH: 'zh-CN', JA: 'ja' };
 
-  // Inject CSS to hide all Google Translate banners/tooltips + theme-aware language dropdown
   const style = document.createElement('style');
   style.textContent =
     '.goog-te-banner-frame.skiptranslate, iframe.skiptranslate, .VIpgJd-ZVi9od-ORHb-OEVmcd, ' +
@@ -28,7 +23,6 @@
     'background: rgba(232, 144, 111, 0.14) !important; color: #E8906F !important; }';
   document.head.appendChild(style);
 
-  // Inject hidden container
   function ensureContainer() {
     if (!document.getElementById('google_translate_element') && document.body) {
       const div = document.createElement('div');

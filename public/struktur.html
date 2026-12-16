@@ -8,30 +8,25 @@
   <meta name="description"
     content="Sistem 3-Canvas interaktif Neura AI: General Living Network Topology, Project File Explorer, dan Database Collections.">
 
-  <!-- Favicons -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 
-  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
 
-  <!-- Stylesheets -->
   <link rel="stylesheet" href="/css/welcome.css?v=68">
   <link rel="stylesheet" href="/css/template.css?v=1.5">
   <link rel="stylesheet" href="/css/struktur.css?v=9.4">
   <link rel="stylesheet" href="/css/responsive-app.css?v=2.0">
 
-  <!-- highlight.js for syntax highlighting in code drawer -->
   <link rel="stylesheet" id="hljs-theme-link"
     href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 
-  <!-- Pre-load theme preference -->
   <script>
     try {
       const t = localStorage.getItem('neura_theme_v1') || 'dark';
@@ -41,11 +36,9 @@
 </head>
 
 <body class="struktur-page-body">
-  <!-- ========================================================================
-       TOP NAVIGATION BAR
-       ======================================================================== -->
+  
   <header class="struktur-topbar" id="struktur-topbar">
-    <!-- LEFT: Brand & View Switcher -->
+    
     <div class="topbar-left">
       <a href="/app" class="brand-link" title="Kembali ke Dashboard Utama">
         <div class="brand-logo-icon">
@@ -61,7 +54,6 @@
 
       <div class="topbar-separator"></div>
 
-      <!-- Project Switcher — styled as a proper button/pill with dropdown -->
       <button class="project-pill-dropdown" id="project-dropdown" title="Ganti ruang kerja &amp; tampilan kanvas"
         type="button">
         <span class="project-badge-dot"></span>
@@ -72,7 +64,6 @@
         </svg>
       </button>
 
-      <!-- Project / View Dropdown Menu -->
       <div class="topbar-dropdown-menu project-dropdown-menu" id="project-dropdown-menu">
         <div class="dropdown-menu-header">PILIH RUANG KERJA & TAMPILAN</div>
         <div class="dropdown-menu-item active" id="pmenu-item-arch" data-action="arch">
@@ -145,9 +136,8 @@
       </div>
     </div>
 
-    <!-- CENTER: Search Box & Filter Chips -->
     <div class="topbar-center">
-      <!-- Search Field in Topbar -->
+      
       <div class="canvas-search-box">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle>
@@ -158,7 +148,6 @@
         <kbd class="search-keycap">âŒ˜K</kbd>
       </div>
 
-      <!-- Filter Dropdown: MODE ARSITEKTUR GENERAL -->
       <div class="filter-dropdown-wrap filter-bar--general" id="filter-bar-general">
         <button class="filter-dropdown-btn" id="filter-dropdown-btn-general" aria-haspopup="listbox"
           aria-expanded="false">
@@ -231,7 +220,6 @@
         </ul>
       </div>
 
-      <!-- Filter Dropdown: MODE STRUKTUR FOLDER -->
       <div class="filter-dropdown-wrap filter-bar--files" id="filter-bar-files" style="display:none;">
         <button class="filter-dropdown-btn" id="filter-dropdown-btn-files" aria-haspopup="listbox"
           aria-expanded="false">
@@ -290,7 +278,6 @@
         </ul>
       </div>
 
-      <!-- Filter Dropdown: MODE BASIS DATA & KOLEKSI -->
       <div class="filter-dropdown-wrap filter-bar--db" id="filter-bar-db" style="display:none;">
         <button class="filter-dropdown-btn filter-dropdown-btn--db" id="filter-dropdown-btn-db" aria-haspopup="listbox"
           aria-expanded="false">
@@ -352,9 +339,8 @@
       </div>
     </div>
 
-    <!-- RIGHT: Collaborators, Tools & Navigation -->
     <div class="topbar-right">
-      <!-- Collaborators Avatar Stack -->
+      
       <div class="collaborators-wrapper">
         <div class="collaborators-stack" id="collaborators-stack"
           title="Administrator &amp; Peneliti Aktif (Klik untuk detail)">
@@ -367,7 +353,6 @@
           <span class="avatar-chip chip-more">+5</span>
         </div>
 
-        <!-- Collaborators Popover -->
         <div class="topbar-dropdown-menu collaborators-popup" id="collaborators-popup">
           <div class="dropdown-menu-header">ADMINISTRATOR &amp; PENELITI AKTIF (4 ONLINE)</div>
           <div class="collab-item collab-item-you">
@@ -450,9 +435,8 @@
 
       <div class="topbar-divider"></div>
 
-      <!-- Action Tools -->
       <div class="topbar-actions">
-        <!-- Theme Toggle -->
+        
         <button class="topbar-btn topbar-btn-icon" id="btn-theme-toggle" title="Ganti Tema (Gelap / Terang)">
           <svg class="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2">
@@ -472,8 +456,7 @@
           </svg>
         </button>
 
-
-        <!-- Export Diagram (icon-only, label in dropdown) -->
+        
         <div class="export-btn-wrapper">
           <button class="topbar-btn topbar-btn-icon" id="btn-export-diagram" title="Ekspor Diagram">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -483,7 +466,6 @@
             </svg>
           </button>
 
-          <!-- Export Dropdown Menu -->
           <div class="topbar-dropdown-menu export-dropdown-menu" id="export-dropdown-menu">
             <div class="dropdown-menu-header">PILIH FORMAT EKSPOR</div>
             <div class="dropdown-menu-item" id="export-opt-png">
@@ -518,13 +500,11 @@
           </div>
         </div>
 
-        <!-- Hidden compat buttons for programmatic triggers -->
         <button id="btn-toggle-explorer" style="display:none;"></button>
         <button id="btn-toggle-db" style="display:none;"></button>
-        <!-- Hidden compat: sidebar still togglable via JS -->
+        
         <button id="btn-topbar-sidebar" style="display:none;"></button>
 
-        <!-- Link to Dashboard -->
         <a href="/app" class="topbar-accent-btn" title="Kembali ke Dashboard Aplikasi">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -536,15 +516,10 @@
     </div>
   </header>
 
-  <!-- ========================================================================
-       MAIN STUDIO WORKSPACE: CANVAS + RIGHT SIDEBAR
-       ======================================================================== -->
   <main class="struktur-workspace" id="struktur-workspace">
 
-    <!-- FLOATING TOOLS PALETTE (LEFT SIDE) -->
     <aside class="canvas-floating-toolbar" id="canvas-toolbar" aria-label="Tools Kanvas">
 
-      <!-- GROUP 1: Select & Pan & Lasso -->
       <div class="toolbar-group">
         <div class="tool-btn-wrap" data-tooltip="Pilih &amp; Pindah Node" data-shortcut="V">
           <button class="tool-btn active" id="tool-select" data-mode="select">
@@ -573,7 +548,6 @@
 
       <div class="toolbar-divider"></div>
 
-      <!-- GROUP 2: Create -->
       <div class="toolbar-group">
         <div class="tool-btn-wrap" data-tooltip="Tambah Modul Card" data-shortcut="N">
           <button class="tool-btn" id="tool-add-node">
@@ -607,7 +581,6 @@
 
       <div class="toolbar-divider"></div>
 
-      <!-- GROUP 3: History -->
       <div class="toolbar-group">
         <div class="tool-btn-wrap" data-tooltip="Undo" data-shortcut="Ctrl+Z">
           <button class="tool-btn tool-btn-disabled" id="tool-undo">
@@ -629,7 +602,6 @@
 
       <div class="toolbar-divider"></div>
 
-      <!-- GROUP 4: Zoom -->
       <div class="toolbar-group">
         <div class="tool-btn-wrap" data-tooltip="Perbesar" data-shortcut="Ctrl++">
           <button class="tool-btn" id="tool-zoom-in">
@@ -675,7 +647,6 @@
 
       <div class="toolbar-divider"></div>
 
-      <!-- GROUP 5: View Toggles -->
       <div class="toolbar-group">
         <div class="tool-btn-wrap" data-tooltip="Toggle Grid (Dot / Line / Off)" data-shortcut="G">
           <button class="tool-btn" id="tool-toggle-grid">
@@ -701,7 +672,6 @@
 
     </aside>
 
-    <!-- CONNECTION TYPE PICKER (shows when connect mode active) -->
     <div class="conn-type-picker" id="conn-type-picker" style="display:none">
       <div class="conn-type-label">Tipe Koneksi</div>
       <label class="conn-type-opt" data-type="default">
@@ -731,21 +701,17 @@
       <div class="conn-type-hint">Klik port sumber → port tujuan untuk membuat koneksi</div>
     </div>
 
-    <!-- LASSO SELECTION BOX (injected on canvas by JS) -->
-    <!-- Rendered dynamically as #lasso-box -->
+    
 
-    <!-- INTERACTIVE CANVAS CONTAINER -->
     <div class="canvas-container" id="canvas-container">
 
-      <!-- CANVAS BREADCRUMB (Explorer Mode & Database Navigation) -->
       <nav class="canvas-breadcrumb" id="canvas-breadcrumb" style="display:none;"
         aria-label="Navigasi direktori explorer">
-        <!-- Populated dynamically by JS in Explorer and Database modes -->
+        
       </nav>
 
       <div class="canvas-viewport" id="canvas-viewport">
 
-        <!-- SVG RELATION CONNECTOR LAYER -->
         <svg class="canvas-connections-svg" id="canvas-connections-svg" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="rel-gradient-core" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -769,14 +735,12 @@
           <g id="connections-badges-group"></g>
         </svg>
 
-        <!-- HTML NODES LAYER (MODULE CARDS & STICKY NOTES) -->
         <div class="canvas-nodes-layer" id="canvas-nodes-layer">
-          <!-- Dynamically populated and positioned by public/js/struktur.js -->
+          
         </div>
 
       </div>
 
-      <!-- CANVAS FOOTER BAR (MINI STATS & CONTROLS) -->
       <div class="canvas-floating-status">
         <div class="status-indicator">
           <span class="status-pulse-dot"></span>
@@ -789,18 +753,14 @@
         </div>
       </div>
 
-      <!-- CANVAS MINIMAP -->
       <div class="canvas-minimap" id="canvas-minimap" title="Peta Mini Kanvas">
         <div class="minimap-canvas" id="minimap-nodes"></div>
         <div class="minimap-viewport-rect" id="minimap-viewport-rect"></div>
       </div>
     </div>
 
-    <!-- ========================================================================
-         RIGHT SIDEBAR: ADAPTIVE (FOLDER / DATABASE MODE)
-         ======================================================================== -->
     <aside class="struktur-tree-sidebar" id="struktur-tree-sidebar" aria-label="Struktur Folder Explorer">
-      <!-- Toggle button attached to sidebar's edge -->
+      
       <button class="sidebar-collapse-toggle" id="btn-toggle-sidebar" title="Ciutkan / Lebarkan Sidebar"
         aria-label="Tutup atau Buka Sidebar">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -809,7 +769,6 @@
         </svg>
       </button>
 
-      <!-- SIDEBAR HEADER (adaptive title + icon + actions) -->
       <div class="tree-sidebar-header">
         <div class="tree-header-title-row">
           <div class="tree-title-left">
@@ -840,7 +799,7 @@
               </p>
             </div>
           </div>
-          <!-- Actions for GENERAL mode -->
+          
           <div class="tree-header-actions" id="sidebar-actions-gen" role="toolbar" aria-label="Aksi Arsitektur General">
             <button class="tree-action-btn" id="btn-gen-expand-all" title="Buka Semua Tahap">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -885,7 +844,7 @@
               </svg>
             </button>
           </div>
-          <!-- Actions for FILES mode -->
+          
           <div class="tree-header-actions" id="sidebar-actions-files" role="toolbar" aria-label="Aksi Struktur Folder"
             style="display:none;">
             <button class="tree-action-btn" id="btn-tree-expand-all" title="Buka Semua Folder">
@@ -920,7 +879,7 @@
               </svg>
             </button>
           </div>
-          <!-- Actions for DATABASE mode -->
+          
           <div class="tree-header-actions" id="sidebar-actions-db" role="toolbar" aria-label="Aksi Basis Data"
             style="display:none;">
             <button class="tree-action-btn" id="btn-db-sidebar-refresh" title="Muat Ulang Koleksi">
@@ -943,7 +902,6 @@
           </div>
         </div>
 
-        <!-- Search bar (placeholder swaps by mode via JS) -->
         <div class="tree-search-wrap">
           <svg class="tree-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2">
@@ -955,7 +913,6 @@
             title="Bersihkan pencarian">&times;</button>
         </div>
 
-        <!-- Quick Chips: GENERAL ARCHITECTURE mode -->
         <div class="tree-quick-access" id="quick-chips-gen">
           <button class="quick-chip active" data-gen-filter="all" title="Tampilkan Semua Modul">
             <span>Semua</span>
@@ -986,7 +943,6 @@
           </button>
         </div>
 
-        <!-- Quick Chips: FILES mode -->
         <div class="tree-quick-access" id="quick-chips-files" style="display:none;">
           <button class="quick-chip" data-target="public" title="Buka direktori public/">
             <svg class="chip-svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1024,7 +980,6 @@
           </button>
         </div>
 
-        <!-- Quick Chips: DATABASE mode -->
         <div class="tree-quick-access" id="quick-chips-db" style="display:none;">
           <button class="quick-chip quick-chip--db" data-col="users" title="Tabel users">
             <svg class="chip-svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1085,16 +1040,14 @@
         </div>
       </div>
 
-      <!-- Content Panes -->
       <div class="tree-sidebar-content" id="tree-sidebar-content">
-        <!-- PANE 1: GENERAL ARCHITECTURE (Default for General Canvas) -->
+        
         <div class="sidebar-tab-pane active" id="pane-tab-gen">
           <div class="sidebar-gen-list" id="sidebar-gen-list">
-            <!-- Rendered dynamically by renderSidebarGeneralList() -->
+            
           </div>
         </div>
 
-        <!-- PANE 2: FILES TREE -->
         <div class="sidebar-tab-pane" id="pane-tab-files" style="display:none;">
           <div class="tree-root-list" id="folder-tree-root" role="tree">
             <div class="tree-loading-state">
@@ -1103,7 +1056,7 @@
             </div>
           </div>
         </div>
-        <!-- PANE 2: DATABASE COLLECTIONS -->
+        
         <div class="sidebar-tab-pane" id="pane-tab-db" style="display:none;">
           <div class="sidebar-db-list" id="sidebar-db-list">
             <div class="tree-loading-state">
@@ -1114,7 +1067,6 @@
         </div>
       </div>
 
-      <!-- Detail card (adaptive label) -->
       <div class="tree-sidebar-detail" id="tree-item-detail">
         <div class="detail-header">
           <span class="detail-type-badge" id="detail-type-badge">Direktori</span>
@@ -1136,7 +1088,6 @@
 
   </main>
 
-  <!-- MODAL: ADD CUSTOM NODE (OPTIONAL / INTERACTIVE) -->
   <div class="canvas-modal-overlay" id="modal-add-node" style="display: none;">
     <div class="canvas-modal-card">
       <div class="modal-header">
@@ -1174,7 +1125,6 @@
     </div>
   </div>
 
-  <!-- CODE PREVIEW DRAWER (SLIDING PANEL SISI KANAN) -->
   <div class="drawer-backdrop" id="drawer-backdrop"
     onclick="window.closeCodeDrawer && window.closeCodeDrawer(event); window.closeDatabaseDrawer && window.closeDatabaseDrawer(event);">
   </div>
@@ -1203,13 +1153,11 @@
       </div>
     </div>
 
-    <!-- Code Outline (Function/Class list) -->
     <div class="drawer-outline" id="drawer-outline" style="display:none">
       <div class="drawer-outline-title">Struktur Simbol &amp; Fungsi</div>
       <div id="drawer-outline-list"></div>
     </div>
 
-    <!-- Code Area with Line Numbers -->
     <div class="drawer-code-area" id="drawer-code-area">
       <div class="code-editor-layout">
         <div class="drawer-line-numbers" id="drawer-line-numbers" aria-hidden="true"></div>
@@ -1219,14 +1167,12 @@
       </div>
     </div>
 
-    <!-- Relation Summary -->
     <div class="drawer-relations" id="drawer-relations">
       <span class="drawer-relations-label">Relasi Berkas:</span>
       <div class="drawer-relations-pills" id="drawer-relations-pills"></div>
     </div>
   </aside>
 
-  <!-- DATABASE SHOWCASE DRAWER (SLIDING PANEL SISI KANAN) -->
   <aside class="db-showcase-drawer" id="db-showcase-drawer" aria-label="Pratinjau Koleksi Database">
     <div class="drawer-header">
       <span class="drawer-header-icon" id="db-drawer-icon">
@@ -1259,7 +1205,6 @@
       </div>
     </div>
 
-    <!-- Quick Search & Stats Filter inside Drawer -->
     <div class="db-drawer-toolbar">
       <div class="db-drawer-search">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1272,13 +1217,11 @@
       <span class="db-drawer-count" id="db-drawer-count">0 Dokumen</span>
     </div>
 
-    <!-- Schema Field Badges -->
     <div class="db-drawer-schema-bar" id="db-drawer-schema-bar">
       <span class="db-schema-label">Skema Field:</span>
       <div class="db-schema-pills" id="db-schema-pills"></div>
     </div>
 
-    <!-- Table of Documents -->
     <div class="db-drawer-body" id="db-drawer-body">
       <div id="db-drawer-alert-box" style="display:none; margin: 0 16px 12px 16px;"></div>
       <div class="db-table-scroll-container">
@@ -1289,7 +1232,6 @@
       </div>
     </div>
 
-    <!-- Active Document JSON Payload Inspector -->
     <div class="db-doc-inspector" id="db-doc-inspector" style="display:none;">
       <div class="db-inspector-header">
         <span class="db-inspector-id" id="db-inspector-id">Dokumen ID: -</span>
@@ -1299,11 +1241,10 @@
     </div>
   </aside>
 
-  <!-- MODAL: SCAFFOLD HALAMAN BARU (LIVE ENVIRONMENT WIZARD) -->
   <div class="scaffold-modal-backdrop" id="scaffold-modal-backdrop" style="display:none;">
     <div class="scaffold-modal-card" id="scaffold-modal-card" role="dialog" aria-modal="true"
       aria-labelledby="scaffold-modal-title">
-      <!-- Mini Terminal Window Topbar (Neura Design System) -->
+      
       <div class="scaffold-win-topbar">
         <div class="gcard-preview-dots">
           <span class="preview-dot dot-red"></span>
@@ -1318,7 +1259,6 @@
           CANVAS</span>
       </div>
 
-      <!-- Modal Header -->
       <div class="scaffold-modal-header">
         <div class="scaffold-header-left">
           <div class="scaffold-header-icon">
@@ -1343,7 +1283,6 @@
         </button>
       </div>
 
-      <!-- Step Indicator -->
       <div class="scaffold-steps-nav">
         <div class="scaffold-step-pill active" id="step-pill-1" data-step="1">
           <span class="step-num">01</span>
@@ -1361,9 +1300,8 @@
         </div>
       </div>
 
-      <!-- Modal Body (Steps) -->
       <div class="scaffold-modal-body">
-        <!-- STEP 1: Identitas -->
+        
         <div class="scaffold-step-pane active" id="scaffold-step-1">
           <div class="scaffold-form-group">
             <label for="scaffold-page-name">Nama Halaman / Modul <span class="req">*</span></label>
@@ -1390,7 +1328,6 @@
           </div>
         </div>
 
-        <!-- STEP 2: Tipe Node & Role Akses -->
         <div class="scaffold-step-pane" id="scaffold-step-2" style="display:none;">
           <div class="scaffold-form-group">
             <label>Pilih Tipe Node Arsitektur <span class="req">*</span></label>
@@ -1444,7 +1381,6 @@
           </div>
         </div>
 
-        <!-- STEP 3: Template & Preview -->
         <div class="scaffold-step-pane" id="scaffold-step-3" style="display:none;">
           <div class="scaffold-form-group">
             <label>Pilih Template Boilerplate <span class="req">*</span></label>
@@ -1476,7 +1412,6 @@
             </div>
           </div>
 
-          <!-- File Scaffolding Preview Summary -->
           <div class="scaffold-summary-box">
             <div class="summary-title">Berkas yang Akan Dibuat Otomatis:</div>
             <ul class="summary-file-list" id="scaffold-summary-file-list">
@@ -1492,7 +1427,6 @@
           </div>
         </div>
 
-        <!-- PROGRESS / LOADING STATE -->
         <div class="scaffold-step-pane" id="scaffold-step-loading"
           style="display:none; text-align:center; padding: 2.5rem 1rem;">
           <div class="scaffold-spinner"></div>
@@ -1503,7 +1437,6 @@
         </div>
       </div>
 
-      <!-- Modal Footer -->
       <div class="scaffold-modal-footer">
         <button class="scaffold-btn scaffold-btn-ghost" id="btn-scaffold-prev" style="display:none;">&larr;
           Kembali</button>
@@ -1516,10 +1449,8 @@
     </div>
   </div>
 
-  <!-- CUSTOM CONTEXT MENU (KLIK KANAN KANVAS & NODE) -->
   <div class="node-context-menu" id="node-context-menu" style="display:none"></div>
 
-  <!-- SCRIPTS: Firebase Client SDK & Core Canvas Engine -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>

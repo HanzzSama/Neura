@@ -1,12 +1,4 @@
-/**
- * public/js/app-nakes-panels.js
- * ==============================
- * Role: Nakes (Tenaga Kesehatan)
- * Controller untuk Ruang Kerja Nakes:
- * - Room 1: Daftar Hasil Konsultasi & Skrining Pasien (Patient Worklist)
- * - Room Navigation & Coordinator
- * - KPI Summary & Export CSV
- */
+
 
 (function () {
   'use strict';
@@ -16,9 +8,6 @@
   let _nakesActiveFilterRisk = 'all';
   let _nakesSearchQuery = '';
 
-  /**
-   * Cek apakah user saat ini memiliki role Nakes
-   */
   function isCurrentUserNakes() {
     if (typeof isNakesLoggedIn === 'function' && isNakesLoggedIn()) return true;
     const role = localStorage.getItem('neura_user_role');
@@ -34,9 +23,6 @@
   }
   window.isCurrentUserNakes = isCurrentUserNakes;
 
-  /**
-   * Toggle Accordion Menu Nakes di Sidebar
-   */
   function toggleNakesMenuDropdown() {
     const list = document.getElementById('nakes-menu-list');
     const btn = document.getElementById('nakes-menu-toggle-btn');
@@ -52,9 +38,6 @@
   }
   window.toggleNakesMenuDropdown = toggleNakesMenuDropdown;
 
-  /**
-   * Sinkronisasi visibilitas menu sidebar Nakes
-   */
   function syncNakesNavVisibility() {
     try {
       const isNakes = isCurrentUserNakes();
@@ -66,15 +49,11 @@
   }
   window.syncNakesNavVisibility = syncNakesNavVisibility;
 
-  /**
-   * Beralih ke Ruang Kerja Nakes (Room Switcher)
-   */
   function switchNakesRoom(roomKey) {
     if (window._closeSidebarIfNarrow) window._closeSidebarIfNarrow();
     const mainView = document.querySelector('.main-view');
     const inboxRoom = document.getElementById('nakes-room-inbox');
 
-    // Tutup admin rooms jika ada yang aktif
     if (typeof ADMIN_ROOMS !== 'undefined') {
       Object.values(ADMIN_ROOMS).forEach(id => {
         const el = document.getElementById(id);
@@ -82,7 +61,6 @@
       });
     }
 
-    // Reset highlight sidebar
     document.querySelectorAll('.nakes-menu-item, .admin-menu-item').forEach(el => el.classList.remove('active'));
 
     if (roomKey === 'chat' || !roomKey) {
@@ -104,15 +82,11 @@
       const navBtn = document.getElementById('sidebar-nakes-inbox-link');
       if (navBtn) navBtn.classList.add('active');
 
-      // Muat data tabel
       loadNakesConsultationsTable();
     }
   }
   window.switchNakesRoom = switchNakesRoom;
 
-  /**
-   * Mengambil data dan merender tabel konsultasi Nakes
-   */
   async function loadNakesConsultationsTable(forceRefresh = false) {
     const tbody = document.getElementById('nakes-consult-tbody');
     const countEl = document.getElementById('nakes-record-count');
@@ -141,7 +115,6 @@
           _nakesConsultationsCache = [];
         }
 
-        // Render KPI
         if (resSummary && resSummary.success) {
           updateNakesKPICards(resSummary);
         } else {
@@ -164,9 +137,6 @@
   }
   window.loadNakesConsultationsTable = loadNakesConsultationsTable;
 
-  /**
-   * Update angka pada kartu ringkasan KPI
-   */
   function updateNakesKPICards(s) {
     const elTotal = document.getElementById('kpi-nakes-total');
     const elPending = document.getElementById('kpi-nakes-pending');
@@ -196,28 +166,23 @@
     });
   }
 
-  /**
-   * Filter dan render ulang baris tabel berdasarkan state
-   */
   function renderFilteredTable() {
     const tbody = document.getElementById('nakes-consult-tbody');
     const countEl = document.getElementById('nakes-record-count');
     if (!tbody) return;
 
     let filtered = _nakesConsultationsCache.filter(doc => {
-      // 1. Status Filter
+      
       const isVal = doc.status === 'VALIDATED_BY_CLINICIAN' || (doc.validation && doc.validation.is_validated);
       if (_nakesActiveFilterStatus === 'validated' && !isVal) return false;
       if (_nakesActiveFilterStatus === 'pending' && isVal) return false;
 
-      // 2. Risk Filter
       const prob = (doc.prediction && doc.prediction.probability) || 0;
       const riskLvl = (doc.prediction && doc.prediction.risk_level || '').toLowerCase();
       if (_nakesActiveFilterRisk === 'high' && prob < 70 && !riskLvl.includes('high')) return false;
       if (_nakesActiveFilterRisk === 'moderate' && (prob < 40 || prob >= 70) && !riskLvl.includes('mod')) return false;
       if (_nakesActiveFilterRisk === 'low' && prob >= 40 && !riskLvl.includes('low')) return false;
 
-      // 3. Search query
       if (_nakesSearchQuery) {
         const q = _nakesSearchQuery.toLowerCase();
         const pName = (doc.patient && doc.patient.name || '').toLowerCase();
@@ -257,7 +222,6 @@
       const mmse = typeof cog.mmse === 'number' ? cog.mmse : (doc.raw_features && doc.raw_features.MMSE || '—');
       const adl = typeof cog.adl === 'number' ? cog.adl : (doc.raw_features && doc.raw_features.ADL || '—');
 
-      // Risk badge styling
       let riskBadge = '';
       const probNum = parseFloat(prob) || 0;
       if (probNum >= 70 || (pred.risk_level || '').toLowerCase().includes('high')) {
@@ -268,7 +232,6 @@
         riskBadge = `<span class="nakes-badge nakes-badge--success"><span class="badge-dot"></span>${prob}% • Risiko Rendah</span>`;
       }
 
-      // Status badge styling
       let statusBadge = '';
       if (isVal) {
         const valName = (doc.validation && doc.validation.validator_name) || 'Klinisi';
@@ -277,7 +240,6 @@
         statusBadge = `<span class="nakes-badge nakes-badge--pending"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Menunggu Telaah</span>`;
       }
 
-      // MMSE color
       let mmseColor = 'var(--text-primary)';
       if (typeof mmse === 'number') {
         if (mmse < 20) mmseColor = '#ef4444';

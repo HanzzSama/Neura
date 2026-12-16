@@ -1,13 +1,4 @@
-/**
- * public/js/app-nakes-lookup.js
- * =============================
- * Role: Nakes (Tenaga Kesehatan)
- * Nakes Lookup & Clinical Review Card Generator (/periksa).
- */
 
-// --------------------------------------------------------------------------
-// Nakes Clinical Functions: Lookup, Prediction Review & Validation
-// --------------------------------------------------------------------------
 
 var _nakesLookupLoadingLock = false;
 
@@ -60,16 +51,16 @@ function renderNakesLookupPromptCard() {
 }
 
 async function submitNakesLookup(overrideCode, inputId) {
-  if (_nakesLookupLoadingLock) return; // prevent multiple calls
+  if (_nakesLookupLoadingLock) return; 
 
   let code = overrideCode;
   if (!code) {
-    // Try inputId first, then fall back to any visible nakes-validation-input
+    
     const inputEl = inputId ? document.getElementById(inputId) : null;
     if (inputEl) {
       code = inputEl.value.trim();
     } else {
-      // Legacy fallback: get last visible nakes-validation-input
+      
       const inputs = document.querySelectorAll('.nakes-validation-input');
       if (inputs.length > 0) {
         code = inputs[inputs.length - 1].value.trim();
@@ -85,7 +76,6 @@ async function submitNakesLookup(overrideCode, inputId) {
 
   _nakesLookupLoadingLock = true;
 
-  // Disable button while loading
   const btn = inputId ? document.getElementById(inputId.replace('_input', '_btn')) : null;
   const inp = inputId ? document.getElementById(inputId) : null;
   if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; btn.innerHTML = '<span>Mencari...</span>'; }
@@ -94,7 +84,7 @@ async function submitNakesLookup(overrideCode, inputId) {
   try {
     submitCommand(`/periksa ${code}`);
   } finally {
-    // Re-enable after a short delay (command is async)
+    
     setTimeout(function() {
       _nakesLookupLoadingLock = false;
       if (btn && btn.isConnected) {

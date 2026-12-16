@@ -1,20 +1,5 @@
-/**
- * public/js/app-ui.js
- * ===================
- * Core UI components:
- * - Toast notification system
- * - Dynamic Island visual state & timer
- * - Backend model status polling
- * - Theme switcher (Dark / Light)
- * - User dot menu
- * - Sidebar collapsible navigation
- * - Network connectivity detection & offline banner
- * - Common HTML/fetch helpers
- */
 
-// --------------------------------------------------------------------------
-// Utility Helpers
-// --------------------------------------------------------------------------
+
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')

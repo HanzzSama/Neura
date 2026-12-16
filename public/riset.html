@@ -7,23 +7,19 @@
   <title>Neura Research Studio &bull; Word Editor &amp; Publikasi Klinis</title>
   <meta name="description" content="Studio editor riset klinis dan manajemen pembaruan publikasi AI Neura bergaya minimalis, modern, dan presisi.">
 
-  <!-- Favicons -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 
-  <!-- Typography: Newsreader (Serif), Inter (Sans), Poppins (Sans Accent), JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- Core Stylesheets -->
   <link rel="stylesheet" href="/css/welcome.css?v=65">
   <link rel="stylesheet" href="/css/template.css?v=1.2">
   <link rel="stylesheet" href="/css/riset.css?v=5.8">
   <link rel="stylesheet" href="/css/responsive-app.css?v=2.0">
 
-  <!-- Pre-load theme preference -->
   <script>
     try {
       const t = localStorage.getItem('neura_theme_v1');
@@ -34,9 +30,6 @@
 
 <body class="riset-studio-body">
 
-  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-       TOP HEADER NAVIGATION BAR
-       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
   <header class="riset-header">
     <div class="riset-header-left">
       <a href="/app" class="btn-dashboard-pill" title="Kembali ke Dashboard Utama">
@@ -56,13 +49,11 @@
     <div class="riset-header-right">
       <span class="auto-sync-text" id="auto-sync-indicator">Tersimpan otomatis</span>
 
-      <!-- Draft Pill Button -->
       <button type="button" class="btn-status-pill pill-draft" id="btn-status-draft" onclick="setPublishStatus(false)" title="Simpan sebagai Draf">
         <span class="dot-terracotta"></span>
         <span>Draft</span>
       </button>
 
-      <!-- Publikasikan Pill Button -->
       <button type="button" class="btn-status-pill pill-publish active" id="btn-status-publish" onclick="saveDocument(true)" title="Publikasikan ke halaman publik Welcome">
         <span class="dot-white"></span>
         <span>Publikasikan</span>
@@ -70,14 +61,10 @@
     </div>
   </header>
 
-  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-       MAIN WORKSPACE (4-COLUMN PRECISION ARCHITECTURE)
-       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
   <main class="riset-main-workspace">
 
-    <!-- â”€â”€ COLUMN 1: LAYER PAGES & DATA RELATIONSHIP â”€â”€ -->
     <aside class="col-layers-sidebar" id="col-layers-sidebar">
-      <!-- Title Option (Segmented Navigation Bar) -->
+      
       <div class="layer-tabs-nav">
         <button type="button" class="layer-tab active" id="tab-layer-pages" onclick="switchLeftTab('pages')">
           Pages
@@ -90,10 +77,9 @@
         </button>
       </div>
 
-      <!-- VIEW A: Layer Pages (Only A4 Pages & Add Page Button) -->
       <div class="layer-tab-pane" id="pane-layer-pages">
         <div class="page-cards-stack" id="page-cards-stack">
-          <!-- Dynamically populated by riset.js renderPageCards() -->
+          
         </div>
 
         <button type="button" class="btn-add-page" onclick="addNewPage()">
@@ -101,7 +87,6 @@
         </button>
       </div>
 
-      <!-- VIEW B: Daftar Riset (Pindahan Card Daftar Riset & Pencarian) -->
       <div class="layer-tab-pane" id="pane-daftar-riset" style="display: none;">
         <div class="sidebar-saved-docs-tray">
           <div class="tray-search-wrap">
@@ -115,12 +100,11 @@
             + Buat Riset Baru
           </button>
           <div class="riset-doc-list" id="riset-doc-list">
-            <!-- Dynamically populated by riset.js -->
+            
           </div>
         </div>
       </div>
 
-      <!-- VIEW C: Data Relationship (32 Biomarkers & Clinical Decision Tree) -->
       <div class="layer-tab-pane" id="pane-data-rel" style="display:none;">
         <div class="data-rel-card">
           <div class="data-rel-header">
@@ -147,18 +131,16 @@
       </div>
     </aside>
 
-    <!-- â”€â”€ COLUMN 2: CENTER DOCUMENT SHEET (Clean Continuous Canvas Stack) â”€â”€ -->
     <section class="col-center-canvas" id="col-center-canvas">
       <div class="pages-canvas-stack" id="pages-canvas-stack">
-        <!-- Rendered dynamically by riset.js renderCanvasPages() -->
+        
       </div>
     </section>
 
-    <!-- â”€â”€ COLUMN 3: FLOATING ACTION CAPSULE & UNDO/REDO â”€â”€ -->
     <aside class="col-floating-toolbar">
-      <!-- Vertical Modular Power Capsule -->
+      
       <div class="floating-capsule" id="floating-capsule">
-        <!-- Group 1: Headings & Hierarchy -->
+        
         <button type="button" class="capsule-btn" id="btn-fmt-h1" onclick="formatBlockToggle('h1')" data-tooltip="Heading 1">
           <span class="capsule-tag-text">H1</span>
         </button>
@@ -178,7 +160,6 @@
 
         <div class="capsule-divider"></div>
 
-        <!-- Group 2: Inline Styles -->
         <button type="button" class="capsule-btn" id="btn-fmt-bold" onclick="formatDoc('bold')" data-tooltip="Tebal (Ctrl+B)">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/>
@@ -214,7 +195,6 @@
 
         <div class="capsule-divider"></div>
 
-        <!-- Group 3: Lists & Blocks -->
         <button type="button" class="capsule-btn" id="btn-fmt-bullet" onclick="formatDoc('insertUnorderedList')" data-tooltip="Daftar Poin">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="8" y1="6" x2="21" y2="6"/>
@@ -248,7 +228,6 @@
 
         <div class="capsule-divider"></div>
 
-        <!-- Group 4: Cleanup -->
         <button type="button" class="capsule-btn" id="btn-fmt-clear" onclick="clearTextFormatting()" data-tooltip="Hapus Format">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 7V4h16v3"/>
@@ -260,9 +239,8 @@
         </button>
       </div>
 
-      <!-- Action Group Below Capsule: Undo, Redo, AI Polish -->
       <div class="floating-actions-bottom">
-        <!-- Undo Button -->
+        
         <button type="button" class="floating-round-btn" onclick="document.execCommand('undo'); updateToolbarActiveStates();" data-tooltip="Urungkan (Ctrl+Z)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 7v6h6" />
@@ -270,7 +248,6 @@
           </svg>
         </button>
 
-        <!-- Redo Button -->
         <button type="button" class="floating-round-btn" onclick="document.execCommand('redo'); updateToolbarActiveStates();" data-tooltip="Ulangi (Ctrl+Y)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 7v6h-6" />
@@ -278,7 +255,6 @@
           </svg>
         </button>
 
-        <!-- Quick AI Polish Assistant -->
         <button type="button" class="floating-round-btn btn-ai-sparkle-pill" onclick="handleAiPolish('polish')" data-tooltip="✦ Neura AI Polish">
           <svg class="ai-sparkle-spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
             <path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="currentColor" fill-opacity="0.15" />
@@ -287,13 +263,11 @@
       </div>
     </aside>
 
-    <!-- â”€â”€ COLUMN 4: RIGHT MODULAR WIDGET STACK â”€â”€ -->
     <aside class="col-right-widgets" id="riset-inspector">
-      
-      <!-- Widget 1: Live Card Showcase -->
+
       <div class="widget-card widget-showcase">
         <div class="widget-thumbnail-preview" id="inspector-preview-thumbnail-slot">
-          <!-- Rendered by riset.js -->
+          
         </div>
         <div class="widget-showcase-footer">
           <div class="widget-showcase-info">
@@ -304,7 +278,6 @@
         </div>
       </div>
 
-      <!-- Widget 2: Customize Font (Typography) -->
       <div class="widget-card widget-clickable widget-font-card" id="card-font" onclick="toggleFontControls()">
         <div class="font-card-top-row">
           <div class="font-specimen-wrap">
@@ -331,9 +304,8 @@
         </div>
       </div>
 
-      <!-- Active Font Controls (Kondisi saat active, tanpa container) -->
       <div class="font-active-controls" id="font-active-controls" style="display: none;">
-        <!-- Row 1: 3 Separate Font Family Cards (Serif, Sans, Mono) -->
+        
         <div class="font-type-cards-row">
           <button type="button" class="font-type-card active" id="type-card-serif" onclick="setDocFont('serif')">
             <span class="font-type-specimen specimen-serif">Aa</span>
@@ -349,7 +321,6 @@
           </button>
         </div>
 
-        <!-- Row 2: Font Family Dropdown Pill -->
         <div class="font-dropdown-wrap" id="font-family-dropdown-wrap">
           <div class="font-row-pill" id="font-family-pill" onclick="toggleFontDropdown(event)">
             <span class="font-row-pill-title" id="current-font-name">Poppins</span>
@@ -357,7 +328,7 @@
               <polyline points="6 9 12 15 18 9"/>
             </svg>
           </div>
-          <!-- Dropdown List Menu -->
+          
           <div class="font-dropdown-menu" id="font-family-menu" style="display: none;">
             <div class="font-menu-item active" data-font="Poppins" onclick="selectSpecificFont('Poppins')">
               <span>Poppins</span>
@@ -382,7 +353,6 @@
           </div>
         </div>
 
-        <!-- Row 3: Font Size Stepper & Input Pill -->
         <div class="font-row-pill font-size-pill">
           <span class="font-row-pill-title">Font Size</span>
           <div class="font-size-stepper-wrap">
@@ -413,10 +383,9 @@
         </div>
       </div>
 
-      <!-- Widget 3: Media Blocks (Exact Match to Gambar Referensi) -->
       <div class="widget-card widget-media-card">
         <div class="media-grid-3">
-          <!-- Col 1: Videos -->
+          
           <div class="media-col-item" onclick="openMediaModal('video')">
             <div class="media-thumb-box">
               <div class="media-sheet-layer">
@@ -430,7 +399,6 @@
             <span class="media-col-label">Videos</span>
           </div>
 
-          <!-- Col 2: Images -->
           <div class="media-col-item" onclick="openMediaModal('image')">
             <div class="media-thumb-box">
               <div class="media-sheet-layer">
@@ -444,7 +412,6 @@
             <span class="media-col-label">Images</span>
           </div>
 
-          <!-- Col 3: Links -->
           <div class="media-col-item" onclick="openMediaModal('link')">
             <div class="media-thumb-box">
               <div class="media-sheet-layer">
@@ -458,7 +425,6 @@
           </div>
         </div>
 
-        <!-- Drag handle in bottom right corner -->
         <div class="media-drag-handle" title="Drag to reorder">
           <svg width="12" height="18" viewBox="0 0 12 18" fill="none">
             <circle cx="2.5" cy="2.5" r="1.5" fill="#8C8A83"/>
@@ -471,7 +437,6 @@
         </div>
       </div>
 
-      <!-- Widget 4: Neura AI Poles Riset (Exact Match to Gambar Referensi) -->
       <div class="widget-card widget-ai-card" onclick="handleAiPolish('polish')">
         <div class="ai-card-top-visual">
           <svg class="ai-sparkle-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C87455" stroke-width="2.4" stroke-linejoin="round">
@@ -489,7 +454,6 @@
         </div>
       </div>
 
-      <!-- Widget 5: Color Palette Studio (Text, Highlight & Paper Tint) -->
       <div class="widget-card widget-clickable widget-color-card" id="card-color" onclick="toggleColorControls()">
         <div class="color-card-top-row">
           <div class="color-specimen-wrap">
@@ -516,18 +480,16 @@
         </div>
       </div>
 
-      <!-- Active Color Controls (Precision Refined Studio) -->
       <div class="color-active-controls" id="color-active-controls" style="display: none;">
-        <!-- Sub-Nav Pill: Text | Highlight | Paper -->
+        
         <div class="color-mode-nav">
           <button type="button" class="color-mode-btn active" id="btn-colormode-text" onclick="switchColorMode('text')">Text</button>
           <button type="button" class="color-mode-btn" id="btn-colormode-highlight" onclick="switchColorMode('highlight')">Highlight</button>
           <button type="button" class="color-mode-btn" id="btn-colormode-paper" onclick="switchColorMode('paper')">Paper</button>
         </div>
 
-        <!-- Section A: Text Color Palette -->
         <div class="color-palette-section" id="section-color-text" style="display: flex;">
-          <!-- 1. Presets Swatches Row -->
+          
           <div class="palette-swatches-grid">
             <button type="button" class="color-swatch-circle" style="background-color:#1C1917;" onclick="applyTextColor('#1C1917')" title="Obsidian Black"></button>
             <button type="button" class="color-swatch-circle" style="background-color:#57534E;" onclick="applyTextColor('#57534E')" title="Slate Grey"></button>
@@ -537,7 +499,6 @@
             <button type="button" class="color-swatch-circle" style="background-color:#DC2626;" onclick="applyTextColor('#DC2626')" title="Crimson Alert"></button>
           </div>
 
-          <!-- 2. Interactive Chromatic Color Wheel Studio (Refined) -->
           <div class="color-wheel-container">
             <div class="color-wheel-disc-main" id="interactive-color-wheel" title="Klik atau geser untuk memilih warna kustom">
               <div class="wheel-conic-layer"></div>
@@ -547,10 +508,9 @@
             </div>
           </div>
 
-          <!-- 3. Bottom Hex Input & Apply Bar -->
           <input type="color" id="native-color-picker" style="position:fixed; top:-9999px; left:-9999px; opacity:0; width:0; height:0; pointer-events:none;" value="#D97757" oninput="onNativePickerChange(this.value)">
           <div class="color-unified-bar">
-            <!-- Solid Color Preview Circle Only (Tanpa image/wheel circle) -->
+            
             <button type="button" class="color-swatch-preview-dot" id="custom-color-dot" onclick="openColorPicker()" title="Warna Aktif (Klik untuk dialog sistem)" style="background-color:#D97757;"></button>
             <div class="color-hex-input-wrap">
               <span class="color-hex-prefix">#</span>
@@ -560,7 +520,6 @@
           </div>
         </div>
 
-        <!-- Section B: Highlight / Stabilo Klinis -->
         <div class="color-palette-section" id="section-color-highlight" style="display:none;">
           <div class="palette-swatches-grid">
             <button type="button" class="color-swatch-circle hl-circle" style="background-color:#FEF08A;" onclick="applyHighlightColor('#FEF08A')" title="Kuning Sitasi"></button>
@@ -572,7 +531,6 @@
           </div>
         </div>
 
-        <!-- Section C: Paper Sheet Tint -->
         <div class="color-palette-section" id="section-color-paper" style="display:none;">
           <div class="paper-tint-options-row">
             <button type="button" class="paper-tint-btn active" id="tint-pure" onclick="setPaperTint('pure')" title="Pure Clinical White">
@@ -595,7 +553,6 @@
         </div>
       </div>
 
-      <!-- Widget 6: Document Settings (Layout, Showcase & Metadata) -->
       <div class="widget-card widget-clickable widget-settings-card" id="card-settings" onclick="toggleSettingsControls()">
         <div class="settings-card-top-row">
           <div class="settings-specimen-wrap">
@@ -621,16 +578,14 @@
         </div>
       </div>
 
-      <!-- Active Settings Controls -->
       <div class="settings-active-controls" id="settings-active-controls" style="display: none;">
-        <!-- Settings Sub-Tabs -->
+        
         <div class="settings-subtabs-nav">
           <button type="button" class="settings-subtab-btn active" id="btn-st-layout" onclick="switchSettingsTab('layout')">Layout</button>
           <button type="button" class="settings-subtab-btn" id="btn-st-thumbnail" onclick="switchSettingsTab('thumbnail')">Thumbnail</button>
           <button type="button" class="settings-subtab-btn" id="btn-st-meta" onclick="switchSettingsTab('meta')">Publikasi</button>
         </div>
 
-        <!-- Panel 1: Layout A4 & Margins & Watermark (Ultra-Polished) -->
         <div class="settings-panel-section" id="panel-settings-layout">
           <div class="settings-item-group">
             <div class="settings-item-header">
@@ -665,7 +620,6 @@
           </div>
         </div>
 
-        <!-- Panel 2: Thumbnail Showcase Engine -->
         <div class="settings-panel-section" id="panel-settings-thumbnail" style="display:none;">
           <div class="settings-item-group">
             <div class="settings-item-header">
@@ -720,7 +674,6 @@
             </div>
           </div>
 
-          <!-- Dynamic Config Fields -->
           <div class="thumb-config-panel">
             <div id="cfg-group-badge" class="settings-item-group">
               <div class="settings-item-header">
@@ -757,7 +710,6 @@
           </div>
         </div>
 
-        <!-- Panel 3: Metadata & Publikasi (Refined Full-Width Design) -->
         <div class="settings-panel-section" id="panel-settings-meta" style="display:none;">
           <div class="settings-item-group">
             <span class="settings-item-label">Status Naskah</span>
@@ -799,7 +751,7 @@
           </select>
         </div>
       </div>
-      <!-- Widget 7: Help & Keyboard Shortcuts Studio -->
+      
       <div class="widget-card widget-clickable widget-help-card" id="card-help" onclick="toggleHelpControls()">
         <div class="help-card-top-row">
           <div class="help-specimen-wrap">
@@ -832,9 +784,8 @@
         </div>
       </div>
 
-      <!-- Active Help Controls -->
       <div class="help-active-controls" id="help-active-controls" style="display: none;">
-        <!-- Help Sub-Tabs -->
+        
         <div class="help-subtabs-nav">
           <button type="button" class="help-subtab-btn active" id="btn-ht-shortcuts" onclick="switchHelpTab('shortcuts')">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -856,7 +807,6 @@
           </button>
         </div>
 
-        <!-- Panel 1: Shortcuts Cheat Sheet -->
         <div class="help-panel-section" id="panel-help-shortcuts">
           <div class="shortcut-list-wrap">
             <div class="shortcut-item-row">
@@ -886,7 +836,6 @@
           </div>
         </div>
 
-        <!-- Panel 2: Quick Editor Features Guide -->
         <div class="help-panel-section" id="panel-help-guide" style="display: none;">
           <div class="help-guide-cards">
             <div class="help-guide-item">
@@ -918,9 +867,6 @@
 
   </main>
 
-  <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-       MEDIA INSERTION MODAL DIALOG
-       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
   <div class="riset-modal-overlay" id="riset-media-modal" onclick="if(event.target === this) closeMediaModal()">
     <div class="riset-modal-dialog" role="dialog" aria-modal="true">
       <div class="modal-header-row">
@@ -931,13 +877,11 @@
         <button type="button" class="modal-close-btn" onclick="closeMediaModal()" title="Tutup">×</button>
       </div>
 
-      <!-- Tab Switcher: Upload vs URL -->
       <div class="modal-tabs-nav" id="media-modal-tabs">
         <button type="button" class="modal-tab-btn active" id="modal-tab-upload" onclick="switchMediaModalTab('upload')">Unggah dari Perangkat</button>
         <button type="button" class="modal-tab-btn" id="modal-tab-url" onclick="switchMediaModalTab('url')">Tautan / URL Web</button>
       </div>
 
-      <!-- Tab 1: Upload Dropzone -->
       <div id="media-tab-panel-upload" class="modal-tab-panel">
         <div class="modal-dropzone" id="modal-file-dropzone" onclick="document.getElementById('modal-hidden-file-input').click()">
           <span class="dropzone-icon" id="dropzone-icon">ðŸ“</span>
@@ -947,7 +891,6 @@
         <input type="file" id="modal-hidden-file-input" style="display:none;" onchange="handleModalFileSelected(this.files)" />
       </div>
 
-      <!-- Tab 2: URL Input -->
       <div id="media-tab-panel-url" class="modal-tab-panel" style="display:none;">
         <div class="modal-field">
           <label for="media-url-input" id="media-url-label">Alamat URL Media / GIF / Video</label>
@@ -955,18 +898,15 @@
         </div>
       </div>
 
-      <!-- Live Preview Area in Modal -->
       <div class="modal-preview-box" id="modal-media-preview-box">
-        <!-- Rendered preview -->
+        
       </div>
 
-      <!-- Caption / Label (Optional) -->
       <div class="modal-field" id="media-caption-field">
         <label for="media-caption-input" id="media-caption-label">Keterangan Media (Opsional)</label>
         <input type="text" id="media-caption-input" class="modal-input" placeholder="Contoh: Gambar 1. Distribusi biomarker klinis" />
       </div>
 
-      <!-- Action Buttons -->
       <div class="modal-action-row">
         <button type="button" class="btn-modal-cancel" onclick="closeMediaModal()">Batal</button>
         <button type="button" class="btn-modal-confirm" id="btn-insert-media-confirm" onclick="confirmInsertMedia()">
@@ -976,7 +916,6 @@
     </div>
   </div>
 
-  <!-- External JavaScript -->
   <script src="/js/riset.js?v=5.2"></script>
   <script src="/js/admin-device-guard.js?v=2.0"></script>
 <script src="/js/help-fab.js" defer></script>

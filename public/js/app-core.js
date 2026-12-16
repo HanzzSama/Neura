@@ -1,19 +1,4 @@
-/**
- * public/js/app-core.js
- * =====================
- * Core State & App Lifecycle Coordinator — Neura AI
- *
- * Responsibilities:
- *  1. Define global storage keys & shared application state (NeuraState).
- *  2. Manage Send / Voice button UI state transitions.
- *  3. Bootstrap all modules on DOMContentLoaded.
- *  4. Handle QR code URL parameter and cross-tab language sync.
- *  5. Expose the scannable QR Code renderer helper.
- */
 
-// ============================================================================
-// § 1 — Storage Keys  (all localStorage keys in one place)
-// ============================================================================
 
 const CHAT_STORAGE_KEY         = 'neura_recent_chats_v2';
 const LAST_SESSION_STORAGE_KEY = 'neura_active_session_id_v2';
@@ -23,7 +8,6 @@ const USER_PROFILE_STORAGE_KEY = 'neura_user_profile_v1';
 const THEME_STORAGE_KEY        = 'neura_theme_v1';
 const LANG_STORAGE_KEY         = 'neura_lang';
 
-// Expose keys globally so other modules can reference them.
 Object.assign(window, {
   API: '',
   CHAT_STORAGE_KEY,
@@ -35,10 +19,6 @@ Object.assign(window, {
   LANG_STORAGE_KEY,
 });
 
-/**
- * Resolves the role- and user-scoped storage key for chat history.
- * Ensures user medical questions never leak to nakes, and vice versa.
- */
 function getChatStorageKey() {
   try {
     const role = (typeof getCurrentUserRole === 'function' ? getCurrentUserRole() : localStorage.getItem('neura_user_role')) || 'User';
@@ -68,13 +48,9 @@ function getLastSessionStorageKey() {
   return `${getChatStorageKey()}_active_id`;
 }
 
-/**
- * Wipes all active session, chat, and consultation caches from browser storage.
- * Called on logout and role switch to prevent cross-account history leakage.
- */
 function clearAllUserSessionData() {
   try {
-    // 1. Clear authentication & profile data
+    
     localStorage.removeItem('neura_auth_user');
     localStorage.removeItem('neura_user_profile');
     localStorage.removeItem('neura_user_role');
@@ -82,13 +58,11 @@ function clearAllUserSessionData() {
     localStorage.removeItem('neura_admin_authenticated');
     localStorage.removeItem('neura_admin_token');
 
-    // Invalidate server-side session & HTTPOnly cookies
     try {
       fetch('/api/user/logout-session', { method: 'POST', credentials: 'include' }).catch(() => {});
       fetch('/api/admin/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
     } catch (_) { }
 
-    // 2. Clear personal info & consultation documents
     localStorage.removeItem('neura_last_consultation');
     localStorage.removeItem('neura_active_patient_doc');
     localStorage.removeItem('neura_last_nakes_verified_code');
@@ -97,12 +71,10 @@ function clearAllUserSessionData() {
     localStorage.removeItem('neura_user_bio');
     localStorage.removeItem('neura_password_last_updated');
 
-    // 3. Clear active chat state & drafts
     localStorage.removeItem('neura_active_session_id_v2');
     localStorage.removeItem('neura_draft_chat_input_v2');
-    localStorage.removeItem('neura_recent_chats_v2'); // legacy shared key
+    localStorage.removeItem('neura_recent_chats_v2'); 
 
-    // Also clear scoped active keys for current session
     try {
       const activeKey = getLastSessionStorageKey();
       if (activeKey) localStorage.removeItem(activeKey);
@@ -110,7 +82,6 @@ function clearAllUserSessionData() {
 
     sessionStorage.clear();
 
-    // 4. Reset in-memory chat state
     window.chatSessions = [];
     window.activeSessionId = null;
     if (window.NeuraState) {
@@ -118,7 +89,6 @@ function clearAllUserSessionData() {
       window.NeuraState.activeSessionId = null;
     }
 
-    // 5. Clear DOM elements if present
     const historyEl = document.getElementById('chat-history-list');
     if (historyEl) historyEl.innerHTML = '<div class="chat-history-empty">No recent chats yet</div>';
     const messagesEl = document.getElementById('chat-messages-container');
@@ -134,38 +104,28 @@ Object.assign(window, {
   clearAllUserSessionData,
 });
 
-// ============================================================================
-// § 2 — Shared Application State  (single source of truth)
-// ============================================================================
-
 window.NeuraState = {
-  // Chat session management
+  
   chatSessions:         [],
   activeSessionId:      null,
 
-  // Request lifecycle
   isTyping:             false,
   stopRequested:        false,
 
-  // ML model
   trainingPollInterval: null,
   activeModelData:      null,
 
-  // Profile editing (keyed by card ID)
   activeProfileForms:   {},
 
-  // Voice recognition
   chatSpeechRec:            null,
   isChatVoiceListening:     false,
   chatVoiceSilenceTimer:    null,
   chatVoiceAccumulatedText: '',
 
-  // Connectivity
   _isOnline:               navigator.onLine,
   _offlineBannerHideTimer: null,
 };
 
-// Flatten state onto `window` for backward-compatible global access.
 Object.assign(window, {
   chatSessions:             window.NeuraState.chatSessions,
   activeSessionId:          window.NeuraState.activeSessionId,
@@ -180,32 +140,17 @@ Object.assign(window, {
   _offlineBannerHideTimer:  window.NeuraState._offlineBannerHideTimer,
 });
 
-// `var` declarations for legacy modules that reference these as bare identifiers.
 var chatSessions       = window.NeuraState.chatSessions;
 var activeSessionId    = window.NeuraState.activeSessionId;
 var isTyping           = window.NeuraState.isTyping;
 var stopRequested      = window.NeuraState.stopRequested;
 var activeProfileForms = window.NeuraState.activeProfileForms;
 
-// ============================================================================
-// § 3 — Send / Voice Button UI
-// ============================================================================
-
-/**
- * Refreshes the send-button appearance based on current app state.
- *
- * States (priority order):
- *  1. Generating  — stop-square icon
- *  2. Listening   — animated mic
- *  3. Has text    — send-arrow icon
- *  4. Empty input — mic icon (voice-to-text mode)
- */
 function updateSendBtnState() {
   const input = document.getElementById('chat-input-textarea');
   const btn   = document.getElementById('send-msg-btn');
   if (!btn) return;
 
-  // — State 1: AI is generating —
   if (window.isTyping) {
     const hasText = input && input.value.trim().length > 0;
     if (hasText) {
@@ -229,7 +174,6 @@ function updateSendBtnState() {
 
   btn.classList.remove('is-generating');
 
-  // — State 2: Voice recognition active —
   if (window.isChatVoiceListening) {
     btn.classList.add('is-listening');
     btn.classList.remove('is-voice');
@@ -249,7 +193,7 @@ function updateSendBtnState() {
   const hasText = input && input.value.trim().length > 0;
 
   if (hasText) {
-    // — State 3: Input has text → send arrow —
+    
     btn.classList.remove('is-voice');
     btn.title     = 'Kirim pesan (Enter)';
     btn.innerHTML = `
@@ -257,7 +201,7 @@ function updateSendBtnState() {
         <path d="M12 2.5a1.2 1.2 0 0 1 .85.35l6 6a1.2 1.2 0 1 1-1.7 1.7L13.2 6.55V20a1.2 1.2 0 1 1-2.4 0V6.55L6.85 10.55a1.2 1.2 0 1 1-1.7-1.7l6-6a1.2 1.2 0 0 1 .85-.35z"/>
       </svg>`;
   } else {
-    // — State 4: Empty → mic for voice-to-text —
+    
     btn.classList.add('is-voice');
     btn.title     = 'Bicara untuk konversi suara ke teks';
     btn.innerHTML = `
@@ -272,10 +216,6 @@ function updateSendBtnState() {
   }
 }
 
-/**
- * Toggles the global generating flag and refreshes the button UI.
- * @param {boolean} generating
- */
 function setGeneratingState(generating) {
   window.isTyping = generating;
   updateSendBtnState();
@@ -284,23 +224,16 @@ function setGeneratingState(generating) {
 window.updateSendBtnState = updateSendBtnState;
 window.setGeneratingState  = setGeneratingState;
 
-// ============================================================================
-// § 4 — DOMContentLoaded Bootstrap
-// ============================================================================
-
 document.addEventListener('DOMContentLoaded', () => {
 
-  // — Language & Greeting —
   if (typeof getAppLanguage === 'function' && typeof setAppLanguage === 'function') {
     setAppLanguage(getAppLanguage());
   }
   if (typeof setupGreeting  === 'function') setupGreeting();
 
-  // — Chat Sessions & Sidebar —
   if (typeof loadChatSessions         === 'function') loadChatSessions();
   if (typeof renderRecentChatsSidebar === 'function') renderRecentChatsSidebar();
 
-  // — Feature Modules —
   if (typeof initAdminMenuDropdown    === 'function') initAdminMenuDropdown();
   if (typeof initMLCommandsDropdown   === 'function') initMLCommandsDropdown();
   if (typeof updateActivePatientBar   === 'function') updateActivePatientBar();
@@ -308,18 +241,15 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof initConnectivity         === 'function') initConnectivity();
   if (typeof initAuthListeners        === 'function') initAuthListeners();
 
-  // — Restore Persisted State —
   _restoreTheme();
   _restoreLastSession();
   _restoreDraftInput();
 
-  // — Model Status Polling —
   if (typeof fetchModelStatus === 'function') {
     fetchModelStatus(false);
     setInterval(() => fetchModelStatus(false), 12_000);
   }
 
-  // — Global Keyboard Shortcut: Ctrl+K / Cmd+K → New Chat —
   window.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -327,7 +257,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // — Re-hydrate Profile Cards —
   setTimeout(() => {
     document.querySelectorAll('.profile-slide-card').forEach(card => {
       if (typeof syncProfileCardToStorage === 'function') {
@@ -336,10 +265,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, 100);
 
-  // — Sync send-button after all modules are ready —
   updateSendBtnState();
 
-  // — Cross-Tab Language Sync —
   window.addEventListener('storage', (e) => {
     if (e.key === LANG_STORAGE_KEY && e.newValue) {
       const incoming = e.newValue.toLowerCase();
@@ -349,28 +276,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // — QR Code URL Parameter (/app?code=NKS-XX-XXXX-XXX) —
   _handleQRCodeParam();
 });
 
-// ============================================================================
-// § 5 — Private Bootstrap Helpers
-// ============================================================================
-
-/** Restores the saved color-theme (dark / light) from localStorage. */
 function _restoreTheme() {
   try {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'dark' || saved === 'light') {
       document.documentElement.setAttribute('data-theme', saved);
     }
-  } catch (_) { /* localStorage unavailable */ }
+  } catch (_) {  }
 }
 
-/**
- * Restores the last active chat session.
- * Falls back to newest session or starts a fresh one.
- */
 function _restoreLastSession() {
   const lastKey  = typeof getLastSessionStorageKey === 'function' ? getLastSessionStorageKey() : LAST_SESSION_STORAGE_KEY;
   const lastId   = localStorage.getItem(lastKey);
@@ -387,7 +304,6 @@ function _restoreLastSession() {
   }
 }
 
-/** Restores any unsent draft message from localStorage into the chat input. */
 function _restoreDraftInput() {
   try {
     const draft     = localStorage.getItem(DRAFT_INPUT_STORAGE_KEY);
@@ -396,13 +312,9 @@ function _restoreDraftInput() {
       chatInput.value = draft;
       if (typeof handleTextareaInput === 'function') handleTextareaInput(chatInput);
     }
-  } catch (_) { /* localStorage unavailable */ }
+  } catch (_) {  }
 }
 
-/**
- * Checks the URL for a `?code=` parameter (set by QR code scanning)
- * and auto-submits the /periksa command once the app is ready.
- */
 function _handleQRCodeParam() {
   try {
     const params = new URLSearchParams(window.location.search);
@@ -412,25 +324,12 @@ function _handleQRCodeParam() {
         if (typeof submitCommand === 'function') submitCommand(`/periksa ${code}`);
       }, 700);
     }
-  } catch (_) { /* URLSearchParams unavailable */ }
+  } catch (_) {  }
 }
 
-// ============================================================================
-// § 6 — QR Code Renderer
-// ============================================================================
-
-/**
- * Generates a scannable SVG QR code for the given text.
- * Falls back to the qrserver.com public API if the local library is absent.
- *
- * @param  {string} text — URL or string to encode.
- * @param  {number} size — Desired output size in px (default: 96).
- * @returns {string}      HTML string: an inline <svg> or an <img> tag.
- */
 window.renderScannableQRCode = function renderScannableQRCode(text, size = 96) {
   if (!text) return '';
 
-  // Try bundled qrcode.min.js first (offline, no external request)
   try {
     if (typeof window.qrcode === 'function') {
       const qr       = window.qrcode(0, 'M');
@@ -444,7 +343,6 @@ window.renderScannableQRCode = function renderScannableQRCode(text, size = 96) {
     console.warn('[Neura] Local QR generator failed, using online fallback:', err);
   }
 
-  // Online fallback — requires internet connectivity
   const encoded = encodeURIComponent(text);
   return `<img
     src="https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encoded}&color=1F1E1D&bgcolor=FFFFFF"

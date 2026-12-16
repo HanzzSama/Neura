@@ -1,7 +1,4 @@
-/**
- * Global Smooth Scroll Manager (Lenis Antigravity Physics)
- * Automatically initializes and manages fluid momentum scrolling across all pages.
- */
+
 
 (function () {
   'use strict';
@@ -12,9 +9,8 @@
       return;
     }
 
-    // App layouts (.claude-layout, #chat-scroll-area) are single-page 100vh applications
-    // with internal scroll containers. Window-level Lenis must NOT run here to prevent
-    // hijacking wheel events from the chat scroll area.
+    
+    
     if (document.querySelector('.claude-layout') || document.getElementById('chat-scroll-area')) {
       const chatScrollArea = document.getElementById('chat-scroll-area');
       if (chatScrollArea && !chatScrollArea.hasAttribute('data-lenis-prevent')) {
@@ -23,7 +19,6 @@
       return;
     }
 
-    // Auto-mark internal scrollable containers with data-lenis-prevent
     const scrollContainers = [
       '#chat-scroll-area',
       '.chat-scroll-area',
@@ -51,7 +46,7 @@
 
     const lenis = new Lenis({
       duration: 1.25,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential deceleration
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
@@ -68,13 +63,11 @@
     requestAnimationFrame(raf);
     window.lenis = lenis;
 
-    // Global scroll helper
     window.smoothScrollTo = function (target, offset = -70) {
       if (!lenis) return;
       lenis.scrollTo(target, { offset });
     };
 
-    // Smooth scroll for in-page anchors
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         const targetId = this.getAttribute('href');
@@ -88,16 +81,15 @@
       });
     });
 
-    // -----------------------------------------------------------------------
-    // Smooth Scroll-Reactive Header Navigation (Fluid Sticky Parallax)
-    // -----------------------------------------------------------------------
+    
+    
     let lastScrollY = window.scrollY || 0;
     let isHeaderHidden = false;
     let upScrollDistance = 0;
     let downScrollDistance = 0;
-    const SCROLLED_THRESHOLD_ON = 24;  // Elevation activates past 24px
-    const SCROLLED_THRESHOLD_OFF = 8;  // Elevation deactivates when back near top
-    const HEADER_HIDE_MIN_Y = 180;     // Don't auto-hide header in top hero area
+    const SCROLLED_THRESHOLD_ON = 24;  
+    const SCROLLED_THRESHOLD_OFF = 8;  
+    const HEADER_HIDE_MIN_Y = 180;     
 
     function updateHeaderParallax(currentScrollY, velocity = 0) {
       const headers = document.querySelectorAll('.site-header, .top-nav');
@@ -105,7 +97,6 @@
 
       const delta = currentScrollY - lastScrollY;
 
-      // 1. Elevation & Scrolled glassmorphism with hysteresis (prevents flickering)
       if (currentScrollY > SCROLLED_THRESHOLD_ON) {
         headers.forEach(h => {
           if (!h.classList.contains('nav-scrolled')) {
@@ -120,7 +111,6 @@
         });
       }
 
-      // 2. Near top of page: always keep header visible
       if (currentScrollY <= HEADER_HIDE_MIN_Y) {
         if (isHeaderHidden) {
           headers.forEach(h => {
@@ -136,9 +126,8 @@
         return;
       }
 
-      // 3. Directional intent detection (past hero area)
       if (delta > 2.0 || velocity > 0.5) {
-        // Scrolling DOWN -> Hide header with smooth distance accumulation
+        
         downScrollDistance += Math.abs(delta);
         upScrollDistance = 0;
 
@@ -153,7 +142,7 @@
           }
         }
       } else if (delta < -2.0 || velocity < -0.4) {
-        // Scrolling UP -> Reveal header immediately with light touch
+        
         upScrollDistance += Math.abs(delta);
         downScrollDistance = 0;
 
@@ -172,14 +161,12 @@
       lastScrollY = currentScrollY;
     }
 
-    // Parallax dynamics for the fixed Dynamic Island
     function updateIslandParallax(currentScrollY, velocity) {
       const islandWrapper = document.querySelector('.dynamic-island-wrapper');
       if (!islandWrapper) return;
 
-      // Inertial spring lag: subtle responsive dampening based on scroll speed
       const clampedVelocity = Math.max(-12, Math.min(12, velocity || 0));
-      const parallaxY = clampedVelocity * 0.22; // Organic micro-travel
+      const parallaxY = clampedVelocity * 0.22; 
       const scale = Math.max(0.978, 1 - Math.min(0.022, Math.abs(clampedVelocity) * 0.002));
 
       islandWrapper.style.setProperty('--island-parallax-y', `${parallaxY.toFixed(2)}px`);
@@ -192,29 +179,25 @@
       }
     }
 
-    // -----------------------------------------------------------------------
-    // Cinematic Hero Parallax Scroller (Image Scale Down & Title Shift Left + Scale Down)
-    // -----------------------------------------------------------------------
+    
+    
     const heroSectionEl = document.querySelector('.hero-section');
     function updateHeroParallax(currentScrollY, velocity = 0) {
       if (!heroSectionEl) return;
 
       const heroHeight = heroSectionEl.offsetHeight || window.innerHeight || 800;
-      // Parallax active within hero scroll range (0 to ~85% of hero height)
+      
       const maxScroll = Math.max(300, heroHeight * 0.85);
       const rawProgress = Math.max(0, Math.min(1, currentScrollY / maxScroll));
 
-      // Ease curve: cubic ease-out for ultra fluid and responsive sensation
       const progress = 1 - Math.pow(1 - rawProgress, 2.4);
 
       const isMobile = window.innerWidth <= 1024;
 
-      // Title: bergeser ke kiri dan scale down
       const titleShiftX = isMobile ? -(progress * 30) : -(progress * 85);
       const titleScale = 1 - (progress * (isMobile ? 0.12 : 0.18));
       const titleOpacity = Math.max(0.15, 1 - (progress * 0.72));
 
-      // Subtitle & Actions: follow subtly
       const leadShiftX = titleShiftX * 0.45;
       const leadOpacity = Math.max(0.1, 1 - (progress * 0.85));
 
@@ -223,7 +206,6 @@
 
       const taglineOpacity = Math.max(0, 1 - (progress * 1.05));
 
-      // Gambar: scale down seiring scrolling + subtle depth floating parallax
       const imgScale = 1 - (progress * (isMobile ? 0.16 : 0.22));
       const imgTy = progress * (isMobile ? 18 : 36);
       const imgOpacity = Math.max(0.35, 1 - (progress * 0.65));
@@ -251,7 +233,6 @@
       updateHeroParallax(e.scroll, e.velocity);
     });
 
-    // Native fallback in case Lenis is bypassed
     let lastNativeScrollY = window.scrollY || 0;
     let lastNativeTime = performance.now();
     window.addEventListener('scroll', () => {
@@ -268,22 +249,14 @@
       }
     }, { passive: true });
 
-    // Initial position on load / reload
     updateHeroParallax(window.scrollY || 0, 0);
   }
 
-  /* ========================================================================
-     PROXIMITY & ACTIVE SCROLLBAR REVEAL ENGINE
-     Menghilangkan scrollbar secara default, dan memunculkannya saat:
-     1. Kursor mouse mendekati pojok/tepi kanan layar (<= 60px)
-     2. Pengguna sedang aktif scrolling (mouse wheel / touchpad)
-     3. Pengguna sedang mengklik/men-drag scrollbar
-     ======================================================================== */
   function initProximityScrollbar() {
     var html = document.documentElement;
     var hideTimer = null;
     var isDragging = false;
-    var PROXIMITY_THRESHOLD = 60; // 60px dari tepi kanan viewport
+    var PROXIMITY_THRESHOLD = 60; 
 
     function reveal() {
       html.classList.add('scrollbar-revealed');
@@ -295,7 +268,6 @@
       }
     }
 
-    // 1. Mousemove: deteksi jarak kursor ke tepi kanan layar
     window.addEventListener('mousemove', function (e) {
       if (isDragging) return;
       var distFromRight = window.innerWidth - e.clientX;
@@ -312,7 +284,6 @@
       }
     }, { passive: true });
 
-    // Saat mouse keluar dari jendela browser
     document.addEventListener('mouseleave', function () {
       if (!isDragging) {
         if (hideTimer) clearTimeout(hideTimer);
@@ -320,13 +291,12 @@
       }
     });
 
-    // 2. Scroll & Wheel: munculkan scrollbar sementara saat scrolling aktif
     function onScrollActive() {
       reveal();
       if (hideTimer) clearTimeout(hideTimer);
       hideTimer = setTimeout(function () {
         hideTimer = null;
-        // Hanya sembunyikan jika mouse tidak sedang di pojok kanan
+        
         hide();
       }, 1200);
     }
@@ -334,7 +304,6 @@
     window.addEventListener('scroll', onScrollActive, { passive: true });
     window.addEventListener('wheel', onScrollActive, { passive: true });
 
-    // 3. Mousedown di area scrollbar: pertahankan visible saat drag
     window.addEventListener('mousedown', function (e) {
       if (window.innerWidth - e.clientX <= 25) {
         isDragging = true;
@@ -354,7 +323,6 @@
     });
   }
 
-  // Initialize proximity scrollbar immediately
   if (typeof window !== 'undefined') {
     initProximityScrollbar();
   }

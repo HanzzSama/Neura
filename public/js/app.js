@@ -1,10 +1,4 @@
-/**
- * app.js
- * ======
- * Neura AI Frontend Logic (Claude AI Experience)
- * Handles message dispatching, TensorFlow backend polling, theme toggle,
- * modals, and interactive command execution.
- */
+
 
 const API = '';
 const CHAT_STORAGE_KEY = 'neura_recent_chats_v2';
@@ -22,13 +16,11 @@ let stopRequested = false;
 let trainingPollInterval = null;
 let activeModelData = null;
 
-// Speech-to-Text Voice Dictation State
 let chatSpeechRec = null;
 let isChatVoiceListening = false;
 let chatVoiceSilenceTimer = null;
 let chatVoiceAccumulatedText = '';
 
-// Connectivity state
 let _isOnline = navigator.onLine;
 let _offlineBannerHideTimer = null;
 
@@ -70,7 +62,7 @@ function updateSendBtnState() {
 
   const hasText = input && input.value.trim().length > 0;
   if (hasText) {
-    // Send Message State (Terracotta with Upward Arrow)
+    
     btn.classList.remove('is-voice');
     btn.title = 'Kirim pesan (Enter)';
     btn.innerHTML = `
@@ -79,7 +71,7 @@ function updateSendBtnState() {
       </svg>
     `;
   } else {
-    // Voice-to-Text State (Mint Green with Microphone Icon)
+    
     btn.classList.add('is-voice');
     btn.title = 'Bicara untuk Konversi Suara ke Pesan Chat';
     btn.innerHTML = `
@@ -104,11 +96,11 @@ let chatVoiceRestartAttempts = 0;
 let chatVoiceInactivityTimer = null;
 let lastChatVoiceText = '';
 let lastChatVoiceChangeTime = 0;
-const CHAT_VOICE_SILENCE_TIMEOUT_MS = 1100; // Fast response: auto-commits 1.1s after speech finishes
+const CHAT_VOICE_SILENCE_TIMEOUT_MS = 1100; 
 
 function handleSendClick() {
   const now = Date.now();
-  if (now - lastVoiceBtnClick < 300) return; // Debounce rapid accidental double-clicks
+  if (now - lastVoiceBtnClick < 300) return; 
   lastVoiceBtnClick = now;
 
   if (isTyping) {
@@ -156,7 +148,6 @@ function startChatVoiceInput() {
 
   updateSendBtnState();
 
-  // Inactivity timeout: stop after 20 seconds if user never speaks
   if (chatVoiceInactivityTimer) clearTimeout(chatVoiceInactivityTimer);
   chatVoiceInactivityTimer = setTimeout(function () {
     if (isChatVoiceListening && (!input || !input.value.trim())) {
@@ -209,8 +200,7 @@ function startChatVoiceInput() {
         if (currentText) {
           const now = Date.now();
 
-          // ANTI-FAN / BACKGROUND NOISE FILTER:
-          // Only reset the silence timer if real NEW speech words were added!
+          
           if (currentText !== lastChatVoiceText) {
             lastChatVoiceText = currentText;
             lastChatVoiceChangeTime = now;
@@ -224,13 +214,11 @@ function startChatVoiceInput() {
               statusText.textContent = `Mendengar: "${currentText.length > 28 ? currentText.slice(0, 28) + '...' : currentText}"`;
             }
 
-            // Reset inactivity timer since user is speaking
             if (chatVoiceInactivityTimer) {
               clearTimeout(chatVoiceInactivityTimer);
               chatVoiceInactivityTimer = null;
             }
 
-            // Reset silence timer: commits quickly (1.1s) after user stops speaking
             if (chatVoiceSilenceTimer) clearTimeout(chatVoiceSilenceTimer);
             chatVoiceSilenceTimer = setTimeout(function () {
               if (isChatVoiceListening && input && input.value.trim().length > 0) {
@@ -238,8 +226,7 @@ function startChatVoiceInput() {
               }
             }, CHAT_VOICE_SILENCE_TIMEOUT_MS);
           } else {
-            // Text unchanged (ambient fan noise repeating same transcript)
-            // Do NOT reset timer! Trigger commit if silence elapsed
+
             if (lastChatVoiceChangeTime > 0 && (now - lastChatVoiceChangeTime >= CHAT_VOICE_SILENCE_TIMEOUT_MS)) {
               if (isChatVoiceListening && input && input.value.trim().length > 0) {
                 stopChatVoiceInput(true);
@@ -258,17 +245,16 @@ function startChatVoiceInput() {
           showToast('Mikrofon tidak terdeteksi atau sedang dipakai aplikasi lain.', 'error');
           cancelChatVoiceInput();
         } else if (e.error === 'no-speech') {
-          // Chrome pauses on quietness; do NOT stop listening! onend will restart it.
+          
         }
       };
 
       chatSpeechRec.onend = function () {
         if (!chatVoiceShouldKeepListening || !isChatVoiceListening) return;
 
-        // If user already spoke something and silence timer is running, allow silence timer to send
         const currentVal = input ? input.value.trim() : '';
         if (currentVal.length > 0) {
-          // Keep listening or let silence timer commit
+          
           if (chatVoiceRestartAttempts < 30) {
             chatVoiceRestartAttempts++;
             setTimeout(function () {
@@ -280,7 +266,6 @@ function startChatVoiceInput() {
           return;
         }
 
-        // If user hasn't spoken yet, DO NOT CLOSE! Seamlessly restart listening
         if (chatVoiceRestartAttempts < 25) {
           chatVoiceRestartAttempts++;
           setTimeout(function () {
@@ -375,9 +360,6 @@ window.cancelChatVoiceInput = cancelChatVoiceInput;
 window.startChatVoiceInput = startChatVoiceInput;
 window.stopChatVoiceInput = stopChatVoiceInput;
 
-// --------------------------------------------------------------------------
-// Initialization & Dynamic Greeting
-// --------------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
   setAppLanguage(getAppLanguage());
   setupGreeting();
@@ -387,7 +369,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof updateActivePatientBar === 'function') updateActivePatientBar();
   initAppSettingsModifiers();
 
-  // Restore saved theme preference
   try {
     const savedTheme = localStorage.getItem('neura_theme_v1');
     if (savedTheme === 'dark' || savedTheme === 'light') {
@@ -395,7 +376,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   } catch (e) { }
 
-  // Restore last active room/session so refreshing never resets the room
   const savedLastSessionId = localStorage.getItem(LAST_SESSION_STORAGE_KEY);
   if (savedLastSessionId === 'new') {
     startNewChat(false);
@@ -407,7 +387,6 @@ document.addEventListener('DOMContentLoaded', () => {
     startNewChat(false);
   }
 
-  // Restore draft textarea content if user was typing before refresh
   try {
     const savedDraft = localStorage.getItem(DRAFT_INPUT_STORAGE_KEY);
     const chatInput = document.getElementById('chat-input-textarea');
@@ -420,10 +399,8 @@ document.addEventListener('DOMContentLoaded', () => {
   fetchModelStatus(false);
   setInterval(() => fetchModelStatus(false), 12000);
 
-  // ── Internet Connectivity Detection ──────────────────────────────────────
   initConnectivity();
 
-  // Global keyboard shortcut: Ctrl+K or Cmd+K for new chat
   window.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -431,27 +408,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Re-hydrate any profile cards present on page load
   setTimeout(() => {
     document.querySelectorAll('.profile-slide-card').forEach(card => {
       syncProfileCardToStorage(card.id);
     });
   }, 100);
 
-  // Initialize Send/Voice Button State
   updateSendBtnState();
 
-  // ── Auto-collapse sidebar on tablet & mobile at page load ────────────────
   _syncSidebarToViewport();
 
-  // ── On resize: auto-collapse when entering tablet/mobile, restore on desktop ──
   let _sidebarResizeTimer = null;
   window.addEventListener('resize', () => {
     clearTimeout(_sidebarResizeTimer);
     _sidebarResizeTimer = setTimeout(_syncSidebarToViewport, 120);
   });
 
-  // ── Escape key: close sidebar drawer on tablet / mobile ──────────────────
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && window.innerWidth <= 1024) {
       const sidebar = document.getElementById('sidebar');
@@ -459,13 +431,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Initialize User Profile in Sidebar & Authentication Listeners
   initAuthListeners();
 
-  // Initialize ML Commands Dropdown & Role Filtering
   initMLCommandsDropdown();
 
-  // Cross-tab sync: when welcome.js changes language in another tab, app reflects it
   window.addEventListener('storage', function (e) {
     if (e.key === 'neura_lang' && e.newValue) {
       const incoming = e.newValue.toLowerCase();
@@ -474,9 +443,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// --------------------------------------------------------------------------
-// User Profile & Authentication Synchronization
-// --------------------------------------------------------------------------
 function isCurrentUserAdmin() {
   try {
     const isAdminAuth = localStorage.getItem('neura_admin_authenticated') === 'true' ||
@@ -602,13 +568,12 @@ function syncUserProfileUI() {
 }
 
 function initAuthListeners() {
-  // Sync profile info immediately from localStorage if available
+  
   syncUserProfileUI();
   if (typeof syncAdminNavVisibility === 'function') {
     syncAdminNavVisibility();
   }
 
-  // Hook Firebase Auth state change if initialized
   function hookFirebase() {
     if (window.NeuraFirebase && window.NeuraFirebase.auth) {
       try {
@@ -637,7 +602,6 @@ async function handleLogout() {
       showToast('Sedang keluar dari akun...', 'info');
     }
 
-    // Dapatkan instance auth yang valid
     let auth = null;
     if (window.NeuraFirebase) {
       if (typeof window.NeuraFirebase.getAuth === 'function') {
@@ -691,12 +655,9 @@ async function handleLogout() {
 window.handleLogout = handleLogout;
 window.syncUserProfileUI = syncUserProfileUI;
 
-// --------------------------------------------------------------------------
-// Bilingual Translate System (ID / EN)
-// --------------------------------------------------------------------------
 const APP_TRANSLATIONS = {
   id: {
-    // Sidebar nav (keys match data-i18n in index.html)
+    
     nav_new_chat: 'Obrolan Baru',
     nav_dashboard: 'Dasbor',
     nav_recent_chats: 'Percakapan Terakhir',
@@ -708,7 +669,7 @@ const APP_TRANSLATIONS = {
     nav_ml_commands: 'Perintah ML',
     user_role: 'User',
     checking_model: 'Memeriksa model...',
-    // ML command items
+    
     cmd_status: 'Cek Status',
     cmd_profile: 'Data Diri Pasien',
     cmd_train: 'Latih 5 Epoch',
@@ -718,14 +679,14 @@ const APP_TRANSLATIONS = {
     cmd_progress: 'Progress Live',
     cmd_help: 'Daftar Perintah',
     cmd_intro: 'Pengenalan Neura',
-    // Greeting
+    
     greet_morning: 'Selamat pagi',
     greet_afternoon: 'Selamat siang',
     greet_evening: 'Selamat sore',
     greet_night: 'Selamat malam',
-    // Hero subhead
+    
     hero_subhead: 'Bagaimana Neura bisa membantu diagnosis Alzheimer dan pemodelan XGBoost Anda hari ini?',
-    // Hero cards
+    
     card_train_title: 'Latih Model XGBoost',
     card_train_desc: 'Latih gradient boosted decision trees pada dataset Alzheimer\u2019s (2.149 data pasien)',
     card_predict_title: 'Diagnosa Alzheimer',
@@ -734,16 +695,16 @@ const APP_TRANSLATIONS = {
     card_eval_desc: 'Uji performa: 95.4% Akurasi, 94.6% Precision, 92.1% Recall & 94.1% ROC-AUC',
     card_specs_title: 'Spesifikasi Model Klinis',
     card_specs_desc: 'Lihat spesifikasi XGBoost, 32 biomarker klinis, dan bobot feature importance',
-    // Input placeholder
+    
     placeholder: 'Tanya sesuatu atau ketik / untuk perintah ML...',
-    // Disclaimer
+    
     disclaimer: 'Neura dapat membuat kesalahan. Selalu verifikasi keputusan klinis dengan profesional medis yang berkualifikasi.',
-    // Model modal
+    
     model_modal_title: 'Pilih Model AI',
     model_cancel: 'Batal',
   },
   en: {
-    // Sidebar nav
+    
     nav_new_chat: 'New Chat',
     nav_dashboard: 'Dashboard',
     nav_recent_chats: 'Recent Chats',
@@ -755,7 +716,7 @@ const APP_TRANSLATIONS = {
     nav_ml_commands: 'ML Commands',
     user_role: 'User',
     checking_model: 'Checking model...',
-    // ML command items
+    
     cmd_status: 'Check Status',
     cmd_profile: 'Patient Profile',
     cmd_train: 'Train 5 Epochs',
@@ -765,14 +726,14 @@ const APP_TRANSLATIONS = {
     cmd_progress: 'Live Progress',
     cmd_help: 'Command List',
     cmd_intro: 'Neura Introduction',
-    // Greeting
+    
     greet_morning: 'Good morning',
     greet_afternoon: 'Good afternoon',
     greet_evening: 'Good evening',
     greet_night: 'Good night',
-    // Hero subhead
+    
     hero_subhead: 'How can Neura assist you with Alzheimer\u2019s disease diagnosis and XGBoost modeling today?',
-    // Hero cards
+    
     card_train_title: 'Train XGBoost Model',
     card_train_desc: 'Train gradient boosted decision trees on the Alzheimer\u2019s dataset (2,149 patient records)',
     card_predict_title: 'Run Alzheimer Diagnosis',
@@ -781,11 +742,11 @@ const APP_TRANSLATIONS = {
     card_eval_desc: 'Test performance: 95.4% Accuracy, 94.6% Precision, 92.1% Recall & 94.1% ROC-AUC',
     card_specs_title: 'Clinical Model Specs',
     card_specs_desc: 'View XGBoost specs, 32 clinical biomarkers, and feature importance weights',
-    // Input placeholder
+    
     placeholder: 'Ask something or type / for ML commands...',
-    // Disclaimer
+    
     disclaimer: 'Neura can make mistakes. Always verify clinical decisions with a qualified medical professional.',
-    // Model modal
+    
     model_modal_title: 'Select AI Model',
     model_cancel: 'Cancel',
   }
@@ -799,30 +760,24 @@ function setAppLanguage(lang, notify = false) {
   try { localStorage.setItem('neura_lang', lang); } catch (e) { }
   const t = APP_TRANSLATIONS[lang] || APP_TRANSLATIONS.id;
 
-  // Update lang label buttons
   const labelEl = document.getElementById('app-lang-label');
   if (labelEl) labelEl.textContent = lang === 'en' ? 'EN' : 'ID';
 
-  // Translate all [data-i18n] elements
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (t[key] !== undefined) el.textContent = t[key];
   });
 
-  // Textarea placeholder
   const textarea = document.getElementById('chat-input-textarea');
   if (textarea) textarea.placeholder = t.placeholder;
 
-  // Model modal title & cancel btn
   const modalTitle = document.getElementById('model-modal-title');
   if (modalTitle) modalTitle.textContent = t.model_modal_title;
   const cancelBtn = document.getElementById('model-modal-cancel-btn');
   if (cancelBtn) cancelBtn.textContent = t.model_cancel;
 
-  // Re-run greeting with new language
   setupGreeting();
 
-  // Re-render hero if visible (new chat state)
   const heroEl = document.getElementById('claude-hero');
   if (heroEl) {
     const container = document.getElementById('chat-content-container');
@@ -835,7 +790,7 @@ function setAppLanguage(lang, notify = false) {
   if (notify) {
     showToast(lang === 'en' ? 'Language: English' : 'Bahasa: Indonesia', 'info');
   }
-  // Sync dot menu labels if open
+  
   syncDotMenuState();
   if (typeof renderRoleMLCommands === 'function') {
     renderRoleMLCommands();
@@ -849,37 +804,30 @@ function toggleAppLanguage() {
 
 window.toggleAppLanguage = toggleAppLanguage;
 
-// --------------------------------------------------------------------------
-// 3-Dot User Context Menu
-// --------------------------------------------------------------------------
 function syncDotMenuState() {
   const lang = getAppLanguage();
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
-  // Sync language badge
   const badge = document.getElementById('dot-lang-badge');
   if (badge) badge.textContent = lang === 'en' ? 'EN' : 'ID';
 
-  // Sync lang label
   const langLabel = document.getElementById('dot-lang-label');
   if (langLabel) langLabel.textContent = lang === 'en' ? 'Switch to ID' : 'Ganti Bahasa';
 
-  // Sync theme label & icon
   const themeLabel = document.getElementById('dot-theme-label');
   if (themeLabel) themeLabel.textContent = isDark
     ? (lang === 'en' ? 'Light Mode' : 'Mode Terang')
     : (lang === 'en' ? 'Dark Mode' : 'Mode Gelap');
 
-  // Swap theme icon: sun (light) <-> moon (dark)
   const themeIcon = document.getElementById('dot-theme-icon');
   if (themeIcon) {
     themeIcon.innerHTML = isDark
-      ? `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>` // moon
+      ? `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>` 
       : `<circle cx="12" cy="12" r="5"/>
          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-         <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`; // sun
+         <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`; 
   }
 }
 
@@ -910,13 +858,11 @@ function closeUserDotMenu() {
   }
 }
 
-// Close when clicking outside
 document.addEventListener('click', function (e) {
   const menu = document.getElementById('user-dot-menu');
   if (menu && !menu.contains(e.target)) closeUserDotMenu();
 });
 
-// Close dot menu or settings panel on Escape key (with drill-down back support)
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') {
     closeUserDotMenu();
@@ -928,27 +874,20 @@ document.addEventListener('keydown', function (e) {
   }
 });
 
-
 window.toggleUserDotMenu = toggleUserDotMenu;
 window.closeUserDotMenu = closeUserDotMenu;
 
-// --------------------------------------------------------------------------
-// Settings Panel & App Preferences Manager
-// --------------------------------------------------------------------------
-
 function initAppSettingsModifiers() {
   try {
-    // 1. Font Size
+    
     const fontSize = localStorage.getItem('neura_font_size') || 'medium';
     document.body.classList.remove('font-size-small', 'font-size-large');
     if (fontSize === 'small') document.body.classList.add('font-size-small');
     if (fontSize === 'large') document.body.classList.add('font-size-large');
 
-    // 2. Reduce Motion
     const reduceMotion = localStorage.getItem('neura_reduce_motion') === 'true';
     document.body.classList.toggle('reduce-motion', reduceMotion);
 
-    // 3. Compact Mode
     const compactMode = localStorage.getItem('neura_compact_mode') === 'true';
     document.body.classList.toggle('compact-mode', compactMode);
   } catch (e) { }
@@ -963,13 +902,12 @@ function playSuccessChime() {
     const ctx = new AudioCtx();
     const now = ctx.currentTime;
 
-    // Pleasant 2-tone harmonic chime (C6 -> G6)
     const osc = ctx.createOscillator();
     const gainNode = ctx.createGain();
 
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(1046.50, now); // C6
-    osc.frequency.exponentialRampToValueAtTime(1567.98, now + 0.12); // G6
+    osc.frequency.setValueAtTime(1046.50, now); 
+    osc.frequency.exponentialRampToValueAtTime(1567.98, now + 0.12); 
 
     gainNode.gain.setValueAtTime(0.06, now);
     gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
@@ -993,36 +931,30 @@ function openSettingsSubpanel(subpanelId, titleId, titleEn) {
   const titleEl = document.getElementById('settings-title');
   const pane = document.getElementById('settings-subpanel-pane');
 
-  // Deactivate all subpanels and activate target
   document.querySelectorAll('.settings-subpanel').forEach(p => p.classList.remove('active'));
   const target = document.getElementById(subpanelId);
   if (target) target.classList.add('active');
 
-  // Slide track to subpanel view
   if (track) {
     track.classList.remove('is-root');
     track.classList.add('is-subpanel');
   }
 
-  // Show back button
   if (backBtn) backBtn.style.display = 'inline-flex';
 
-  // Set title
   if (titleEl) {
     const lang = getAppLanguage();
     titleEl.textContent = lang === 'en' ? currentSettingsSubpanelTitle.en : currentSettingsSubpanelTitle.id;
   }
 
-  // Scroll subpanel pane to top
   if (pane) pane.scrollTop = 0;
 
-  // Render About panel data when subpanel-about is opened
   if (subpanelId === 'subpanel-about' && window.NeuraAbout) {
     window.NeuraAbout.get().then(function (data) {
       if (!data) return;
-      // Re-populate data-about elements inside this subpanel
+      
       if (target) window.NeuraAbout.populate(target);
-      // Render changelog
+      
       const changelogBody = document.getElementById('settings-changelog-body');
       if (changelogBody && Array.isArray(data.changelog) && data.changelog.length > 0) {
         changelogBody.innerHTML = data.changelog.map(function (entry) {
@@ -1051,16 +983,13 @@ function backToSettingsRoot() {
   const backBtn = document.getElementById('settings-back-btn');
   const titleEl = document.getElementById('settings-title');
 
-  // Slide track back to root
   if (track) {
     track.classList.remove('is-subpanel');
     track.classList.add('is-root');
   }
 
-  // Hide back button
   if (backBtn) backBtn.style.display = 'none';
 
-  // Reset title
   if (titleEl) {
     const lang = getAppLanguage();
     titleEl.textContent = lang === 'en' ? 'Settings' : 'Pengaturan';
@@ -1074,14 +1003,12 @@ function updateSettingsNavBadges() {
     const lang = getAppLanguage();
     const theme = document.documentElement.getAttribute('data-theme') || 'light';
 
-    // 1. Appearance
     const badgeApp = document.getElementById('menu-badge-appearance');
     if (badgeApp) {
       const themeLabel = theme === 'dark' ? (lang === 'en' ? 'Dark' : 'Gelap') : (lang === 'en' ? 'Light' : 'Terang');
       badgeApp.textContent = `${themeLabel} • ${lang.toUpperCase()}`;
     }
 
-    // 2. Input & Chat
     const badgeInput = document.getElementById('menu-badge-input');
     if (badgeInput) {
       const enter = localStorage.getItem('neura_send_on_enter') !== 'false';
@@ -1090,7 +1017,6 @@ function updateSettingsNavBadges() {
       badgeInput.textContent = `${enter ? 'Enter' : 'Click'} • ${fChar}`;
     }
 
-    // 3. Notifikasi & Suara
     const badgeNotif = document.getElementById('menu-badge-notif');
     if (badgeNotif) {
       const sound = localStorage.getItem('neura_sound_enabled') === 'true';
@@ -1098,14 +1024,12 @@ function updateSettingsNavBadges() {
       badgeNotif.textContent = sound ? `${dur} • ♪` : dur;
     }
 
-    // 4. Model & Klinis
     const badgeClin = document.getElementById('menu-badge-clinical');
     if (badgeClin) {
       const ep = localStorage.getItem('neura_default_epochs') || '50';
       badgeClin.textContent = `${ep} Ep`;
     }
 
-    // 5. Voice Consultation
     const badgeVoice = document.getElementById('menu-badge-voice');
     if (badgeVoice) {
       const vDelay = ((parseInt(localStorage.getItem('neura_voice_delay') || '2500')) / 1000).toFixed(1) + 's';
@@ -1113,7 +1037,6 @@ function updateSettingsNavBadges() {
       badgeVoice.textContent = `${vDelay} • ${autoPlay ? 'Auto' : 'Off'}`;
     }
 
-    // 6. Aksesibilitas
     const badgeA11y = document.getElementById('menu-badge-a11y');
     if (badgeA11y) {
       const mot = localStorage.getItem('neura_reduce_motion') === 'true';
@@ -1124,20 +1047,17 @@ function updateSettingsNavBadges() {
       else badgeA11y.textContent = lang === 'en' ? 'Normal' : 'Normal';
     }
 
-    // 7. Profil
     const badgeProf = document.getElementById('menu-badge-profile');
     if (badgeProf) {
       const role = localStorage.getItem('neura_user_role') || 'User';
       badgeProf.textContent = role;
     }
 
-    // 8. Model & Chat
     const badgeChat = document.getElementById('menu-badge-chat');
     if (badgeChat) {
       badgeChat.textContent = 'XGBoost';
     }
 
-    // 9. Data & Penyimpanan
     const badgeStore = document.getElementById('menu-badge-storage');
     if (badgeStore) {
       let totalBytes = 0;
@@ -1150,7 +1070,6 @@ function updateSettingsNavBadges() {
       badgeStore.textContent = `${kb} KB`;
     }
 
-    // 10. Tentang
     const badgeAbout = document.getElementById('menu-badge-about');
     if (badgeAbout) {
       badgeAbout.textContent = 'v2.5.1';
@@ -1187,15 +1106,12 @@ function syncSettingsPanel() {
   const lang = getAppLanguage();
   const theme = document.documentElement.getAttribute('data-theme') || 'light';
 
-  // ── Theme chips active state
   document.getElementById('stg-light-btn')?.classList.toggle('active', theme === 'light');
   document.getElementById('stg-dark-btn')?.classList.toggle('active', theme === 'dark');
 
-  // ── Lang chips active state
   document.getElementById('stg-id-btn')?.classList.toggle('active', lang === 'id');
   document.getElementById('stg-en-btn')?.classList.toggle('active', lang === 'en');
 
-  // ── Input & Chat settings
   const enterCb = document.getElementById('stg-toggle-enter');
   if (enterCb) enterCb.checked = localStorage.getItem('neura_send_on_enter') !== 'false';
 
@@ -1207,38 +1123,32 @@ function syncSettingsPanel() {
   document.getElementById('stg-font-md')?.classList.toggle('active', curFontSize === 'medium');
   document.getElementById('stg-font-lg')?.classList.toggle('active', curFontSize === 'large');
 
-  // ── Notifications & Sound
   const soundCb = document.getElementById('stg-toggle-sound');
   if (soundCb) soundCb.checked = localStorage.getItem('neura_sound_enabled') === 'true';
 
   const toastSel = document.getElementById('stg-toast-select');
   if (toastSel) toastSel.value = localStorage.getItem('neura_toast_duration') || '3500';
 
-  // ── Model & Clinical
   const epochsSel = document.getElementById('stg-epochs-select');
   if (epochsSel) epochsSel.value = localStorage.getItem('neura_default_epochs') || '50';
 
   const probCb = document.getElementById('stg-toggle-prob');
   if (probCb) probCb.checked = localStorage.getItem('neura_detailed_prob') !== 'false';
 
-  // ── Voice Consultation
   const voiceDelaySel = document.getElementById('stg-voice-delay-select');
   if (voiceDelaySel) voiceDelaySel.value = localStorage.getItem('neura_voice_delay') || '2500';
 
   const voicePlayCb = document.getElementById('stg-toggle-voiceplay');
   if (voicePlayCb) voicePlayCb.checked = localStorage.getItem('neura_voice_autoplay') !== 'false';
 
-  // ── Accessibility
   const motionCb = document.getElementById('stg-toggle-motion');
   if (motionCb) motionCb.checked = localStorage.getItem('neura_reduce_motion') === 'true';
 
   const compactCb = document.getElementById('stg-toggle-compact');
   if (compactCb) compactCb.checked = localStorage.getItem('neura_compact_mode') === 'true';
 
-  // ── Storage usage display
   updateStorageUsage();
 
-  // ── Profile info from sidebar / auth storage
   try {
     const raw = localStorage.getItem('neura_auth_user');
     const user = raw ? JSON.parse(raw) : null;
@@ -1260,7 +1170,6 @@ function syncSettingsPanel() {
     }
   } catch (e) { }
 
-  // ── Role select (Hanya ditampilkan untuk Admin; User & Nakes TIDAK MENAMPILKAN fitur ini sama sekali)
   try {
     const savedRole = localStorage.getItem('neura_user_role') || 'User';
     const roleRow = document.getElementById('stg-role-row');
@@ -1269,14 +1178,14 @@ function syncSettingsPanel() {
 
     if (roleRow) {
       if (isAdmin) {
-        // Admin: Tampilkan row dan aktifkan dropdown
+        
         roleRow.style.display = 'flex';
         if (roleSelect) {
           roleSelect.value = savedRole;
           roleSelect.disabled = false;
         }
       } else {
-        // User & Nakes: HILANGKAN FITUR INI (tidak ditampilkan sama sekali)
+        
         roleRow.style.display = 'none';
         if (roleSelect) {
           roleSelect.disabled = true;
@@ -1285,7 +1194,6 @@ function syncSettingsPanel() {
     }
   } catch (e) { }
 
-  // ── Active model info
   const modelValEl = document.getElementById('stg-model-val');
   if (modelValEl) {
     const sbStatus = document.getElementById('sb-status-text')?.textContent;
@@ -1293,11 +1201,10 @@ function syncSettingsPanel() {
       ? sbStatus : 'Alzheimer v2.5';
   }
 
-  // ── Translate all settings labels (ID / EN)
   const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
   if (lang === 'en') {
-    // English
+    
     if (currentSettingsSubpanel && currentSettingsSubpanelTitle) {
       set('settings-title', currentSettingsSubpanelTitle.en);
     } else {
@@ -1305,7 +1212,6 @@ function syncSettingsPanel() {
     }
     set('settings-back-label', 'Back');
 
-    // Root Menu Titles & Subtitles
     set('menu-title-appearance', 'Appearance');
     set('menu-sub-appearance', 'Interface theme & language');
     set('menu-title-input', 'Input & Chat');
@@ -1398,7 +1304,7 @@ function syncSettingsPanel() {
     set('stg-about-desc', 'Clinical AI platform for early Alzheimer\'s detection based on 32 multimodal biomarkers.');
     set('dot-settings-label', 'Settings');
   } else {
-    // Indonesian
+    
     if (currentSettingsSubpanel && currentSettingsSubpanelTitle) {
       set('settings-title', currentSettingsSubpanelTitle.id);
     } else {
@@ -1406,7 +1312,6 @@ function syncSettingsPanel() {
     }
     set('settings-back-label', 'Kembali');
 
-    // Root Menu Titles & Subtitles
     set('menu-title-appearance', 'Tampilan');
     set('menu-sub-appearance', 'Tema antarmuka & bahasa');
     set('menu-title-input', 'Input & Chat');
@@ -1501,7 +1406,6 @@ function syncSettingsPanel() {
     set('dot-settings-label', 'Pengaturan');
   }
 
-  // Keep root menu status badges synced
   updateSettingsNavBadges();
 }
 
@@ -1524,7 +1428,7 @@ function formatRoleLabel(role) {
 }
 
 function applySettingsRole(role) {
-  // Keamanan: Validasi bahwa khusus role User dan Nakes TIDAK BISA switch, hanya Admin
+  
   if (!isCurrentUserAdmin()) {
     const currentRole = localStorage.getItem('neura_user_role') || 'User';
     const roleSelect = document.getElementById('stg-role-select');
@@ -1732,14 +1636,8 @@ function setupGreeting() {
   if (greetingEl) greetingEl.textContent = text;
 }
 
-// --------------------------------------------------------------------------
-// ML Commands Dropdown (Accordion)
-// --------------------------------------------------------------------------
-// --------------------------------------------------------------------------
-// ML Commands Dropdown (Accordion) & Role-Based Customization
-// --------------------------------------------------------------------------
 const ML_COMMANDS_CONFIG = [
-  // 1. User & Nakes Commands
+  
   {
     cmd: '/profile',
     tag: '/profile',
@@ -1789,7 +1687,6 @@ const ML_COMMANDS_CONFIG = [
     roles: ['Nakes']
   },
 
-  // 2. Admin Statistics & Platform Monitoring Commands (Khusus Admin)
   {
     cmd: '/stats',
     tag: '/stats',
@@ -1836,7 +1733,6 @@ const ML_COMMANDS_CONFIG = [
     roles: ['Admin']
   },
 
-  // 3. Shared Utility Commands
   {
     cmd: '/status',
     tag: '/status',
@@ -1876,7 +1772,6 @@ function renderRoleMLCommands(roleOverride = null) {
   const currentRole = roleOverride || (typeof getCurrentUserRole === 'function' ? getCurrentUserRole() : 'User');
   const lang = typeof getAppLanguage === 'function' ? getAppLanguage() : 'id';
 
-  // 1. Render Sidebar #ml-commands-list
   const sidebarList = document.getElementById('ml-commands-list');
   if (sidebarList) {
     const allowedCommands = ML_COMMANDS_CONFIG.filter(item => item.roles.includes(currentRole));
@@ -1894,7 +1789,6 @@ function renderRoleMLCommands(roleOverride = null) {
     sidebarList.innerHTML = html;
   }
 
-  // 2. Update Header Title
   const headerBtn = document.getElementById('ml-commands-toggle-btn');
   if (headerBtn) {
     const titleSpan = headerBtn.querySelector('.nav-group-title');
@@ -1909,7 +1803,6 @@ function renderRoleMLCommands(roleOverride = null) {
     }
   }
 
-  // 3. Render Quick Menu in Chat Box
   const quickMenu = document.getElementById('quick-menu');
   if (quickMenu) {
     const allowedCommands = ML_COMMANDS_CONFIG.filter(item => item.roles.includes(currentRole));
@@ -1924,7 +1817,6 @@ function renderRoleMLCommands(roleOverride = null) {
       `;
     });
 
-    // Voice and Konsul options
     qmHtml += `
       <button type="button" class="qm-item" onclick="if(window.openVoiceChat)window.openVoiceChat();closeQuickMenu()">
         <span>${lang === 'en' ? 'Voice Room' : 'Ruang Suara'}</span>
@@ -1990,7 +1882,7 @@ function toggleMLCommandsDropdown() {
 function initMLCommandsDropdown() {
   try {
     const saved = localStorage.getItem(ML_DROPDOWN_STORAGE_KEY);
-    // Default is expanded (isCollapsed = false), unless user explicitly collapsed it (saved === 'true')
+    
     const isCollapsed = saved === 'true';
     const list = document.getElementById('ml-commands-list');
     const btn = document.getElementById('ml-commands-toggle-btn');
@@ -2003,9 +1895,6 @@ function initMLCommandsDropdown() {
   renderRoleMLCommands();
 }
 
-// --------------------------------------------------------------------------
-// Recent Chats & Sessions Management
-// --------------------------------------------------------------------------
 function _getAppChatStorageKey() {
   return typeof window.getChatStorageKey === 'function' ? window.getChatStorageKey() : (window.CHAT_STORAGE_KEY || 'neura_recent_chats_v2');
 }
@@ -2038,14 +1927,10 @@ function saveChatSessions() {
   } catch (e) { }
 }
 
-/**
- * Generate 1 single title based on user initial input
- */
 function formatSessionTitle(text) {
   const clean = String(text || '').trim();
   const lower = clean.toLowerCase();
 
-  // Known quick commands mapping
   if (lower === '/status') return 'Check Status';
   if (lower.startsWith('/train')) {
     const parts = clean.split(/\s+/);
@@ -2057,7 +1942,6 @@ function formatSessionTitle(text) {
   if (lower === '/progress') return 'Live Progress';
   if (lower === '/help') return 'Command List';
 
-  // Natural language: Capitalize first letter, truncate nicely if too long
   const first = clean.charAt(0).toUpperCase() + clean.slice(1);
   return first.length > 28 ? first.slice(0, 26) + '...' : first;
 }
@@ -2169,7 +2053,6 @@ function renderSessionMessages(session) {
       `;
       container.appendChild(row);
 
-      // Trigger probability bar fills if any
       const bars = row.querySelectorAll('.prob-fill');
       bars.forEach(b => {
         const target = b.getAttribute('data-target-width');
@@ -2178,22 +2061,19 @@ function renderSessionMessages(session) {
     }
   });
 
-  // Re-hydrate all restored profile slide cards so inputs and navigation match localStorage
   const profileCards = container.querySelectorAll('.profile-slide-card');
   profileCards.forEach(card => {
     syncProfileCardToStorage(card.id);
   });
 
-  // Re-hydrate voice session summaries: bungkus ke struktur body + expand bar
   container.querySelectorAll('.voice-session-summary').forEach(el => {
-    // Hanya proses jika belum dibungkus (legacy flat HTML)
+    
     if (!el.querySelector('.voice-session-body')) {
       let rawHtml = el.innerHTML
         .replace(/^(\s*---(\s*<br\s*\/?>)*)+/gi, '')
         .replace(/((\s*<br\s*\/?>)*\s*---(\s*<br\s*\/?>)*)+$/gi, '')
         .trim();
 
-      // Coba ekstrak durasi dari teks header
       let duration = '';
       const durMatch = rawHtml.match(/Voice Session\s*\(([^)]+)\)/i);
       if (durMatch) {
@@ -2220,10 +2100,9 @@ function renderSessionMessages(session) {
       `;
     }
 
-    // Tambahkan expand bar jika konten cukup panjang dan belum ada bar
     const body = el.querySelector('.voice-session-body');
     if (body && !el.querySelector('.voice-session-expand-bar')) {
-      // Gunakan estimasi panjang teks karena scrollHeight belum akurat di paint pertama
+      
       const needsClamp = body.textContent.trim().length > 200;
       if (needsClamp) {
         el.classList.add('is-clamped');
@@ -2308,9 +2187,6 @@ function getHeroHtml() {
   `;
 }
 
-// --------------------------------------------------------------------------
-// Start New Chat Action
-// --------------------------------------------------------------------------
 function startNewChat(showNotification = true) {
   activeSessionId = null;
   try {
@@ -2337,9 +2213,6 @@ function startNewChat(showNotification = true) {
   _closeSidebarIfNarrow();
 }
 
-// --------------------------------------------------------------------------
-// Theme Switching (Claude Warm Linen <-> Claude Obsidian Dark)
-// --------------------------------------------------------------------------
 function toggleTheme() {
   const html = document.documentElement;
   const current = html.getAttribute('data-theme') || 'light';
@@ -2347,19 +2220,16 @@ function toggleTheme() {
   html.setAttribute('data-theme', next);
   try { localStorage.setItem('neura_theme_v1', next); } catch (e) { }
   showToast(`Switched to ${next === 'dark' ? 'Obsidian Dark' : 'Warm Linen'} mode`, 'info');
-  // Sync dot menu theme label
+  
   syncDotMenuState();
 }
 
-// --------------------------------------------------------------------------
-// Sidebar Controls
-// --------------------------------------------------------------------------
 function toggleSidebar() {
   const sidebar = document.getElementById('sidebar');
   const openBtn = document.getElementById('open-sidebar-btn');
   sidebar.classList.toggle('collapsed');
 
-  const isNarrow = window.innerWidth <= 1024; // tablet + mobile
+  const isNarrow = window.innerWidth <= 1024; 
 
   if (sidebar.classList.contains('collapsed')) {
     openBtn.style.display = 'grid';
@@ -2370,12 +2240,6 @@ function toggleSidebar() {
   }
 }
 
-/**
- * Auto-sync sidebar state whenever viewport size changes.
- * - ≤ 1024px (tablet & mobile): collapse + show open-btn
- * - > 1024px (desktop): expand + hide open-btn
- * Never overrides if user has manually set a preference during the same session.
- */
 function _syncSidebarToViewport() {
   const sidebar = document.getElementById('sidebar');
   const openBtn = document.getElementById('open-sidebar-btn');
@@ -2384,14 +2248,14 @@ function _syncSidebarToViewport() {
   const w = window.innerWidth;
 
   if (w <= 1024) {
-    // Tablet & mobile → sidebar must be closed
+    
     if (!sidebar.classList.contains('collapsed')) {
       sidebar.classList.add('collapsed');
       _removeSidebarBackdrop();
     }
     openBtn.style.display = 'grid';
   } else {
-    // Desktop → sidebar open, hide hamburger
+    
     if (sidebar.classList.contains('collapsed')) {
       sidebar.classList.remove('collapsed');
     }
@@ -2423,10 +2287,6 @@ function _removeSidebarBackdrop() {
   }
 }
 
-/**
- * Automatically dismiss the sidebar drawer on tablet / mobile after the user
- * performs an action (selecting a chat, running a command, or creating a new chat).
- */
 function _closeSidebarIfNarrow() {
   if (window.innerWidth <= 1024) {
     const sidebar = document.getElementById('sidebar');
@@ -2437,9 +2297,6 @@ function _closeSidebarIfNarrow() {
 }
 window._closeSidebarIfNarrow = _closeSidebarIfNarrow;
 
-// --------------------------------------------------------------------------
-// Textarea input auto-grow & key handling
-// --------------------------------------------------------------------------
 function handleTextareaInput(el) {
   el.style.height = 'auto';
   el.style.height = Math.min(el.scrollHeight, 180) + 'px';
@@ -2486,9 +2343,6 @@ function handleTextareaKey(e) {
   }
 }
 
-// --------------------------------------------------------------------------
-// Quick Commands Popup Menu (+)
-// --------------------------------------------------------------------------
 function toggleQuickMenu(e) {
   if (e) e.stopPropagation();
   const menu = document.getElementById('quick-menu');
@@ -2549,14 +2403,12 @@ function submitCommand(cmd) {
     }
   }
 
-  // If the suggestion chip contains a slash command (e.g. /status, /count_user, /count_doc, /count_nakes, /stats, /data_summary, /predict, /eval, etc.)
   const slashMatch = cmd.match(/\/(status|count_user|count-user|count_doc|count-doc|count_nakes|count-nakes|data_summary|data-summary|stats|predict|dokumen|doc|hasil|laporan|rujukan|nakes|periksa|validasi|kode|eval|train(?:\s+\d+)?|help|progress|voice|intro|about|konsul)(?:\s+[^\s]+)?\b/i);
   let finalCmd = cmd;
   if (slashMatch && (cmd.startsWith('/') || cmd.includes('/'))) {
     finalCmd = slashMatch[0];
   }
 
-  // Force stop any ongoing typewriter streaming and clear input
   stopRequested = true;
   setGeneratingState(false);
 
@@ -2567,13 +2419,9 @@ function submitCommand(cmd) {
     updateSendBtnState();
   }
 
-  // Send message directly with the command
   sendUserMessage(finalCmd);
 }
 
-// --------------------------------------------------------------------------
-// Message Sending & Pipeline
-// --------------------------------------------------------------------------
 async function waitLoad(startTime, minMs = 450) {
   const elapsed = Date.now() - startTime;
   if (elapsed < minMs) {
@@ -2582,7 +2430,7 @@ async function waitLoad(startTime, minMs = 450) {
 }
 
 async function sendUserMessage(textOverride = null) {
-  // Block when offline
+  
   if (!_isOnline) {
     showToast('Tidak ada koneksi internet', 'error');
     return;
@@ -2592,14 +2440,12 @@ async function sendUserMessage(textOverride = null) {
   const text = (textOverride !== null ? String(textOverride) : (input ? input.value : '')).trim();
   if (!text) return;
 
-  // Reset states
   if (isTyping) {
     stopRequested = true;
     setGeneratingState(false);
   }
   stopRequested = false;
 
-  // If no active session exists, create a new one with title from this initial input!
   if (!activeSessionId) {
     const newSession = {
       id: 'session_' + Date.now(),
@@ -2616,7 +2462,6 @@ async function sendUserMessage(textOverride = null) {
     renderRecentChatsSidebar();
   }
 
-  // Clear input & draft
   input.value = '';
   input.style.height = 'auto';
   try {
@@ -2624,14 +2469,11 @@ async function sendUserMessage(textOverride = null) {
   } catch (e) { }
   updateSendBtnState();
 
-  // Remove hero if present
   const hero = document.getElementById('claude-hero');
   if (hero) hero.remove();
 
-  // Append User Message Bubble
   appendUserBubble(text);
 
-  // Show Claude typing dots
   const typingId = showTypingIndicator();
   setGeneratingState(true);
 
@@ -2662,9 +2504,6 @@ async function sendUserMessage(textOverride = null) {
   }
 }
 
-// --------------------------------------------------------------------------
-// Command Execution & Processing
-// --------------------------------------------------------------------------
 async function processMLInput(rawText, typingId, startTime) {
   const text = rawText.trim();
   const lower = text.toLowerCase();
@@ -3014,7 +2853,7 @@ async function processMLInput(rawText, typingId, startTime) {
     const profile = getUserProfile();
 
     if (!profile || !profile.name || !profile.name.trim()) {
-      // User has not filled their Data Diri yet - MANDATORY before diagnosis
+      
       await waitLoad(startTime, 350);
       removeTypingIndicator(typingId);
       const formId = 'profile_form_' + Date.now();
@@ -3100,7 +2939,6 @@ async function processMLInput(rawText, typingId, startTime) {
       return;
     }
 
-    // Role User / Pasien: WAJIB periksa apakah Data Diri sudah terisi
     const profile = getUserProfile();
     if (!profile || !profile.name || !profile.name.trim()) {
       await waitLoad(startTime, 350);
@@ -3196,7 +3034,6 @@ async function processMLInput(rawText, typingId, startTime) {
       return;
     }
 
-    // Consultation & User Profile Intake Handler
     const existingProfile = getUserProfile();
 
     if (lower === '/profile reset' || lower === 'reset profil' || lower === 'ubah data diri') {
@@ -3212,7 +3049,7 @@ async function processMLInput(rawText, typingId, startTime) {
     }
 
     if (!existingProfile) {
-      // User hasn't registered profile in localStorage yet!
+      
       setDynamicIslandState('generating', {
         sub: 'Data Diri Pasien \u2022 Neura Clinical Intake',
         main: 'Generating'
@@ -3227,7 +3064,7 @@ async function processMLInput(rawText, typingId, startTime) {
       `, { stream: false });
       return;
     } else {
-      // User already has profile in localStorage!
+      
       setDynamicIslandState('generating', {
         sub: `Konsultasi Pasien \u2022 ${existingProfile.name}`,
         main: 'Generating'
@@ -3255,7 +3092,7 @@ async function processMLInput(rawText, typingId, startTime) {
     }
 
   } else {
-    // Natural Language Assistant Response powered by Chat Dataset
+    
     try {
       setDynamicIslandState('thinking', {
         sub: 'Matching intent \u2022 chat_dataset.py',
@@ -3325,9 +3162,6 @@ async function processMLInput(rawText, typingId, startTime) {
   }
 }
 
-// --------------------------------------------------------------------------
-// Multi-Step Profile Slide Form & Clinical Intake Engine
-// --------------------------------------------------------------------------
 function getUserProfile() {
   try {
     const raw = localStorage.getItem(USER_PROFILE_STORAGE_KEY);
@@ -3389,7 +3223,7 @@ function renderProfileSlideCard(formId) {
   const initialProgress = hasSaved ? 100 : (100 / TOTAL_STEPS);
 
   const data = hasSaved ? {
-    // Reguler
+    
     name: saved.name || '',
     age: parseInt(saved.age) || 40,
     gender: saved.gender || '',
@@ -3397,32 +3231,32 @@ function renderProfileSlideCard(formId) {
     educationLevel: saved.educationLevel ?? 1,
     height: saved.height || '',
     weight: saved.weight || '',
-    // Gaya Hidup
+    
     smoking: saved.smoking ?? 0,
     alcoholConsumption: saved.alcoholConsumption ?? 5,
     physicalActivity: saved.physicalActivity ?? 5,
     dietQuality: saved.dietQuality ?? 5,
     sleepQuality: saved.sleepQuality ?? 7,
-    // Riwayat Penyakit
+    
     familyHistoryAlzheimers: saved.familyHistoryAlzheimers ?? 0,
     cardiovascularDisease: saved.cardiovascularDisease ?? 0,
     diabetes: saved.diabetes ?? 0,
     depression: saved.depression ?? 0,
     headInjury: saved.headInjury ?? 0,
     hypertension: saved.hypertension ?? 0,
-    // Biomarker Tekanan Darah
+    
     systolicBP: saved.systolicBP ?? 120,
     diastolicBP: saved.diastolicBP ?? 80,
-    // Biomarker Kolesterol
+    
     cholesterolTotal: saved.cholesterolTotal ?? 200,
     cholesterolLDL: saved.cholesterolLDL ?? 100,
     cholesterolHDL: saved.cholesterolHDL ?? 50,
     cholesterolTriglycerides: saved.cholesterolTriglycerides ?? 150,
-    // Skor Kognitif
+    
     mmse: saved.mmse ?? 25,
     functionalAssessment: saved.functionalAssessment ?? 7,
     adl: saved.adl ?? 7,
-    // Gejala Kognitif Spesifik
+    
     memoryComplaints: saved.memoryComplaints ?? 0,
     behavioralProblems: saved.behavioralProblems ?? 0,
     confusion: saved.confusion ?? 0,
@@ -3430,7 +3264,7 @@ function renderProfileSlideCard(formId) {
     personalityChanges: saved.personalityChanges ?? 0,
     difficultyCompletingTasks: saved.difficultyCompletingTasks ?? 0,
     forgetfulness: saved.forgetfulness ?? 0,
-    // Legacy
+    
     comorbidities: Array.isArray(saved.comorbidities) ? saved.comorbidities : [],
     symptoms: Array.isArray(saved.symptoms) ? saved.symptoms : [],
     familyHistory: saved.familyHistory || 'no'
@@ -3456,7 +3290,6 @@ function renderProfileSlideCard(formId) {
 
   const bmiInfo = calculateBMI(data.weight, data.height);
 
-  // Helper: slider row
   function sliderRow(id, label, min, max, value, unit = '', step = 1) {
     const pct = ((value - min) / (max - min)) * 100;
     return `
@@ -3473,7 +3306,6 @@ function renderProfileSlideCard(formId) {
       </div>`;
   }
 
-  // Helper: binary toggle row
   function binaryRow(id, label, trueLabel = 'Ya', falseLabel = 'Tidak') {
     const val = data[id] ?? 0;
     return `
@@ -3942,8 +3774,6 @@ function renderProfileSlideCard(formId) {
   `;
 }
 
-
-
 function syncProfileCardToStorage(formId) {
   const card = document.getElementById(formId);
   if (!card) return;
@@ -3985,7 +3815,6 @@ function syncProfileCardToStorage(formId) {
     if (hasSaved) form.data = buildData(saved);
   }
 
-  // Sync DOM elements
   const nameInput = document.getElementById(`${formId}_name`);
   if (nameInput) nameInput.value = form.data.name;
 
@@ -4043,7 +3872,6 @@ function syncProfileCardToStorage(formId) {
   updateSlideNavState(formId);
 }
 
-// Handler untuk slider advanced (gaya hidup, kognitif)
 window.onAdvSlider = function (formId, field, val, unit) {
   const form = getOrCreateProfileForm(formId);
   if (!form) return;
@@ -4059,7 +3887,6 @@ window.onAdvSlider = function (formId, field, val, unit) {
   updateSlideNavState(formId);
 };
 
-// Handler untuk tombol binary (Ya/Tidak)
 window.onBinaryToggle = function (formId, field, val, btn) {
   const form = getOrCreateProfileForm(formId);
   if (!form) return;
@@ -4074,7 +3901,6 @@ window.onBinaryToggle = function (formId, field, val, btn) {
   updateSlideNavState(formId);
 };
 
-// Handler untuk chip select tunggal (Ethnicity, EducationLevel)
 window.onChipSelect = function (formId, field, val, btn) {
   const form = getOrCreateProfileForm(formId);
   if (!form) return;
@@ -4159,14 +3985,13 @@ function onProfileGender(formId, gender) {
   if (!form) return;
   form.data.gender = gender;
 
-  // New Typeform large icon buttons
   const maleBtn = document.getElementById(`${formId}_gender_male`);
   const femaleBtn = document.getElementById(`${formId}_gender_female`);
   if (maleBtn && femaleBtn) {
     maleBtn.classList.toggle('active', gender === 'male');
     femaleBtn.classList.toggle('active', gender === 'female');
   } else {
-    // fallback: old segmented style
+    
     const seg = document.getElementById(`${formId}_gender_seg`);
     if (seg) {
       seg.querySelectorAll('.profile-seg-btn').forEach(b => {
@@ -4228,13 +4053,11 @@ function onProfileFamilyHistory(formId, val) {
   if (!form) return;
   form.data.familyHistory = val;
 
-  // New Typeform card buttons
   ['yes', 'no', 'unknown'].forEach(v => {
     const btn = document.getElementById(`${formId}_fam_${v}`);
     if (btn) btn.classList.toggle('active', v === val);
   });
 
-  // Fallback: old segmented style
   const seg = document.getElementById(`${formId}_family_seg`);
   if (seg) {
     seg.querySelectorAll('.profile-seg-btn').forEach(b => {
@@ -4261,7 +4084,7 @@ function validateProfileSlide(formId, step) {
       return !isNaN(ageVal) && ageVal >= 1 && ageVal <= 100;
     }
     case 3: return !!d.gender;
-    case 4: return true; // demografi opsional
+    case 4: return true; 
     case 5: {
       const domVal = document.getElementById(`${formId}_height`)?.value;
       const h = parseFloat(d.height || domVal);
@@ -4272,14 +4095,14 @@ function validateProfileSlide(formId, step) {
       const w = parseFloat(d.weight || domVal);
       return !isNaN(w) && w >= 30 && w <= 250;
     }
-    case 7: return true;  // gaya hidup — selalu valid (slider punya default)
-    case 8: return true;  // riwayat penyakit opsional
+    case 7: return true;  
+    case 8: return true;  
     case 9: return !!d.familyHistory;
-    // Advanced: opsional, selalu lanjut
+    
     case 10: case 11: case 12: case 13: case 15: return true;
-    // Slide 14: keluhan kognitif wajib minimal 1
+    
     case 14: return d.symptoms && d.symptoms.length > 0;
-    // Slide 16: konfirmasi akhir
+    
     case 16: return true;
     default: return true;
   }
@@ -4311,7 +4134,6 @@ function nextProfileSlide(formId) {
   const form = getOrCreateProfileForm(formId);
   if (!form) return;
 
-  // Pre-sync DOM input values before validating
   const step = form.currentStep;
   if (step === 1) {
     const el = document.getElementById(`${formId}_name`);
@@ -4368,7 +4190,6 @@ function applySlideTransition(formId, direction = 'next') {
   const btnPrev = document.getElementById(`${formId}_btn_prev`);
   const btnNext = document.getElementById(`${formId}_btn_next`);
 
-  // Activate only currentStep slide, hide all others to prevent horizontal spillover
   const panes = card.querySelectorAll('.slide-pane');
   panes.forEach(pane => {
     const stepNum = parseInt(pane.getAttribute('data-step'));
@@ -4437,7 +4258,6 @@ function applySlideTransition(formId, direction = 'next') {
     updateSlideNavState(formId);
   }
 
-  // Auto focus input on the current active slide
   setTimeout(() => {
     if (form.currentStep === 1) document.getElementById(`${formId}_name`)?.focus();
     else if (form.currentStep === 5) document.getElementById(`${formId}_height`)?.focus();
@@ -4454,7 +4274,7 @@ function submitProfileForm(formId) {
   const bmiInfo = calculateBMI(d.weight, d.height);
 
   const profile = {
-    // Data dasar
+    
     name: d.name.trim(),
     age: parseInt(d.age),
     gender: d.gender,
@@ -4464,32 +4284,32 @@ function submitProfileForm(formId) {
     weight: parseFloat(d.weight),
     bmi: bmiInfo ? bmiInfo.bmi : null,
     bmiCategory: bmiInfo ? bmiInfo.category : 'Normal',
-    // Gaya hidup
+    
     smoking: d.smoking ?? 0,
     alcoholConsumption: d.alcoholConsumption ?? 5,
     physicalActivity: d.physicalActivity ?? 5,
     dietQuality: d.dietQuality ?? 5,
     sleepQuality: d.sleepQuality ?? 7,
-    // Riwayat penyakit
+    
     familyHistoryAlzheimers: d.familyHistoryAlzheimers ?? 0,
     cardiovascularDisease: d.cardiovascularDisease ?? 0,
     diabetes: d.diabetes ?? 0,
     depression: d.depression ?? 0,
     headInjury: d.headInjury ?? 0,
     hypertension: d.hypertension ?? 0,
-    // Biomarker tekanan darah
+    
     systolicBP: d.systolicBP ?? 120,
     diastolicBP: d.diastolicBP ?? 80,
-    // Biomarker kolesterol
+    
     cholesterolTotal: d.cholesterolTotal ?? 200,
     cholesterolLDL: d.cholesterolLDL ?? 100,
     cholesterolHDL: d.cholesterolHDL ?? 50,
     cholesterolTriglycerides: d.cholesterolTriglycerides ?? 150,
-    // Skor kognitif
+    
     mmse: d.mmse ?? 25,
     functionalAssessment: d.functionalAssessment ?? 7,
     adl: d.adl ?? 7,
-    // Gejala kognitif spesifik
+    
     memoryComplaints: d.memoryComplaints ?? 0,
     behavioralProblems: d.behavioralProblems ?? 0,
     confusion: d.confusion ?? 0,
@@ -4497,7 +4317,7 @@ function submitProfileForm(formId) {
     personalityChanges: d.personalityChanges ?? 0,
     difficultyCompletingTasks: d.difficultyCompletingTasks ?? 0,
     forgetfulness: d.forgetfulness ?? 0,
-    // Legacy
+    
     comorbidities: d.comorbidities || [],
     symptoms: d.symptoms || [],
     familyHistory: d.familyHistory || 'no'
@@ -4505,7 +4325,6 @@ function submitProfileForm(formId) {
 
   saveUserProfile(profile);
 
-  // Replace form card with confirmed summary card
   const cardEl = document.getElementById(formId);
   if (cardEl) {
     cardEl.outerHTML = renderSavedProfileCard(profile);
@@ -4513,7 +4332,6 @@ function submitProfileForm(formId) {
 
   showToast('Data diri dan profil klinis lengkap berhasil disimpan!', 'success');
 
-  // Trigger personalized consultation follow-up
   startPersonalizedConsultation(profile);
 }
 
@@ -4592,16 +4410,12 @@ async function startPersonalizedConsultation(profile) {
   });
 }
 
-// --------------------------------------------------------------------------
-// Conversational Consultation & Natural Language Engine
-// --------------------------------------------------------------------------
 function formatConsultationReply(rawText) {
   if (!rawText) return '';
   if (Array.isArray(rawText)) {
     rawText = rawText.join('\n\n');
   }
 
-  // Process markdown tables if present
   if (rawText.includes('|')) {
     const lines = rawText.split('\n');
     let inTable = false;
@@ -4638,7 +4452,6 @@ function formatConsultationReply(rawText) {
     rawText = resultLines.join('\n');
   }
 
-  // Parse markdown formatting
   let html = rawText
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
@@ -6674,7 +6487,6 @@ function renderNakesPatientStatus(doc) {
 }
 window.renderNakesPatientStatus = renderNakesPatientStatus;
 
-
 function renderProgressOutput(data) {
   if (!data.progress || data.progress.length === 0) {
     appendAssistantMessage(data.running
@@ -8350,6 +8162,4 @@ async function handleUpdatePassword(event) {
   }
 }
 window.handleUpdatePassword = handleUpdatePassword;
-
-
 

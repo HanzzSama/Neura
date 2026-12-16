@@ -1,14 +1,9 @@
-/**
- * public/js/auth-hero.js
- * Logika autentikasi Login & Registrasi (Email & Google) menggunakan Firebase Auth & Firestore.
- * Mengontrol slider tab interaktif, toggle password, feedback error, dan status sesi klinis.
- * Membuka/menutup form secara interaktif dari tombol "Masuk" di main navbar.
- */
+
 
 (function () {
   'use strict';
 
-  var currentMode = 'welcome'; // 'login' | 'register'
+  var currentMode = 'welcome'; 
   var isAuthOpen = false;
   var isUserLoggedIn = false;
 
@@ -19,7 +14,7 @@
       if (cached) {
         var parsed = JSON.parse(cached);
         if (parsed && (parsed.email || parsed.uid)) {
-          // Pastikan tidak menganggap user password yang belum verifikasi sudah login
+          
           if (parsed.emailVerified === false) return false;
           return true;
         }
@@ -43,7 +38,6 @@
     return false;
   }
 
-  // DOM Elements
   var heroRight, authCard, authOverlay;
   var navLoginBtn, navLoginText, mobileLoginBtn;
   var authCloseBtn, heroBrainTrigger;
@@ -56,26 +50,23 @@
   var loginSubmitBtn, registerSubmitBtn;
   var comp1ModeToggle, comp1Title, loginForgotBtn;
 
-  // Onboarding Step Elements (Verify & Welcome Panes)
   var verifyPane, verifyEmailDisplay, btnCheckVerified, btnResendVerification, btnCancelVerify, verifyStatusBannerText;
   var welcomePane, welcomeGreetingTitle, welcomeCountdown, btnGoToDashboard;
 
-  // Admin 2FA Elements & State
   var adminVerifyPane, adminCustomEmailDisplay, adminRealEmailDisplay, adminOtpBoxesWrap, adminOtpDigits;
   var adminFullOtp, adminOtpTimer, adminVerifyStatusBanner, adminVerifyStatusText;
   var btnSubmitAdminOtp, btnResendAdminOtp, btnCancelAdminVerify;
   var currentAdminEmail = '';
   var currentAdminData = null;
   var adminOtpTimerInterval = null;
-  var _isSendingOtp = false; // Guard: mencegah pengiriman OTP ganda
+  var _isSendingOtp = false; 
 
-  // Step Tracking State
   var activeVerificationUser = null;
   var activeVerificationName = '';
   var activeVerificationEmail = '';
   var verifyPollingInterval = null;
   var welcomeCountdownTimer = null;
-  var isInOnboardingStep = false; // Guard: mencegah monitorAuthState reset UI saat slide verify/welcome
+  var isInOnboardingStep = false; 
 
   function initElements() {
     heroRight = document.getElementById('hero-right');
@@ -115,12 +106,10 @@
     loginSubmitBtn = document.getElementById('login-submit-btn');
     registerSubmitBtn = document.getElementById('register-submit-btn');
 
-    // 3-Component Redesign Elements
     comp1ModeToggle = document.getElementById('comp1-mode-toggle');
     comp1Title = document.getElementById('comp1-title');
     loginForgotBtn = document.getElementById('login-forgot-btn');
 
-    // Steps
     verifyPane = document.getElementById('auth-verify-pane');
     verifyEmailDisplay = document.getElementById('verify-email-display');
     btnCheckVerified = document.getElementById('btn-check-verified');
@@ -133,7 +122,6 @@
     welcomeCountdown = document.getElementById('welcome-countdown');
     btnGoToDashboard = document.getElementById('btn-go-to-dashboard');
 
-    // Admin 2FA Elements
     adminVerifyPane = document.getElementById('auth-admin-verify-pane');
     adminCustomEmailDisplay = document.getElementById('admin-custom-email-display');
     adminRealEmailDisplay = document.getElementById('admin-real-email-display');
@@ -148,17 +136,13 @@
     btnCancelAdminVerify = document.getElementById('btn-cancel-admin-verify');
   }
 
-  // Open the Auth Drawer with slide-in from right animation
+  
 
-  // =========================================================================
-  // Remember Me Pill Button Handler
-  // =========================================================================
   function initRememberMeButton() {
     var btn = document.getElementById('login-remember-btn');
     var hiddenInput = document.getElementById('login-remember-me');
     if (!btn) return;
 
-    // Baca preferensi tersimpan (default: true)
     var savedPref = localStorage.getItem('neura_remember_me');
     var isActive = (savedPref !== 'false');
 
@@ -202,7 +186,6 @@
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
 
-    // Stop Lenis smooth scroll if running
     if (window.lenis && typeof window.lenis.stop === 'function') {
       try { window.lenis.stop(); } catch (e) { }
     }
@@ -212,7 +195,6 @@
     var targetView = checkIsLoggedIn() ? 'profile' : (mode || 'welcome');
     switchTab(targetView);
 
-    // Auto focus first field after entrance animation & check email value
     setTimeout(function () {
       var emailField = document.getElementById('login-email');
       if (emailField && emailField.value) {
@@ -225,7 +207,6 @@
     }, 320);
   }
 
-  // Close the Auth Drawer and restore normal screen
   function closeAuthCard() {
     isAuthOpen = false;
     stopVerifyPolling();
@@ -246,7 +227,6 @@
     document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
 
-    // Resume Lenis smooth scroll if running
     if (window.lenis && typeof window.lenis.start === 'function') {
       try { window.lenis.start(); } catch (e) { }
     }
@@ -264,7 +244,7 @@
   }
 
   function switchAuthView(viewName) {
-    // Saat sudah login, hanya izinkan form profile (sembunyikan/blokir form lainnya)
+    
     if (checkIsLoggedIn() && viewName !== 'profile') {
       viewName = 'profile';
     }
@@ -275,7 +255,6 @@
     stopAdminOtpTimer();
     isInOnboardingStep = (viewName === 'admin-verify');
 
-    // Toggle is-welcome-view class on main card for particle & centering CSS
     var mainCard = document.getElementById('neura-auth-main-card');
     if (mainCard) {
       if (viewName === 'welcome') {
@@ -285,7 +264,6 @@
       }
     }
 
-    // Titles & Subtitles with Apple smooth fade transition
     var titleEl = document.getElementById('auth-dynamic-title');
     var subtitleEl = document.getElementById('auth-dynamic-subtitle');
     var titlesMap = {
@@ -313,7 +291,6 @@
       }
     }
 
-    // Panes switching with Apple spring smooth motion
     var allPanes = document.querySelectorAll('.auth-view-pane');
     var currentActive = document.querySelector('.auth-view-pane.active');
     var targetPaneId = (viewName === 'admin-verify') ? 'auth-admin-verify-pane' : ('pane-view-' + viewName);
@@ -328,7 +305,7 @@
     }
 
     if (currentActive && targetPane && currentActive !== targetPane) {
-      // Smooth exit: outgoing pane glides up and fades out
+      
       currentActive.classList.add('is-leaving');
       var outgoing = currentActive;
 
@@ -345,7 +322,6 @@
       targetPane.classList.add('active');
     }
 
-    // Top Pills Indicator (3 pills at top right)
     var pillLogin = document.getElementById('top-pill-login');
     var pillRegister = document.getElementById('top-pill-register');
     var pillForgot = document.getElementById('top-pill-forgot');
@@ -361,13 +337,11 @@
       if (pillForgot) pillForgot.classList.add('active');
     }
 
-    // Sub stack buttons visibility (Outside main card)
     var subStack = document.getElementById('neura-auth-sub-stack');
     var btnEmail = document.getElementById('btn-goto-login-email');
     var btnGoogle = document.getElementById('auth-google-btn');
     var placeholder = document.getElementById('sub-stack-placeholder');
 
-    // Container class & attribute update for uniform height guarantee
     var authContainer = document.querySelector('.neura-auth-flow-container');
     if (authContainer) {
       authContainer.setAttribute('data-auth-view', viewName);
@@ -377,7 +351,6 @@
       drawerInner.setAttribute('data-auth-view', viewName);
     }
 
-    // Dynamic Google button text & sub-stack handling
     var googleTitleEl = document.getElementById('auth-google-btn-title') || (btnGoogle ? btnGoogle.querySelector('.capsule-title') : null);
     if (viewName === 'register') {
       if (googleTitleEl) googleTitleEl.textContent = 'Register With Google';
@@ -414,7 +387,7 @@
         placeholder.classList.add('is-hidden');
       }
     } else if (viewName === 'forgot') {
-      // Hilangkan card Google pada form Forgot Password
+      
       if (subStack) subStack.style.setProperty('display', 'none', 'important');
       if (btnEmail) btnEmail.classList.add('is-hidden');
       if (btnGoogle) btnGoogle.classList.add('is-hidden');
@@ -428,9 +401,8 @@
     switchAuthView(mode);
   }
 
-  // Menampilkan Slide 3: Verifikasi Email
   function showVerifySlide(user, name, email) {
-    isInOnboardingStep = true; // Aktifkan guard agar monitorAuthState tidak reset UI
+    isInOnboardingStep = true; 
     activeVerificationUser = user;
     activeVerificationName = name || (user ? user.displayName : '');
     activeVerificationEmail = email || (user ? user.email : '');
@@ -466,9 +438,8 @@
     startVerifyPolling();
   }
 
-  // Menampilkan Slide 4: Sambutan Selamat Datang Menuju Dashboard
   function showWelcomeSlide(user, customName) {
-    isInOnboardingStep = true; // Aktifkan guard
+    isInOnboardingStep = true; 
     stopVerifyPolling();
     hideAlert();
 
@@ -482,7 +453,6 @@
     if (authCard) authCard.classList.add('in-step-mode');
     if (sliderTrack) sliderTrack.className = 'auth-slider-track show-welcome';
 
-    // Simpan status profil aktif & sinkronkan tampilan Profile
     if (user) {
       syncUserProfileToStorage(user, displayName);
       showLoggedState({
@@ -497,7 +467,6 @@
       saveUserToFirestore(db, user, displayName);
     }
 
-    // Hitung mundur 3 detik menuju Dashboard (/app)
     stopWelcomeCountdown();
     var timeLeft = 3;
     if (welcomeCountdown) welcomeCountdown.textContent = timeLeft;
@@ -529,7 +498,6 @@
   var adminCheckSeq = 0;
   var isAdminDetected = false;
 
-  // Preload daftar email admin dari backend untuk deteksi instan (0ms) tanpa latency
   function loadAdminEmailsList() {
     fetch('/api/admin/emails')
       .then(function (r) { return r.json(); })
@@ -558,7 +526,7 @@
   }
 
   function checkAdminEmailDynamically(email) {
-    // WAJIB: Batalkan timer sebelumnya di baris pertama agar request lama tidak menimpa saat mengetik cepat!
+    
     clearTimeout(adminCheckDebounceTimer);
     var clean = (email || '').trim().toLowerCase();
 
@@ -567,13 +535,11 @@
       return;
     }
 
-    // 1. Cek Sinkron Instan (0ms): Langsung deteksi di browser tanpa jeda network!
     if (isEmailAdmin(clean)) {
       setAdminModeUI(true, clean);
       return;
     }
 
-    // 2. Debounced asynchronous check ke backend untuk email baru/dinamis
     var currentSeq = ++adminCheckSeq;
     if (clean.includes('@') && clean.includes('.')) {
       adminCheckDebounceTimer = setTimeout(function () {
@@ -584,7 +550,7 @@
         })
           .then(function (r) { return r.json(); })
           .then(function (data) {
-            // Guard: Hanya proses jika ini adalah request terbaru (mencegah race condition ketik cepat)
+            
             if (currentSeq !== adminCheckSeq) return;
 
             if (data && data.is_admin) {
@@ -624,7 +590,6 @@
 
       if (loginForm) loginForm.classList.add('is-admin-mode');
 
-      // Apple smooth transition: hide password pill, reveal admin notice
       if (passPill) {
         passPill.classList.add('is-collapsed');
         setTimeout(function () {
@@ -641,7 +606,7 @@
       if (notice) {
         notice.style.removeProperty('display');
         notice.style.display = 'flex';
-        // Force reflow for smooth animation
+        
         void notice.offsetWidth;
         notice.classList.add('is-visible');
       }
@@ -660,7 +625,6 @@
 
       if (loginForm) loginForm.classList.remove('is-admin-mode');
 
-      // Restore password capsule and hide admin notice smoothly
       if (notice) {
         notice.classList.remove('is-visible');
         setTimeout(function () {
@@ -691,7 +655,6 @@
     }
   }
 
-  // ─── ADMIN 2FA OTP FUNCTIONS ──────────────────────────────────────────
   function stopAdminOtpTimer() {
     if (adminOtpTimerInterval) {
       clearInterval(adminOtpTimerInterval);
@@ -736,7 +699,6 @@
       adminRealEmailDisplay.textContent = displayDest;
     }
 
-    // Reset OTP boxes container & status banner
     var boxesWrap = document.getElementById('admin-otp-boxes-wrap');
     if (boxesWrap) boxesWrap.className = 'admin-otp-boxes-wrap';
 
@@ -751,7 +713,6 @@
       if (btnLabel) btnLabel.textContent = 'Verifikasi & Masuk sebagai Admin';
     }
 
-    // Reset OTP input digits
     if (adminOtpDigits) {
       adminOtpDigits.forEach(function (input) {
         input.value = '';
@@ -766,7 +727,6 @@
 
     startAdminOtpTimer(300);
 
-    // Sembunyikan alert dev_otp agar OTP strictly dikirim via email admin terdaftar
     hideAlert();
   }
 
@@ -799,7 +759,6 @@
         adminOtpDigits.forEach(function (d) { full += d.value; });
         if (adminFullOtp) adminFullOtp.value = full;
 
-        // Auto login saat 6 digit terisi lengkap tanpa perlu klik tombol!
         if (full.length === 6 && !_isVerifyingAdminOtp && !_isAdminOtpVerifiedSuccess) {
           handleAdminOtpVerification();
         }
@@ -856,7 +815,6 @@
     var statusBanner = document.getElementById('admin-verify-status-banner');
     var statusText = document.getElementById('admin-verify-status-text');
 
-    // 1. Mulai Animasi Verifikasi (Persis seperti button Kirim OTP)
     if (boxesWrap) {
       boxesWrap.classList.remove('is-error', 'is-success');
       boxesWrap.classList.add('is-verifying');
@@ -896,9 +854,8 @@
         if (data && data.success) {
           _isAdminOtpVerifiedSuccess = true;
           _isVerifyingAdminOtp = false;
-          hideAlert(); // Pastikan alert error ditutup permanen
+          hideAlert(); 
 
-          // 2. Animasi Sukses: Kotak-kotak berubah hijau berkilau
           if (boxesWrap) {
             boxesWrap.classList.remove('is-verifying', 'is-error');
             boxesWrap.classList.add('is-success');
@@ -907,13 +864,12 @@
             statusBanner.className = 'verify-status-banner admin-status-banner is-success';
             if (statusText) statusText.innerHTML = '&#10003;&nbsp; Kode OTP Valid! Mengalihkan ke Workspace...';
           }
-          // Button verifikasi tetap mempertahankan desain Gambar 2 (dark capsule + centered orange spinner)
+          
           if (btnSubmitAdminOtp) {
             setButtonLoading(btnSubmitAdminOtp, true);
             btnSubmitAdminOtp.classList.remove('is-verified-success');
           }
 
-          // 3. Auto login dengan delay animasi verify (1.2 detik)
           setTimeout(function () {
             stopAdminOtpTimer();
             localStorage.setItem('neura_user_role', 'Admin');
@@ -941,13 +897,12 @@
           }, 1200);
 
         } else {
-          // Jika sudah terverifikasi sukses sebelumnya, abaikan pesan kegagalan dari request duplikat
+          
           if (_isAdminOtpVerifiedSuccess) {
             return;
           }
           _isVerifyingAdminOtp = false;
 
-          // Error / OTP Salah
           if (btnSubmitAdminOtp) {
             setButtonLoading(btnSubmitAdminOtp, false);
             btnSubmitAdminOtp.disabled = false;

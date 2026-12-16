@@ -1,9 +1,3 @@
-/**
- * public/js/app-nakes-validate.js
- * ===============================
- * Role: Nakes (Tenaga Kesehatan)
- * Modal Validasi Klinis Rekam Medis & Digital Signature Nakes.
- */
 
 
 async function openConsultationValidationModal(code) {

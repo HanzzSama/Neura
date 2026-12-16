@@ -1,34 +1,26 @@
-/* =========================================================
-   Neura AI — Design Tokens (SKILL-VDN.md)
-   Single source of truth for welcome, app, nakes, admin.
-   ========================================================= */
+
 
 :root {
-  /* Permukaan */
-  --bg:            #FAF9F5; /* warm linen */
+  
+  --bg:            #FAF9F5; 
   --bg-subtle:     #F0EEE6;
   --surface:       #FFFFFF;
 
-  /* Teks */
-  --text:          #1F1E1D; /* 15.8:1 di --bg */
-  --text-2:        #63615A; /*  5.9:1 */
-  --text-3:        #6F6C64; /*  5.0:1, teks terkecil yang boleh pudar */
+  --text:          #1F1E1D; 
+  --text-2:        #63615A; 
+  --text-3:        #6F6C64; 
 
-  /* Aksen */
-  --brand:         #D97757; /* HANYA dekorasi, ilustrasi, titik peta */
-  --action:        #A84B2F; /* tombol dan tautan; putih di atasnya 5.7:1 */
-  --action-hover:  #8F3D25; /* putih di atasnya 7.3:1 */
+  --brand:         #D97757; 
+  --action:        #A84B2F; 
+  --action-hover:  #8F3D25; 
 
-  /* Status */
   --success:       #2E7D32;
   --warning:       #B45309;
   --danger:        #C62828;
 
-  /* Garis */
-  --line:          #DCD6C8; /* pemisah dekoratif */
-  --line-input:    #8A857A; /* batas input, 3.5:1 */
+  --line:          #DCD6C8; 
+  --line-input:    #8A857A; 
 
-  /* Spasi */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -39,10 +31,9 @@
   --space-8: 64px;
   --space-9: 96px;
 
-  /* Bentuk & Lapisan */
-  --radius-control: 8px;    /* input, tombol kecil */
-  --radius-card:    16px;   /* kartu, dialog */
-  --radius-pill:    9999px; /* CTA utama dan chip saja */
+  --radius-control: 8px;    
+  --radius-card:    16px;   
+  --radius-pill:    9999px; 
   --shadow-float:   0 12px 32px rgba(31, 30, 29, 0.10);
 
   --z-sticky: 100;
@@ -50,7 +41,6 @@
   --z-dialog: 300;
   --z-toast:  400;
 
-  /* Gerak */
   --motion-press:  100ms;
   --motion-ui:     200ms;
   --motion-layout: 300ms;
@@ -66,7 +56,7 @@
   --text-3:       #9A968D;
   --brand:        #D97757;
   --action:       #E8906F;
-  --action-hover: #F0A58A; /* teks tombol: #21201C, 6.7:1 */
+  --action-hover: #F0A58A; 
   --success:      #66BB6A;
   --warning:      #F59E0B;
   --danger:       #FF6B66;
@@ -83,7 +73,6 @@
   }
 }
 
-/* SKILL-VDN.md Global Card & Form Compliance */
 input, textarea, select {
   font-size: max(16px, 1rem);
 }
@@ -94,7 +83,6 @@ input, textarea, select {
   background: var(--action);
 }
 
-/* Consultation Document Sheet (SKILL-VDN.md W1, W4, T3) */
 .doc-sheet-card,
 .nakes-doc-card {
   border-radius: var(--radius-card);
@@ -144,7 +132,6 @@ input, textarea, select {
   color: #21201C !important;
 }
 
-/* Premium Natural Terracotta Ambient Glow on Chat Input Box */
 .input-box,
 .chat-input-box {
   border-color: var(--line) !important;

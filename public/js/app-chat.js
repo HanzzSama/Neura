@@ -1,44 +1,27 @@
-/**
- * public/js/app-chat.js
- * =====================
- * Chat Session Management, Message Dispatching, Natural Language Consultation,
- * Interactive Slash Commands & DOM Stream Appenders.
- */
 
-// --------------------------------------------------------------------------
-// Chat Model Selection Engine (Dataset Clinical vs Local GGUF LLM)
-// --------------------------------------------------------------------------
+
 window.neuraChatModel = localStorage.getItem('neura_chat_model') || 'dataset';
-// Nama model LLM yang terdeteksi dari server (auto-generate dari nama file .gguf)
+
 window.neuraLLMModelName = localStorage.getItem('neura_llm_model_name') || 'Llama 3.2 1B';
 window.neuraLLMActiveFile = localStorage.getItem('neura_llm_active_file') || '';
 
-/**
- * Mengambil label pendek dari nama file .gguf
- * Contoh: "llama-3.2-1b-instruct-q4_k_m.gguf" → "Llama 3.2 1B"
- *         "mistral-7b-instruct-v0.2.Q4_K_M.gguf" → "Mistral 7B"
- */
 function getLLMShortName() {
   return window.neuraLLMModelName || 'LLM';
 }
 
-/**
- * Parse nama file .gguf menjadi label pendek yang mudah dibaca
- * Ekstrak: nama model + ukuran parameter (1B, 7B, 13B, dst)
- */
 function parseLLMDisplayName(filename) {
   if (!filename) return 'LLM';
-  // Hapus ekstensi .gguf
+  
   let name = filename.replace(/.gguf$/i, '');
-  // Hapus quantization suffix (q4_k_m, q8_0, f16, dst)
+  
   name = name.replace(/[-_](q[0-9]+[_k_m]*|f16|f32|q[0-9]+_[0-9]+|instruct[-_]q.+)$/i, '');
-  // Hapus suffix "-instruct", "-chat", "-hf"
+  
   name = name.replace(/[-_](instruct|chat|hf|v[0-9.]+)$/i, '');
-  // Konversi separator ke spasi dan title-case
+  
   name = name.replace(/[-_]/g, ' ').trim();
-  // Title case setiap kata
+  
   name = name.replace(/(w)/g, c => c.toUpperCase());
-  // Perbaiki notasi ukuran (1b → 1B, 7b → 7B, dll)
+  
   name = name.replace(/(d+)([bBmM])/g, (_, n, u) => n + u.toUpperCase());
   return name || 'LLM';
 }
@@ -63,10 +46,10 @@ function updateModelSwitcherUI(model) {
     }
     if (optDataset) optDataset.classList.remove('active');
     if (optLlm) optLlm.classList.add('active');
-    // Update check slots
+    
     var dsSlotOff = document.getElementById('dataset-check-slot');
     if (dsSlotOff) dsSlotOff.innerHTML = '';
-    // Tandai active di dynamic list & pasang centang hanya pada model aktif
+    
     const checkSvg = '<span class="qm-check"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5.5 4,8 8.5,2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     const llmList = document.getElementById('ib-llm-model-list');
     if (llmList) {
@@ -84,7 +67,6 @@ function updateModelSwitcherUI(model) {
       });
     }
 
-    // Update dynamic island ready state to LLM
     if (activeIsland === 'ready' && typeof window.setDynamicIslandState === 'function') {
       window.setDynamicIslandState('ready', {
         sub: getLLMShortName() + ' • Generative AI',
@@ -100,12 +82,11 @@ function updateModelSwitcherUI(model) {
     }
     if (optDataset) optDataset.classList.add('active');
     if (optLlm) optLlm.classList.remove('active');
-    // Update check slots
+    
     var dsSlotOn = document.getElementById('dataset-check-slot');
     if (dsSlotOn) dsSlotOn.innerHTML = '<span class="qm-check"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><polyline points="1.5,5.5 4,8 8.5,2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     document.querySelectorAll('#ib-llm-model-list .qm-check-slot').forEach(function(el){el.innerHTML='';});
 
-    // Update dynamic island ready state to Dataset Klinis
     if (activeIsland === 'ready' && typeof window.setDynamicIslandState === 'function') {
       window.setDynamicIslandState('ready', {
         sub: 'XGBoost • 32 Biomarkers',
@@ -143,7 +124,6 @@ async function checkLLMReadiness() {
     const dotEl = document.getElementById('ib-model-status-dot');
     const isLLM = (window.neuraChatModel === 'llm');
 
-    // --- Update nama model aktif dari server ---
     if (data && data.model_name) {
       const displayName = parseLLMDisplayName(data.model_name);
       window.neuraLLMModelName = displayName;
@@ -152,9 +132,9 @@ async function checkLLMReadiness() {
         localStorage.setItem('neura_llm_model_name', displayName);
         localStorage.setItem('neura_llm_active_file', data.model_name);
       } catch(e) {}
-      // Tooltip status dot
+      
       if (dotEl && isLLM) dotEl.title = 'Model: ' + data.model_name;
-      // Update Dynamic Island jika ready
+      
       const curState = (typeof window.getCurrentIslandState === 'function') ? window.getCurrentIslandState() : (window.currentIslandState || 'ready');
       if (isLLM && curState === 'ready' && typeof window.setDynamicIslandState === 'function') {
         window.setDynamicIslandState('ready', {
@@ -165,12 +145,10 @@ async function checkLLMReadiness() {
       }
     }
 
-    // --- Render daftar model LLM tersedia secara dinamis ---
     if (data && Array.isArray(data.available_models)) {
       _renderLLMModelList(data.available_models, data.ready);
     }
 
-    // --- Update status dot and switcher label ---
     if (data && data.ready) {
       if (isLLM && dotEl) dotEl.className = 'ib-model-status-dot dot-llm';
       if (isLLM) updateModelSwitcherUI('llm');
@@ -184,10 +162,6 @@ async function checkLLMReadiness() {
   }
 }
 
-/**
- * Render daftar model LLM tersedia ke dalam #ib-llm-model-list.
- * Dipanggil setiap kali dropdown dibuka.
- */
 function _makeModelTag(displayName, filename) {
   if (filename) {
     const f = filename.toLowerCase();
@@ -351,14 +325,9 @@ function startLLMProgressPolling(initialModelName) {
   }, 800);
 }
 
-/**
- * Pilih model LLM tertentu dari daftar available_models.
- * Panggil API llm-select, lalu switch engine ke LLM.
- */
 async function selectLLMModel(filename, e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
 
-  // Tutup dropdown
   const dropdown = document.getElementById('ib-model-dropdown');
   const wrapper  = document.getElementById('ib-model-switcher-wrapper');
   if (dropdown) dropdown.style.display = 'none';
@@ -366,7 +335,6 @@ async function selectLLMModel(filename, e) {
 
   const currentFile = window.neuraLLMActiveFile || localStorage.getItem('neura_llm_active_file');
 
-  // Jika file berbeda dari yang aktif → panggil API server
   if (filename && filename !== currentFile) {
     startLLMProgressPolling(filename);
     try {
@@ -404,7 +372,7 @@ async function selectLLMModel(filename, e) {
         if (typeof showToast === 'function') {
           showToast('Gagal memuat model: ' + (data.error || filename), 'error');
         }
-        return; // Jangan switch engine jika gagal
+        return; 
       }
     } catch(err) {
       console.warn('[Neura] selectLLMModel error:', err);
@@ -412,7 +380,7 @@ async function selectLLMModel(filename, e) {
       return;
     }
   } else if (filename && !currentFile) {
-    // File pertama kali dipilih
+    
     const displayName = parseLLMDisplayName(filename);
     window.neuraLLMModelName = displayName;
     window.neuraLLMActiveFile = filename;
@@ -422,7 +390,6 @@ async function selectLLMModel(filename, e) {
     } catch(e2) {}
   }
 
-  // Switch engine ke LLM
   window.neuraChatModel = 'llm';
   try { localStorage.setItem('neura_chat_model', 'llm'); } catch(err) {}
 
@@ -435,21 +402,18 @@ async function selectLLMModel(filename, e) {
   }
 }
 
-
 function selectChatModel(model, e) {
   if (e) {
     e.preventDefault();
     e.stopPropagation();
   }
 
-  // Jika pilih LLM, delegasikan ke selectLLMModel dengan file aktif saat ini
   if (model === 'llm') {
     const activeFile = window.neuraLLMActiveFile || localStorage.getItem('neura_llm_active_file') || '';
     selectLLMModel(activeFile, e);
     return;
   }
 
-  // Dataset / Clinical
   window.neuraChatModel = model;
   try {
     localStorage.setItem('neura_chat_model', model);
@@ -487,16 +451,11 @@ if (document.readyState === 'loading') {
   checkLLMReadiness();
 }
 
-
-
-// Expose model switcher handlers to window for HTML onclick attributes
 window.toggleModelDropdown = toggleModelDropdown;
 window.selectChatModel = selectChatModel;
 window.selectLLMModel = selectLLMModel;
 window.selectLLMModelByEncoded = selectLLMModelByEncoded;
 
-// Recent Chats & Sessions Management
-// --------------------------------------------------------------------------
 function _getChatStorageKey() {
   return typeof window.getChatStorageKey === 'function' ? window.getChatStorageKey() : (window.CHAT_STORAGE_KEY || 'neura_recent_chats_v2');
 }
@@ -529,14 +488,10 @@ function saveChatSessions() {
   } catch (e) { }
 }
 
-/**
- * Generate 1 single title based on user initial input
- */
 function formatSessionTitle(text) {
   const clean = String(text || '').trim();
   const lower = clean.toLowerCase();
 
-  // Known quick commands mapping
   if (lower === '/status') return 'Check Status';
   if (lower.startsWith('/train')) {
     const parts = clean.split(/\s+/);
@@ -548,7 +503,6 @@ function formatSessionTitle(text) {
   if (lower === '/progress') return 'Live Progress';
   if (lower === '/help') return 'Command List';
 
-  // Natural language: Capitalize first letter, truncate nicely if too long
   const first = clean.charAt(0).toUpperCase() + clean.slice(1);
   return first.length > 28 ? first.slice(0, 26) + '...' : first;
 }
@@ -660,7 +614,6 @@ function renderSessionMessages(session) {
       `;
       container.appendChild(row);
 
-      // Trigger probability bar fills if any
       const bars = row.querySelectorAll('.prob-fill');
       bars.forEach(b => {
         const target = b.getAttribute('data-target-width');
@@ -669,22 +622,19 @@ function renderSessionMessages(session) {
     }
   });
 
-  // Re-hydrate all restored profile slide cards so inputs and navigation match localStorage
   const profileCards = container.querySelectorAll('.profile-slide-card');
   profileCards.forEach(card => {
     syncProfileCardToStorage(card.id);
   });
 
-  // Re-hydrate voice session summaries: bungkus ke struktur body + expand bar
   container.querySelectorAll('.voice-session-summary').forEach(el => {
-    // Hanya proses jika belum dibungkus (legacy flat HTML)
+    
     if (!el.querySelector('.voice-session-body')) {
       let rawHtml = el.innerHTML
         .replace(/^(\s*---(\s*<br\s*\/?>)*)+/gi, '')
         .replace(/((\s*<br\s*\/?>)*\s*---(\s*<br\s*\/?>)*)+$/gi, '')
         .trim();
 
-      // Coba ekstrak durasi dari teks header
       let duration = '';
       const durMatch = rawHtml.match(/Voice Session\s*\(([^)]+)\)/i);
       if (durMatch) {
@@ -711,10 +661,9 @@ function renderSessionMessages(session) {
       `;
     }
 
-    // Tambahkan expand bar jika konten cukup panjang dan belum ada bar
     const body = el.querySelector('.voice-session-body');
     if (body && !el.querySelector('.voice-session-expand-bar')) {
-      // Gunakan estimasi panjang teks karena scrollHeight belum akurat di paint pertama
+      
       const needsClamp = body.textContent.trim().length > 200;
       if (needsClamp) {
         el.classList.add('is-clamped');
@@ -741,14 +690,12 @@ function getHeroHtml() {
   const t = APP_TRANSLATIONS[lang] || APP_TRANSLATIONS.id;
   const role = typeof getCurrentUserRole === 'function' ? getCurrentUserRole() : 'User';
 
-  // Role-specific subhead
   const subhead = role === 'Nakes'
     ? (t.hero_subhead_nakes || t.hero_subhead)
     : role === 'User'
       ? (t.hero_subhead_user || t.hero_subhead)
       : t.hero_subhead;
 
-  // Role-specific card definitions
   let cards = [];
 
   if (role === 'Admin') {
@@ -806,7 +753,7 @@ function getHeroHtml() {
       }
     ];
   } else {
-    // User / Pasien
+    
     cards = [
       {
         cmd: '/profile',
@@ -860,10 +807,6 @@ function getHeroHtml() {
   `;
 }
 
-
-// --------------------------------------------------------------------------
-// Start New Chat Action
-// --------------------------------------------------------------------------
 function startNewChat(showNotification = true) {
   if (window.switchAdminRoom) window.switchAdminRoom('chat');
   activeSessionId = null;
@@ -893,11 +836,6 @@ function startNewChat(showNotification = true) {
   }
 }
 
-// --------------------------------------------------------------------------
-
-
-// Textarea input auto-grow & key handling
-// --------------------------------------------------------------------------
 function handleTextareaInput(el) {
   el.style.height = 'auto';
   el.style.height = Math.min(el.scrollHeight, 180) + 'px';
@@ -944,9 +882,6 @@ function handleTextareaKey(e) {
   }
 }
 
-// --------------------------------------------------------------------------
-// Quick Commands Popup Menu (+)
-// --------------------------------------------------------------------------
 function toggleQuickMenu(e) {
   if (e) e.stopPropagation();
   const menu = document.getElementById('quick-menu');
@@ -1007,7 +942,6 @@ function submitCommand(cmd) {
     }
   }
 
-  // If the suggestion chip contains a slash command (e.g. /status, /count_user, /count_doc, /count_nakes, /stats, /data_summary, /predict, /eval, etc.)
   const slashMatch = cmd.match(/\/(status|count_user|count-user|count_doc|count-doc|count_nakes|count-nakes|data_summary|data-summary|stats|platform_stats|platform-stats|predict|dokumen|doc|hasil|laporan|rujukan|nakes|periksa|validasi|kode|eval|train(?:\s+\d+)?|help|progress|voice|intro|about|konsul|llm|llama|llama_3\.2|clinical|dataset)(?:\s+[^\s]+)?\b/i);
   let finalCmd = cmd;
   if (slashMatch && (cmd.startsWith('/') || cmd.includes('/'))) {
@@ -1021,13 +955,9 @@ function submitCommand(cmd) {
     updateSendBtnState();
   }
 
-  // Send message directly with the command (executes immediately or enqueues as pending send)
   sendUserMessage(finalCmd);
 }
 
-// --------------------------------------------------------------------------
-// Message Sending & Pipeline
-// --------------------------------------------------------------------------
 let _isProcessingMessage = false;
 let _pendingMessageQueue = [];
 
@@ -1039,7 +969,7 @@ async function waitLoad(startTime, minMs = 450) {
 }
 
 async function sendUserMessage(textOverride = null) {
-  // Block when offline
+  
   if (!_isOnline) {
     showToast('Tidak ada koneksi internet', 'error');
     return;
@@ -1049,7 +979,6 @@ async function sendUserMessage(textOverride = null) {
   const text = (textOverride !== null ? String(textOverride) : (input ? input.value : '')).trim();
   if (!text) return;
 
-  // If no active session exists, create a new one with title from this initial input!
   if (!activeSessionId) {
     const newSession = {
       id: 'session_' + Date.now(),
@@ -1066,7 +995,6 @@ async function sendUserMessage(textOverride = null) {
     renderRecentChatsSidebar();
   }
 
-  // Clear input & draft immediately for instant feedback
   if (input) {
     input.value = '';
     input.style.height = 'auto';
@@ -1076,12 +1004,10 @@ async function sendUserMessage(textOverride = null) {
     updateSendBtnState();
   }
 
-  // Remove hero if present
   const hero = document.getElementById('claude-hero');
   if (hero) hero.remove();
 
-  // If a process is already running, prioritize that first process
-  // and queue this second process into "pending send"
+  
   if (_isProcessingMessage) {
     const pendingId = 'pending_msg_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
     appendUserBubble(text, { isPending: true, pendingId });
@@ -1090,7 +1016,6 @@ async function sendUserMessage(textOverride = null) {
     return;
   }
 
-  // No active process -> execute immediately
   await _executeMessage(text, null);
 }
 
@@ -1114,7 +1039,6 @@ async function _executeMessage(text, pendingId = null) {
     appendUserBubble(text);
   }
 
-  // Show Claude typing dots
   const typingId = showTypingIndicator();
 
   const preview = text.length > 26 ? text.slice(0, 26) + '...' : text;
@@ -1145,7 +1069,6 @@ async function _executeMessage(text, pendingId = null) {
   } finally {
     removeTypingIndicator(typingId);
 
-    // If there is another message in queue, dequeue and process sequentially
     if (_pendingMessageQueue.length > 0) {
       const nextItem = _pendingMessageQueue.shift();
       playSuccessChime();
@@ -1177,9 +1100,6 @@ async function _executeMessage(text, pendingId = null) {
   }
 }
 
-// --------------------------------------------------------------------------
-// Command Execution & Processing
-// --------------------------------------------------------------------------
 async function processMLInput(rawText, typingId, startTime) {
   const text = rawText.trim();
   const lower = text.toLowerCase();
@@ -1341,7 +1261,6 @@ async function processMLInput(rawText, typingId, startTime) {
     try {
       let data = null;
 
-      // 1. Ambil data riil langsung dari Cloud Firestore (Tabel users)
       if (typeof firebase !== 'undefined' && firebase.firestore) {
         try {
           const db = firebase.firestore();
@@ -1350,7 +1269,7 @@ async function processMLInput(rawText, typingId, startTime) {
           try { nakesCount = (await db.collection('nakes').get()).size; } catch (_) {}
           let adminCount = 0;
           try { adminCount = (await db.collection('admins').get()).size; } catch (_) {}
-          if (!adminCount) adminCount = 8; // Baseline admin accounts
+          if (!adminCount) adminCount = 8; 
 
           const totalPatients = usersSnap.size;
           const totalAll = totalPatients + nakesCount + adminCount;
@@ -1383,7 +1302,6 @@ async function processMLInput(rawText, typingId, startTime) {
         }
       }
 
-      // 2. Fallback ke endpoint backend jika Firestore client tidak terhubung
       if (!data) {
         data = await fetchJSON('/api/admin/count-user');
       }
@@ -1416,7 +1334,6 @@ async function processMLInput(rawText, typingId, startTime) {
     try {
       let data = null;
 
-      // 1. Ambil data riil langsung dari Cloud Firestore (Tabel consultations)
       if (typeof firebase !== 'undefined' && firebase.firestore) {
         try {
           const db = firebase.firestore();
@@ -1470,7 +1387,6 @@ async function processMLInput(rawText, typingId, startTime) {
         }
       }
 
-      // 2. Fallback ke endpoint backend jika Firestore client tidak terhubung
       if (!data) {
         data = await fetchJSON('/api/admin/count-doc');
       }
@@ -1557,7 +1473,6 @@ async function processMLInput(rawText, typingId, startTime) {
     try {
       const data = await fetchJSON('/api/admin/stats');
 
-      // Ambil angka live dari Firestore untuk kpi total users dan documents
       if (typeof firebase !== 'undefined' && firebase.firestore) {
         try {
           const db = firebase.firestore();
@@ -1751,7 +1666,7 @@ async function processMLInput(rawText, typingId, startTime) {
     const profile = getUserProfile();
 
     if (!profile || !profile.name || !profile.name.trim()) {
-      // User has not filled their Data Diri yet - MANDATORY before diagnosis
+      
       await waitLoad(startTime, 350);
       removeTypingIndicator(typingId);
       const formId = 'profile_form_' + Date.now();
@@ -1840,7 +1755,6 @@ async function processMLInput(rawText, typingId, startTime) {
       return;
     }
 
-    // Role User / Pasien: WAJIB periksa apakah Data Diri sudah terisi
     const profile = getUserProfile();
     if (!profile || !profile.name || !profile.name.trim()) {
       await waitLoad(startTime, 350);
@@ -1876,7 +1790,6 @@ async function processMLInput(rawText, typingId, startTime) {
           localStorage.setItem('neura_last_consultation', JSON.stringify(docData));
         } catch (e) { }
 
-        // Simpan langsung ke Cloud Firestore collection 'consultations'
         if (typeof firebase !== 'undefined' && firebase.firestore) {
           try {
             const db = firebase.firestore();
@@ -1956,7 +1869,6 @@ async function processMLInput(rawText, typingId, startTime) {
       return;
     }
 
-    // Consultation & User Profile Intake Handler
     const existingProfile = getUserProfile();
 
     if (lower === '/profile reset' || lower === 'reset profil' || lower === 'ubah data diri') {
@@ -1972,7 +1884,7 @@ async function processMLInput(rawText, typingId, startTime) {
     }
 
     if (!existingProfile) {
-      // User hasn't registered profile in localStorage yet!
+      
       setDynamicIslandState('generating', {
         sub: 'Data Diri Pasien \u2022 Neura Clinical Intake',
         main: 'Generating'
@@ -1987,7 +1899,7 @@ async function processMLInput(rawText, typingId, startTime) {
       `, { stream: false });
       return;
     } else {
-      // User already has profile in localStorage!
+      
       setDynamicIslandState('generating', {
         sub: `Konsultasi Pasien \u2022 ${existingProfile.name}`,
         main: 'Generating'
@@ -2015,7 +1927,7 @@ async function processMLInput(rawText, typingId, startTime) {
     }
 
   } else {
-    // Natural Language Assistant Response (Dataset Clinical vs Llama 3.2 LLM)
+    
     try {
       const activeChatModel = (typeof getSelectedChatModel === 'function') ? getSelectedChatModel() : (window.neuraChatModel || 'dataset');
       const isLLMActive = (activeChatModel === 'llm');
@@ -2104,21 +2016,14 @@ async function processMLInput(rawText, typingId, startTime) {
   }
 }
 
-// --------------------------------------------------------------------------
-
-
-// Conversational Consultation & Natural Language Engine
-// --------------------------------------------------------------------------
 function formatConsultationReply(rawText) {
   if (!rawText) return '';
   if (Array.isArray(rawText)) {
     rawText = rawText.join('\n\n');
   }
 
-  // Trim and normalize line endings
   let text = String(rawText).replace(/\r\n/g, '\n').trim();
 
-  // 1. Process code blocks ``` ... ```
   const codeBlocks = [];
   text = text.replace(/```([a-z0-9_-]*)\n([\s\S]*?)```/gi, (match, lang, code) => {
     const idx = codeBlocks.length;
@@ -2126,7 +2031,6 @@ function formatConsultationReply(rawText) {
     return `__CODE_BLOCK_${idx}__`;
   });
 
-  // 2. Process markdown tables if present
   if (text.includes('|')) {
     const lines = text.split('\n');
     let inTable = false;
@@ -2163,17 +2067,14 @@ function formatConsultationReply(rawText) {
     text = resultLines.join('\n');
   }
 
-  // 3. Process blockquotes
   text = text.replace(/^>\s*(.+)$/gm, '<blockquote class="claude-quote">$1</blockquote>');
 
-  // 4. Process Headings
   text = text.replace(/^####\s+(.+)$/gm, '<h4>$1</h4>');
   text = text.replace(/^###\s+(.+)$/gm, '<h3>$1</h3>');
   text = text.replace(/^##\s+(.+)$/gm, '<h2>$1</h2>');
   text = text.replace(/^#\s+(.+)$/gm, '<h1>$1</h1>');
 
-  // 5. Auto-bold titles in numbered or bulleted list items before colon
-  // E.g.: "1. Penyakit Alzheimer: Penyakit..." -> "1. **Penyakit Alzheimer**: Penyakit..."
+  
   text = text.replace(/^(\s*\d+\.\s+)([a-zA-Z0-9\s\-_/()]+)(:\s+)/gm, (m, num, title, colon) => {
     if (title.includes('*') || title.length > 45) return m;
     return `${num}**${title.trim()}**${colon}`;
@@ -2183,7 +2084,6 @@ function formatConsultationReply(rawText) {
     return `${bullet}**${title.trim()}**${colon}`;
   });
 
-  // 6. Inline bold, italic, code
   text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   text = text.replace(/\*([^\*\n]+?)\*/g, '<em>$1</em>');
   text = text.replace(/`([^`\n]+)`/g, '<code>$1</code>');
@@ -2576,8 +2476,6 @@ function renderEvaluationOutput(data) {
   `);
 }
 
-
-
 // --------------------------------------------------------------------------
 // DOM Message Appenders
 // --------------------------------------------------------------------------
@@ -2780,5 +2678,4 @@ function copyMessageText(btn) {
     });
   }
 }
-
 

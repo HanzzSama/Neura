@@ -1,20 +1,8 @@
-/**
- * public/js/voice-consultation.js
- * Voice Consultation Room — Neura AI
- * Matches the exact design system and structure of the normal Neura chat room.
- * Features:
- *   - Real-time speech transcription directly into chat bubbles as you speak
- *   - Live user bubble with pulsing indicator that finalizes on speech completion
- *   - Claude-styled loading typing indicator while analyzing
- *   - Assistant messages styled identically to normal chat (.message-row.assistant)
- *   - Mini pulsing orb in top bar
- *   - Session timer, mute/unmute, and clean transition back to main chat
- */
+
 
 (function () {
   'use strict';
 
-  // State
   var isVoiceOpen = false;
   var isCallActive = false;
   var isMuted = false;
@@ -30,20 +18,18 @@
   var lastSpeechChangeTimestamp = 0;
   var SILENCE_TIMEOUT_MS = 1800;
   var voiceConversation = [];
-  var orbState = 'idle'; // idle | listening | processing | speaking
+  var orbState = 'idle'; 
   var orbT = 0;
   var noiseAudioStream = null;
   var currentUtterance = null;
   var speakSafetyTimer = null;
 
-  // Recognition restart / error-recovery state
-  var recRetryCount = 0;        // consecutive error count for backoff
-  var recLastError = null;      // last error type string
-  var recRestartLocked = false; // prevents double-restart race condition
-  var recRetryTimer = null;     // pending setTimeout for restart
+  var recRetryCount = 0;        
+  var recLastError = null;      
+  var recRestartLocked = false; 
+  var recRetryTimer = null;     
   var MAX_RETRY_DELAY_MS = 8000;
 
-  // VAD (Voice Activity Detection) via AudioContext — audio amplitude based
   var vadAudioCtx = null;
   var vadAnalyser = null;
   var vadMicStream = null;
@@ -56,14 +42,12 @@
   var vadBelowFloorSince = 0;
   var vadRunning = false;
 
-  // DOM Elements
   var vcView, vcScrollArea, vcThread, vcOrbCanvas, vcOrbCtx;
   var vcCenterBubbleCanvas, vcCenterBubbleCtx;
   var vcStatusDot, vcStatusText, vcMuteBtn, vcTimer, vcSendNowBtn, vcStopBtn;
 
-  // --------------------------------------------------------------------------
-  // Open / Close Voice Chat Room
-  // --------------------------------------------------------------------------
+  
+  
   function openVoiceChat() {
     if (isVoiceOpen) return;
     isVoiceOpen = true;
@@ -86,25 +70,22 @@
       return;
     }
 
-    // ── TRANSITION: Chat → Voice ──────────────────────────────────────────
     var mainView = document.querySelector('.main-view');
     var fi = document.querySelector('.floating-input-container');
     var islandWrapper = document.querySelector('.dynamic-island-wrapper');
     var _mainExitHandler = null;
 
-    // 1. Briefly dim the chat area + slide island up simultaneously
     if (mainView) {
       mainView.classList.remove('chat-is-entering');
       mainView.classList.add('chat-is-exiting');
 
-      // Auto-remove once animation ends (so it never stays stuck)
       _mainExitHandler = function () {
         mainView.removeEventListener('animationend', _mainExitHandler);
         mainView.classList.remove('chat-is-exiting');
       };
       mainView.addEventListener('animationend', _mainExitHandler);
     }
-    // Keep dynamic island ceiling-anchored for active voice consultation
+    
     if (islandWrapper) {
       islandWrapper.classList.remove('island-voice-hidden');
       islandWrapper.classList.add('island-in-voice');
@@ -116,9 +97,8 @@
       });
     }
 
-    // 2. After blur-out settles (~320ms), reveal voice panel
     setTimeout(function () {
-      // Force-clean chat-is-exiting regardless (voice panel z:30 covers it)
+      
       if (mainView) {
         if (_mainExitHandler) mainView.removeEventListener('animationend', _mainExitHandler);
         mainView.classList.remove('chat-is-exiting');
@@ -126,11 +106,10 @@
 
       if (fi) fi.style.display = 'none';
 
-      // Show voice panel then immediately trigger enter animation
       vcView.style.display = 'flex';
       vcView.setAttribute('aria-hidden', 'false');
       vcView.classList.remove('is-exiting');
-      void vcView.offsetWidth; // force reflow so browser sees display change before animation
+      void vcView.offsetWidth; 
       vcView.classList.add('is-entering');
 
       function onEnterDone() {
@@ -140,22 +119,19 @@
       vcView.addEventListener('animationend', onEnterDone);
 
     }, 320);
-    // ─────────────────────────────────────────────────────────────────────
 
-    // Reset thread & conversation log
+    
     if (vcThread) vcThread.innerHTML = '';
     voiceConversation = [];
     sessionSeconds = 0;
     updateTimer();
 
-    // Start session timer
     if (sessionTimerInterval) clearInterval(sessionTimerInterval);
     sessionTimerInterval = setInterval(function () {
       sessionSeconds++;
       updateTimer();
     }, 1000);
 
-    // Initialize orb canvas animations
     if (vcOrbCanvas) {
       vcOrbCtx = vcOrbCanvas.getContext('2d');
     }
@@ -173,7 +149,6 @@
       startOrbAnimation();
     }
 
-    // Activate browser DSP hardware noise suppression + VAD stream
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       navigator.mediaDevices.getUserMedia({
         audio: {
@@ -197,7 +172,6 @@
 
     document.addEventListener('keydown', onVoiceKeyDown);
 
-    // Initial greeting from Neura (plays immediately after panel transition)
     setTimeout(function () {
       if (!isVoiceOpen) return;
       var greeting = 'Halo! Saya Neura. Sesi konsultasi suara telah aktif. Silakan mulai berbicara tentang gejala atau pertanyaan klinis Anda.';
@@ -206,9 +180,8 @@
     }, 380);
   }
 
-  // --------------------------------------------------------------------------
-  // Voice Interruption & Stop Keyword Detection (Barge-in System)
-  // --------------------------------------------------------------------------
+  
+  
   var STOP_WORDS_REGEX = /\b(stop|berhenti|tunggu|tunggu dulu|cukup|diam|sebentar|sudah|udahan|pause|wait|quiet|hold on|batal)\b/i;
 
   function checkStopKeyword(str) {
@@ -233,7 +206,6 @@
     currentUtterance = null;
     isAgentSpeaking = false;
 
-    // Reset user text buffers so the stop command itself is not sent to the AI
     accumulatedFinalText = '';
     currentInterimText = '';
     lastRecognizedSpeechText = '';
@@ -242,7 +214,6 @@
     if (vcStopBtn) vcStopBtn.style.display = 'none';
     if (vcSendNowBtn) vcSendNowBtn.style.display = 'none';
 
-    // Visual feedback
     setVoiceStatus('Bicara dihentikan — Mendengarkan Anda...', 'dot-listening');
     setOrbState('listening');
     if (window.setDynamicIslandState) {
@@ -252,7 +223,6 @@
       });
     }
 
-    // Trigger visual pulse shockwave on liquid cluster
     var clusterEl = document.getElementById('voice-bubble-cluster');
     if (clusterEl) {
       clusterEl.classList.add('cluster-stop-pulse');
@@ -261,13 +231,12 @@
       }, 550);
     }
 
-    // Safely resume normal recognition listening loop
     resumeListening();
   }
   window.interruptVoiceSpeaking = interruptVoiceSpeaking;
 
   function handleCenterBubbleClick() {
-    // If agent is speaking, clicking immediately stops TTS and listens to user
+    
     if (isAgentSpeaking) {
       interruptVoiceSpeaking('center_bubble_click');
       return;
@@ -286,10 +255,8 @@
     isVoiceOpen = false;
     isCallActive = false;
 
-    // Stop VAD
     stopVAD();
 
-    // Clean up hardware noise suppression stream
     if (noiseAudioStream) {
       try {
         noiseAudioStream.getTracks().forEach(function (t) { t.stop(); });
@@ -297,7 +264,6 @@
       noiseAudioStream = null;
     }
 
-    // Clean up timers & speech
     if (sessionTimerInterval) { clearInterval(sessionTimerInterval); sessionTimerInterval = null; }
     if (animFrameId) { cancelAnimationFrame(animFrameId); animFrameId = null; }
     if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; }
@@ -313,36 +279,31 @@
 
     document.removeEventListener('keydown', onVoiceKeyDown);
 
-    // Export summary to main chat session
     exportVoiceToChat();
 
-    // ── TRANSITION: Voice → Chat ──────────────────────────────────────────
     var mainView = document.querySelector('.main-view');
     var fi = document.querySelector('.floating-input-container');
 
     if (vcView) {
-      // 1. Play exit animation on voice panel
+      
       vcView.classList.remove('is-entering');
       vcView.classList.add('is-exiting');
 
       function onExitDone() {
         vcView.removeEventListener('animationend', onExitDone);
-        // 2. Hide voice panel completely
+        
         vcView.style.display = 'none';
         vcView.setAttribute('aria-hidden', 'true');
         vcView.classList.remove('is-exiting');
 
-        // 3. Restore main floating input
         if (fi) fi.style.display = '';
 
-        // 4. Restore dynamic island from voice mode
         var islandWrapperClose = document.querySelector('.dynamic-island-wrapper');
         if (islandWrapperClose) islandWrapperClose.classList.remove('island-in-voice', 'island-voice-hidden');
         if (window.setDynamicIslandState) {
           window.setDynamicIslandState('ready', { keepTimer: false });
         }
 
-        // 5. Bloom the chat back in
         if (mainView) {
           mainView.classList.remove('chat-is-exiting');
           mainView.classList.add('chat-is-entering');
@@ -355,7 +316,6 @@
       }
       vcView.addEventListener('animationend', onExitDone);
 
-      // Safety fallback: if animationend never fires (hidden, reduced motion), clean up after 500ms
       setTimeout(function () {
         if (vcView && vcView.style.display !== 'none') {
           vcView.style.display = 'none';
@@ -374,10 +334,10 @@
         }
       }, 550);
     } else {
-      // Fallback if vcView was never set
+      
       if (fi) fi.style.display = '';
     }
-    // ─────────────────────────────────────────────────────────────────────
+    
   }
 
   function onVoiceKeyDown(e) {
@@ -393,9 +353,8 @@
     }
   }
 
-  // --------------------------------------------------------------------------
-  // Mute / Unmute
-  // --------------------------------------------------------------------------
+  
+  
   function toggleVoiceMute() {
     isMuted = !isMuted;
     if (vcMuteBtn) {
@@ -429,9 +388,8 @@
     vcTimer.textContent = m + ':' + s;
   }
 
-  // --------------------------------------------------------------------------
-  // Message Rendering (Identical to normal Neura chat)
-  // --------------------------------------------------------------------------
+  
+  
   function appendVoiceAIMessage(text) {
     if (!vcThread) return;
     var d = new Date();
@@ -475,9 +433,8 @@
     voiceConversation.push({ role: 'user', text: text, ts: ts });
   }
 
-  // --------------------------------------------------------------------------
-  // Real-time Live Speech Bubble (Updated live as you speak)
-  // --------------------------------------------------------------------------
+  
+  
   function updateLiveUserBubble(text) {
     if (!vcThread || !text) return;
 
@@ -515,7 +472,7 @@
     var ts = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
 
     if (liveRow && liveBubble) {
-      // Transition from live bubble to permanent chat bubble
+      
       liveRow.className = 'message-row user';
       liveRow.removeAttribute('id');
 
@@ -538,9 +495,8 @@
     }
   }
 
-  // --------------------------------------------------------------------------
-  // Typing Indicator (Claude Loading Dots Animation)
-  // --------------------------------------------------------------------------
+  
+  
   function showVoiceTyping() {
     removeVoiceTyping();
     if (!vcThread) return;
@@ -576,9 +532,8 @@
     if (el && el.parentNode) el.parentNode.removeChild(el);
   }
 
-  // --------------------------------------------------------------------------
-  // Helpers
-  // --------------------------------------------------------------------------
+  
+  
   function scrollToBottom() {
     if (vcScrollArea) {
       vcScrollArea.scrollTop = vcScrollArea.scrollHeight;
@@ -587,34 +542,13 @@
     }
   }
 
-  /**
-   * formatProse — renders Neura voice output text into well-structured HTML.
-   *
-   * Supported conventions (international prose standards):
-   *   **bold**          → <strong>
-   *   *italic*          → <em>
-   *   `code`            → <code>
-   *   • / - / * bullet  → <ul><li>
-   *   1. / 2. numbered  → <ol><li>
-   *   > blockquote      → <blockquote>
-   *   ## Heading 2      → <h3> (scaled down for chat)
-   *   ### Heading 3     → <h4>
-   *   Blank line        → new <p> paragraph
-   *   Single newline    → space continuation (natural prose flow)
-   *
-   * Intentionally keeps output readable both as text (for TTS) and as HTML
-   * (for display). Does NOT escape HTML tags already in the text to allow
-   * pre-built HTML snippets to pass through.
-   */
   function formatProse(text) {
     if (!text || !text.trim()) return '';
 
     var raw = String(text).trim();
 
-    // ── 1. Normalize line endings ─────────────────────────────────────────────
     raw = raw.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
 
-    // ── 2. Split into logical blocks on blank lines ───────────────────────────
     var blocks = raw.split(/\n{2,}/);
     var html = '';
 
@@ -624,28 +558,24 @@
 
       var lines = block.split('\n');
 
-      // ── Heading 2 (##) ──────────────────────────────────────────────────────
       if (/^##\s+/.test(lines[0]) && lines.length === 1) {
         var htext = lines[0].replace(/^##\s+/, '');
         html += '<h3 class="voice-prose-heading">' + inlineFormat(htext) + '</h3>';
         continue;
       }
 
-      // ── Heading 3 (###) ─────────────────────────────────────────────────────
       if (/^###\s+/.test(lines[0]) && lines.length === 1) {
         var htext3 = lines[0].replace(/^###\s+/, '');
         html += '<h4 class="voice-prose-subheading">' + inlineFormat(htext3) + '</h4>';
         continue;
       }
 
-      // ── Blockquote (lines starting with >) ───────────────────────────────────
       if (lines.every(function (l) { return /^>\s*/.test(l); })) {
         var qlines = lines.map(function (l) { return inlineFormat(l.replace(/^>\s*/, '')); });
         html += '<blockquote class="voice-prose-quote">' + qlines.join('<br>') + '</blockquote>';
         continue;
       }
 
-      // ── Unordered list (bullets: • - *) ──────────────────────────────────────
       var isBulletBlock = lines.every(function (l) { return /^(\u2022|-|\*)\s+.+/.test(l.trim()); });
       if (isBulletBlock) {
         html += '<ul class="voice-prose-list">';
@@ -657,7 +587,6 @@
         continue;
       }
 
-      // ── Ordered / Numbered list (1. 2. 3.) ───────────────────────────────────
       var isNumBlock = lines.every(function (l) { return /^\d+\.\s+.+/.test(l.trim()); });
       if (isNumBlock) {
         html += '<ol class="voice-prose-list">';
@@ -669,7 +598,6 @@
         continue;
       }
 
-      // ── Mixed paragraph with embedded bullets ─────────────────────────────────
       var hasMixedBullets = lines.some(function (l) { return /^(\u2022|-|\*|\d+\.)\s+/.test(l.trim()); });
       if (hasMixedBullets) {
         var mixHtml = '';
@@ -692,9 +620,8 @@
         continue;
       }
 
-      // ── Standard paragraph block ──────────────────────────────────────────────
-      // Single newlines within a block are treated as soft-wraps (joined with space),
-      // matching international prose standards where a manual line break ≠ new paragraph.
+      
+      
       var paraText = lines.join(' ');
       html += '<p class="voice-prose-para">' + inlineFormat(paraText) + '</p>';
     }
@@ -702,18 +629,14 @@
     return html || '<p>' + inlineFormat(raw) + '</p>';
   }
 
-  /**
-   * inlineFormat — applies inline markdown formatting to a single text span.
-   * Handles: **bold**, *italic*, `code`, and escapes HTML entities.
-   */
   function inlineFormat(str) {
     if (!str) return '';
     var s = esc(str);
-    // Bold (**text**)
+    
     s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    // Italic (*text*) — only single asterisks NOT part of **
+    
     s = s.replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>');
-    // Inline code (`text`)
+    
     s = s.replace(/`([^`]+)`/g, '<code class="voice-inline-code">$1</code>');
     return s;
   }
@@ -1147,7 +1070,7 @@
     }
 
     var utter = new SpeechSynthesisUtterance(clean);
-    currentUtterance = utter; // Keep reference to prevent Chrome GC
+    currentUtterance = utter; 
     utter.lang = 'id-ID';
     utter.rate = 1.0;
     utter.pitch = 1.02;
@@ -1186,7 +1109,6 @@
     utter.onend = finishSpeaking;
     utter.onerror = finishSpeaking;
 
-    // Safety timeout: Chrome TTS can stall or fail without firing onend/onerror
     var estimatedMs = Math.max(3000, Math.min(22000, (clean.length / 10) * 1000 + 2500));
     speakSafetyTimer = setTimeout(function () {
       finishSpeaking();
@@ -1198,7 +1120,7 @@
           window.speechSynthesis.resume();
         }
         window.speechSynthesis.speak(utter);
-        // Start duplex listener to detect stop command while Neura is speaking
+        
         setTimeout(function () {
           if (isAgentSpeaking && isCallActive && !isMuted) {
             startRecognitionTurn();
@@ -1218,9 +1140,8 @@
     }
   };
 
-  // --------------------------------------------------------------------------
-  // Export Voice Conversation to Main Chat Session
-  // --------------------------------------------------------------------------
+  
+  
   function exportVoiceToChat() {
     if (voiceConversation.length === 0) return;
     var dur = formatDur(sessionSeconds);
@@ -1238,9 +1159,8 @@
     return m > 0 ? m + 'm ' + sec + 's' : sec + 's';
   }
 
-  // --------------------------------------------------------------------------
-  // Orb Canvas Graphic
-  // --------------------------------------------------------------------------
+  
+  
   function setOrbState(state) {
     orbState = state;
     if (vcOrbCanvas) vcOrbCanvas.className = 'orb-' + state;
@@ -1261,7 +1181,6 @@
     function draw() {
       orbT += 0.02;
 
-      // 1. Draw Mini Top Orb (if present)
       if (vcOrbCtx && vcOrbCanvas) {
         var W = vcOrbCanvas.width;
         var H = vcOrbCanvas.height;
@@ -1275,7 +1194,6 @@
         var wave = orbState === 'speaking' ? Math.sin(orbT * 3.5) * 3 : Math.sin(orbT * 1.5) * 1.5;
         var r = base + wave;
 
-        // Outer glow
         var haloR = r * 1.4;
         var hg = vcOrbCtx.createRadialGradient(cx, cy, r * 0.5, cx, cy, haloR);
         hg.addColorStop(0, 'rgba(217,119,87,0.3)');
@@ -1286,7 +1204,6 @@
         vcOrbCtx.fillStyle = hg;
         vcOrbCtx.fill();
 
-        // Core sphere
         var og = vcOrbCtx.createRadialGradient(cx - r * 0.18, cy - r * 0.2, r * 0.02, cx, cy, r);
         og.addColorStop(0, '#d97757');
         og.addColorStop(0.35, '#c96040');
@@ -1303,7 +1220,6 @@
         vcOrbCtx.fill();
         vcOrbCtx.restore();
 
-        // Top gloss highlight
         var gg = vcOrbCtx.createRadialGradient(cx - r * 0.25, cy - r * 0.28, 0, cx - r * 0.25, cy - r * 0.28, r * 0.5);
         gg.addColorStop(0, 'rgba(255,255,255,0.32)');
         gg.addColorStop(0.5, 'rgba(255,255,255,0.08)');
@@ -1314,7 +1230,6 @@
         vcOrbCtx.fill();
       }
 
-      // 2. Draw Center Floating Sky-Blue / Cloud Bubble (matching screenshot)
       drawCenterBubble();
 
       animFrameId = requestAnimationFrame(draw);
@@ -1341,7 +1256,6 @@
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.clip();
 
-    // 1. Deep Sky Blue Backdrop Gradient
     var skyGrad = ctx.createLinearGradient(cx, 0, cx, H);
     skyGrad.addColorStop(0.0, '#1d5fe8');
     skyGrad.addColorStop(0.35, '#2563eb');
@@ -1350,12 +1264,10 @@
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Wave animation rate based on state
     var speedMul = (orbState === 'speaking' ? 2.6 : (orbState === 'processing' ? 2.0 : 1.0));
     var t = orbT * speedMul;
 
-    // 2. Soft billowing white cloud mass in lower half (matching screenshot)
-    // Cloud swell 1 (center billowing up)
+    
     var c1x = cx + Math.sin(t * 1.3) * (r * 0.16);
     var c1y = cy + (r * 0.35) + Math.cos(t * 1.0) * (r * 0.08);
     var g1 = ctx.createRadialGradient(c1x, c1y, 0, c1x, c1y, r * 0.85);
@@ -1366,7 +1278,6 @@
     ctx.fillStyle = g1;
     ctx.fillRect(0, 0, W, H);
 
-    // Cloud swell 2 (left flank)
     var c2x = cx - (r * 0.35) + Math.cos(t * 0.9) * (r * 0.12);
     var c2y = cy + (r * 0.42) + Math.sin(t * 1.2) * (r * 0.08);
     var g2 = ctx.createRadialGradient(c2x, c2y, 0, c2x, c2y, r * 0.78);
@@ -1377,7 +1288,6 @@
     ctx.fillStyle = g2;
     ctx.fillRect(0, 0, W, H);
 
-    // Cloud swell 3 (right flank)
     var c3x = cx + (r * 0.32) - Math.sin(t * 1.05) * (r * 0.12);
     var c3y = cy + (r * 0.38) + Math.cos(t * 1.4) * (r * 0.07);
     var g3 = ctx.createRadialGradient(c3x, c3y, 0, c3x, c3y, r * 0.72);
@@ -1388,7 +1298,6 @@
     ctx.fillStyle = g3;
     ctx.fillRect(0, 0, W, H);
 
-    // 3. Subtle ambient top gloss
     var topGlow = ctx.createRadialGradient(cx, cy - r * 0.5, 0, cx, cy - r * 0.5, r * 0.6);
     topGlow.addColorStop(0.0, 'rgba(255, 255, 255, 0.35)');
     topGlow.addColorStop(0.65, 'rgba(255, 255, 255, 0.06)');
@@ -1400,7 +1309,6 @@
 
     ctx.restore();
 
-    // 4. Subtle spherical rim stroke
     ctx.beginPath();
     ctx.arc(cx, cy, r - 0.5, 0, Math.PI * 2);
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
@@ -1408,9 +1316,8 @@
     ctx.stroke();
   }
 
-  // --------------------------------------------------------------------------
-  // Expose Globals
-  // --------------------------------------------------------------------------
+  
+  
   window.openVoiceChat = openVoiceChat;
   window.closeVoiceChat = closeVoiceChat;
   window.toggleVoiceMute = toggleVoiceMute;
@@ -1429,23 +1336,21 @@
     }
   };
 
-  // --------------------------------------------------------------------------
-  // Startup Cleanup — strip any stuck transition classes on page load/refresh
-  // --------------------------------------------------------------------------
+  
+  
   document.addEventListener('DOMContentLoaded', function () {
     var mainView = document.querySelector('.main-view');
     if (mainView) {
       mainView.classList.remove('chat-is-exiting', 'chat-is-entering');
     }
 
-    // Ensure island is always visible on page load
     var islandWrapper = document.querySelector('.dynamic-island-wrapper');
     if (islandWrapper) islandWrapper.classList.remove('island-voice-hidden', 'island-in-voice');
 
     var voiceView = document.getElementById('voice-chat-view');
     if (voiceView) {
       voiceView.classList.remove('is-entering', 'is-exiting');
-      // Ensure voice panel is hidden and chat input is visible on load
+      
       if (!isVoiceOpen) {
         voiceView.style.display = 'none';
         voiceView.setAttribute('aria-hidden', 'true');

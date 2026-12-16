@@ -745,14 +745,12 @@
 </head>
 <body>
 
-  <!-- Ambient background glow & grid -->
   <div class="ambient-mesh">
     <div class="ambient-orb ambient-orb-1" id="ambient-orb-1"></div>
     <div class="ambient-orb ambient-orb-2"></div>
   </div>
   <div class="grid-overlay"></div>
 
-  <!-- Top Navigation Bar -->
   <header class="top-nav">
     <a href="/welcome.html" class="nav-brand">
       <div class="nav-logo-badge">
@@ -777,10 +775,8 @@
     </div>
   </header>
 
-  <!-- Main Content Wrapper -->
   <main class="main-wrapper">
 
-    <!-- Hero Header -->
     <section class="hero-header">
       <div class="hero-badge">
         <span class="pulsing-dot"></span>
@@ -792,7 +788,6 @@
       </p>
     </section>
 
-    <!-- Dynamic Island Pill Mockup -->
     <div class="island-container">
       <div class="island-pill" id="demo-island-pill" title="Klik untuk menguji reaksi kapsul pulau dinamis">
         <div class="island-pet-mini">
@@ -812,28 +807,24 @@
       </div>
     </div>
 
-    <!-- Main Stage Grid -->
     <div class="stage-grid">
 
-      <!-- Left: NeuraPet Interactive Stage Card -->
       <div class="pet-stage-card" id="pet-stage">
         <div class="pet-stage-glow" id="pet-glow"></div>
         <div class="particle-cloud" id="particle-cloud"></div>
 
-        <!-- Speech Bubble -->
         <div class="pet-speech-bubble" id="pet-speech">
           Halo! Aku NeuraPet, asisten AI kamu. Elus aku ya! âœ¨
         </div>
 
-        <!-- NeuraPet Character Body -->
         <div class="neurapet-character" id="neurapet-body" title="Klik 1x untuk mengelus, klik 3x cepat untuk joget!">
           <svg viewBox="0 0 100 76" fill="none" class="pet-svg" id="neurapet-svg">
-            <!-- Ghost Body / Head -->
+            
             <path id="neurapet-head" d="M 50 6 C 78 6 95 18 95 39 C 95 60 78 71 50 71 C 22 71 5 60 5 39 C 5 18 22 6 50 6 Z" />
-            <!-- Eyes Container -->
+            
             <g class="neurapet-eyes-wrapper" id="neurapet-eyes-wrapper">
               <g class="neurapet-eyes-track" id="neurapet-eyes-track">
-                <!-- Regular Oval Eyes -->
+                
                 <ellipse cx="33" cy="44" rx="5.5" ry="8" transform="rotate(6 33 44)" fill="#000000" />
                 <ellipse cx="67" cy="44" rx="5.5" ry="8" transform="rotate(-6 67 44)" fill="#000000" />
               </g>
@@ -841,7 +832,6 @@
           </svg>
         </div>
 
-        <!-- Stage Interaction Buttons -->
         <div class="stage-footer">
           <button type="button" class="stage-action-btn btn-primary" id="btn-pet-action">
             <span>âœ¨</span>
@@ -862,10 +852,8 @@
         </div>
       </div>
 
-      <!-- Right: Controls & Mood Studio -->
       <div class="controls-panel">
 
-        <!-- Card 1: Status & Mood Presets -->
         <div class="control-card">
           <div class="card-heading">
             <span>Kondisi &amp; Mood Klinis</span>
@@ -900,7 +888,6 @@
           </div>
         </div>
 
-        <!-- Card 2: Manual Eye Expression Selector -->
         <div class="control-card">
           <div class="card-heading">
             <span>Bentuk Mata &amp; Ekspresi</span>
@@ -916,7 +903,6 @@
           </div>
         </div>
 
-        <!-- Card 3: Interactive Physics & Features Toggles -->
         <div class="control-card">
           <div class="card-heading">
             <span>Sensor &amp; Fitur Interaktif</span>
@@ -957,7 +943,6 @@
 
     </div>
 
-    <!-- Integration Code Snippet -->
     <section class="snippet-card">
       <div class="card-heading">
         <span>Cara Mengintegrasikan NeuraPet ke Web Anda</span>
@@ -988,14 +973,10 @@
 
   </main>
 
-  <!-- Page Footer -->
   <footer class="page-footer">
     Neura AI Diagnostic System &bull; NeuraPet Interactive Showcase &bull; 2026 Neura Health
   </footer>
 
-  <!-- ==========================================================================
-       9. Interactive NeuraPet Engine JavaScript
-       ========================================================================== -->
   <script>
   (function () {
     'use strict';

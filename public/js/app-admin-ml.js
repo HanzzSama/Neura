@@ -1,9 +1,3 @@
-/**
- * public/js/app-admin-ml.js
- * =========================
- * Role: Admin (Administrator & ML Engineer)
- * Model Training Live Progress Visualizer & Polling Mechanism (/train, /progress).
- */
 
 
 function renderProgressOutput(data) {
@@ -49,9 +43,6 @@ function renderProgressOutput(data) {
   `);
 }
 
-// --------------------------------------------------------------------------
-// Training Polling Mechanism
-// --------------------------------------------------------------------------
 function startProgressPolling(totalEpochs, runId) {
   if (trainingPollInterval) {
     clearInterval(trainingPollInterval);
@@ -103,7 +94,6 @@ function startProgressPolling(totalEpochs, runId) {
         if (data.report) finalReport = data.report;
       }
 
-      // Stepwise catch-up: advance rendered round smoothly towards serverProgress.length
       if (renderedRound < serverProgress.length) {
         const step = Math.max(1, Math.min(2, Math.ceil((serverProgress.length - renderedRound) / 2)));
         renderedRound = Math.min(renderedRound + step, serverProgress.length);
@@ -111,7 +101,6 @@ function startProgressPolling(totalEpochs, runId) {
         applyRoundUI(renderedRound, epData);
       }
 
-      // When training finishes and frontend has rendered all rounds up to totalEpochs / serverProgress
       if (isServerDone && (renderedRound >= totalEpochs || (serverProgress.length > 0 && renderedRound >= serverProgress.length))) {
         clearInterval(trainingPollInterval);
         trainingPollInterval = null;
@@ -175,7 +164,7 @@ function startProgressPolling(totalEpochs, runId) {
         }
       }
     } catch (err) {
-      // Silent error during poll
+      
     }
   }, 100);
 }

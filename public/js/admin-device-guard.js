@@ -1,17 +1,9 @@
-/**
- * public/js/admin-device-guard.js
- * =================================
- * Neura AI — Admin Device Restriction Guard.
- * 
- * Melarang akses halaman Administrator pada rasio perangkat Mobile maupun Tablet Mini
- * (Breakpoint: Lebar Layar <= 1024px).
- * Menampilkan Full-Page Alert dengan opsi beralih ke mode Pasien atau keluar sesi.
- */
+
 
 (function () {
   'use strict';
 
-  var RESTRICTED_MAX_WIDTH = 1024; // Mencakup Mobile (<=767px) dan Tablet Mini (768px - 1024px)
+  var RESTRICTED_MAX_WIDTH = 1024; 
   var OVERLAY_ID = 'admin-device-alert-overlay';
 
   function isRestrictedScreen() {
@@ -28,7 +20,7 @@
 
   function isAdminContext() {
     try {
-      // 1. Cek Sesi / Role Admin Aktif
+      
       var role = '';
       if (typeof getCurrentUserRole === 'function') {
         role = getCurrentUserRole();
@@ -39,7 +31,6 @@
                         localStorage.getItem('neura_admin_authenticated') === 'true' ||
                         sessionStorage.getItem('neura_admin_session') === 'true';
 
-      // 2. Cek apakah ada Admin Room yang sedang aktif di DOM
       var mainView = document.querySelector('.main-view');
       var isAdminRoomActive = mainView && mainView.classList.contains('admin-room-active');
 
@@ -51,11 +42,9 @@
         return style.display !== 'none' && el.getAttribute('aria-hidden') !== 'true';
       });
 
-      // 3. Cek Modal Admin Nakes
       var adminModal = document.getElementById('admin-nakes-modal');
       var isModalOpen = adminModal && adminModal.classList.contains('open');
 
-      // 4. Cek Halaman Struktur dengan mode admin atau role admin
       var isStrukturPage = window.location.pathname.indexOf('struktur') !== -1;
       var urlParams = new URLSearchParams(window.location.search);
       var modeParam = urlParams.get('mode');
@@ -150,7 +139,6 @@
 
     document.body.appendChild(overlay);
 
-    // Event handler tombol Beralih ke Mode Pasien
     var btnUserMode = overlay.querySelector('#admin-guard-btn-user-mode');
     if (btnUserMode) {
       btnUserMode.addEventListener('click', function () {
@@ -158,7 +146,6 @@
       });
     }
 
-    // Event handler tombol Keluar Sesi Admin
     var btnLogout = overlay.querySelector('#admin-guard-btn-logout');
     if (btnLogout) {
       btnLogout.addEventListener('click', function () {
@@ -171,25 +158,21 @@
 
   function handleSwitchToUserMode() {
     try {
-      // 1. Tutup admin room jika sedang terbuka
+      
       if (typeof switchAdminRoom === 'function') {
         switchAdminRoom('chat');
       }
       var mainView = document.querySelector('.main-view');
       if (mainView) mainView.classList.remove('admin-room-active');
 
-      // 2. Tutup admin nakes modal jika terbuka
       var adminModal = document.getElementById('admin-nakes-modal');
       if (adminModal) adminModal.classList.remove('open');
 
-      // 3. Ubah role menjadi User / Pasien
       localStorage.setItem('neura_user_role', 'User');
 
-      // Sinkronisasi UI
       if (typeof syncUserProfileUI === 'function') syncUserProfileUI();
       if (typeof syncAdminNavVisibility === 'function') syncAdminNavVisibility();
 
-      // Jika berada di halaman struktur / riset, arahkan kembali ke /app
       if (window.location.pathname.indexOf('struktur') !== -1 || window.location.pathname.indexOf('riset') !== -1) {
         window.location.href = '/app';
         return;
@@ -230,7 +213,7 @@
     var inAdmin = isAdminContext();
 
     if (isRestricted && inAdmin) {
-      // Tampilkan Alert Page Full
+      
       var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
       var height = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
 
@@ -245,7 +228,7 @@
       overlay.setAttribute('aria-hidden', 'false');
       document.body.classList.add('admin-device-blocked');
     } else {
-      // Sembunyikan Alert
+      
       overlay.style.display = 'none';
       overlay.classList.remove('visible');
       overlay.setAttribute('aria-hidden', 'true');
@@ -253,7 +236,6 @@
     }
   }
 
-  // Intercept switchAdminRoom agar langsung memblokir jika dipanggil di layar <= 1024px
   function patchSwitchAdminRoom() {
     if (typeof window.switchAdminRoom === 'function' && !window.switchAdminRoom._patchedByDeviceGuard) {
       var origSwitch = window.switchAdminRoom;
@@ -278,7 +260,6 @@
     }
   }
 
-  // Intercept openNakesAdminModal
   function patchOpenNakesModal() {
     if (typeof window.openNakesAdminModal === 'function' && !window.openNakesAdminModal._patchedByDeviceGuard) {
       var origModal = window.openNakesAdminModal;
@@ -301,13 +282,12 @@
     }
   }
 
-  // Delegated click interceptor untuk semua link & tombol navigasi admin di layar mobile/tablet
   document.addEventListener('click', function (e) {
     if (!isRestrictedScreen()) return;
 
     var target = e.target && e.target.closest ? e.target.closest('.admin-menu-item, [data-admin-only], #sidebar-dashboard-link, #sidebar-admin-hub-link, #sidebar-files-link, #sidebar-research-admin-link, #sidebar-database-link') : null;
     if (target) {
-      // Kecualikan tombol toggle accordion menu
+      
       if (target.id === 'admin-menu-toggle-btn') return;
       e.preventDefault();
       e.stopPropagation();
@@ -329,7 +309,6 @@
     }
   }, true);
 
-  // Inisialisasi Event Listeners
   window.addEventListener('resize', checkAdminDeviceGuard, { passive: true });
   window.addEventListener('orientationchange', checkAdminDeviceGuard);
 
@@ -347,7 +326,6 @@
     checkAdminDeviceGuard();
   }
 
-  // Observer agar selalu responsif terhadap perubahan role atau navigasi DOM
   var mutationTimeout = null;
   var observer = new MutationObserver(function () {
     if (mutationTimeout) clearTimeout(mutationTimeout);

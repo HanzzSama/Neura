@@ -1,7 +1,4 @@
-/**
- * public/js/help-fab.js
- * Floating Help / FAQ Button & Modal Popup FAQ Lengkap untuk semua halaman Neura AI.
- */
+
 (function () {
   'use strict';
 
@@ -316,7 +313,6 @@
     document.body.classList.add('has-chat-composer');
   }
 
-  // Modal DOM
   var backdrop = document.createElement('div');
   backdrop.id = 'neura-faq-modal-backdrop';
   backdrop.innerHTML =
@@ -710,7 +706,6 @@
     if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closeFaqModal();
   });
 
-  // Floating Button
   var btn = document.createElement('button');
   btn.type = 'button';
   btn.id = 'neura-help-fab';

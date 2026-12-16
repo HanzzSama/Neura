@@ -1,29 +1,13 @@
-/**
- * ══════════════════════════════════════════════════════════════════════════════
- * NEURA  —  IRIS APERTURE PAGE TRANSITION & REFRESH ENGINE  v4.2
- * ══════════════════════════════════════════════════════════════════════════════
- * Fitur:
- *  - Effect Lubang Membesar & Mengecil (Optical Iris Aperture Canvas 2D):
- *    * Saat berpindah halaman / refresh: Lubang aperture mengecil ke pusat/kursor
- *    * Saat tiba di halaman tujuan / setelah refresh: Lubang aperture membesar mekar
- *  - Intersepsi Shortcut Refresh: Menangkap Ctrl+R, Ctrl+Shift+R, F5, Cmd+R
- *    menjalankan animasi lubang mengecil sebelum reload.
- *  - Intersepsi Tombol Refresh Bawaan Browser: Menangkap beforeunload & pagehide,
- *    langsung memicu transisi lubang mengecil dan mendeteksi PerformanceNavigationTiming
- *    agar saat halaman reloaded dibuka, efek lubang membesar langsung berjalan.
- *  - Pre-render Blocking di <head>: Mencegah flash layar putih saat transisi.
- *  - Sinkronisasi dengan auth-cleared pada Workspace Dashboard (/app).
- * ══════════════════════════════════════════════════════════════════════════════
- */
+
 
 (function () {
   'use strict';
 
   var OVERLAY_COLOR     = '#080810';
-  var EXIT_DELAY_MS     = 45;   // Jeda mikro sebelum lubang mulai mengecil
-  var EXIT_DURATION_MS  = 620;  // Durasi lubang mengecil hingga tertutup
-  var ENTRY_DELAY_MS    = 140;  // Jeda mikro di halaman tujuan sebelum lubang mekar
-  var ENTRY_DURATION_MS = 1150; // Durasi lubang membesar membuka halaman
+  var EXIT_DELAY_MS     = 45;   
+  var EXIT_DURATION_MS  = 620;  
+  var ENTRY_DELAY_MS    = 140;  
+  var ENTRY_DURATION_MS = 1150; 
   var AUTH_MAX_WAIT_MS  = 3000;
 
   var KEY_X       = 'neura_iris_x';
@@ -31,7 +15,6 @@
   var KEY_ACTIVE  = 'neura_iris_active';
   var KEY_REFRESH = 'neura_iris_refresh';
 
-  // Koordinat live kursor untuk posisi pusat lubang aperture
   var liveCursorX = null;
   var liveCursorY = null;
 
@@ -40,7 +23,6 @@
     liveCursorY = e.clientY;
   }, { passive: true });
 
-  // Navigation Timing API: Mendeteksi apakah halaman dibuka akibat reload/refresh browser
   function isPageReload() {
     try {
       if (window.performance) {
@@ -49,14 +31,13 @@
           return navEntries[0].type === 'reload';
         }
         if (performance.navigation) {
-          return performance.navigation.type === 1; // TYPE_RELOAD
+          return performance.navigation.type === 1; 
         }
       }
     } catch (e) {}
     return false;
   }
 
-  // Precision Cubic-Bezier Easing Solvers (Halus & bebas stutter 60-120 FPS)
   function createBezier(p1x, p1y, p2x, p2y) {
     function bx(t) { return 3 * (1 - t) * (1 - t) * t * p1x + 3 * (1 - t) * t * t * p2x + t * t * t; }
     function by(t) { return 3 * (1 - t) * (1 - t) * t * p1y + 3 * (1 - t) * t * t * p2y + t * t * t; }
@@ -76,7 +57,6 @@
     };
   }
 
-  // Kurva natural S-Curve untuk mengecil & Gentle QuintOut untuk membesar
   var easeExit  = createBezier(0.55, 0, 0.25, 1);
   var easeEntry = createBezier(0.2, 1, 0.32, 1);
 
@@ -85,7 +65,6 @@
   var isAnimating = false;
   var animFrameId = null;
 
-  // ── Scroll & Overflow Lock (Mencegah Scrollbar & Overflow Gutter selama Loading Screen) ──
   function lockScroll() {
     try {
       if (document.documentElement) {
@@ -108,7 +87,6 @@
     } catch (e) {}
   }
 
-  // Inject CSS lock styles sedini mungkin di <head> agar scrollbar tidak pernah muncul saat transisi
   (function injectLockStyle() {
     if (document.getElementById('neura-transition-lock')) return;
     var style = document.createElement('style');
@@ -147,10 +125,6 @@
     if (target) target.appendChild(style);
   })();
 
-  /**
-   * Menghitung radius maksimal untuk menutupi seluruh 4 sudut viewport
-   * dari titik pusat kursor/layar manapun.
-   */
   function calcMaxRadius(originX, originY) {
     var w = Math.max(window.innerWidth, document.documentElement.clientWidth || 0);
     var h = Math.max(window.innerHeight, document.documentElement.clientHeight || 0);
@@ -161,9 +135,6 @@
     return Math.ceil(Math.max(d1, d2, d3, d4) * 1.15) + 36;
   }
 
-  /**
-   * Inisialisasi Hardware Canvas 2D
-   */
   function initCanvas() {
     lockScroll();
 
@@ -228,23 +199,17 @@
     unlockScroll();
   }
 
-  /**
-   * Menggambar bingkai gelap solid dengan lubang optik aperture melingkar
-   * (feathered multi-stop gradient) yang membesar atau mengecil.
-   */
   function drawAperture(originX, originY, radius) {
     if (!ctx || !canvasEl) return;
     var w = Math.max(window.innerWidth, document.documentElement.clientWidth || 0);
     var h = Math.max(window.innerHeight, document.documentElement.clientHeight || 0);
 
-    // Bingkai latar belakang solid gelap (overscan 24px agar tidak ada celah subpixel pada scaling DPI)
     ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = OVERLAY_COLOR;
     ctx.fillRect(-24, -24, w + 48, h + 48);
 
     if (radius <= 0) return;
 
-    // Potong lubang aperture transparan di tengah dengan tepi halus (optical feathering)
     ctx.globalCompositeOperation = 'destination-out';
 
     if (radius > 4) {
@@ -270,10 +235,6 @@
     ctx.globalCompositeOperation = 'source-over';
   }
 
-  /**
-   * EFEK LUBANG MENGECIL (Exit Transition):
-   * Mengontraksikan lubang dari ukuran layar penuh hingga 0px ke pusat koordinat.
-   */
   function exitTransition(originX, originY, href, callback) {
     if (isAnimating) return;
     isAnimating = true;
@@ -297,14 +258,13 @@
         var rawProgress = Math.min(1, elapsed / EXIT_DURATION_MS);
         var eased = easeExit(rawProgress);
 
-        // Radius lubang mengecil dari maxR menuju 0
         var currentRadius = Math.max(0, maxR * (1 - eased));
         drawAperture(originX, originY, currentRadius);
 
         if (rawProgress < 1) {
           animFrameId = requestAnimationFrame(step);
         } else {
-          // Tutup sempurna (radius 0) saat selesai
+          
           drawAperture(originX, originY, 0);
           isAnimating = false;
 
@@ -320,10 +280,6 @@
     }, EXIT_DELAY_MS);
   }
 
-  /**
-   * EFEK LUBANG MEMBESAR (Entry Transition):
-   * Memekarkan lubang aperture dari radius 0px membesar lembut membuka halaman tujuan.
-   */
   function openIris() {
     if (!canvasEl) {
       initCanvas();
@@ -344,7 +300,6 @@
     var irisY = (liveCursorY !== null && !sessionStorage.getItem(KEY_REFRESH)) ? liveCursorY : rawY;
     var targetRadius = calcMaxRadius(irisX, irisY);
 
-    // Awali dengan kanvas solid (lubang radius 0)
     drawAperture(irisX, irisY, 0);
 
     setTimeout(function () {
@@ -357,16 +312,13 @@
         var rawProgress = Math.min(1, elapsed / ENTRY_DURATION_MS);
         var eased = easeEntry(rawProgress);
 
-        // Radius lubang membesar dari 0 menuju targetRadius
         var currentRadius = targetRadius * eased;
         drawAperture(irisX, irisY, currentRadius);
 
-        // Lepas blokir interaksi klik saat lubang terbuka 58%
         if (rawProgress > 0.58 && canvasEl && canvasEl.style.pointerEvents !== 'none') {
           canvasEl.style.pointerEvents = 'none';
         }
 
-        // Fade-out halus di 18% akhir pemuaian
         if (rawProgress > 0.82 && canvasEl) {
           var fadeT = (rawProgress - 0.82) / 0.18;
           canvasEl.style.opacity = String(Math.max(0, 1 - fadeT));
@@ -383,9 +335,6 @@
     }, ENTRY_DELAY_MS);
   }
 
-  /**
-   * Efek Lubang Mengecil Cepat saat tombol reload browser ditekan (beforeunload)
-   */
   function triggerUnloadApertureClose(originX, originY) {
     if (document.getElementById('neura-iris-closing-overlay')) return;
     lockScroll();
@@ -433,9 +382,6 @@
     });
   }
 
-  /**
-   * Koordinasi buka lubang dengan auth-cleared pada Workspace Dashboard (/app)
-   */
   function waitForAuthClearedThenOpen() {
     var opened = false;
     var timer = null;
@@ -469,9 +415,6 @@
     timer = setTimeout(doOpen, AUTH_MAX_WAIT_MS);
   }
 
-  /**
-   * Entry Transition: Berjalan di halaman tujuan saat dimuat atau saat reload
-   */
   function entryTransition() {
     var isReload = isPageReload();
     var shouldRun = false;
@@ -486,14 +429,12 @@
 
     if (!shouldRun) return;
 
-    // Reset posisi scroll pada landing page
     if (window.location.pathname === '/' || window.location.pathname.startsWith('/welcome')) {
       try {
         window.scrollTo(0, 0);
       } catch (e) {}
     }
 
-    // Siapkan canvas pada kondisi tertutup (radius: 0)
     initCanvas();
     drawAperture(window.innerWidth / 2, window.innerHeight / 2, 0);
 
@@ -504,16 +445,11 @@
       openIris();
     }
 
-    // Safety watchdog: menjamin layar tidak pernah terkunci
     setTimeout(function () {
       removeCanvas();
     }, 4500);
   }
 
-  /**
-   * Intersepsi Shortcut Refresh: Ctrl+R, Ctrl+Shift+R, F5, Cmd+R
-   * Menjalankan efek lubang mengecil sebelum me-reload halaman
-   */
   function setupRefreshShortcuts() {
     window.addEventListener('keydown', function (e) {
       var isR = e.key === 'r' || e.key === 'R' || e.keyCode === 82;
@@ -534,7 +470,6 @@
           sessionStorage.setItem(KEY_REFRESH, 'true');
         } catch (err) {}
 
-        // Efek lubang mengecil -> panggil reload setelah tertutup
         exitTransition(originX, originY, null, function () {
           window.location.reload();
         });
@@ -542,10 +477,6 @@
     }, true);
   }
 
-  /**
-   * Intersepsi Tombol Refresh Bawaan Browser:
-   * Menangkap beforeunload & pagehide saat tombol reload toolbar ditekan
-   */
   function setupBrowserReloadButton() {
     function onUnload() {
       var originX = (liveCursorX !== null) ? liveCursorX : (window.innerWidth / 2);
@@ -565,9 +496,6 @@
     window.addEventListener('pagehide', onUnload);
   }
 
-  /**
-   * Intersepsi link navigasi internal
-   */
   function shouldIntercept(anchor) {
     if (!anchor || !anchor.href) return false;
     try {
@@ -606,10 +534,6 @@
     }, true);
   }
 
-  /**
-   * Pre-render blocking in head: Menutup layar dengan solid kanvas (radius 0)
-   * segera saat script dieksekusi di <head> sebelum browser menggambar frame pertama.
-   */
   function preRenderBlock() {
     var isReload = isPageReload();
     var shouldBlock = false;
@@ -627,7 +551,6 @@
     }
   }
 
-  // Public API
   window.NeuraTransition = {
     navigate: function (href, evt) {
       var x = evt ? evt.clientX : (window.innerWidth / 2);
@@ -645,14 +568,11 @@
     get busy() { return isAnimating; }
   };
 
-  // 1. Jalankan langsung di <head> untuk pre-render blocking
   preRenderBlock();
 
-  // 2. Pasang pendengar shortcut & tombol reload bawaan browser
   setupRefreshShortcuts();
   setupBrowserReloadButton();
 
-  // 3. Jalankan entry transition (lubang membesar) saat DOM siap
   function onReady() {
     entryTransition();
     interceptLinks();

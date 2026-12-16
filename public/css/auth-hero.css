@@ -1,13 +1,5 @@
-/* ==========================================================================
-   Neura Clinical Auth Portal — 3-Component Design
-   - Container: Layar pojok kanan, height: 100vh, max-width: 50% layar
-   - Komponen 1: Form Input Card (Transparent Frosted Glassmorphic)
-   - Komponen 2: References Card (Dark Rounded Minimalist)
-   - Komponen 3: Showcase Card (Tall Minimalist Typography + Frosted Glass Strip)
-   - Sesuai tema Neura: Warm Linen, Terracotta, Glassmorphism & High-Precision AI
-   ========================================================================== */
 
-/* ---------- Reset Brain Image (Tanpa Shadow) ---------- */
+
 .hero-brain-img,
 .hero-brain-canvas {
   width: 100%;
@@ -25,7 +17,6 @@
   -webkit-filter: none !important;
 }
 
-/* ---------- Overlay Backdrop ---------- */
 .auth-drawer-overlay {
   position: fixed;
   inset: 0;
@@ -43,7 +34,6 @@
   pointer-events: auto;
 }
 
-/* ---------- Full-Height Right Corner Container (Max-Width 50%) ---------- */
 .hero-auth-drawer {
   position: fixed;
   top: 0;
@@ -53,11 +43,11 @@
   max-width: 50vw;
   height: 100vh;
   z-index: 1210;
-  /* background: rgba(247, 245, 239, 0.45); */
+  
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
   border-left: 1px solid rgba(217, 119, 87, 0.16);
-  /* box-shadow: -20px 0 60px rgba(0, 0, 0, 0.14); */
+  
   box-sizing: border-box;
   color: var(--color-text, #1e1b18);
   overflow-y: auto;
@@ -68,7 +58,6 @@
   align-items: center;
   padding: 12px 14px;
 
-  /* Animasi kemunculan: Slide dari kanan ke kiri */
   transform: translateX(100%);
   visibility: hidden;
   transition:
@@ -82,14 +71,12 @@
   visibility: visible;
 }
 
-/* Dark Mode Container Override */
 [data-theme="dark"] .hero-auth-drawer {
   background: rgba(20, 19, 18, 0.72);
   border-left-color: rgba(255, 255, 255, 0.1);
   box-shadow: -28px 0 80px rgba(0, 0, 0, 0.65);
 }
 
-/* Close Button (Top-Right) */
 .auth-card-close-btn {
   position: absolute;
   top: 10px;
@@ -122,7 +109,6 @@
   transform: rotate(90deg) scale(1.05);
 }
 
-/* Utility Hidden for state keeping */
 .visually-hidden {
   position: absolute !important;
   width: 1px !important;
@@ -135,7 +121,6 @@
   border: 0 !important;
 }
 
-/* Inner Container */
 .auth-drawer-inner {
   width: 100%;
   max-width: 99%;
@@ -144,9 +129,6 @@
   box-sizing: border-box;
 }
 
-/* ==========================================================================
-   3-COMPONENT COMPOSITE GRID
-   ========================================================================== */
 .auth-composite-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -174,15 +156,11 @@
   box-sizing: border-box;
 }
 
-/* Shared Card Component Token */
 .auth-card-comp {
   box-sizing: border-box;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* ==========================================================================
-   KOMPONEN 1: Form Input Card (Transparent Glassmorphic)
-   ========================================================================== */
 .auth-comp-form-card {
   min-width: 0;
   height: 100%;
@@ -207,7 +185,6 @@
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
 }
 
-/* Top bar: Brand & Mode Switch */
 .comp1-top-row {
   display: flex;
   justify-content: space-between;
@@ -245,8 +222,6 @@
   color: #ece8e2;
 }
 
-/* Title row: "Log in" / "Sign up" + Google One-Click Pill
-   Pushed into middle-to-lower section via margin-top: auto */
 .comp1-title-row {
   display: flex;
   justify-content: space-between;
@@ -268,7 +243,6 @@
   color: #ffffff;
 }
 
-/* Google Pill button (Matching Pinterest pill from mockup) */
 .comp1-google-pill {
   display: inline-flex;
   align-items: center;
@@ -305,7 +279,6 @@
   flex-shrink: 0;
 }
 
-/* Viewport & Track for Sliding Forms */
 .auth-slider-viewport {
   width: 100%;
   max-width: 100%;
@@ -360,7 +333,6 @@
   box-sizing: border-box;
 }
 
-/* Pill Input Containers (Matching Reference Design) */
 .comp-input-pill {
   width: 100%;
   box-sizing: border-box;
@@ -440,7 +412,6 @@
   color: #948e85;
 }
 
-/* Inside-field button: "I forgot" */
 .comp-input-action-btn {
   background: #ffffff;
   border: none;
@@ -484,7 +455,6 @@
   color: var(--color-text, #1e1b18);
 }
 
-/* Bottom Action Row: Quote / Disclaimer + Capsule Submit Button */
 .comp1-action-row {
   display: flex;
   align-items: center;
@@ -507,7 +477,6 @@
   color: #9e9990;
 }
 
-/* Capsule Submit Button (Black pill with label and circular arrow icon) */
 .comp1-capsule-submit {
   display: inline-flex;
   align-items: center;
@@ -582,7 +551,6 @@
   background: var(--accent-primary, #d97757);
 }
 
-/* Loading State for capsule submit */
 .comp1-capsule-submit.is-loading {
   pointer-events: none;
   opacity: 0.85;
@@ -613,10 +581,6 @@
   text-decoration: underline;
 }
 
-/* ==========================================================================
-   KOMPONEN 1.5: Google Auth Button Card (Black Card Style)
-   Placed in between Form Card and References Card
-   ========================================================================== */
 .auth-comp-google-card {
   background: #181716;
   color: #ffffff;
@@ -654,7 +618,6 @@
   transform: translateY(0);
 }
 
-/* Hide Google Card when in step mode or logged in */
 .in-step-mode~.auth-comp-google-card,
 .is-logged-in~.auth-comp-google-card {
   display: none !important;
@@ -731,9 +694,6 @@
   color: #ffffff;
 }
 
-/* ==========================================================================
-   KOMPONEN 2: Dark References Card
-   ========================================================================== */
 .auth-comp-ref-card {
   background: #181716;
   color: #ffffff;
@@ -802,14 +762,11 @@
   color: var(--accent-primary-light, #fbf2ee);
 }
 
-/* ==========================================================================
-   KOMPONEN 3: Tall Showcase Card
-   ========================================================================== */
 .auth-comp-tall-card {
   min-width: 0;
   background: rgba(255, 255, 255, 0.95);
   border-radius: 28px;
-  /* padding: 20px 18px; */
+  
   border: 1px solid rgba(0, 0, 0, 0.05);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.06);
   display: flex;
@@ -826,7 +783,6 @@
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
 }
 
-/* Top Typography & Metadata */
 .comp3-header-row {
   display: flex;
   z-index: 2;
@@ -875,7 +831,6 @@
   color: #a39e94;
 }
 
-/* Center Visual Stage: Soft Coral Circle with Frosted Glass Pillar */
 .comp3-visual-stage {
   display: flex;
   align-items: center;
@@ -954,7 +909,6 @@
   font-weight: 500;
 }
 
-/* Bottom Brand Mark & Action Capsule */
 .comp3-footer-row {
   display: flex;
   z-index: 2;
@@ -1030,9 +984,6 @@
   background: #383633;
 }
 
-/* ==========================================================================
-   ALERT BOX
-   ========================================================================== */
 .auth-alert {
   padding: 11px 13px;
   border-radius: 12px;
@@ -1138,7 +1089,6 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* Registration Password Strength & Criteria Progress (Symmetrical Abstract Grid) */
 .reg-pw-meter {
   margin: 4px 2px 14px;
   padding: 10px 12px;
@@ -1275,9 +1225,6 @@
   border-color: rgba(255, 255, 255, 0.28);
 }
 
-/* ==========================================================================
-   ONBOARDING STEP PANES (Verify Email & Welcome)
-   ========================================================================== */
 .hero-auth-drawer.in-step-mode .comp1-top-row,
 .hero-auth-drawer.in-step-mode .comp1-title-row {
   display: none !important;
@@ -1380,9 +1327,6 @@
   box-shadow: 0 0 6px rgba(220, 38, 38, 0.7);
 }
 
-/* ==========================================================================
-   ADMIN IDENTITY SECURITY CARD (MINIMALIST & PREMIUM REDESIGN)
-   ========================================================================== */
 .admin-identity-card {
   width: 100%;
   box-sizing: border-box;
@@ -1422,7 +1366,6 @@
   }
 }
 
-/* Circular Shield Icon Badge */
 .admin-identity-badge {
   width: 36px;
   height: 36px;
@@ -1444,7 +1387,6 @@
   color: #f09277;
 }
 
-/* Info Section */
 .admin-identity-info {
   flex: 1;
   min-width: 0;
@@ -1508,7 +1450,6 @@
   color: #a39e96;
 }
 
-/* Status Pulse Dot */
 .admin-identity-status {
   display: flex;
   align-items: center;
@@ -1542,7 +1483,6 @@
   }
 }
 
-/* Email Input Verified Pill Highlight */
 .comp-input-pill.is-admin-verified {
   border-color: rgba(224, 122, 95, 0.38) !important;
   box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.1) !important;
@@ -1594,7 +1534,6 @@
   box-shadow: 0 6px 20px rgba(224, 122, 95, 0.32);
 }
 
-/* Admin 2FA OTP Specific Elements */
 .admin-card-handle {
   width: 38px;
   height: 4px;
@@ -1654,7 +1593,6 @@
   color: #78756E;
 }
 
-/* Kotak-Kotak Digit 2FA (Sleek Squircle Cards Matching Reference Design) */
 .admin-otp-boxes-wrap {
   display: flex;
   align-items: center;
@@ -1691,7 +1629,6 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
-/* Focused / Active Digit Box - Signature Terracotta Red Accent from Reference Image */
 .admin-otp-digit:focus {
   border-color: #D97757 !important;
   box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.22) !important;
@@ -1718,7 +1655,6 @@
   color: #FFFFFF;
 }
 
-/* Animasi Verifikasi (Auto-Check Pulse) */
 .admin-otp-boxes-wrap.is-verifying .admin-otp-digit {
   pointer-events: none;
   border-color: #D97757 !important;
@@ -1745,7 +1681,6 @@
   }
 }
 
-/* Animasi Sukses Verifikasi */
 .admin-otp-boxes-wrap.is-success .admin-otp-digit {
   border-color: #22C55E !important;
   background: rgba(34, 197, 94, 0.12) !important;
@@ -1761,7 +1696,6 @@
   box-shadow: 0 0 14px rgba(74, 222, 128, 0.4) !important;
 }
 
-/* Animasi Error Shake */
 .admin-otp-boxes-wrap.is-error {
   animation: otpShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
@@ -1790,7 +1724,6 @@
   }
 }
 
-/* Status Banner saat verifikasi */
 .admin-status-banner.is-verifying {
   display: flex !important;
   align-items: center;
@@ -1827,7 +1760,6 @@
   border-color: rgba(74, 222, 128, 0.4);
 }
 
-/* Footer Action Links Matching Screenshot */
 .admin-verify-footer {
   display: flex;
   flex-direction: column;
@@ -1944,7 +1876,6 @@
   box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45) !important;
   transform: translateY(-1px);
 }
-
 
 .step-title {
   font-size: 18px;
@@ -2127,11 +2058,6 @@
   margin: 2px 0 0;
 }
 
-/* ==========================================================================
-   LOGGED IN VIEW (Revamped & Polished Profile)
-   ========================================================================== */
-
-/* Hide unneeded login header rows and forms when session is active */
 .auth-comp-form-card.is-logged-in .comp1-top-row,
 .auth-comp-form-card.is-logged-in .comp1-title-row,
 .auth-comp-form-card.is-logged-in .auth-slider-viewport,
@@ -2155,7 +2081,6 @@
   box-sizing: border-box;
 }
 
-/* Header inside logged-in view */
 .auth-logged-top {
   display: flex;
   justify-content: space-between;
@@ -2192,7 +2117,6 @@
   border-radius: var(--radius-pill, 9999px);
 }
 
-/* Center stage: Avatar, Name, Email, Badge */
 .auth-logged-center {
   display: flex;
   flex-direction: column;
@@ -2323,7 +2247,6 @@
   box-shadow: 0 0 6px rgba(22, 163, 74, 0.6);
 }
 
-/* Middle: Clinical Overview Pill Box (fills vertical space harmoniously) */
 .auth-logged-summary-box {
   display: flex;
   align-items: center;
@@ -2385,7 +2308,6 @@
   background: rgba(255, 255, 255, 0.09);
 }
 
-/* Actions */
 .auth-logged-actions {
   display: flex;
   flex-direction: column;
@@ -2452,7 +2374,6 @@
   color: #f87171;
 }
 
-/* Micro footer hint */
 .auth-logged-footer-hint {
   font-size: 10px;
   color: var(--color-text-muted, #9c9489);
@@ -2460,7 +2381,6 @@
   letter-spacing: -0.01em;
 }
 
-/* Spinner */
 .auth-btn-spinner {
   width: 14px;
   height: 14px;
@@ -2477,9 +2397,6 @@
   }
 }
 
-/* ==========================================================================
-   RESPONSIVE LAYOUT
-   ========================================================================== */
 @media (max-width: 900px) {
   .hero-auth-drawer {
     width: 100vw;
@@ -2505,9 +2422,6 @@
   }
 }
 
-/* ==========================================================================
-   Remember Me Capsule Button Component
-   ========================================================================== */
 .auth-remember-row {
   display: flex;
   align-items: center;
@@ -2595,12 +2509,6 @@
   color: #f19f85;
 }
 
-/* ==========================================================================
-   NEURA AUTH REDESIGN 2026 - Exact Match to Gambar 2
-   Ultra-sleek, Tall Obsidian Card with Spacious Capsule Inputs
-   ========================================================================== */
-
-/* Drawer transparency & layout */
 .hero-auth-drawer {
   background: transparent !important;
   backdrop-filter: none !important;
@@ -2642,9 +2550,6 @@
   z-index: 10 !important;
 }
 
-/* --------------------------------------------------------------------------
-   1. MAIN BLACK CARD (Gambar 2: Tall, Deep Obsidian, 28px radius)
-   -------------------------------------------------------------------------- */
 .neura-auth-main-card {
   width: 100% !important;
   background: #000000 !important;
@@ -2660,7 +2565,6 @@
   justify-content: flex-start !important;
 }
 
-/* 3 Abstract Segmented Dock Tabs in Top Right (Login, Register, Forgot) */
 .auth-top-pills {
   position: absolute !important;
   top: 24px !important;
@@ -2723,7 +2627,6 @@
   transform: translateY(-1px) !important;
 }
 
-/* Active Tab (High-Clarity Architectural Surface + Terracotta Dot) */
 .top-pill-btn.active {
   background: #ffffff !important;
   color: #0b0b0d !important;
@@ -2743,7 +2646,6 @@
   display: none !important;
 }
 
-/* Dynamic Card Header */
 .auth-card-header {
   margin-top: 68px !important;
   margin-bottom: 24px !important;
@@ -2769,7 +2671,6 @@
   letter-spacing: -0.01em !important;
 }
 
-/* Panes */
 .auth-view-pane {
   display: none;
   width: 100%;
@@ -2799,9 +2700,6 @@
   justify-content: center;
 }
 
-/* --------------------------------------------------------------------------
-   2. PILL INPUT ROW (Gambar 2: Spacious 74px Tall Capsules)
-   -------------------------------------------------------------------------- */
 .neura-pill-input-row {
   display: flex !important;
   align-items: center !important;
@@ -2896,9 +2794,6 @@
   color: #ffffff !important;
 }
 
-/* --------------------------------------------------------------------------
-   3. BOTTOM ROW & SUBMIT BUTTON (Gambar 2: Pure Login Button on Bottom-Right)
-   -------------------------------------------------------------------------- */
 .neura-form-bottom-row {
   display: flex !important;
   align-items: center !important;
@@ -2907,7 +2802,6 @@
   width: 100% !important;
 }
 
-/* Hide remember me button visually to match Gambar 2 while keeping value=true */
 #login-remember-btn {
   display: none !important;
 }
@@ -2944,9 +2838,6 @@
   transform: translateY(0) !important;
 }
 
-/* --------------------------------------------------------------------------
-   4. SUB-STACK CAPSULE BUTTONS (Gambar 2: 78px Tall Google Capsule)
-   -------------------------------------------------------------------------- */
 .neura-auth-sub-stack {
   width: 100% !important;
   display: flex !important;
@@ -3030,7 +2921,6 @@
   font-weight: 400 !important;
 }
 
-/* Image 1: Bottom placeholder capsule */
 .sub-stack-capsule-placeholder {
   width: 100% !important;
   height: 92px !important;
@@ -3040,9 +2930,6 @@
   box-sizing: border-box !important;
 }
 
-/* --------------------------------------------------------------------------
-   5. PROFILE CARD VIEW (Mockup 4)
-   -------------------------------------------------------------------------- */
 .profile-card-box {
   background: #181818 !important;
   border: 1px solid rgba(255, 255, 255, 0.07) !important;
@@ -3178,7 +3065,6 @@
   border-color: rgba(255, 117, 117, 0.3) !important;
 }
 
-/* Close Button — Solid Black */
 .auth-card-close-btn {
   background: #111111 !important;
   backdrop-filter: none !important;
@@ -3202,7 +3088,6 @@
   transform: scale(0.93) !important;
 }
 
-/* Responsive adjustment */
 @media (max-width: 1024px) {
   .hero-auth-drawer {
     width: 100vw !important;
@@ -3217,10 +3102,6 @@
   }
 }
 
-
-/* --------------------------------------------------------------------------
-   WELCOME PANE: Vertically Centered Text + Particle Canvas
-   -------------------------------------------------------------------------- */
 .neura-auth-main-card.is-welcome-view {
   justify-content: center !important;
 }
@@ -3235,7 +3116,6 @@
   margin-bottom: 0 !important;
 }
 
-/* Canvas overlay for particle dots */
 .auth-card-particles {
   position: absolute;
   top: 0;
@@ -3247,7 +3127,6 @@
   border-radius: inherit;
 }
 
-/* Ensure card content is above canvas */
 .auth-top-pills,
 .auth-card-header,
 .auth-alert,
@@ -3257,16 +3136,12 @@
   z-index: 5;
 }
 
-/* Welcome spacer: vertically center the title block */
 .welcome-view-spacer {
   height: 0 !important;
   min-height: 0 !important;
   display: none !important;
 }
 
-/* --------------------------------------------------------------------------
-   PARTICLE CANVAS & INTERACTION FIX
-   -------------------------------------------------------------------------- */
 .auth-card-particles {
   position: absolute;
   top: 0;
@@ -3275,13 +3150,13 @@
   height: 100%;
   z-index: 1;
   pointer-events: none;
-  /* Let all mouse events hit the card/parent seamlessly */
+  
   border-radius: inherit;
 }
 
 .neura-auth-main-card.is-welcome-view .auth-card-header {
   pointer-events: none;
-  /* Text won't intercept/block mouse coordinates on welcome */
+  
   user-select: none;
 }
 
@@ -3290,9 +3165,6 @@
   pointer-events: none;
 }
 
-/* --------------------------------------------------------------------------
-   GUARANTEE: Hide 'Login With Email' capsule whenever on Login/Register form
-   -------------------------------------------------------------------------- */
 #btn-goto-login-email.is-hidden {
   display: none !important;
 }
@@ -3305,9 +3177,6 @@
   display: none !important;
 }
 
-/* --------------------------------------------------------------------------
-   ADMIN IDENTITY PILL: Seamless replacement for Password Capsule (74px)
-   -------------------------------------------------------------------------- */
 .neura-auth-flow-container .admin-identity-card {
   width: 100% !important;
   height: 74px !important;
@@ -3410,9 +3279,6 @@
   box-shadow: 0 0 10px rgba(52, 211, 153, 0.8) !important;
 }
 
-/* --------------------------------------------------------------------------
-   NEURA ADMIN 2FA OTP REDESIGN (Dark Obsidian & Terracotta Style)
-   -------------------------------------------------------------------------- */
 #auth-admin-verify-pane {
   width: 100% !important;
 }
@@ -3425,7 +3291,6 @@
   padding-top: 4px !important;
 }
 
-/* 1. Target Email Info Card */
 .admin-otp-target-card {
   display: flex !important;
   flex-direction: column !important;
@@ -3463,7 +3328,6 @@
   display: none !important;
 }
 
-/* 2. OTP 6 Digit Inputs Wrap */
 .neura-auth-flow-container .admin-otp-boxes-wrap {
   display: flex !important;
   align-items: center !important;
@@ -3518,7 +3382,6 @@
   color: #EF4444 !important;
 }
 
-/* 3. Timer & Resend Link Row */
 .admin-otp-meta-row {
   display: flex !important;
   align-items: center !important;
@@ -3557,7 +3420,6 @@
   text-decoration: none !important;
 }
 
-/* 4. Bottom Controls Row */
 .otp-bottom-actions {
   display: flex !important;
   align-items: center !important;
@@ -3618,12 +3480,6 @@
   transform: translateY(0) !important;
 }
 
-/* --------------------------------------------------------------------------
-   APPLE-INSPIRED SMOOTH MOTION & LOADING SUITE
-   Curve: cubic-bezier(0.16, 1, 0.3, 1) (Apple fluid spring)
-   -------------------------------------------------------------------------- */
-
-/* 1. Ultra-smooth Form Pane Transition & Apple Keyframes */
 .auth-view-pane {
   display: none;
   width: 100% !important;
@@ -3672,7 +3528,6 @@
   }
 }
 
-/* 2. Apple Title & Subtitle Transition */
 .auth-card-title,
 .auth-card-subtitle {
   transition: opacity 0.15s cubic-bezier(0.16, 1, 0.3, 1),
@@ -3688,7 +3543,6 @@
   filter: blur(2px) !important;
 }
 
-/* 3. Smooth Password Pill Collapse / Expand */
 #login-password-pill {
   overflow: hidden !important;
   max-height: 80px !important;
@@ -3713,7 +3567,6 @@
   pointer-events: none !important;
 }
 
-/* 4. Smooth Admin Notice Entrance (Replacing Password Pill) */
 .neura-auth-flow-container #admin-detected-notice {
   opacity: 0 !important;
   max-height: 0 !important;
@@ -3732,7 +3585,6 @@
   overflow: visible !important;
 }
 
-/* 5. Apple Premium Button Loading State (Desain Gambar 2: Dark Capsule with Centered Orange Spinner) */
 .neura-auth-submit-btn,
 .sub-stack-capsule-btn,
 .otp-submit-btn {
@@ -3751,7 +3603,6 @@
     transform 0.24s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-/* When loading: Match Gambar 2 Pixel-Perfect */
 .neura-auth-submit-btn.is-loading,
 .otp-submit-btn.is-loading {
   cursor: wait !important;
@@ -3784,7 +3635,6 @@
   pointer-events: none !important;
 }
 
-/* Apple-style Smooth Circular Spinner (Gambar 2: Subtle grey ring with warm coral #D97757 arc) */
 .neura-auth-submit-btn .auth-btn-spinner,
 .otp-submit-btn .auth-btn-spinner {
   display: none !important;
@@ -3817,9 +3667,6 @@
   }
 }
 
-/* ==========================================================================
-   NEURA ADMIN 2FA OTP BUTTON LOADING & PROCESSING (Gambar 2: Dark Capsule with Centered Orange Spinner)
-   ========================================================================== */
 .neura-auth-submit-btn.is-loading,
 .otp-submit-btn.is-loading,
 .otp-submit-btn.is-verified-success {
@@ -3866,7 +3713,6 @@
   animation: appleSmoothSpin 0.75s linear infinite !important;
 }
 
-/* Google Capsule Loading Effect */
 .sub-stack-capsule-btn.is-loading {
   pointer-events: none !important;
   opacity: 0.65 !important;
@@ -3889,25 +3735,19 @@
   }
 }
 
-/* Smooth Top Pill Tabs */
 .top-pill-btn {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-/* Active pill size handled by Apple Dynamic Elongating Tabs */
-
-/* --------------------------------------------------------------------------
-   SYMMETRICAL SPACING FIX (Top & Bottom Balance across all viewports)
-   -------------------------------------------------------------------------- */
 .hero-auth-drawer {
   height: 100vh !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
-  /* Perfect vertical centering in drawer */
+  
   align-items: flex-end !important;
   padding: 32px 42px 32px 20px !important;
-  /* Equal 32px top and bottom balance */
+  
   box-sizing: border-box !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
@@ -3917,7 +3757,7 @@
   width: 100% !important;
   max-width: 580px !important;
   margin: auto 0 !important;
-  /* Centers within drawer scroll viewport */
+  
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -3935,8 +3775,6 @@
   box-sizing: border-box !important;
 }
 
-/* Standardized uniform card height - handled by Section 1 */
-
 .neura-auth-main-card:not(.is-welcome-view) .auth-card-header {
   margin-top: 64px !important;
   margin-bottom: 26px !important;
@@ -3948,7 +3786,7 @@
     width: 100vw !important;
     max-width: 100vw !important;
     padding: 24px 16px 24px !important;
-    /* Equal top and bottom padding on tablets */
+    
     align-items: center !important;
     justify-content: center !important;
   }
@@ -3964,10 +3802,6 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   PERFECT UNIFORM 732px TOTAL HEIGHT ENGINE
-   All views (Welcome, Login, Register, Forgot, OTP) = EXACTLY 732px Total Height!
-   -------------------------------------------------------------------------- */
 .neura-auth-flow-container {
   width: 100% !important;
   max-width: 580px !important;
@@ -3983,7 +3817,6 @@
   transition: height 0.36s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-/* 1. Main Black Card: Smooth height morph between views */
 .neura-auth-main-card {
   width: 100% !important;
   background: #000000 !important;
@@ -4002,7 +3835,6 @@
     max-height 0.36s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-/* Welcome: 550px Main Card + 168px (Email + Google) + 14px gap = 732px */
 [data-auth-view="welcome"] .neura-auth-main-card,
 .neura-auth-main-card.is-welcome-view {
   height: 550px !important;
@@ -4010,7 +3842,6 @@
   max-height: 550px !important;
 }
 
-/* Login, Register: 640px Main Card + 78px (Google) + 14px gap = 732px */
 [data-auth-view="login"] .neura-auth-main-card,
 [data-auth-view="register"] .neura-auth-main-card {
   height: 640px !important;
@@ -4018,7 +3849,6 @@
   max-height: 640px !important;
 }
 
-/* Forgot Pass, 2FA OTP & Profile (no Google card / no sub-stack): Full 732px Main Card = 732px */
 [data-auth-view="forgot"] .neura-auth-main-card,
 [data-auth-view="admin-verify"] .neura-auth-main-card,
 [data-auth-view="profile"] .neura-auth-main-card,
@@ -4028,7 +3858,6 @@
   max-height: 732px !important;
 }
 
-/* Ensure Login & Register remain 640px despite fallback rule above */
 [data-auth-view="login"] .neura-auth-main-card,
 [data-auth-view="register"] .neura-auth-main-card {
   height: 640px !important;
@@ -4036,18 +3865,12 @@
   max-height: 640px !important;
 }
 
-/* 2. Vertically Centered Forms & Panes */
-/* Display flex & vertical centering handled by unified Apple pane rules */
 .auth-view-pane.active {
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
 }
 
-/* ==========================================================================
-   APPLE SMOOTH MORPH: WELCOME <-> FORM TRANSITION
-   Header smoothly glides between dead-center (Welcome) and top (Forms)
-   ========================================================================== */
 .neura-auth-main-card {
   justify-content: flex-start !important;
 }
@@ -4068,7 +3891,6 @@
   will-change: transform !important;
 }
 
-/* When in Welcome view: header glides to exact optical center of 550px card (Y=175px) */
 .neura-auth-main-card.is-welcome-view .auth-card-header {
   transform: translateY(175px) scale(1.05) !important;
   margin-top: 24px !important;
@@ -4084,7 +3906,6 @@
   }
 }
 
-/* 3. Form Inner Alignment */
 .auth-form {
   display: flex !important;
   flex-direction: column !important;
@@ -4094,33 +3915,27 @@
   gap: 0 !important;
 }
 
-/* Forgot Password Form: Perfectly Centered Content */
 #pane-view-forgot.active .auth-form {
   margin: auto 0 !important;
   padding-bottom: 12px !important;
 }
 
-/* Login Form: Centered Inputs */
 #pane-view-login.active .auth-form {
   margin: auto 0 !important;
 }
 
-/* Register Form: Centered Inputs */
 #pane-view-register.active .auth-form {
   margin: auto 0 !important;
 }
 
-/* OTP Form: Centered */
 #auth-admin-verify-pane.active .admin-otp-view {
   margin: auto 0 !important;
 }
 
-/* Profile Form: Centered */
 #pane-view-profile.active {
   justify-content: center !important;
 }
 
-/* 4. Sub Stack Bottom Controls (Google capsule outside main card) */
 .neura-auth-sub-stack {
   width: 100% !important;
   display: flex !important;
@@ -4128,7 +3943,6 @@
   gap: 12px !important;
 }
 
-/* Bottom Stack Smooth Transition & Morph */
 .neura-auth-sub-stack {
   transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -4148,7 +3962,6 @@
     border-width 0.36s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-/* Hidden state for Email capsule & Placeholder during Form views */
 #btn-goto-login-email.is-hidden,
 #sub-stack-placeholder.is-hidden {
   max-height: 0 !important;
@@ -4162,18 +3975,15 @@
   pointer-events: none !important;
 }
 
-/* Welcome screen sub stack: Show email button + google + placeholder */
 [data-auth-view="welcome"] .neura-auth-sub-stack {
   display: flex !important;
 }
 
-/* Login, Register screens sub stack: Identical 78px Google capsule */
 [data-auth-view="login"] .neura-auth-sub-stack,
 [data-auth-view="register"] .neura-auth-sub-stack {
   display: flex !important;
 }
 
-/* Forgot Password, Profile, and OTP screens: Hide sub-stack completely */
 [data-auth-view="forgot"] .neura-auth-sub-stack,
 [data-auth-view="profile"] .neura-auth-sub-stack,
 [data-auth-view="admin-verify"] .neura-auth-sub-stack {
@@ -4189,10 +3999,6 @@
   }
 }
 
-
-/* --------------------------------------------------------------------------
-   APPLE GLASS BACK TO WELCOME BUTTON (Top Left of Main Card)
-   -------------------------------------------------------------------------- */
 .auth-back-to-welcome-btn {
   position: absolute !important;
   top: 26px !important;
@@ -4241,14 +4047,12 @@
   transform: scale(0.92) !important;
 }
 
-/* Shown on every screen EXCEPT welcome */
 .neura-auth-main-card:not(.is-welcome-view) .auth-back-to-welcome-btn {
   opacity: 1 !important;
   pointer-events: auto !important;
   transform: translateX(0) scale(1) !important;
 }
 
-/* Hide back button completely on Profile view (Mockup 4) */
 [data-auth-view="profile"] .auth-back-to-welcome-btn {
   opacity: 0 !important;
   pointer-events: none !important;
@@ -4264,8 +4068,6 @@
   }
 }
 
-
-/* Permanently hide empty dummy placeholder capsule */
 #sub-stack-placeholder,
 .sub-stack-capsule-placeholder {
   display: none !important;
@@ -4278,10 +4080,6 @@
   pointer-events: none !important;
 }
 
-
-/* --------------------------------------------------------------------------
-   APPLE GLASS FLOATING TOOLTIP FOR TOP 3 PILL TABS
-   -------------------------------------------------------------------------- */
 .top-pill-item {
   position: relative !important;
   display: inline-flex !important;
@@ -4315,7 +4113,6 @@
   z-index: 99 !important;
 }
 
-/* Caret arrow pointing up to pill */
 .top-pill-tooltip::before {
   content: '' !important;
   position: absolute !important;
@@ -4329,7 +4126,6 @@
   border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
 }
 
-/* Forgot Pass tooltip alignment: aligned toward left so it doesn't touch right card margin */
 #top-pill-forgot+.top-pill-tooltip {
   left: auto !important;
   right: -4px !important;
@@ -4342,7 +4138,6 @@
   transform: rotate(45deg) !important;
 }
 
-/* Hover & Focus state: Smooth Apple spring reveal */
 .top-pill-item:hover .top-pill-tooltip,
 .top-pill-btn:focus-visible+.top-pill-tooltip {
   opacity: 1 !important;
@@ -4355,10 +4150,6 @@
   transform: translateY(0) scale(1) !important;
 }
 
-
-/* --------------------------------------------------------------------------
-   DISABLE HTML & BODY SCROLLBAR WHEN AUTH FORM IS DISPLAYED
-   -------------------------------------------------------------------------- */
 html.auth-drawer-open,
 body.auth-drawer-open {
   overflow: hidden !important;
@@ -4369,7 +4160,6 @@ body.auth-drawer-open {
   overscroll-behavior: none !important;
 }
 
-/* Completely hide WebKit & Firefox scrollbar tracks on html & body when form is active */
 html.auth-drawer-open::-webkit-scrollbar,
 body.auth-drawer-open::-webkit-scrollbar {
   display: none !important;
@@ -4379,19 +4169,11 @@ body.auth-drawer-open::-webkit-scrollbar {
 
 html.auth-drawer-open {
   scrollbar-width: none !important;
-  /* Firefox */
+  
   -ms-overflow-style: none !important;
-  /* IE / Edge */
+  
 }
 
-/* ==========================================================================
-   STRICT LOGGED-IN VIEW RULES: ONLY PROFILE IS ACCESSIBLE
-   Saat sudah login (atau data-auth-view="profile"):
-   - Sembunyikan 3 top pill tabs (Login, Register, Forgot)
-   - Sembunyikan tombol back to welcome
-   - Sembunyikan sub-stack di bawah card (Google SSO, Email)
-   - Sembunyikan seluruh pane form non-profile (welcome, login, register, forgot, admin OTP)
-   ========================================================================== */
 .is-logged-in .auth-top-pills,
 .is-logged-in #auth-top-pills,
 .user-logged-in .auth-top-pills,
@@ -4424,7 +4206,6 @@ html.auth-drawer-open {
   display: none !important;
 }
 
-/* Sembunyikan semua pane form non-profile saat logged in */
 .is-logged-in #pane-view-welcome,
 .is-logged-in #pane-view-login,
 .is-logged-in #pane-view-register,
@@ -4438,15 +4219,8 @@ html.auth-drawer-open {
   display: none !important;
 }
 
-/* ============================================================
-   RESPONSIVE DESIGN — auth-hero.css
-   Breakpoints: tablet ≤ 1024px | mobile ≤ 640px | xs ≤ 390px
-   ============================================================ */
-
-/* ---- TABLET (≤ 1024px) ---- */
 @media (max-width: 1024px) {
 
-  /* Drawer: full width, centered, scrollable */
   .hero-auth-drawer {
     width: 100vw !important;
     max-width: 100vw !important;
@@ -4467,7 +4241,6 @@ html.auth-drawer-open {
     width: 100% !important;
   }
 
-  /* Override semua fixed heights — biarkan card auto-size */
   .neura-auth-main-card {
     height: auto !important;
     min-height: 480px !important;
@@ -4497,18 +4270,15 @@ html.auth-drawer-open {
     max-height: none !important;
   }
 
-  /* Welcome header centering */
   .neura-auth-main-card.is-welcome-view .auth-card-header {
     transform: translateY(100px) scale(1.02) !important;
   }
 
-  /* Sub-stack capsule buttons */
   .sub-stack-capsule-btn {
     height: 68px !important;
     padding: 0 20px !important;
   }
 
-  /* Profile card */
   .profile-card-box {
     padding: 18px 20px !important;
     gap: 14px !important;
@@ -4523,7 +4293,6 @@ html.auth-drawer-open {
     height: 56px !important;
   }
 
-  /* OTP digit boxes */
   .admin-otp-boxes-wrap {
     gap: 8px !important;
   }
@@ -4534,22 +4303,18 @@ html.auth-drawer-open {
     font-size: 20px !important;
   }
 
-  /* Close button */
   .auth-card-close-btn {
     top: 12px !important;
     right: 14px !important;
   }
 
-  /* Top pills */
   .auth-top-pills {
     right: 14px !important;
   }
 }
 
-/* ---- MOBILE (≤ 640px) ---- */
 @media (max-width: 640px) {
 
-  /* Drawer full width, minimal padding */
   .hero-auth-drawer {
     width: 100vw !important;
     max-width: 100vw !important;
@@ -4569,7 +4334,6 @@ html.auth-drawer-open {
     width: 100% !important;
   }
 
-  /* Cards */
   .neura-auth-main-card {
     height: auto !important;
     min-height: 420px !important;
@@ -4601,12 +4365,10 @@ html.auth-drawer-open {
     max-height: none !important;
   }
 
-  /* Welcome header */
   .neura-auth-main-card.is-welcome-view .auth-card-header {
     transform: translateY(70px) scale(1.0) !important;
   }
 
-  /* Typography */
   .auth-card-title {
     font-size: 28px !important;
   }
@@ -4615,7 +4377,6 @@ html.auth-drawer-open {
     font-size: 13px !important;
   }
 
-  /* Inputs */
   .neura-auth-input {
     height: 52px !important;
     font-size: 15px !important;
@@ -4626,7 +4387,6 @@ html.auth-drawer-open {
     font-size: 16px !important;
   }
 
-  /* Sub-stack capsule buttons */
   .sub-stack-capsule-btn {
     height: 62px !important;
     padding: 0 16px !important;
@@ -4645,7 +4405,6 @@ html.auth-drawer-open {
     gap: 10px !important;
   }
 
-  /* OTP */
   .admin-otp-boxes-wrap {
     gap: 6px !important;
   }
@@ -4657,7 +4416,6 @@ html.auth-drawer-open {
     border-radius: 10px !important;
   }
 
-  /* Profile card */
   .profile-card-box {
     flex-direction: column !important;
     align-items: flex-start !important;
@@ -4675,7 +4433,6 @@ html.auth-drawer-open {
     font-size: 14px !important;
   }
 
-  /* Pills position */
   .auth-top-pills {
     top: 20px !important;
     right: 20px !important;
@@ -4688,7 +4445,6 @@ html.auth-drawer-open {
     font-size: 10px !important;
   }
 
-  /* Close button */
   .auth-card-close-btn {
     top: 10px !important;
     right: 10px !important;
@@ -4696,7 +4452,6 @@ html.auth-drawer-open {
     height: 32px !important;
   }
 
-  /* Back button */
   .auth-back-to-welcome-btn,
   #auth-back-to-welcome-btn {
     top: 10px !important;
@@ -4706,7 +4461,6 @@ html.auth-drawer-open {
   }
 }
 
-/* ---- EXTRA SMALL (≤ 390px) ---- */
 @media (max-width: 390px) {
   .neura-auth-main-card {
     padding: 24px 16px 28px !important;
@@ -4738,10 +4492,6 @@ html.auth-drawer-open {
   }
 }
 
-
-/* ==========================================================================
-   RESPONSIVE RATIO / SHORT VIEWPORT & ZOOM (e.g. 150% Zoom / Small Height)
-   ========================================================================== */
 @media (max-height: 760px) {
   .auth-drawer-overlay {
     overflow-y: auto !important;

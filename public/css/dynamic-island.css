@@ -1,7 +1,4 @@
-/* ==========================================================================
-   DYNAMIC ISLAND (Global Component for All Pages)
-   Top Center Ceiling-Mounted Dropdown Notch with Claude 3x3 Pixel Loader
-   ========================================================================== */
+
 
 .dynamic-island-wrapper {
   position: fixed;
@@ -16,7 +13,6 @@
               box-shadow 0.3s ease;
 }
 
-/* Active in voice room — neatly docked ceiling notch */
 .dynamic-island-wrapper.island-in-voice {
   z-index: 40;
   opacity: 1;
@@ -24,14 +20,12 @@
   transform: translateX(-50%) translate3d(0, 0, 0) scale(0.96);
 }
 
-/* Hidden in voice room fallback */
 .dynamic-island-wrapper.island-voice-hidden {
   transform: translateX(-50%) translate3d(0, -120%, 0) scale(var(--island-parallax-scale, 1));
   opacity: 0;
   pointer-events: none;
 }
 
-/* Parallax Scrolled Elevation State */
 .dynamic-island-wrapper.island-scrolled .dynamic-island {
   box-shadow: 0 8px 24px -2px rgba(0, 0, 0, 0.45),
               0 18px 40px -4px rgba(0, 0, 0, 0.55),
@@ -65,7 +59,6 @@
               box-shadow 0.58s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Inverted Corner Ears (Concave Transition to Top Ceiling) */
 .dynamic-island::before {
   content: '';
   position: absolute;
@@ -100,7 +93,6 @@
               0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
-/* Glow States during Activity */
 .dynamic-island.is-thinking {
   box-shadow: 0 6px 20px -3px rgba(0, 0, 0, 0.2),
               0 0 16px -2px rgba(217, 119, 87, 0.3),
@@ -113,7 +105,6 @@
               0 0 0 1px rgba(245, 158, 11, 0.4);
 }
 
-/* Compact Notch State */
 .island-notch-compact {
   display: flex;
   flex-direction: column;
@@ -142,7 +133,6 @@
               transform 0.3s ease;
 }
 
-/* Sub-label in Top Row */
 .island-notch-sub {
   font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
   font-size: 10.5px;
@@ -157,7 +147,6 @@
   transition: color 0.3s ease, opacity 0.3s ease;
 }
 
-/* Main Row: Pixel Loader + Main Title + Live Timer */
 .island-notch-main-row {
   display: flex;
   align-items: center;
@@ -167,7 +156,6 @@
   white-space: nowrap;
 }
 
-/* Claude Pixel Loader Cluster */
 .island-pixel-loader {
   display: inline-flex;
   align-items: center;
@@ -191,7 +179,6 @@
   transition: fill 0.15s ease, opacity 0.15s ease;
 }
 
-/* 8 Perimeter cells moving clockwise around the 3x3 matrix (Zero Gap) */
 .px-0-0 { animation: px-chase-green 1.3s infinite ease-in-out; animation-delay: 0s; }
 .px-1-0 { animation: px-chase-green 1.3s infinite ease-in-out; animation-delay: -0.1625s; }
 .px-2-0 { animation: px-chase-green 1.3s infinite ease-in-out; animation-delay: -0.325s; }
@@ -202,8 +189,6 @@
 .px-0-1 { animation: px-chase-green 1.3s infinite ease-in-out; animation-delay: -1.1375s; }
 .px-1-1 { animation: px-center-chase-green 1.3s infinite ease-in-out; }
 
-/* THEMES */
-/* ORANGE THEME */
 .dynamic-island.theme-orange {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
               0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -222,7 +207,6 @@
   border-color: rgba(217, 119, 87, 0.45);
 }
 
-/* PURPLE THEME */
 .dynamic-island.theme-purple {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
               0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -241,7 +225,6 @@
   border-color: rgba(168, 85, 247, 0.45);
 }
 
-/* GREEN THEME */
 .dynamic-island.theme-green {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
               0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -260,7 +243,6 @@
   border-color: rgba(34, 197, 94, 0.45);
 }
 
-/* DEFAULT THEME */
 .dynamic-island.theme-default {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
               0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -278,7 +260,6 @@
   border-color: rgba(148, 163, 184, 0.35);
 }
 
-/* CYAN THEME (Voice Listening / VAD Active) */
 .dynamic-island.theme-cyan,
 .dynamic-island.theme-voice-listening {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
@@ -295,7 +276,6 @@
   border-color: rgba(56, 189, 248, 0.45);
 }
 
-/* VOICE SPEAKING THEME (TTS Output) */
 .dynamic-island.theme-voice-speaking {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
               0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -309,7 +289,6 @@
   border-color: rgba(217, 119, 87, 0.45);
 }
 
-/* VOICE STOPPED THEME (Interruption Pulse) */
 .dynamic-island.theme-stopped,
 .dynamic-island.theme-voice-stopped {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
@@ -320,7 +299,6 @@
 .dynamic-island.theme-stopped .island-notch-main,
 .dynamic-island.theme-voice-stopped .island-notch-main { color: #FCA5A5; }
 
-/* Live Soundwave Bars in Compact Notch */
 .island-soundwave {
   display: inline-flex;
   align-items: center;
@@ -350,7 +328,6 @@
   50% { transform: scaleY(1.35); opacity: 1; }
 }
 
-/* Notch Compact Stop Button */
 .island-notch-stop-btn {
   display: inline-flex;
   align-items: center;
@@ -374,7 +351,6 @@
   transform: scale(1.08);
 }
 
-/* PIXEL KEYFRAMES */
 @keyframes px-chase-orange {
   0% { fill: #FED7AA; opacity: 1; }
   16% { fill: #FDBA74; opacity: 1; }
@@ -459,10 +435,6 @@
   to   { opacity: 1; }
 }
 
-/* ==========================================================================
-   Bot Pet Interactive Panel (Replaces Old Expanded Dropdown Menu)
-   ========================================================================== */
-
 .island-bot-panel {
   position: absolute;
   top: 0;
@@ -491,7 +463,6 @@
   pointer-events: auto;
 }
 
-/* ── Bot Face (Avatar - Image 2 White Mochi) ───────────────────────────── */
 .bot-face-large {
   flex-shrink: 0;
   width: 86px;
@@ -519,7 +490,6 @@
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-/* ── Eye Blinking & Tracking Layers ────────────────────────────────────── */
 .bot-eyes-wrapper {
   transform-origin: 50px 44px;
   transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.3, 1);
@@ -541,16 +511,15 @@
   will-change: transform;
 }
 
-/* ── Bot Micro-Animations & Elastic Squish ─────────────────────────────── */
 @keyframes bot-breathe {
   0%, 100% {
     transform: scale(1, 1);
   }
   35% {
-    transform: scale(1.03, 0.98); /* inhale slightly wide */
+    transform: scale(1.03, 0.98); 
   }
   70% {
-    transform: scale(0.98, 1.02); /* exhale slightly tall */
+    transform: scale(0.98, 1.02); 
   }
 }
 
@@ -560,9 +529,9 @@
 
 @keyframes bot-squish-kf {
   0%   { transform: scale(1, 1); }
-  22%  { transform: scale(1.18, 0.80); }   /* squish down wide */
-  48%  { transform: scale(0.92, 1.12); }  /* elastic overshoot tall */
-  72%  { transform: scale(1.04, 0.96); }  /* soft micro-bounce */
+  22%  { transform: scale(1.18, 0.80); }   
+  48%  { transform: scale(0.92, 1.12); }  
+  72%  { transform: scale(1.04, 0.96); }  
   100% { transform: scale(1, 1); }
 }
 
@@ -581,7 +550,6 @@
   animation: bot-dance 0.7s cubic-bezier(0.36, 0.07, 0.19, 0.97) !important;
 }
 
-/* ── Bot Mood Pill (Clean Centered Feedback) ────────────────────────────── */
 .bot-mood-row {
   display: inline-flex;
   align-items: center;
@@ -658,9 +626,6 @@
   line-height: 1;
 }
 
-/* ==========================================================================
-   Responsive Breakpoints for Dynamic Island (Bot Pet)
-   ========================================================================== */
 @media (max-width: 500px) {
   .dynamic-island.is-expanded,
   .dynamic-island:hover {
@@ -707,20 +672,12 @@
   }
 }
 
-
-/* ==========================================================================
-   Floating Elongated Capsule Mode (Double-Click Triggered)
-   Detached from ceiling, elongated capsule pill, NeuraPet on the left corner
-   ========================================================================== */
-
-/* Wrapper translation down from ceiling (tidak menempel di layar) */
 .dynamic-island-wrapper.wrapper-floating {
   transform: translateX(-50%) translate3d(0, calc(18px + var(--island-parallax-y, 0px)), 0) !important;
   pointer-events: auto !important;
   z-index: 2100;
 }
 
-/* Elongated floating pill shape */
 .dynamic-island.is-floating-capsule {
   width: 520px !important;
   max-width: calc(100vw - 32px) !important;
@@ -738,7 +695,6 @@
               transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Hide ceiling-attached concave ears when floating */
 .dynamic-island.is-floating-capsule::before,
 .dynamic-island.is-floating-capsule::after {
   opacity: 0 !important;
@@ -747,14 +703,12 @@
   transition: opacity 0.2s ease;
 }
 
-/* Hide compact notch text and loader in floating capsule */
 .dynamic-island.is-floating-capsule .island-notch-compact {
   opacity: 0 !important;
   transform: translateY(-6px) scale(0.9) !important;
   pointer-events: none !important;
 }
 
-/* Reorient bot panel to horizontal row: NeuraPet on the left corner */
 .dynamic-island.is-floating-capsule .island-bot-panel {
   opacity: 1 !important;
   transform: translateY(0) scale(1) !important;
@@ -766,7 +720,6 @@
   gap: 12px !important;
 }
 
-/* Compact NeuraPet avatar placed in left corner */
 .dynamic-island.is-floating-capsule .bot-face-large {
   width: 62px !important;
   height: 46px !important;
@@ -779,14 +732,12 @@
   height: 46px !important;
 }
 
-/* Mood row alongside NeuraPet */
 .dynamic-island.is-floating-capsule .bot-mood-row {
   margin: 0 !important;
   padding: 3px 9px 3px 7px !important;
   flex-shrink: 0 !important;
 }
 
-/* Slot konten kapsul mengambang (dibiarkan kosong sesuai instruksi) */
 .island-capsule-content {
   flex: 1;
   display: flex;
@@ -818,10 +769,6 @@
   }
 }
 
-
-/* ==========================================================================
-   Island Pet Status Indicator (Matching Image 1: XGBoost Subtitle + Pixel Loader Ready)
-   ========================================================================== */
 .island-pet-status {
   display: flex;
   flex-direction: column;
@@ -871,7 +818,6 @@
 .dynamic-island.theme-cyan .island-pet-main { color: #BAE6FD; }
 .dynamic-island.theme-stopped .island-pet-main { color: #FDA4AF; }
 
-/* Floating Capsule Mode Alignment */
 .dynamic-island.is-floating-capsule .island-pet-status {
   align-items: flex-start !important;
   text-align: left !important;
@@ -882,13 +828,6 @@
   justify-content: flex-start !important;
 }
 
-
-/* ==========================================================================
-   ADVANCED PIXEL MATRIX ANIMATION SUITE (Distinct patterns for each state)
-   3x3 Grid: (0,0)(1,0)(2,0) / (0,1)(1,1)(2,1) / (0,2)(1,2)(2,2)
-   ========================================================================== */
-
-/* ─── 1. READY STATE (Exact Default Green Clockwise Chase) ─── */
 .dynamic-island.state-ready,
 .dynamic-island.is-ready {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
@@ -941,7 +880,6 @@
   color: rgba(255, 255, 255, 0.65) !important;
 }
 
-/* ─── 2. INTAKE STATE (Horizontal Scanner Sweep: Col 0 -> Col 1 -> Col 2) ─── */
 .dynamic-island.state-intake {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
               0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -970,7 +908,6 @@
   70%      { fill: #3B82F6; opacity: 0.6; }
 }
 
-/* ─── 3. PREDICTING STATE (Neural Ripple / Diamond Bloom: Center -> Cross -> Corners) ─── */
 .dynamic-island.state-predicting {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
               0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -999,7 +936,6 @@
   72%      { fill: #A855F7; opacity: 0.65; }
 }
 
-/* ─── 4. XGBOOST STATE (Branching Split Shift: Main Diagonal vs Anti-Diagonal) ─── */
 .dynamic-island.state-xgboost {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
               0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -1028,7 +964,6 @@
   70%      { fill: #0284C7; opacity: 0.55; }
 }
 
-/* ─── 5. TRAINING STATE (High-Velocity Orbital Chase) ─── */
 .dynamic-island.state-training {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
               0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -1060,7 +995,6 @@
   50% { fill: #FDE047; opacity: 1; filter: drop-shadow(0 0 2.5px rgba(253, 224, 71, 0.7)); }
 }
 
-/* ─── 6. GENERATING STATE (Waterfall / Matrix Cascade: Row 0 -> Row 1 -> Row 2) ─── */
 .dynamic-island.state-generating {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
               0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -1089,7 +1023,6 @@
   70%      { fill: #EA580C; opacity: 0.6; }
 }
 
-/* ─── 7. VALIDATING STATE (Blinking Crosshair Radar: Plus + vs Cross x) ─── */
 .dynamic-island.state-validating {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
               0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -1121,7 +1054,6 @@
   52%, 100% { fill: #5EEAD4; opacity: 1; filter: drop-shadow(0 0 2.5px rgba(94, 234, 212, 0.8)); }
 }
 
-/* ─── 8. SUCCESS STATE (Checkmark Bloom / V-Spark) ─── */
 .dynamic-island.state-success {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
               0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -1146,7 +1078,6 @@
   50%      { fill: #DCFCE7; opacity: 1; filter: drop-shadow(0 0 3.5px rgba(220, 252, 231, 0.9)); }
 }
 
-/* ─── 9. WARNING / ATTENTION STATE (Alert Pulse) ─── */
 .dynamic-island.state-warning {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
               0 10px 24px -4px rgba(0, 0, 0, 0.18),

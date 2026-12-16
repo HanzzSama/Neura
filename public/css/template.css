@@ -1,27 +1,4 @@
-/**
- * public/css/template.css
- * ==========================================================================
- * CLAUDE AI DESIGN SYSTEM & MODULAR UI TEMPLATES (100% ACCURACY)
- * Inspired by https://claude.ai/ (Anthropic Claude Aesthetic)
- * 
- * Includes comprehensive components for:
- * 1. Design Tokens & Color Palettes (Warm Linen & Obsidian Dark)
- * 2. Typography & Headings (Display, High, Mid, Low, Micro, Eyebrow)
- * 3. Text, Quotes, Codeblocks & Dividers
- * 4. Buttons, Button Groups & Icon Buttons (Primary Terracotta, Ghost, etc.)
- * 5. Inputs, Textareas, Selects, Switches, Checkboxes & Affixes
- * 6. Tables & Hairline Data Grids
- * 7. Lists, Bullets, Numbered Counters & Key-Value Lists
- * 8. Notes, Callouts & Alerts (Anti-SLOP, No left borders)
- * 9. Cards, Panels, Statistics Grid & Metrics
- * 10. Badges, Chips, Pills & Tags
- * 11. Modal Dialogs, Floating Popovers & Dropdowns
- * ==========================================================================
- */
 
-/* ──────────────────────────────────────────────────────────────────────────
-   1. DESIGN TOKENS & COLOR PALETTES
-   ────────────────────────────────────────────────────────────────────────── */
 
 *, *::before, *::after {
   -webkit-user-select: none;
@@ -58,7 +35,7 @@ pre,
 
 :root,
 :root[data-theme="light"] {
-  /* Warm Linen / Alabaster Light Palette */
+  
   --cl-bg-app:            #FAF9F5;
   --cl-bg-surface:        #FFFFFF;
   --cl-bg-subtle:         #F0EEE6;
@@ -68,26 +45,22 @@ pre,
   --cl-bg-input:          #FFFFFF;
   --cl-bg-code:           #F2EFE9;
 
-  /* Typography Colors */
   --cl-text-primary:      #1F1E1D;
   --cl-text-secondary:    #63615A;
   --cl-text-muted:        #9B9890;
   --cl-text-placeholder:  #A8A59E;
   --cl-text-inverse:      #FFFFFF;
 
-  /* Hairline Borders */
   --cl-border-subtle:     #EAE6DC;
   --cl-border-strong:     #DCD6C8;
   --cl-border-focus:      #B8B09F;
 
-  /* Anthropic Signature Terracotta / Coral Accent */
   --cl-accent-terracotta:       #D97757;
   --cl-accent-terracotta-hover: #C66545;
   --cl-accent-terracotta-active:#B45437;
   --cl-accent-terracotta-tint:  rgba(217, 119, 87, 0.09);
   --cl-accent-terracotta-border:rgba(217, 119, 87, 0.25);
 
-  /* Status Colors */
   --cl-color-success:     #16A34A;
   --cl-color-success-bg:  rgba(22, 163, 74, 0.08);
   --cl-color-success-brd: rgba(22, 163, 74, 0.24);
@@ -108,19 +81,16 @@ pre,
   --cl-color-purple-bg:   rgba(124, 58, 237, 0.08);
   --cl-color-purple-brd:  rgba(124, 58, 237, 0.24);
 
-  /* Shadow Elevation */
   --cl-shadow-xs:  0 1px 2px rgba(0, 0, 0, 0.04);
   --cl-shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
   --cl-shadow-md:  0 4px 14px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.03);
   --cl-shadow-lg:  0 12px 32px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04);
   --cl-shadow-pop: 0 18px 48px rgba(0, 0, 0, 0.12), 0 6px 16px rgba(0, 0, 0, 0.06);
 
-  /* Font Families */
   --cl-font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --cl-font-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --cl-font-mono:  'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, Consolas, monospace;
 
-  /* Radii */
   --cl-radius-xs:  4px;
   --cl-radius-sm:  6px;
   --cl-radius-md:  8px;
@@ -130,7 +100,7 @@ pre,
 }
 
 :root[data-theme="dark"] {
-  /* Obsidian Charcoal Dark Palette */
+  
   --cl-bg-app:            #21201C;
   --cl-bg-surface:        #282623;
   --cl-bg-subtle:         #191815;
@@ -140,26 +110,22 @@ pre,
   --cl-bg-input:          #272622;
   --cl-bg-code:           #1E1C19;
 
-  /* Typography Colors */
   --cl-text-primary:      #EDEBE6;
   --cl-text-secondary:    #A3A099;
   --cl-text-muted:        #78756E;
   --cl-text-placeholder:  #68655E;
   --cl-text-inverse:      #1F1E1D;
 
-  /* Hairline Borders */
   --cl-border-subtle:     #34322D;
   --cl-border-strong:     #44413B;
   --cl-border-focus:      #635F55;
 
-  /* Anthropic Signature Terracotta in Dark Mode */
   --cl-accent-terracotta:       #D97757;
   --cl-accent-terracotta-hover: #E6886A;
   --cl-accent-terracotta-active:#F09A7E;
   --cl-accent-terracotta-tint:  rgba(217, 119, 87, 0.14);
   --cl-accent-terracotta-border:rgba(217, 119, 87, 0.32);
 
-  /* Status Colors */
   --cl-color-success:     #4ADE80;
   --cl-color-success-bg:  rgba(74, 222, 128, 0.1);
   --cl-color-success-brd: rgba(74, 222, 128, 0.28);
@@ -180,7 +146,6 @@ pre,
   --cl-color-purple-bg:   rgba(167, 139, 250, 0.1);
   --cl-color-purple-brd:  rgba(167, 139, 250, 0.28);
 
-  /* Shadow Elevation */
   --cl-shadow-xs:  0 1px 2px rgba(0, 0, 0, 0.3);
   --cl-shadow-sm:  0 1px 4px rgba(0, 0, 0, 0.35);
   --cl-shadow-md:  0 4px 16px rgba(0, 0, 0, 0.4);
@@ -188,12 +153,6 @@ pre,
   --cl-shadow-pop: 0 18px 52px rgba(0, 0, 0, 0.65);
 }
 
-
-/* ──────────────────────────────────────────────────────────────────────────
-   2. TYPOGRAPHY & TITLES (CLAUDE EDITORIAL HIERARCHY)
-   ────────────────────────────────────────────────────────────────────────── */
-
-/* Title Display (Hero / Large Marketing Page) */
 .cl-title-display {
   font-family: var(--cl-font-serif);
   font-size: 32px;
@@ -210,7 +169,6 @@ pre,
   }
 }
 
-/* Title High: Headline Utama Dokumen / Chat Topic / Main Title */
 .cl-title-high {
   font-family: var(--cl-font-serif);
   font-size: 22px;
@@ -231,7 +189,6 @@ pre,
   }
 }
 
-/* Title Medium: Card Title / Section Title / Modal Header */
 .cl-title-mid {
   font-family: var(--cl-font-serif);
   font-size: 17.5px;
@@ -250,7 +207,6 @@ pre,
   margin-top: 0;
 }
 
-/* Title Low: Sub-section / Item Header / Accordion Title */
 .cl-title-low {
   font-family: var(--cl-font-sans);
   font-size: 13.5px;
@@ -268,7 +224,6 @@ pre,
   margin-top: 0;
 }
 
-/* Title Micro / Eyebrow: Kicker tag uppercase di atas judul */
 .cl-title-micro,
 .cl-eyebrow {
   font-family: var(--cl-font-mono);
@@ -292,7 +247,6 @@ pre,
   color: var(--cl-color-success);
 }
 
-/* Subtitle Keterangan di Bawah Title */
 .cl-subtitle,
 .cl-subhead {
   font-size: 12.5px;
@@ -302,12 +256,6 @@ pre,
   margin-bottom: 12px;
 }
 
-
-/* ──────────────────────────────────────────────────────────────────────────
-   3. TEXT, PARAGRAPHS, CODE, QUOTES & DIVIDERS
-   ────────────────────────────────────────────────────────────────────────── */
-
-/* Lead Description (Paragraf pembuka lebih tebal dan elegan) */
 .cl-desc-lead {
   font-size: 14.5px;
   line-height: 1.62;
@@ -316,7 +264,6 @@ pre,
   margin-bottom: 12px;
 }
 
-/* Standard Body Text */
 .cl-desc,
 .cl-text {
   font-size: 13.5px;
@@ -330,7 +277,6 @@ pre,
   margin-bottom: 0;
 }
 
-/* Small / Muted / Footnote Text */
 .cl-desc-sm,
 .cl-desc-muted {
   font-size: 12px;
@@ -338,7 +284,6 @@ pre,
   color: var(--cl-text-muted);
 }
 
-/* Inline Code */
 .cl-code,
 code.cl-code {
   font-family: var(--cl-font-mono);
@@ -351,7 +296,6 @@ code.cl-code {
   vertical-align: baseline;
 }
 
-/* Code Block with Header and Copy Action */
 .cl-codeblock {
   background-color: var(--cl-bg-surface);
   border: 1px solid var(--cl-border-subtle);
@@ -384,7 +328,6 @@ code.cl-code {
   background-color: transparent;
 }
 
-/* Keyboard Shortcut Badge */
 .cl-kbd {
   display: inline-flex;
   align-items: center;
@@ -404,7 +347,6 @@ code.cl-code {
   vertical-align: middle;
 }
 
-/* Quotes & Blockquote (NO AI-SLOP border-left) */
 .cl-quote {
   margin: 12px 0;
   padding: 12px 16px;
@@ -417,7 +359,6 @@ code.cl-code {
   font-style: normal;
 }
 
-/* Minimalist Hairline Divider */
 .cl-hr {
   border: none;
   border-top: 1px solid var(--cl-border-subtle);
@@ -425,12 +366,6 @@ code.cl-code {
   width: 100%;
 }
 
-
-/* ──────────────────────────────────────────────────────────────────────────
-   4. BUTTONS, BUTTON GROUPS & ICON BUTTONS
-   ────────────────────────────────────────────────────────────────────────── */
-
-/* Base Button */
 .cl-btn,
 .claude-btn,
 .nakes-action-btn {
@@ -479,7 +414,6 @@ code.cl-code {
   pointer-events: none;
 }
 
-/* Primary Button (Terracotta Claude Signature) */
 .cl-btn--primary,
 .claude-btn.primary,
 .claude-btn-primary,
@@ -510,7 +444,6 @@ code.cl-code {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* Secondary Button (Outline Hairline / Dark Surface) */
 .cl-btn--secondary,
 .claude-btn.secondary,
 .claude-btn-secondary,
@@ -540,7 +473,6 @@ code.cl-code {
   transform: translateY(0);
 }
 
-/* Ghost Button (Border-free Minimalist) */
 .cl-btn--ghost,
 .claude-btn.ghost,
 .claude-btn-ghost,
@@ -565,7 +497,6 @@ code.cl-code {
   background-color: var(--cl-bg-active, var(--bg-active, rgba(255, 255, 255, 0.09)));
 }
 
-/* Danger Button */
 .cl-btn--danger,
 .claude-btn.danger,
 .claude-btn-danger,
@@ -584,7 +515,6 @@ code.cl-code {
   transform: translateY(-1px);
 }
 
-/* Icon Button */
 .cl-btn--icon {
   padding: 7px;
   border-radius: var(--cl-radius-sm);
@@ -597,7 +527,6 @@ code.cl-code {
   background-color: var(--cl-bg-hover);
 }
 
-/* Button Sizes */
 .cl-btn--xs {
   padding: 3px 8px;
   font-size: 11px;
@@ -616,7 +545,6 @@ code.cl-code {
   border-radius: var(--cl-radius-lg);
 }
 
-/* Button Group (Seamless Segmented Group) */
 .cl-btn-group {
   display: inline-flex;
   align-items: center;
@@ -637,12 +565,6 @@ code.cl-code {
   border-right: none;
 }
 
-
-/* ──────────────────────────────────────────────────────────────────────────
-   5. INPUTS, TEXTAREAS, SELECTS, SWITCHES & FORMS
-   ────────────────────────────────────────────────────────────────────────── */
-
-/* Form Group Container */
 .cl-form-group {
   display: flex;
   flex-direction: column;
@@ -654,7 +576,6 @@ code.cl-code {
   margin-bottom: 0;
 }
 
-/* Form Label */
 .cl-label {
   font-family: var(--cl-font-sans);
   font-size: 12px;
@@ -671,7 +592,6 @@ code.cl-code {
   font-weight: 700;
 }
 
-/* Inputs, Textareas and Selects */
 .cl-input,
 .cl-textarea,
 .cl-select {
@@ -715,7 +635,6 @@ code.cl-code {
   background-color: var(--cl-bg-hover);
 }
 
-/* Input Sizes */
 .cl-input--sm,
 .cl-select--sm {
   padding: 6px 9px;
@@ -736,7 +655,6 @@ code.cl-code {
   line-height: 1.5;
 }
 
-/* Affix Box (Prefix / Suffix terintegrasi rapi) */
 .cl-input-affix {
   display: flex;
   align-items: center;
@@ -780,7 +698,6 @@ code.cl-code {
   border-left: 1px solid var(--cl-accent-terracotta-border);
 }
 
-/* Search Bar with Shortcut Badge */
 .cl-search-box {
   display: flex;
   align-items: center;
@@ -807,7 +724,6 @@ code.cl-code {
   font-family: inherit;
 }
 
-/* Toggle Switch (Claude Minimalist) */
 .cl-switch {
   position: relative;
   display: inline-block;
@@ -855,7 +771,6 @@ code.cl-code {
   transform: translateX(16px);
 }
 
-/* Hint & Error Text */
 .cl-hint {
   font-size: 11px;
   color: var(--cl-text-muted);
@@ -872,7 +787,6 @@ code.cl-code {
   gap: 4px;
 }
 
-/* Responsive Form Grid */
 .cl-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -898,11 +812,6 @@ code.cl-code {
     grid-template-columns: 1fr;
   }
 }
-
-
-/* ──────────────────────────────────────────────────────────────────────────
-   6. TABLES & HAIRLINE DATA GRIDS
-   ────────────────────────────────────────────────────────────────────────── */
 
 .cl-table {
   width: 100%;
@@ -935,12 +844,10 @@ code.cl-code {
   border-bottom: none;
 }
 
-/* Hoverable Rows */
 .cl-table--hoverable tbody tr:hover {
   background-color: var(--cl-bg-hover);
 }
 
-/* Striped Table */
 .cl-table--striped tbody tr:nth-child(even) {
   background-color: rgba(255, 255, 255, 0.02);
 }
@@ -949,14 +856,12 @@ code.cl-code {
   background-color: rgba(0, 0, 0, 0.02);
 }
 
-/* Compact Table */
 .cl-table--compact th,
 .cl-table--compact td {
   padding: 6px 8px;
   font-size: 12px;
 }
 
-/* Numeric Monospace Cell */
 .cl-cell-num {
   font-family: var(--cl-font-mono);
   font-size: 12.5px;
@@ -964,7 +869,6 @@ code.cl-code {
   color: var(--cl-text-primary);
 }
 
-/* Command Table (2 Columns: Code Badge | Function Prose) */
 .cl-cmd-table {
   width: 100%;
   border-collapse: collapse;
@@ -1022,12 +926,6 @@ code.cl-code {
   line-height: 1.5;
 }
 
-
-/* ──────────────────────────────────────────────────────────────────────────
-   7. LISTS, BULLETS, NUMBERED COUNTERS & KEY-VALUE PAIRS
-   ────────────────────────────────────────────────────────────────────────── */
-
-/* Unordered List dengan Custom Terracotta Round Dot */
 .cl-list,
 .cl-list-bullet {
   list-style: none;
@@ -1066,7 +964,6 @@ code.cl-code {
   opacity: 0.9;
 }
 
-/* Numbered List dengan Indeks Monospace Terracotta */
 .cl-list-num,
 .cl-list-numbered {
   list-style: none;
@@ -1103,7 +1000,6 @@ code.cl-code {
   color: var(--cl-accent-terracotta);
 }
 
-/* Point Stack (Icon + Title + Deskripsi) */
 .cl-points {
   display: flex;
   flex-direction: column;
@@ -1152,7 +1048,6 @@ code.cl-code {
   margin-top: 2px;
 }
 
-/* Key-Value Pair Rows */
 .cl-kv-list {
   display: flex;
   flex-direction: column;
@@ -1184,11 +1079,6 @@ code.cl-code {
   text-align: right;
   font-family: inherit;
 }
-
-
-/* ──────────────────────────────────────────────────────────────────────────
-   8. NOTES, CALLOUTS & ALERTS (CLAUDE TINTED — ZERO AI-SLOP BORDER-LEFT)
-   ────────────────────────────────────────────────────────────────────────── */
 
 .cl-callout,
 .cl-note {
@@ -1237,7 +1127,6 @@ code.cl-code {
   margin-bottom: 0;
 }
 
-/* Callout Terracotta */
 .cl-callout--terracotta {
   background-color: var(--cl-accent-terracotta-tint);
   border-color: var(--cl-accent-terracotta-border);
@@ -1248,7 +1137,6 @@ code.cl-code {
   color: var(--cl-accent-terracotta);
 }
 
-/* Callout Info (Soft Blue) */
 .cl-callout--info {
   background-color: var(--cl-color-info-bg);
   border-color: var(--cl-color-info-brd);
@@ -1259,7 +1147,6 @@ code.cl-code {
   color: var(--cl-color-info);
 }
 
-/* Callout Success (Soft Green) */
 .cl-callout--success {
   background-color: var(--cl-color-success-bg);
   border-color: var(--cl-color-success-brd);
@@ -1270,7 +1157,6 @@ code.cl-code {
   color: var(--cl-color-success);
 }
 
-/* Callout Warning (Soft Amber) */
 .cl-callout--warning {
   background-color: var(--cl-color-warning-bg);
   border-color: var(--cl-color-warning-brd);
@@ -1281,7 +1167,6 @@ code.cl-code {
   color: var(--cl-color-warning);
 }
 
-/* Callout Danger (Soft Red) */
 .cl-callout--danger {
   background-color: var(--cl-color-danger-bg);
   border-color: var(--cl-color-danger-brd);
@@ -1292,12 +1177,6 @@ code.cl-code {
   color: var(--cl-color-danger);
 }
 
-
-/* ──────────────────────────────────────────────────────────────────────────
-   9. CARDS, PANELS, STATS GRID & METRICS
-   ────────────────────────────────────────────────────────────────────────── */
-
-/* Base Modular Card */
 .cl-card {
   background-color: var(--cl-bg-surface);
   border: 1px solid var(--cl-border-subtle);
@@ -1343,7 +1222,6 @@ code.cl-code {
   border-top: 1px solid var(--cl-border-subtle);
 }
 
-/* Stat Grid & Metric Pills (Hairline Grid) */
 .cl-stat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -1386,7 +1264,6 @@ code.cl-code {
   line-height: 1.2;
 }
 
-/* Metadata Grid 2 & 3 Columns */
 .cl-meta-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1424,7 +1301,6 @@ code.cl-code {
   text-overflow: ellipsis;
 }
 
-/* Progress Bar / Meter */
 .cl-progress {
   width: 100%;
   height: 6px;
@@ -1440,11 +1316,6 @@ code.cl-code {
   border-radius: var(--cl-radius-full);
   transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
-
-/* ──────────────────────────────────────────────────────────────────────────
-   10. BADGES, CHIPS, PILLS & STATUS TAGS
-   ────────────────────────────────────────────────────────────────────────── */
 
 .cl-badge,
 .cl-chip {
@@ -1496,7 +1367,6 @@ code.cl-code {
   border: 1px solid var(--cl-border-subtle);
 }
 
-/* Status Indicator Dot */
 .cl-status-dot {
   width: 6px;
   height: 6px;
@@ -1505,12 +1375,6 @@ code.cl-code {
   background-color: currentColor;
 }
 
-
-/* ──────────────────────────────────────────────────────────────────────────
-   11. MODAL DIALOGS, DROPDOWNS & FLOATING POPOVERS
-   ────────────────────────────────────────────────────────────────────────── */
-
-/* Modal Backdrop */
 .cl-modal-overlay {
   position: fixed;
   inset: 0;
@@ -1530,7 +1394,6 @@ code.cl-code {
   to   { opacity: 1; }
 }
 
-/* Modal Card Container */
 .cl-modal-card {
   background-color: var(--cl-bg-surface);
   border: 1px solid var(--cl-border-subtle);
@@ -1574,7 +1437,6 @@ code.cl-code {
   background-color: var(--cl-bg-hover);
 }
 
-/* Floating Dropdown Menu */
 .cl-dropdown-menu {
   background-color: var(--cl-bg-surface);
   border: 1px solid var(--cl-border-subtle);

@@ -1,12 +1,5 @@
-﻿/**
- * public/js/app-user-profile.js
- * =============================
- * Role: User (Pasien)
- * Multi-Step Profile Slide Form & Clinical Intake Engine (32 Biomarkers).
- */
+﻿
 
-// Multi-Step Profile Slide Form & Clinical Intake Engine
-// --------------------------------------------------------------------------
 function getUserProfile() {
   try {
     const raw = localStorage.getItem(USER_PROFILE_STORAGE_KEY);
@@ -68,7 +61,7 @@ function renderProfileSlideCard(formId) {
   const initialProgress = hasSaved ? 100 : (100 / TOTAL_STEPS);
 
   const data = hasSaved ? {
-    // Reguler
+    
     name: saved.name || '',
     age: parseInt(saved.age) || 40,
     gender: saved.gender || '',
@@ -76,32 +69,32 @@ function renderProfileSlideCard(formId) {
     educationLevel: saved.educationLevel ?? 1,
     height: saved.height || '',
     weight: saved.weight || '',
-    // Gaya Hidup
+    
     smoking: saved.smoking ?? 0,
     alcoholConsumption: saved.alcoholConsumption ?? 5,
     physicalActivity: saved.physicalActivity ?? 5,
     dietQuality: saved.dietQuality ?? 5,
     sleepQuality: saved.sleepQuality ?? 7,
-    // Riwayat Penyakit
+    
     familyHistoryAlzheimers: saved.familyHistoryAlzheimers ?? 0,
     cardiovascularDisease: saved.cardiovascularDisease ?? 0,
     diabetes: saved.diabetes ?? 0,
     depression: saved.depression ?? 0,
     headInjury: saved.headInjury ?? 0,
     hypertension: saved.hypertension ?? 0,
-    // Biomarker Tekanan Darah
+    
     systolicBP: saved.systolicBP ?? 120,
     diastolicBP: saved.diastolicBP ?? 80,
-    // Biomarker Kolesterol
+    
     cholesterolTotal: saved.cholesterolTotal ?? 200,
     cholesterolLDL: saved.cholesterolLDL ?? 100,
     cholesterolHDL: saved.cholesterolHDL ?? 50,
     cholesterolTriglycerides: saved.cholesterolTriglycerides ?? 150,
-    // Skor Kognitif
+    
     mmse: saved.mmse ?? 25,
     functionalAssessment: saved.functionalAssessment ?? 7,
     adl: saved.adl ?? 7,
-    // Gejala Kognitif Spesifik
+    
     memoryComplaints: saved.memoryComplaints ?? 0,
     behavioralProblems: saved.behavioralProblems ?? 0,
     confusion: saved.confusion ?? 0,
@@ -109,7 +102,7 @@ function renderProfileSlideCard(formId) {
     personalityChanges: saved.personalityChanges ?? 0,
     difficultyCompletingTasks: saved.difficultyCompletingTasks ?? 0,
     forgetfulness: saved.forgetfulness ?? 0,
-    // Legacy
+    
     comorbidities: Array.isArray(saved.comorbidities) ? saved.comorbidities : [],
     symptoms: Array.isArray(saved.symptoms) ? saved.symptoms : [],
     familyHistory: saved.familyHistory || 'no'
@@ -135,7 +128,6 @@ function renderProfileSlideCard(formId) {
 
   const bmiInfo = calculateBMI(data.weight, data.height);
 
-  // Helper: slider row
   function sliderRow(id, label, min, max, value, unit = '', step = 1) {
     const pct = ((value - min) / (max - min)) * 100;
     return `
@@ -145,7 +137,6 @@ function renderProfileSlideCard(formId) {
           oninput="onAdvSlider('${formId}','${id}',this.value,'${unit}')" /> <div class="tf-adv-slider-range"><span>${min}${unit}</span><span>${max}${unit}</span></div> </div>`;
   }
 
-  // Helper: binary toggle row
   function binaryRow(id, label, trueLabel = 'Ya', falseLabel = 'Tidak') {
     const val = data[id] ?? 0;
     return `
@@ -227,8 +218,6 @@ function renderProfileSlideCard(formId) {
         </button> </div> </div> `;
 }
 
-
-
 function syncProfileCardToStorage(formId) {
   const card = document.getElementById(formId);
   if (!card) return;
@@ -270,7 +259,6 @@ function syncProfileCardToStorage(formId) {
     if (hasSaved) form.data = buildData(saved);
   }
 
-  // Sync DOM elements
   const nameInput = document.getElementById(`${formId}_name`);
   if (nameInput) nameInput.value = form.data.name;
 
@@ -347,7 +335,6 @@ function notifyIslandFormIntake(fieldLabel) {
   }
 }
 
-// Handler untuk slider advanced (gaya hidup, kognitif)
 window.onAdvSlider = function (formId, field, val, unit) {
   const form = getOrCreateProfileForm(formId);
   if (!form) return;
@@ -363,7 +350,6 @@ window.onAdvSlider = function (formId, field, val, unit) {
   updateSlideNavState(formId);
 };
 
-// Handler untuk tombol binary (Ya/Tidak)
 window.onBinaryToggle = function (formId, field, val, btn) {
   const form = getOrCreateProfileForm(formId);
   if (!form) return;
@@ -378,7 +364,6 @@ window.onBinaryToggle = function (formId, field, val, btn) {
   updateSlideNavState(formId);
 };
 
-// Handler untuk chip select tunggal (Ethnicity, EducationLevel)
 window.onChipSelect = function (formId, field, val, btn) {
   const form = getOrCreateProfileForm(formId);
   if (!form) return;
@@ -463,14 +448,13 @@ function onProfileGender(formId, gender) {
   if (!form) return;
   form.data.gender = gender;
 
-  // New Typeform large icon buttons
   const maleBtn = document.getElementById(`${formId}_gender_male`);
   const femaleBtn = document.getElementById(`${formId}_gender_female`);
   if (maleBtn && femaleBtn) {
     maleBtn.classList.toggle('active', gender === 'male');
     femaleBtn.classList.toggle('active', gender === 'female');
   } else {
-    // fallback: old segmented style
+    
     const seg = document.getElementById(`${formId}_gender_seg`);
     if (seg) {
       seg.querySelectorAll('.profile-seg-btn').forEach(b => {
@@ -532,13 +516,11 @@ function onProfileFamilyHistory(formId, val) {
   if (!form) return;
   form.data.familyHistory = val;
 
-  // New Typeform card buttons
   ['yes', 'no', 'unknown'].forEach(v => {
     const btn = document.getElementById(`${formId}_fam_${v}`);
     if (btn) btn.classList.toggle('active', v === val);
   });
 
-  // Fallback: old segmented style
   const seg = document.getElementById(`${formId}_family_seg`);
   if (seg) {
     seg.querySelectorAll('.profile-seg-btn').forEach(b => {
@@ -565,7 +547,7 @@ function validateProfileSlide(formId, step) {
       return !isNaN(ageVal) && ageVal >= 1 && ageVal <= 100;
     }
     case 3: return !!d.gender;
-    case 4: return true; // demografi opsional
+    case 4: return true; 
     case 5: {
       const domVal = document.getElementById(`${formId}_height`)?.value;
       const h = parseFloat(d.height || domVal);
@@ -576,14 +558,14 @@ function validateProfileSlide(formId, step) {
       const w = parseFloat(d.weight || domVal);
       return !isNaN(w) && w >= 30 && w <= 250;
     }
-    case 7: return true;  // gaya hidup — selalu valid (slider punya default)
-    case 8: return true;  // riwayat penyakit opsional
+    case 7: return true;  
+    case 8: return true;  
     case 9: return !!d.familyHistory;
-    // Advanced: opsional, selalu lanjut
+    
     case 10: case 11: case 12: case 13: case 15: return true;
-    // Slide 14: keluhan kognitif wajib minimal 1
+    
     case 14: return d.symptoms && d.symptoms.length > 0;
-    // Slide 16: konfirmasi akhir
+    
     case 16: return true;
     default: return true;
   }
@@ -615,7 +597,6 @@ function nextProfileSlide(formId) {
   const form = getOrCreateProfileForm(formId);
   if (!form) return;
 
-  // Pre-sync DOM input values before validating
   const step = form.currentStep;
   if (step === 1) {
     const el = document.getElementById(`${formId}_name`);
@@ -672,7 +653,6 @@ function applySlideTransition(formId, direction = 'next') {
   const btnPrev = document.getElementById(`${formId}_btn_prev`);
   const btnNext = document.getElementById(`${formId}_btn_next`);
 
-  // Activate only currentStep slide, hide all others to prevent horizontal spillover
   const panes = card.querySelectorAll('.slide-pane');
   panes.forEach(pane => {
     const stepNum = parseInt(pane.getAttribute('data-step'));
@@ -740,7 +720,6 @@ function applySlideTransition(formId, direction = 'next') {
     updateSlideNavState(formId);
   }
 
-  // Auto focus input on the current active slide
   setTimeout(() => {
     if (form.currentStep === 1) document.getElementById(`${formId}_name`)?.focus();
     else if (form.currentStep === 5) document.getElementById(`${formId}_height`)?.focus();
@@ -757,7 +736,7 @@ function submitProfileForm(formId) {
   const bmiInfo = calculateBMI(d.weight, d.height);
 
   const profile = {
-    // Data dasar
+    
     name: d.name.trim(),
     age: parseInt(d.age),
     gender: d.gender,
@@ -767,32 +746,32 @@ function submitProfileForm(formId) {
     weight: parseFloat(d.weight),
     bmi: bmiInfo ? bmiInfo.bmi : null,
     bmiCategory: bmiInfo ? bmiInfo.category : 'Normal',
-    // Gaya hidup
+    
     smoking: d.smoking ?? 0,
     alcoholConsumption: d.alcoholConsumption ?? 5,
     physicalActivity: d.physicalActivity ?? 5,
     dietQuality: d.dietQuality ?? 5,
     sleepQuality: d.sleepQuality ?? 7,
-    // Riwayat penyakit
+    
     familyHistoryAlzheimers: d.familyHistoryAlzheimers ?? 0,
     cardiovascularDisease: d.cardiovascularDisease ?? 0,
     diabetes: d.diabetes ?? 0,
     depression: d.depression ?? 0,
     headInjury: d.headInjury ?? 0,
     hypertension: d.hypertension ?? 0,
-    // Biomarker tekanan darah
+    
     systolicBP: d.systolicBP ?? 120,
     diastolicBP: d.diastolicBP ?? 80,
-    // Biomarker kolesterol
+    
     cholesterolTotal: d.cholesterolTotal ?? 200,
     cholesterolLDL: d.cholesterolLDL ?? 100,
     cholesterolHDL: d.cholesterolHDL ?? 50,
     cholesterolTriglycerides: d.cholesterolTriglycerides ?? 150,
-    // Skor kognitif
+    
     mmse: d.mmse ?? 25,
     functionalAssessment: d.functionalAssessment ?? 7,
     adl: d.adl ?? 7,
-    // Gejala kognitif spesifik
+    
     memoryComplaints: d.memoryComplaints ?? 0,
     behavioralProblems: d.behavioralProblems ?? 0,
     confusion: d.confusion ?? 0,
@@ -800,7 +779,7 @@ function submitProfileForm(formId) {
     personalityChanges: d.personalityChanges ?? 0,
     difficultyCompletingTasks: d.difficultyCompletingTasks ?? 0,
     forgetfulness: d.forgetfulness ?? 0,
-    // Legacy
+    
     comorbidities: d.comorbidities || [],
     symptoms: d.symptoms || [],
     familyHistory: d.familyHistory || 'no'
@@ -808,7 +787,6 @@ function submitProfileForm(formId) {
 
   saveUserProfile(profile);
 
-  // Replace form card with confirmed summary card
   const cardEl = document.getElementById(formId);
   if (cardEl) {
     cardEl.outerHTML = renderSavedProfileCard(profile);
@@ -816,7 +794,6 @@ function submitProfileForm(formId) {
 
   showToast('Data diri dan profil klinis lengkap berhasil disimpan!', 'success');
 
-  // Trigger personalized consultation follow-up
   startPersonalizedConsultation(profile);
 }
 
@@ -881,7 +858,6 @@ async function startPersonalizedConsultation(profile) {
       ? 'Riwayat keluarga belum terkonfirmasi'
       : 'Tidak ada riwayat keluarga';
 
-  // JIKA PREDIKSI MODEL BERHASIL DIJALANKAN (Diagnosis 0 or 1)
   if (predictData && !predictData.error) {
     const isPos = !!predictData.is_positive;
     const diagCode = isPos ? 1 : 0;
@@ -921,7 +897,7 @@ async function startPersonalizedConsultation(profile) {
     });
 
   } else {
-    // FALLBACK JIKA API MODEL SEDANG OFFLINE ATAU GAGAL
+    
     const replyHtml = `
       <p>Terima kasih, <strong>${escapeHtml(profile.name)}</strong>! Profil kesehatan klinis Anda telah tersimpan.</p> <p><strong>Ringkasan Parameter Klinis Anda:</strong></p> <ul> <li><strong>Faktor Usia (${profile.age} tahun):</strong> Berada pada <em>${ageRisk}</em>.</li> <li><strong>Indeks Massa Tubuh (BMI ${profile.bmi || '—'}):</strong> Status <strong>${escapeHtml(profile.bmiCategory)}</strong>.</li> <li><strong>Riwayat Komorbiditas:</strong> ${escapeHtml(comorbText)}.</li> <li><strong>Keluhan yang Dirasakan:</strong> ${escapeHtml(sympText)}.</li> <li><strong>Riwayat Keluarga:</strong> ${escapeHtml(famText)}.</li> </ul> <p> <strong>Status Diagnosis:</strong><br> Koneksi ke mesin prediksi model XGBoost sedang disiapkan. Anda dapat memicu prediksi biomarker lengkap kapan saja dengan perintah <code>/predict</code>.</p> `;
 

@@ -1,7 +1,4 @@
-/* ==========================================================================
-   NEURA NAKES HUB — Clinical Extension Styles (Zero Glow, High Clarity)
-   Inherits 3-zone hub-workspace & theme tokens from admin-hub.css
-   ========================================================================== */
+
 
 [hidden] {
   display: none !important;
@@ -282,7 +279,6 @@
   background: rgba(220, 38, 38, 0.08);
 }
 
-/* Bento 2-Col */
 .nh-bento-2col {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -363,7 +359,6 @@
   color: var(--hub-text);
 }
 
-/* Telemetry Donut & KPIs */
 .nh-ring-row {
   display: flex;
   align-items: center;
@@ -438,7 +433,6 @@
   border-top: 1px solid var(--hub-border);
 }
 
-/* Biomarker Viz Bars */
 .nh-viz-wrap {
   margin-top: 10px;
   display: flex;
@@ -503,7 +497,6 @@
   border-top: 1px dashed var(--hub-border);
 }
 
-/* History Tabs & List */
 .nh-mini-tabs {
   display: inline-flex;
   gap: 3px;
@@ -628,7 +621,6 @@
   }
 }
 
-/* Slide-Over Clinical Drawer */
 .nh-drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -728,7 +720,6 @@
   }
 }
 
-/* Clinical Audit, Symptom Verification, e-Rx & Follow-Up */
 .nh-audit-strip {
   display: flex;
   justify-content: space-between;
@@ -967,7 +958,6 @@
   }
 }
 
-/* Radar, Simulator, Inline Triage, Scatter & Command Palette */
 .nh-radar-wrap {
   display: flex;
   flex-direction: column;
@@ -1281,10 +1271,6 @@
 [hidden] {
   display: none !important;
 }
-
-/* ==========================================================================
-   6-STEP CLINICAL PIPELINE, PATIENT SWITCHER & OFFICIAL PREVIEW
-   ========================================================================== */
 
 .nh-switcher-bar {
   display: flex;

@@ -1,9 +1,4 @@
-/**
- * public/js/app-nakes-history.js
- * ==============================
- * Role: Nakes (Tenaga Kesehatan)
- * Log & Riwayat Validasi Dokumen Pasien oleh Tenaga Medis.
- */
+
 
 const NAKES_VALIDATION_HISTORY_KEY = 'neura_nakes_validation_history_v1';
 

@@ -1,13 +1,4 @@
-/**
- * public/js/app-nakes-patient.js
- * ==============================
- * Role: Nakes (Tenaga Kesehatan)
- * Active Patient Bar, Medical Dossier, Patient-specific Evaluation & Status.
- */
 
-// --------------------------------------------------------------------------
-// Active Patient Context & Nakes Patient-Centric Views
-// --------------------------------------------------------------------------
 
 function getActivePatientDoc() {
   try {
@@ -130,7 +121,7 @@ window.renderNakesPatientRequiredPrompt = renderNakesPatientRequiredPrompt;
 var _nakesPatientLoadingLock = false;
 
 async function submitNakesPatientPrompt(inputId, thenCmd) {
-  if (_nakesPatientLoadingLock) return; // prevent double-submit
+  if (_nakesPatientLoadingLock) return; 
 
   const el = document.getElementById(inputId);
   const code = el ? el.value.trim().toUpperCase() : '';
@@ -139,7 +130,6 @@ async function submitNakesPatientPrompt(inputId, thenCmd) {
     return;
   }
 
-  // Disable input + button during loading
   var btn = el ? el.closest('.nakes-lookup-form')?.querySelector('button') : null;
   if (el) { el.disabled = true; el.style.opacity = '0.6'; }
   if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; btn.textContent = 'Memuat...'; }
@@ -149,7 +139,7 @@ async function submitNakesPatientPrompt(inputId, thenCmd) {
     await loadAndActivatePatient(code, thenCmd);
   } finally {
     _nakesPatientLoadingLock = false;
-    // Re-enable UI only if still in DOM (might have navigated away)
+    
     if (el && el.isConnected) { el.disabled = false; el.style.opacity = ''; }
     if (btn && btn.isConnected) { btn.disabled = false; btn.style.opacity = ''; btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Buka Berkas Pasien</span>'; }
   }
@@ -193,7 +183,7 @@ async function loadAndActivatePatient(code, thenCmd) {
         renderPatientClinicalReviewCard(res.data);
       }
     } else {
-      // Show inline error — do NOT show toast (reduces repeated toast spam)
+      
       if (typeof appendAssistantMessage === 'function') {
         appendAssistantMessage(`
           <div class="claude-card" style="margin-top:4px">

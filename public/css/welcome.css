@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Neura Alzheimer AI - Welcome Page Stylesheet
-   Harmonized with Neura Dashboard Warm Linen & Terracotta Design System
-   ========================================================================== */
+
 
 @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
@@ -33,7 +30,6 @@ pre {
   --font-serif: 'Newsreader', Georgia, serif;
   --font-code: 'JetBrains Mono', 'Menlo', monospace;
 
-  /* Claude / Neura Dashboard Warm Linen Palette */
   --color-bg: #FAF9F5;
   --color-surface: #FFFFFF;
   --color-surface-translucent: rgba(250, 249, 245, 0.88);
@@ -53,7 +49,6 @@ pre {
   --color-border-strong: #DCD6C8;
   --color-border-focus: #B8B09F;
 
-  /* Signature Dashboard Terracotta Accent */
   --accent-primary: var(--action, #A84B2F);
   --accent-primary-hover: var(--action-hover, #8F3D25);
   --accent-primary-light: #FBF2EE;
@@ -94,9 +89,6 @@ pre {
   padding: 0;
 }
 
-/* ==========================================================================
-   Neura Page Transition & Loading Screen Lock (Zero Overflow & Edge-to-Edge)
-   ========================================================================== */
 html.neura-transitioning,
 html.neura-transitioning body {
   overflow: hidden !important;
@@ -111,12 +103,6 @@ html.neura-transitioning body::-webkit-scrollbar {
   height: 0 !important;
 }
 
-/* ==========================================================================
-   MINIMALIST & MODERN GLOBAL SCROLLBAR SYSTEM
-   Applied universally across the landing page and all scrollable containers
-   ========================================================================== */
-
-/* Firefox Standard: Page scrollbar is hidden by default */
 html,
 body {
   scrollbar-width: thin;
@@ -124,13 +110,11 @@ body {
   transition: scrollbar-color 0.28s ease;
 }
 
-/* Firefox Standard: Internal scrollable containers keep thin subtle scrollbar */
 *:not(html):not(body) {
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
-/* WebKit / Chromium: Page scrollbar width & track */
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
   width: 7px;
@@ -143,7 +127,6 @@ body::-webkit-scrollbar-track {
   background: transparent;
 }
 
-/* WebKit / Chromium: Default page thumb is completely invisible */
 html::-webkit-scrollbar-thumb,
 body::-webkit-scrollbar-thumb {
   background-color: transparent !important;
@@ -153,7 +136,6 @@ body::-webkit-scrollbar-thumb {
   transition: background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* WebKit / Chromium: Internal scrollable containers keep standard subtle thumb */
 *:not(html):not(body)::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -176,10 +158,6 @@ body::-webkit-scrollbar-thumb {
   background-color: var(--scrollbar-thumb-hover);
 }
 
-/* ==========================================================================
-   PROXIMITY & ACTIVE SCROLL REVEAL STATE (.scrollbar-revealed)
-   Muncul ketika kursor mendekati pojok kanan layar (<= 60px) atau saat scrolling
-   ========================================================================== */
 html.scrollbar-revealed,
 html.scrollbar-revealed body {
   scrollbar-color: var(--scrollbar-thumb, rgba(100, 95, 85, 0.35)) transparent !important;
@@ -213,9 +191,6 @@ html {
   overflow-x: clip;
 }
 
-/* ==========================================================================
-   Lenis Smooth Scrolling (Antigravity Fluid Physics)
-   ========================================================================== */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -249,14 +224,10 @@ a {
   text-decoration: none;
 }
 
-/* Hide intrusive black notch on welcome landing page */
 .dynamic-island-wrapper {
   display: none !important;
 }
 
-/* ==========================================================================
-   Sub Nav / Minimalist Clinical Announcement Ribbon (Top Ribbon)
-   ========================================================================== */
 .announcement-bar {
   background: rgba(245, 243, 237, 0.95);
   backdrop-filter: blur(12px);
@@ -352,9 +323,6 @@ a {
   color: var(--color-text);
 }
 
-/* ==========================================================================
-   Main Nav / Minimalist Frosted Glass Header
-   ========================================================================== */
 .site-header {
   --nav-parallax-y: 0px;
   --nav-parallax-scale: 1;
@@ -382,7 +350,6 @@ a {
   border-bottom-color: rgba(255, 255, 255, 0.06);
 }
 
-/* Maintain sticky positioning without document flow interruption */
 .site-header.is-fixed {
   position: sticky !important;
   top: 0 !important;
@@ -403,13 +370,11 @@ a {
   box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
 }
 
-/* Hide on scroll down */
 .site-header.nav-hidden {
   transform: translate3d(0, -100%, 0) !important;
   pointer-events: none !important;
 }
 
-/* Show on scroll UP (Pemicu) */
 .site-header.nav-visible {
   transform: translate3d(0, 0, 0) !important;
   pointer-events: auto !important;
@@ -436,7 +401,6 @@ a {
   height: 56px;
 }
 
-/* Brand Identity */
 .brand-container {
   display: flex;
   align-items: center;
@@ -485,7 +449,6 @@ a {
   letter-spacing: -0.01em;
 }
 
-/* Center Navigation Menu */
 .nav-center-menu {
   display: flex;
   align-items: center;
@@ -514,7 +477,6 @@ a {
   background: rgba(0, 0, 0, 0.05);
 }
 
-/* Right Actions */
 .nav-actions {
   display: flex;
   align-items: center;
@@ -525,7 +487,6 @@ a {
   transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Sleek In-Navbar Clinical Status Pill */
 .nav-status-pill {
   height: 38px;
   box-sizing: border-box;
@@ -581,7 +542,6 @@ a {
   line-height: 1;
 }
 
-/* Navbar Login Button */
 .nav-login-btn {
   height: 38px;
   box-sizing: border-box;
@@ -634,7 +594,6 @@ a {
   color: var(--accent-primary);
 }
 
-/* Primary CTA Button */
 .nav-cta-btn {
   height: 38px;
   box-sizing: border-box;
@@ -674,7 +633,6 @@ a {
   transform: translateX(2px);
 }
 
-/* Language Selector (Subtitle / Language Button) */
 .nav-lang-btn {
   height: 38px;
   box-sizing: border-box;
@@ -748,7 +706,6 @@ a {
   }
 }
 
-/* Mobile Toggle */
 .nav-mobile-toggle {
   display: none;
   background: none;
@@ -771,7 +728,6 @@ a {
   transition: all var(--transition-fast);
 }
 
-/* Mobile Drawer */
 .nav-mobile-drawer {
   display: none;
 }
@@ -846,9 +802,6 @@ a {
   }
 }
 
-/* ==========================================================================
-   Hero Section â€” Editorial Split Layout
-   ========================================================================== */
 .hero-section {
   position: relative;
   display: grid;
@@ -863,7 +816,6 @@ a {
   background: var(--color-bg);
 }
 
-/* ---------- Left Column ---------- */
 .hero-left {
   display: flex;
   align-items: center;
@@ -956,7 +908,6 @@ a {
   background: rgba(0, 0, 0, 0.03);
 }
 
-/* Monospaced tagline bar at bottom-left (matches reference pill) */
 .hero-tagline-bar {
   display: inline-flex;
   align-items: center;
@@ -977,7 +928,6 @@ a {
   text-transform: uppercase;
 }
 
-/* ---------- Right Column: Brain Visual ---------- */
 .hero-right {
   position: relative;
   background: transparent;
@@ -985,7 +935,7 @@ a {
   align-items: center;
   justify-content: center;
   padding: 24px 0 24px 24px;
-  /* Isolate this column into its own GPU compositor layer */
+  
   isolation: isolate;
   contain: layout style;
 }
@@ -1008,19 +958,17 @@ a {
   transform: scale(var(--hero-img-scale, 1)) translateY(var(--hero-img-ty, 0px)) translateZ(0);
   opacity: var(--hero-img-opacity, 1);
   transform-origin: center center;
-  /* Promote to dedicated GPU compositor layer (triggers GPU rasterization) */
+  
   will-change: transform, opacity;
   contain: paint layout;
-  /* Hint browser to use GPU memory for this canvas surface */
+  
   backface-visibility: hidden;
 }
 
-/* CSS step shapes â€” hidden since steps are baked into the image */
 .hero-step {
   display: none !important;
 }
 
-/* ---------- Interactive Brain Region Tooltip HUD ---------- */
 .brain-tooltip {
   position: absolute;
   top: 0;
@@ -1155,7 +1103,6 @@ a {
   }
 }
 
-/* Responsive */
 @media (max-width: 1024px) {
   .hero-section {
     grid-template-columns: 1fr;
@@ -1218,7 +1165,6 @@ a {
   }
 }
 
-/* Legacy unused classes */
 .hero-ambient-glow {
   display: none !important;
 }
@@ -1240,11 +1186,6 @@ a {
   display: none !important;
 }
 
-
-
-/* ==========================================================================
-   Showcase / IDE Window Frame â€” Silhouette Edition
-   ========================================================================== */
 .showcase-section {
   position: relative;
   max-width: 1240px;
@@ -1254,7 +1195,6 @@ a {
   contain: layout style;
 }
 
-/* â”€â”€ Window shell (Hardware Accelerated & Paint Isolated) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .sil-window {
   background: #191815;
   border-radius: 18px;
@@ -1269,7 +1209,6 @@ a {
   backface-visibility: hidden;
 }
 
-/* â”€â”€ Title-bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .sil-titlebar {
   height: 40px;
   background: #1F1E1B;
@@ -1383,9 +1322,6 @@ a {
   }
 }
 
-/* ==========================================================================
-   Showcase Video Preview & Magnetic Smooth Cursor Play Follower (Image 1 & 2)
-   ========================================================================== */
 .showcase-video-wrap {
   position: relative;
   width: 100%;
@@ -1410,7 +1346,6 @@ a {
   transform: translateZ(0);
 }
 
-/* â”€â”€ Magnetic Smooth Cursor Play Pill (Image 2) â”€â”€ */
 .video-cursor-pill {
   position: absolute;
   top: 0;
@@ -1459,7 +1394,6 @@ a {
   letter-spacing: -0.01em;
 }
 
-/* â”€â”€ Hairline Progress Bar â”€â”€ */
 .video-progress-bar {
   position: absolute;
   bottom: 0;
@@ -1479,7 +1413,6 @@ a {
   transition: width 0.1s linear;
 }
 
-/* â”€â”€ Corner Mute / Unmute Button â”€â”€ */
 .video-sound-btn {
   position: absolute;
   bottom: 14px;
@@ -1506,7 +1439,6 @@ a {
   transform: scale(1.08);
 }
 
-/* Responsive Touch Devices */
 @media (hover: none),
 (max-width: 768px) {
   .video-cursor-pill {
@@ -1641,7 +1573,6 @@ a {
   }
 }
 
-/* Mockup App Layout */
 .mockup-app-layout {
   display: grid;
   grid-template-columns: 240px 1fr;
@@ -1650,7 +1581,6 @@ a {
   background: var(--color-bg);
 }
 
-/* Mockup Sidebar */
 .mockup-sidebar {
   background: var(--color-sidebar);
   border-right: 1px solid var(--color-border);
@@ -1864,7 +1794,6 @@ a {
   color: var(--color-text-subtle);
 }
 
-/* Mockup Main Workspace */
 .mockup-main-area {
   position: relative;
   display: flex;
@@ -1873,7 +1802,6 @@ a {
   overflow: hidden;
 }
 
-/* Mockup Dynamic Island */
 .mockup-island-notch {
   position: absolute;
   top: 0;
@@ -1936,7 +1864,6 @@ a {
   z-index: 4;
 }
 
-/* Mockup Hero Container (Initial Greeting State) */
 .mockup-hero-container {
   flex: 1;
   display: flex;
@@ -2029,7 +1956,6 @@ a {
   line-height: 1.45;
 }
 
-/* Floating Bottom Input Area */
 .mockup-bottom-input-wrapper {
   position: absolute;
   bottom: 12px;
@@ -2164,16 +2090,13 @@ a {
   }
 }
 
-/* ==========================================================================
-   Tool Icons Parallax Strip
-   ========================================================================== */
 .tools-carousel-section {
   width: 100%;
   overflow: hidden;
   margin: 0 0 80px;
   padding: 32px 0;
   position: relative;
-  /* Fade left & right edges */
+  
   -webkit-mask-image: linear-gradient(to right,
       transparent 0%,
       rgba(0, 0, 0, 0.6) 8%,
@@ -2237,9 +2160,6 @@ a {
   transform: scale(0.96);
 }
 
-/* ==========================================================================
-   Docker-Style Sticky Accordion + Scrolling Visual Cards (.neura-showcase-section)
-   ========================================================================== */
 .neura-showcase-section {
   position: relative;
   z-index: 1;
@@ -2476,7 +2396,6 @@ a {
   color: #D5D1C8;
 }
 
-/* Telemetric & Interactive Card Thumbnails */
 .tele-pipeline {
   gap: 0;
 }
@@ -2818,9 +2737,6 @@ a {
   }
 }
 
-/* ==========================================================================
-   Product Showcase Cards (Alternating Layout)
-   ========================================================================== */
 .products-section {
   max-width: 1280px;
   margin: 0 auto 140px;
@@ -2828,7 +2744,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 120px;
-  /* Allow parallax children to travel outside their natural bounds without clipping */
+  
   overflow: visible;
 }
 
@@ -2838,19 +2754,17 @@ a {
   gap: 60px;
   align-items: center;
   overflow: visible;
-  /* Parent clips must never cut off parallax or transform children */
+  
 }
 
 .product-row.reverse {
   grid-template-columns: 1.2fr 1fr;
 }
 
-/* Hint GPU layer promotion for smooth 60fps transforms */
 .product-row>*:first-child,
 .product-row>*:last-child {
   will-change: transform, opacity;
 }
-
 
 .product-info {
   display: flex;
@@ -2874,9 +2788,6 @@ a {
   max-width: 480px;
 }
 
-/* ==========================================================================
-   4 Product Showcase Cards (Uniform 640px Height, 40px Radius & Aurora Glow)
-   ========================================================================== */
 .app-card-preview,
 .ide-card-preview,
 .sdk-card-preview,
@@ -2898,9 +2809,6 @@ a {
   box-shadow: 0 32px 70px rgba(0, 0, 0, 0.08);
 }
 
-/* --------------------------------------------------------------------------
-   Card 1: Antigravity App Preview (Light Aurora + Anchored Mockup)
-   -------------------------------------------------------------------------- */
 .product-eyebrow {
   font-size: 12px;
   font-weight: 600;
@@ -2930,9 +2838,6 @@ a {
   border-radius: var(--radius-pill);
 }
 
-/* --------------------------------------------------------------------------
-   Card 1: Neura Cognitive Reasoning Pipeline (Image 2 Redesign)
-   -------------------------------------------------------------------------- */
 .pipeline-card-preview {
   background:
     radial-gradient(circle at 100% 0%, rgba(217, 119, 87, 0.08) 0%, transparent 55%),
@@ -3022,7 +2927,6 @@ a {
   font-feature-settings: "tnum";
 }
 
-/* Vertical Timeline Track */
 .pipeline-timeline {
   position: relative;
   display: flex;
@@ -3057,7 +2961,7 @@ a {
   z-index: 2;
   margin-top: 4px;
   transform: none !important;
-  /* Dot tetap terkunci pada garis vertikal dan tidak ikut bergeser */
+  
 }
 
 .node-ring {
@@ -3152,9 +3056,6 @@ a {
   font-weight: 450;
 }
 
-/* --------------------------------------------------------------------------
-   Card 2: Neura Data Security (Clinical Privacy & Vault Interface)
-   -------------------------------------------------------------------------- */
 .security-card-preview {
   background:
     radial-gradient(circle at 100% 0%, rgba(46, 125, 50, 0.12) 0%, transparent 50%),
@@ -3235,7 +3136,6 @@ a {
   flex: 1;
 }
 
-/* 1. Minimalist Cryptographic Key & Shield Hero */
 .security-minimal-hero {
   display: flex;
   align-items: center;
@@ -3276,7 +3176,6 @@ a {
   font-weight: 400;
 }
 
-/* 2. Minimalist Data Protection Stream */
 .security-stream-row {
   display: flex;
   align-items: center;
@@ -3340,7 +3239,6 @@ a {
   border-radius: var(--radius-pill);
 }
 
-/* 3. Minimalist Clean Feature Rows */
 .security-features-clean {
   display: flex;
   flex-direction: column;
@@ -3391,7 +3289,6 @@ a {
   font-weight: 400;
 }
 
-/* 4. Single-Line Minimalist Footer */
 .security-clean-footer {
   display: flex;
   align-items: center;
@@ -3415,9 +3312,6 @@ a {
   color: #16a34a;
 }
 
-/* --------------------------------------------------------------------------
-   Card 3: Antigravity SDK Preview (Cosmic Radial + Interactive Code Window)
-   -------------------------------------------------------------------------- */
 .sdk-card-preview {
   background: radial-gradient(circle at 50% 120%, #2E2822 0%, #1F1E1B 50%, #151412 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -3525,9 +3419,6 @@ a {
   font-weight: bold;
 }
 
-/* --------------------------------------------------------------------------
-   NeuraPet Preview Card (Dynamic Island Bot Face Duplicate)
-   -------------------------------------------------------------------------- */
 .neurapet-preview-card {
   padding: 0 !important;
   overflow: hidden;
@@ -3551,7 +3442,6 @@ a {
   gap: 14px;
 }
 
-/* â”€â”€ NeuraPet Demo Face (mirrors .bot-face-large from dynamic-island.css) â”€â”€ */
 .neurapet-demo-face {
   width: 180px;
   height: 134px;
@@ -3577,7 +3467,6 @@ a {
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-/* Eye blink + track */
 .neurapet-demo-eyes-wrapper {
   transform-origin: 50px 44px;
   transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.3, 1);
@@ -3599,7 +3488,6 @@ a {
   will-change: transform;
 }
 
-/* Breathing */
 @keyframes neurapet-demo-breathe {
 
   0%,
@@ -3616,7 +3504,6 @@ a {
   }
 }
 
-/* Squish on click */
 .neurapet-demo-face.neurapet-squish {
   animation: neurapet-demo-squish 0.68s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
@@ -3643,7 +3530,6 @@ a {
   }
 }
 
-/* Mood pill */
 .neurapet-demo-mood {
   display: inline-flex;
   align-items: center;
@@ -3702,9 +3588,6 @@ a {
   font-size: 32px;
 }
 
-/* --------------------------------------------------------------------------
-   Card 4: Antigravity CLI Preview (Space Stars + Split Terminal Window)
-   -------------------------------------------------------------------------- */
 .cli-card-preview {
   background: #191815;
   background-image:
@@ -3933,9 +3816,6 @@ a {
   }
 }
 
-/* ==========================================================================
-   Blog Section: Latest Blogs (Google Antigravity Horizontal Carousel)
-   ========================================================================== */
 .blog-section {
   max-width: 1320px;
   margin: 0 auto 120px;
@@ -4028,7 +3908,6 @@ a {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 }
 
-/* Card 1: Gemini 4 Argon */
 .blog-media-argon {
   background: radial-gradient(circle at 45% 60%, #3B231A 0%, #241A16 58%, #191815 100%);
 }
@@ -4044,7 +3923,6 @@ a {
   transform: rotate(-25deg) translateY(-8px) translateX(-10px);
 }
 
-/* Card 2: Custom plugins */
 .blog-media-plugin {
   background: #191815;
   background-image: radial-gradient(circle at 50% 100%, rgba(217, 119, 87, 0.22) 0%, transparent 70%);
@@ -4099,7 +3977,6 @@ a {
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
 }
 
-/* Card 3: Gemini 3.8 Flash */
 .blog-media-flash {
   background: radial-gradient(circle at 50% 55%, #38241C 0%, #221915 58%, #191815 100%);
 }
@@ -4116,7 +3993,6 @@ a {
   opacity: 0.85;
 }
 
-/* Card 4: Teamwork */
 .blog-media-dive {
   background: #191815;
 }
@@ -4150,7 +4026,6 @@ a {
   letter-spacing: -0.01em;
 }
 
-/* Card 5: Vision */
 .blog-media-vision {
   background: radial-gradient(circle at 50% 50%, #29241E 0%, #1E1C18 65%, #151412 100%);
 }
@@ -4226,7 +4101,6 @@ a {
   gap: 7px;
 }
 
-/* Bottom Left Navigation Controls */
 .blog-carousel-controls {
   display: flex;
   align-items: center;
@@ -4263,9 +4137,6 @@ a {
   color: var(--color-text);
 }
 
-/* ==========================================================================
-   Bottom CTA: Experience Early Detection with Neura AI (Celestial Glass Card)
-   ========================================================================== */
 .bottom-cta-section {
   max-width: 1280px;
   margin: 0 auto 120px;
@@ -4419,12 +4290,6 @@ a {
   transform: translateY(0);
 }
 
-/* ==========================================================================
-   Footer
-   ========================================================================== */
-/* ==========================================================================
-   Abstract Minimalist Professional Footer
-   ========================================================================== */
 .site-footer {
   position: relative;
   background: #F4F2EB;
@@ -4434,7 +4299,6 @@ a {
   overflow: hidden;
 }
 
-/* Abstract Massive Typography Watermark */
 .footer-abstract-watermark {
   position: absolute;
   bottom: -22px;
@@ -4467,7 +4331,6 @@ a {
   margin-bottom: 56px;
 }
 
-/* Brand Column */
 .footer-brand-col {
   display: flex;
   flex-direction: column;
@@ -4535,7 +4398,6 @@ a {
   font-weight: 400;
 }
 
-/* Status Pill in Footer */
 .footer-status-badge {
   display: inline-flex;
   align-items: center;
@@ -4565,7 +4427,6 @@ a {
   letter-spacing: -0.01em;
 }
 
-/* Link Columns */
 .footer-col {
   display: flex;
   flex-direction: column;
@@ -4613,14 +4474,12 @@ a {
   transform: translateX(3px);
 }
 
-/* Abstract Hairline Divider */
 .footer-divider-line {
   height: 1px;
   background: linear-gradient(90deg, transparent 0%, var(--color-border-strong) 15%, var(--color-border-strong) 85%, transparent 100%);
   margin-bottom: 28px;
 }
 
-/* Footer Bottom Bar */
 .footer-bottom {
   display: flex;
   align-items: center;
@@ -4678,9 +4537,6 @@ a {
   transform: translateY(-1px);
 }
 
-/* ==========================================================================
-   Clinical Research Dispatch / Newsletter Section (Abstract & Minimalist)
-   ========================================================================== */
 .sync-updates-section {
   max-width: 1280px;
   margin: 0 auto 120px;
@@ -4941,7 +4797,6 @@ a {
   color: var(--accent-primary);
 }
 
-/* Responsive styles */
 @media (max-width: 1024px) {
 
   .product-row,
@@ -5065,9 +4920,6 @@ a {
   }
 }
 
-/* ==========================================================================
-   CPU & GPU Performance Acceleration
-   ========================================================================== */
 .hero-brain-canvas,
 .auth-card-particles,
 .cta-stars-canvas {
@@ -5085,9 +4937,6 @@ a {
   will-change: transform;
 }
 
-/* ==========================================================================
-   INLINE EXPANDING CAPSULE ON HOVER (.tool-icon-bubble[title])
-   ========================================================================== */
 .tool-icon-bubble[title] {
   position: relative;
   width: auto !important;
@@ -5154,7 +5003,6 @@ a {
   }
 }
 
-/* Global fluid root font-size scaling across display ratios */
 html {
   font-size: clamp(11.5px, 0.65rem + 0.25vw, 14.5px);
 }
@@ -5193,9 +5041,6 @@ html {
   }
 }
 
-/* ==========================================================================
-   MOBILE COMPACT & CLEAN LAYOUT (max-width: 768px)
-   ========================================================================== */
 @media (max-width: 768px) {
 
   .top-announcement-bar,
@@ -5235,7 +5080,6 @@ html {
     line-height: 1.5 !important;
   }
 
-  /* Title di atas -> Card di bawah pada semua section 2-kolom */
   .feature-row,
   .security-row,
   .pipeline-row,
@@ -5398,7 +5242,6 @@ html {
   }
 }
 
-/* Mobile Card Image Replacement */
 .mobile-card-img {
   display: none !important;
 }
@@ -5420,7 +5263,6 @@ html {
   }
 }
 
-/* Mobile Card Image Replacement */
 .mobile-card-img {
   display: none !important;
 }
@@ -5470,7 +5312,6 @@ html {
 
 @media (max-width: 768px) {
 
-  /* Riset Klinis Header & Card */
   .blog-section-header,
   .blog-header {
     flex-direction: column !important;
@@ -5502,7 +5343,6 @@ html {
     aspect-ratio: 16 / 10 !important;
   }
 
-  /* Footer Compact & High Clarity */
   .site-footer {
     padding: 36px 18px 28px !important;
   }
@@ -5539,7 +5379,6 @@ html {
 
 @media (max-width: 768px) {
 
-  /* Riset Klinis Header & Card */
   .blog-section-header,
   .blog-header {
     flex-direction: column !important;
@@ -5571,7 +5410,6 @@ html {
     aspect-ratio: 16 / 10 !important;
   }
 
-  /* Footer Compact & High Clarity */
   .site-footer {
     padding: 36px 18px 28px !important;
   }
@@ -5716,7 +5554,6 @@ html {
   }
 }
 
-/* Mobile Showcase Single-Image Preview */
 .neura-mobile-preview {
   display: none;
 }

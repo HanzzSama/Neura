@@ -1,10 +1,4 @@
-/**
- * public/js/admin-hub.js
- * Controller utama untuk Neura Admin Hub:
- * - Render Featured Core Workspace cards & 2-col Compact cards
- * - Expandable Sidebar 2 berdasarkan menu Sidebar 1
- * - Instant Search (Ctrl+K), Theme Switch, & Live Dataset Summary
- */
+
 (function () {
   const ICONS = {
     welcome: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
@@ -456,7 +450,7 @@
       el.classList.remove('expanded');
       el.classList.remove('active');
     });
-    // Kembalikan active menu ke overview saat tidak expand
+    
     document.querySelectorAll('.sb1-item[data-nav]').forEach(el => el.classList.remove('active'));
     document.querySelector('.sb1-item[data-nav="overview"]')?.classList.add('active');
   }
@@ -500,7 +494,7 @@
         insightDs.textContent = `${orig.rows.toLocaleString()} · 80/20`;
       }
     } catch (e) {
-      // Keep default badges silently
+      
     }
   }
 
@@ -543,7 +537,7 @@
   }
 
   function initEvents() {
-    // Sidebar 1 expand / filter
+    
     document.querySelectorAll('.sb1-item[data-nav]').forEach(btn => {
       btn.addEventListener('click', () => {
         const expandKey = btn.dataset.expand;
@@ -579,7 +573,6 @@
       renderAll();
     });
 
-    // Klik di area konten utama otomatis menutup expand sub-menu dan merestore overview
     document.getElementById('hub-main')?.addEventListener('click', () => {
       const sb2 = document.getElementById('hub-sidebar-2');
       if (sb2 && sb2.classList.contains('is-open')) {
@@ -592,7 +585,6 @@
     document.getElementById('sb2-reset-filter')?.addEventListener('click', resetFilters);
     document.getElementById('hub-clear-filter-btn')?.addEventListener('click', resetFilters);
 
-    // Browse all triggers in sections
     document.querySelectorAll('[data-expand-trigger]').forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.expandTrigger;
@@ -601,7 +593,6 @@
       });
     });
 
-    // Global Search + Ctrl+K
     const searchInput = document.getElementById('hub-search-input');
     searchInput?.addEventListener('input', (e) => {
       searchQuery = e.target.value || '';
@@ -615,15 +606,12 @@
       }
     });
 
-    // Mobile sidebar toggle
     document.getElementById('hub-mobile-menu-btn')?.addEventListener('click', () => {
       document.getElementById('hub-sidebar-1')?.classList.toggle('mobile-open');
     });
 
-    // Notification & Profile Popovers
     initTopbarPopovers();
 
-    // Bento dataset cards & Open button
     document.querySelectorAll('[data-bento-open]').forEach(btn => {
       btn.addEventListener('click', () => {
         const item = findCardById(btn.dataset.bentoOpen);
@@ -631,13 +619,11 @@
       });
     });
 
-    // Settings quick view
     document.getElementById('sb1-settings-btn')?.addEventListener('click', () => {
       const item = findCardById('system-settings');
       if (item) window.AdminHubDrawer.open(item);
     });
 
-    // Logout admin (via confirmation modal)
     async function performLogout() {
       const token = localStorage.getItem('neura_admin_token') || sessionStorage.getItem('neura_admin_token') || '';
       try {
@@ -866,7 +852,6 @@
       },
     ];
 
-    // Preserve read state if already loaded
     const prevRead = new Set(_notifItems.filter(i => !i.unread).map(i => i.id));
     _notifItems = baseItems.map(item => ({
       ...item,
@@ -1046,7 +1031,6 @@
     const onlineBadge = document.getElementById('radar-online-badge');
     if (onlineBadge) onlineBadge.textContent = 'Checking...';
 
-    // 1. Platform Stats & Donut Ring
     try {
       const res = await fetch('/api/admin/stats');
       const data = await res.json();
@@ -1101,7 +1085,6 @@
       }
     } catch (e) {}
 
-    // 2. Research Articles Count
     try {
       const res = await fetch('/api/research');
       const data = await res.json();
@@ -1110,7 +1093,6 @@
       if (ecoTag && items.length) ecoTag.textContent = `${items.length} artikel`;
     } catch (e) {}
 
-    // 3. Database & Active Admins Radar
     try {
       const [colRes, presRes] = await Promise.all([
         fetch('/api/database/collections').then(r => r.json()).catch(() => null),
@@ -1281,7 +1263,7 @@
   });
 
   function initAnalyticsLabCards() {
-    // 1. Interactive Model Accuracy / Loss SVG Curve
+    
     const accSvg = document.getElementById('acc-curve-svg');
     const accTooltip = document.getElementById('acc-chart-tooltip');
     let curveMode = 'accuracy';
@@ -1375,7 +1357,6 @@
       });
     });
 
-    // 2. Platform Statistics Period Switcher
     const RATIO_PRESETS = {
       live: { normal: 72, risk: 28, label: 'Live' },
       '7d': { normal: 76, risk: 24, label: '7 Hari' },
@@ -1397,7 +1378,6 @@
       });
     });
 
-    // 3. Live Biomarker Inference Simulator
     const mmseSlider = document.getElementById('sim-mmse-range');
     const funcSlider = document.getElementById('sim-func-range');
     const memToggle = document.getElementById('sim-memory-toggle');
@@ -1412,7 +1392,6 @@
       if (mmseEl) mmseEl.textContent = String(mmse);
       if (funcEl) funcEl.textContent = func.toFixed(1);
 
-      // Weighted heuristic reflecting XGBoost feature spectrum (MMSE + Functional + Memory)
       const mmseFactor = ((30 - mmse) / 30) * 52;
       const funcFactor = ((10 - func) / 10) * 28;
       const memFactor = mem ? 20 : 0;
@@ -1476,7 +1455,6 @@
       }
     });
 
-    // 4. System Latency Ping Check
     async function runLatencyPing(showFeedback = false) {
       const msBadge = document.getElementById('latency-ms-badge');
       const latVal = document.getElementById('lat-api-val');
@@ -1514,7 +1492,6 @@
     document.getElementById('btn-inline-train')?.addEventListener('click', runInlineTrain);
     document.getElementById('btn-radar-refresh')?.addEventListener('click', () => hydrateTelemetryAndRadar(true));
 
-    // Persistent Test Mode + Sandbox Pill
     const testToggle = document.getElementById('hub-test-mode-toggle');
     const testPill = document.getElementById('hub-test-mode-pill');
     function applyTestModeState(enabled, notify = false) {
@@ -1537,14 +1514,12 @@
     testToggle?.addEventListener('change', (e) => applyTestModeState(e.target.checked, true));
     testPill?.addEventListener('click', () => applyTestModeState(false, true));
 
-    // Reduced Motion preference restore
     try {
       if (localStorage.getItem('neura_reduced_motion_v1') === 'true') {
         document.documentElement.setAttribute('data-reduced-motion', 'true');
       }
     } catch (e) {}
 
-    // Auto-Refresh Telemetry helper
     let _autoRefreshTimer = null;
     function setAutoRefresh(seconds) {
       if (_autoRefreshTimer) {
@@ -1584,9 +1559,8 @@
     initNakesStyleAdminCards();
   });
 
-  // =========================================================================
-  // Nakes-Style Interactive Telemetry & Data/Statistics Cards
-  // =========================================================================
+  
+  
   function initNakesStyleAdminCards() {
     let statsCache = null;
     let dsCache = null;

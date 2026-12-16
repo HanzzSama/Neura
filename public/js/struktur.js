@@ -1,14 +1,8 @@
-/**
- * struktur.js — Neura Architecture Diagram & Folder Explorer
- * Version 2.0 (Folder & File Cards, Code Showcase Drawer, Relations, Minimap, Context Menu)
- */
+
 
 ; (function () {
   'use strict';
 
-  /* =====================================================================
-     0. HELPERS
-     ===================================================================== */
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -19,17 +13,10 @@
     return `${(bytes / 1048576).toFixed(1)} MB`;
   };
 
-  /* =====================================================================
-     1. ARCHITECTURE DATA (Folder Cards & File Cards)
-     ===================================================================== */
-  /* =====================================================================
-     1A. GENERAL ARCHITECTURE TOPOLOGY (Living Network Data-Flow)
-     5 Pillars: UI Pages, Subsystems & Routers, LLM & AI, CSV Lake, Database
-     ===================================================================== */
+  
   const GENERAL_NODES = [
-    // =========================================================================
-    // KOLOM 1: WEB & CLIENT ENTRY (x = 80)
-    // =========================================================================
+
+    
     {
       id: 'page-welcome',
       kind: 'page',
@@ -45,9 +32,8 @@
       x: 80, y: 440,
     },
 
-    // =========================================================================
-    // KOLOM 2: IDENTITY & AUTHENTICATION LIFECYCLE (x = 420)
-    // =========================================================================
+    
+    
     {
       id: 'auth-login',
       kind: 'auth',
@@ -131,9 +117,8 @@
       x: 420, y: 840,
     },
 
-    // =========================================================================
-    // KOLOM 3: SECURITY GATES & VERIFICATION MIDDLEWARE (x = 760)
-    // =========================================================================
+    
+    
     {
       id: 'gate-auth-check',
       kind: 'gate',
@@ -199,9 +184,8 @@
       x: 760, y: 820,
     },
 
-    // =========================================================================
-    // KOLOM 4: DESTINATION DASHBOARDS (x = 1100)
-    // =========================================================================
+    
+    
     {
       id: 'dash-user',
       kind: 'dash',
@@ -271,9 +255,8 @@
       x: 1100, y: 880,
     },
 
-    // =========================================================================
-    // KOLOM 5: INPUT PROCESSING & COMPUTATIONAL AI ENGINES (x = 1480)
-    // =========================================================================
+    
+    
     {
       id: 'input-biomarkers',
       kind: 'input',
@@ -406,9 +389,8 @@
       x: 1860, y: 1040,
     },
 
-    // =========================================================================
-    // KOLOM 6: PERSISTENCE & DATA LAKE LAYER (x = 1940)
-    // =========================================================================
+    
+    
     {
       id: 'db-users',
       kind: 'database',
@@ -489,28 +471,24 @@
     },
   ];
   const GENERAL_CONNECTIONS = [
-    // Tahap 1 -> Tahap 2: Web Entry ke Auth Lifecycle
+    
     ['page-welcome', 'auth-login', 'stream', 'Open Login Modal', 'onboarding'],
     ['page-welcome', 'auth-register', 'stream', 'Create New Account', 'onboarding'],
 
-    // Tahap 2: Hubungan Lifecycle Autentikasi
     ['auth-login', 'auth-forgot', 'packet', 'Request Password Reset', 'onboarding'],
     ['auth-register', 'auth-otp', 'packet', 'Issue 6-Digit OTP', 'onboarding'],
     ['auth-register', 'auth-profile', 'packet', 'Fill Profile Details', 'onboarding'],
 
-    // Tahap 2 -> Tahap 3: Auth ke Security Guard Gates
     ['auth-login', 'gate-auth-check', 'auth', 'Verify Credentials', 'onboarding'],
     ['auth-otp', 'gate-email-verify', 'auth', 'Validate OTP Code', 'onboarding'],
     ['auth-profile', 'gate-license-check', 'auth', 'Verify Doctor STR', 'onboarding'],
     ['gate-auth-check', 'gate-role-check', 'stream', 'Session Validated', 'onboarding'],
 
-    // Tahap 3 -> Tahap 4: RBAC Routing ke Dashboards
     ['gate-role-check', 'dash-user', 'stream', 'Route: Role Patient', 'screening'],
     ['gate-role-check', 'dash-nakes', 'stream', 'Route: Role Doctor', 'telemed'],
     ['gate-role-check', 'dash-admin', 'stream', 'Route: Role Admin', 'governance'],
     ['page-welcome', 'dash-riset', 'stream', 'Open Studio Riset', 'research'],
 
-    // Tahap 4 -> Tahap 5: Dashboards ke Input & Processing Engines
     ['dash-user', 'input-biomarkers', 'stream', 'Fill 35 Biomarkers', 'screening'],
     ['dash-user', 'input-voice', 'stream', 'Record Vocal Audio', 'screening'],
     ['dash-user', 'engine-livekit-rtc', 'stream', 'Patient Video Call Stream', 'telemed'],
@@ -519,7 +497,6 @@
     ['dash-riset', 'engine-llm-clinical', 'stream', 'Manuscript AI Polish', 'research'],
     ['dash-admin', 'db-ml_logs', 'stream', 'Audit & Telemetry Trail', 'governance'],
 
-    // Tahap 5: Pemrosesan Komputasi & AI Pipeline
     ['input-biomarkers', 'engine-biomarker-pipe', 'packet', 'Raw 35 Features', 'screening'],
     ['input-voice', 'engine-voice-pipe', 'packet', 'Raw WAV Audio Stream', 'screening'],
     ['engine-biomarker-pipe', 'engine-ml-alzheimer', 'packet', 'Normalized Tensor', 'screening'],
@@ -528,7 +505,6 @@
     ['engine-ml-alzheimer', 'engine-report-sink', 'stream', 'CDR Risk Evaluation', 'screening'],
     ['engine-llm-clinical', 'engine-report-sink', 'packet', 'Clinical Diagnosis Notes', 'screening'],
 
-    // Tahap 5 & 3 -> Tahap 6: Persistensi & Data Lake
     ['gate-auth-check', 'db-sessions', 'auth', 'Token Cache & Expiry Guard', 'governance'],
     ['auth-profile', 'db-users', 'dataflow', 'Save Verified Profile', 'onboarding'],
     ['engine-livekit-rtc', 'db-consultations', 'dataflow', 'Save Call Records & Transcript', 'telemed'],
@@ -537,7 +513,7 @@
     ['engine-ml-alzheimer', 'db-ml_logs', 'core', 'GPU Latency & Telemetry', 'governance'],
   ];
   const INITIAL_NODES = [
-    // --- COLUMN 1 (Frontend & Styles) ---
+    
     {
       id: 'file-style-css',
       kind: 'file',
@@ -608,7 +584,6 @@
       x: 120, y: 510,
     },
 
-    // --- COLUMN 2 (Core Server & Logging & Datasets) ---
     {
       id: 'file-server-py',
       kind: 'file',
@@ -700,7 +675,6 @@
       parentId: 'node-data',
     },
 
-    // --- COLUMN 3 (REST API, Auth, AI Engine & Scripts) ---
     {
       id: 'file-admin-auth',
       kind: 'file',
@@ -770,7 +744,6 @@
       x: 920, y: 520,
     },
 
-    // --- COLUMN 4 (App Subsystems, Features & Training) ---
     {
       id: 'node-app',
       kind: 'folder',
@@ -852,16 +825,14 @@
     },
   ];
 
-  /* Comprehensive Relations: [sourceId, targetId, type, label] */
   const INITIAL_CONNECTIONS = [
-    // Column 4 linkages
+    
     ['node-app', 'node-core', 'calls', 'Extends Core'],
     ['node-features', 'node-ml', 'provides', 'Biomarker Feats'],
     ['node-training', 'node-ml', 'provides', 'Weights & Model'],
     ['node-configs', 'node-core', 'provides', 'Environment'],
     ['node-data-raw', 'node-data', 'contains', 'Raw Lake'],
 
-    // Folder to File (contains)
     ['node-core', 'file-server-py', 'contains', 'Entry Point'],
     ['node-core', 'file-core-logger', 'contains', 'Logging Hub'],
     ['node-api', 'file-admin-auth', 'contains', 'Contains'],
@@ -869,13 +840,11 @@
     ['node-frontend', 'file-style-css', 'contains', 'Contains'],
     ['node-data', 'file-research-json', 'contains', 'Contains'],
 
-    // File to File / Calls
     ['file-server-py', 'file-core-logger', 'imports', 'get_logger'],
     ['file-server-py', 'node-api', 'calls', 'Blueprint Mount'],
     ['file-admin-auth', 'file-core-logger', 'imports', 'get_logger'],
     ['file-riset-js', 'node-ml', 'calls', 'AI Polish'],
 
-    // High level module to module
     ['node-core', 'node-frontend', 'default', 'Serve HTML'],
     ['node-core', 'node-ml', 'core', 'Warmup Pipe'],
     ['node-api', 'node-ml', 'ml', 'Predict API'],
@@ -884,7 +853,6 @@
     ['node-core', 'node-scripts', 'default', 'Toolchain'],
   ];
 
-  /* Sticky notes — placed in empty space ABOVE the first node row (y=150) with generous gap */
   const STICKY_NOTES = [
     {
       id: 'note-1',
@@ -902,9 +870,6 @@
     },
   ];
 
-  /* =====================================================================
-     2. APP STATE
-     ===================================================================== */
   const STATE = {
     tx: 0, ty: 0, scale: 1,
     minScale: 0.2, maxScale: 3.0,
@@ -925,33 +890,32 @@
     searchQuery: '',
     gridMode: 'dot',
     contextTargetNode: null,
-    // Connect mode
-    connectSource: null,       // { nodeId, side }
+    
+    connectSource: null,       
     connectType: 'default',
-    // Lasso
+    
     lassoStart: null,
     lassoActive: false,
     lassoSelected: new Set(),
-    // Undo / Redo
+    
     undoStack: [],
     redoStack: [],
-    // â”€â”€ Explorer Mode â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-    explorerMode: false,        // true = filesystem explorer; false = architecture diagram
-    explorerPath: [],           // current directory path stack e.g. ['api', 'admin']
-    explorerTreeCache: null,    // cached /api/project-structure result (tree array)
-    explorerCurrentItems: [],   // items currently rendered on canvas
-    // â”€â”€ Database Mode â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    
+    explorerMode: false,        
+    explorerPath: [],           
+    explorerTreeCache: null,    
+    explorerCurrentItems: [],   
+    
     databaseMode: false,
     dbCollections: [],
     activeDbCollection: null,
     activeDbDocs: [],
-    // ── 3-Canvas View tracker ──────────────────────────────────
-    canvasView: 'explorer',       // 'general' | 'explorer' | 'database'
+    
+    canvasView: 'explorer',       
     contextClickCoords: null,
     contextTargetElement: null,
   };
 
-  // Cache pristine coordinates of canonical General Architecture nodes
   const GENERAL_PRISTINE_COORDS = {};
   GENERAL_NODES.forEach(n => {
     if (n && n.id && Number.isFinite(n.x) && Number.isFinite(n.y)) {
@@ -959,9 +923,6 @@
     }
   });
 
-  /* =====================================================================
-     3. DOM REFS
-     ===================================================================== */
   let viewport, nodesLayer, connSvg, pathsGroup, badgesGroup;
   let canvasContainer, zoomBadge;
   let sidebar, toggleSidebarBtn;
@@ -970,22 +931,19 @@
   let detailName, detailPath, detailTypeBadge, btnFocusCanvas;
   let statusSyncText, nodeCountEl, relCountEl;
   let canvasBreadcrumb, btnToggleExplorer;
-  // Database components refs
+  
   let btnToggleDb, dbDrawer, btnDbDrawerClose, dbDrawerTitle, dbDrawerSubtitle;
   let dbDrawerTypeBadge, dbDrawerCount, dbDrawerSearchInput, dbDrawerSchemaPills, dbDrawerAlertBox;
   let dbRecordsThead, dbRecordsTbody, dbDocInspector, dbInspectorId, dbInspectorCode;
   let btnDbCopyJson, btnCloseInspector;
   let tabBtnFiles, tabBtnDb, paneTabFiles, paneTabDb, sidebarDbList;
-  // New components refs
+  
   let codeDrawer, drawerBackdrop, drawerFileName, drawerFilePath, drawerLangBadge;
   let drawerCodeBlock, drawerLineNumbers, drawerOutline, drawerOutlineList, drawerRelationsPills;
   let btnDrawerCopy, btnDrawerClose;
   let contextMenu;
   let minimapCanvas, minimapViewportRect;
 
-  /* =====================================================================
-     4. INIT
-     ===================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     const steps = [
       ['cacheDOMRefs', cacheDOMRefs],
@@ -1003,7 +961,7 @@
       ['initUndoRedo', initUndoRedo],
       ['loadFolderTree', loadFolderTree],
       ['initScaffoldModule', initScaffoldModule],
-      // Launch into persisted page mode (Database Canvas or Explorer Mode)
+      
       ['initPageMode', initPageMode],
     ];
     for (const [name, fn] of steps) {
@@ -1022,7 +980,6 @@
 
     const target = viewParam || savedCanvas || 'general';
 
-    // Muat custom pages dari registry sebelum kanvas di-render agar kartu tidak hilang saat refresh
     try {
       if (typeof loadScaffoldPagesAndOverrides === 'function') {
         await loadScaffoldPagesAndOverrides();
@@ -1042,9 +999,6 @@
     }
   }
 
-  /* =====================================================================
-     SCAFFOLD & LIVE ENVIRONMENT MODULE
-     ===================================================================== */
   let scaffoldCurrentStep = 1;
 
   function slugify(text) {
@@ -1072,7 +1026,6 @@
     if (descInput) descInput.value = '';
     updateScaffoldPreview('halaman-baru');
 
-    // Re-sync role chips visual state
     document.querySelectorAll('.scaffold-role-chips .role-chip').forEach(chip => {
       const chk = chip.querySelector('input[type="checkbox"]');
       if (chk) chip.classList.toggle('active', chk.checked);
@@ -1141,19 +1094,15 @@
       return;
     }
 
-    // Get selected type
     const activeTypeCard = document.querySelector('.scaffold-type-card.active');
     const nodeType = activeTypeCard ? activeTypeCard.dataset.type : 'page';
 
-    // Get selected roles
     const roles = [];
     document.querySelectorAll('.scaffold-role-chips .role-chip input[type="checkbox"]:checked').forEach(inp => roles.push(inp.value));
 
-    // Get selected template
     const activeTmplCard = document.querySelector('.scaffold-tmpl-card.active');
     const template = activeTmplCard ? activeTmplCard.dataset.template : 'dashboard';
 
-    // Show loading state
     const p1 = document.getElementById('scaffold-step-1');
     const p2 = document.getElementById('scaffold-step-2');
     const p3 = document.getElementById('scaffold-step-3');
@@ -1200,7 +1149,6 @@
         throw new Error(data.message || `Gagal membuat halaman scaffold (HTTP ${res.status}).`);
       }
 
-      // Add to GENERAL_NODES
       const newNode = {
         id: data.node.id,
         kind: data.node.type,
@@ -1219,7 +1167,6 @@
         y: 440
       };
 
-      // Auto layout
       const colX = (nodeType === 'dashboard' ? 1040 : (nodeType === 'engine' ? 1420 : 80));
       newNode.x = colX;
       const sameColNodes = GENERAL_NODES.filter(n => Math.abs((n.x || 0) - colX) < 180);
@@ -1229,21 +1176,18 @@
       GENERAL_NODES.push(newNode);
       if (STATE.nodes) STATE.nodes.push(newNode);
 
-      // Connect to gateways
       (data.connections || []).forEach(targetId => {
         const edge = [newNode.id, targetId, 'default', 'Route Call', 'custom'];
         GENERAL_CONNECTIONS.push(edge);
         if (STATE.connections) STATE.connections.push(edge);
       });
 
-      // Add to stage
       const targetStageId = (nodeType === 'dashboard' ? 'stage-3' : 'stage-1');
       const targetStage = GENERAL_STAGES.find(s => s.id === targetStageId) || GENERAL_STAGES[0];
       if (targetStage && !targetStage.nodeIds.includes(newNode.id)) {
         targetStage.nodeIds.push(newNode.id);
       }
 
-      // Render if in general view
       if (nodesLayer && STATE.canvasView === 'general') {
         renderGeneralCard(newNode);
         renderAllConnections();
@@ -1328,11 +1272,9 @@
     if (!slugOrId) return;
     const cleanSlug = slugOrId.replace(/^page-/, '').toLowerCase();
 
-    // Cari node di GENERAL_NODES
     const node = GENERAL_NODES.find(n => (n.slug === cleanSlug || n.id === slugOrId || n.id === ('page-' + cleanSlug)));
     const pageTitle = node ? (node.title || cleanSlug) : cleanSlug;
 
-    // Dialog konfirmasi
     const ok = confirm(
       `🗑️ Hapus Halaman & Berkas?\n\nApakah Anda yakin ingin menghapus modul "${pageTitle}" (/${cleanSlug})?\n\nBerkas fisik berikut akan DIHAPUS PERMANEN dari disk:\n• public/${cleanSlug}.html\n• public/css/${cleanSlug}.css\n• public/js/${cleanSlug}.js\n\nTindakan ini tidak dapat dibatalkan.`
     );
@@ -1363,17 +1305,14 @@
 
       const targetId = node ? node.id : ('page-' + cleanSlug);
 
-      // Hapus dari GENERAL_NODES
       const gIdx = GENERAL_NODES.findIndex(n => n.id === targetId || n.slug === cleanSlug);
       if (gIdx !== -1) GENERAL_NODES.splice(gIdx, 1);
 
-      // Hapus dari STATE.nodes
       if (STATE.nodes) {
         const sIdx = STATE.nodes.findIndex(n => n.id === targetId || n.slug === cleanSlug);
         if (sIdx !== -1) STATE.nodes.splice(sIdx, 1);
       }
 
-      // Hapus sambungan/connections yang terhubung ke node ini
       for (let i = GENERAL_CONNECTIONS.length - 1; i >= 0; i--) {
         const conn = GENERAL_CONNECTIONS[i];
         if (conn[0] === targetId || conn[1] === targetId) {
@@ -1389,14 +1328,12 @@
         }
       }
 
-      // Hapus dari stages
       GENERAL_STAGES.forEach(st => {
         if (st.nodeIds) {
           st.nodeIds = st.nodeIds.filter(id => id !== targetId);
         }
       });
 
-      // Animasi hapus kartu dari DOM kanvas
       const cardEl = document.getElementById(targetId) || document.getElementById('page-' + cleanSlug) || document.querySelector(`[data-node-id="${targetId}"]`);
       if (cardEl && cardEl.parentNode) {
         cardEl.style.transition = 'all 0.28s cubic-bezier(0.4, 0, 0.2, 1)';
@@ -1410,7 +1347,6 @@
         renderAllConnections();
       }
 
-      // Refresh daftar di sidebar
       renderSidebarGeneralList();
 
       if (statusSyncText) {
@@ -1473,7 +1409,6 @@
             stage.nodeIds.push(newNode.id);
           }
 
-          // Hubungkan edge default ke gateway
           const targetGate = (nodeType === 'dashboard' ? 'dash-user' : 'gate-auth-check');
           const edge = [newNode.id, targetGate, 'default', 'Route Call', 'custom'];
           if (!GENERAL_CONNECTIONS.some(c => c[0] === newNode.id && c[1] === targetGate)) {
@@ -1481,7 +1416,6 @@
           }
         }
 
-        // Jika kanvas General sudah aktif, pastikan kartu dirender ke canvas & STATE
         if (STATE.canvasView === 'general') {
           if (STATE.nodes && !STATE.nodes.some(n => n.id === node.id)) {
             STATE.nodes.push(node);
@@ -1611,15 +1545,13 @@
       }
     });
 
-    // Role selection chips (Checkboxes)
     document.querySelectorAll('.scaffold-role-chips .role-chip').forEach(chip => {
       const chk = chip.querySelector('input[type="checkbox"]');
       if (chk) {
-        // Sync initial state
+        
         chip.classList.toggle('active', chk.checked);
 
-        // Native <label> click automatically toggles the nested checkbox!
-        // We listen to the change event on the checkbox to update the active class cleanly without double-toggling.
+        
         chk.addEventListener('change', () => {
           chip.classList.toggle('active', chk.checked);
         });
@@ -1668,7 +1600,6 @@
     nodeCountEl = $('#canvas-node-count');
     relCountEl = $('#canvas-relation-count');
 
-    // Code Drawer
     codeDrawer = $('#code-preview-drawer');
     drawerBackdrop = $('#drawer-backdrop');
     drawerFileName = $('#drawer-file-name');
@@ -1682,12 +1613,10 @@
     btnDrawerCopy = $('#btn-drawer-copy');
     btnDrawerClose = $('#btn-drawer-close');
 
-    // Context menu & minimap
     contextMenu = $('#node-context-menu');
     minimapCanvas = $('#minimap-nodes');
     minimapViewportRect = $('#minimap-viewport-rect');
 
-    // Explorer Mode & Database refs
     canvasBreadcrumb = $('#canvas-breadcrumb');
     btnToggleExplorer = $('#btn-toggle-explorer');
     btnToggleDb = $('#btn-toggle-db');
@@ -1714,9 +1643,6 @@
     sidebarDbList = $('#sidebar-db-list');
   }
 
-  /* =====================================================================
-     5. CANVAS TRANSFORM & PAN/ZOOM
-     ===================================================================== */
   function applyTransform(animate = false) {
     viewport.style.transition = animate ? 'transform 0.4s cubic-bezier(.4,0,.2,1)' : 'none';
     viewport.style.transform = `matrix(${STATE.scale},0,0,${STATE.scale},${STATE.tx},${STATE.ty})`;
@@ -1733,14 +1659,13 @@
   let spacePressed = false;
 
   function attachCanvasEvents() {
-    // Zoom with mouse wheel or pinch gesture; 2-finger pan on trackpad
+    
     canvasContainer.addEventListener('wheel', (e) => {
       e.preventDefault();
       const rect = canvasContainer.getBoundingClientRect();
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
 
-      // Trackpad 2-finger pan without Ctrl key
       if (!e.ctrlKey && (Math.abs(e.deltaX) > 0 || Math.abs(e.deltaY) > 50)) {
         if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 0.4) {
           STATE.tx -= e.deltaX;
@@ -1759,10 +1684,8 @@
       applyTransform();
     }, { passive: false });
 
-    // Prevent default dragstart on container to avoid ghost image
     canvasContainer.addEventListener('dragstart', (e) => e.preventDefault());
 
-    // Context Menu (Right Click) on Canvas & Nodes
     canvasContainer.addEventListener('contextmenu', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -1788,9 +1711,8 @@
       }
     });
 
-    // Pointer down handler for panning
     canvasContainer.addEventListener('pointerdown', (e) => {
-      if (e.button === 2) return; // Right click handled by context menu
+      if (e.button === 2) return; 
       hideContextMenu();
       const isInteractive = e.target.closest('.canvas-node, .file-card, .canvas-sticky-note, .node-port, .node-action-menu, .node-context-menu, .canvas-minimap, .code-preview-drawer, .sticky-note-btn, .canvas-breadcrumb, .bc-item');
       if (!isInteractive && !spacePressed && e.button !== 1 && STATE.mode !== 'connect') {
@@ -1801,7 +1723,6 @@
       }
     });
 
-    // Move & Up on both canvasContainer and window for bulletproof capture
     canvasContainer.addEventListener('pointermove', onPointerMove, { passive: false });
     window.addEventListener('pointermove', onPointerMove, { passive: false });
 
@@ -2000,9 +1921,6 @@
     STATE.activeNodeId = nodeId;
   }
 
-  /* =====================================================================
-     6. NODE RENDERING (Folders & Files)
-     ===================================================================== */
   function renderAllNodes() {
     if (!nodesLayer) return;
     nodesLayer.innerHTML = '';
@@ -2102,7 +2020,6 @@
     ).join('');
   }
 
-  // --- A. FOLDER CARD RENDERING (HORIZONTAL CAPSULE) ---
   function renderFolderCard(node) {
     const el = document.createElement('div');
     el.className = `canvas-node ${node.borderVariant || 'card-border-neutral'}`;
@@ -2130,7 +2047,6 @@
     nodesLayer.appendChild(el);
   }
 
-  // --- B. FILE CARD RENDERING (HORIZONTAL CAPSULE + CODE SHOWCASE) ---
   function renderFileCard(node) {
     const el = document.createElement('div');
     el.className = `file-card ${node.borderVariant || 'card-border-neutral'}`;
@@ -2245,7 +2161,6 @@
     el.addEventListener('pointerup', finishDrag);
     el.addEventListener('pointercancel', finishDrag);
 
-    // Context Menu on right click
     el.addEventListener('contextmenu', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -2256,7 +2171,6 @@
   function attachNodeClick(el, node) {
     el.setAttribute('data-dbl-hint', 'Double-click untuk buka folder');
 
-    // Single click: Select node & sync sidebar
     el.addEventListener('click', (e) => {
       if (el._justDragged) return;
       if (e.target.closest('.node-port') || e.target.closest('.node-action-menu')) return;
@@ -2264,7 +2178,6 @@
       syncTreeToNode(node.id);
     });
 
-    // Double click: Drill-down into folder
     el.addEventListener('dblclick', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -2291,7 +2204,7 @@
 
   function resolveDirFromArchitectureNode(node) {
     if (node.path) {
-      // Clean path, e.g. "public/" or "api/" or "datasets/ / data/"
+      
       const rawSeg = node.path.split('/')[0].trim();
       const seg = rawSeg.replace(/[^a-zA-Z0-9_-]/g, '');
       if (seg) return seg;
@@ -5903,7 +5816,7 @@
     const svgWires = $('#canvas-connections');
     const wiresInner = svgWires ? svgWires.innerHTML : '';
 
-    let svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${minX} ${minY} ${width} ${height}" width="${width}" height="${height}">
+    let svgContent = `<svg xmlns="http:
     <style>
       text { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
       .node-rect { fill: #171614; stroke: rgba(255,255,255,0.12); rx: 12; ry: 12; }
@@ -7559,7 +7472,6 @@ ${STATE.connections.map(c => `- ${c[0]} --[${c[3] || c[2]}]--> ${c[1]}`).join('\
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { t.style.opacity = '0'; }, duration);
   }
-
 
   /* =====================================================================
      INTERACTIVE FLOW TRACER & FLOW FILTER ENGINE (General Canvas)

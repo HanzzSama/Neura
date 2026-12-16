@@ -1,10 +1,4 @@
-/**
- * public/js/app-user-predict.js
- * ============================
- * Role: User (Pasien)
- * Alzheimer's Disease AI Prediction Results Visualizer & Risk Meter Card.
- * Fully Aligned with datasets/modelML.rmp (32 Biomarkers, XGBoost 25 Trees, Diagnosis 0 vs 1).
- */
+
 
 function renderPredictionOutput(data) {
   const isPos = Boolean(data.is_positive === true || data.ml_label === 1);
@@ -49,7 +43,6 @@ function renderPredictionOutput(data) {
     ? `Hasil Skrining XGBoost: ${escapeHtml(patientDisplayName)}`
     : `Simulasi Model XGBoost: ${escapeHtml(String(patientDisplayName))}`;
 
-  // Build 7 Cognitive Symptoms Checklist HTML
   let symptomsListHtml = '';
   const symptomsOrder = [
     { key: 'MemoryComplaints', label: 'Keluhan Memori / Sering Lupa' },
@@ -80,7 +73,6 @@ function renderPredictionOutput(data) {
     `;
   }).join('');
 
-  // Top Feature Drivers HTML
   const posDriversHtml = posDrivers.length > 0 ? posDrivers.map(d => `
     <div style="display:flex;justify-content:space-between;font-size:11.5px;padding:3px 0;border-bottom:1px dashed var(--border-subtle)">
       <span style="color:var(--text-secondary)">${escapeHtml(d.feature)}</span>

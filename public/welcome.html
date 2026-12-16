@@ -2,14 +2,14 @@
 <html lang="id">
 
 <head>
-  <!-- &#9662; Neura Iris Transition Engine: must be FIRST in head for pre-render blocking &#9662; -->
+  
   <script src="/js/page-transition.js?v=11"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neura &bull; AI Skrining Risiko Dini Alzheimer</title>
   <meta name="description"
     content="Platform AI klinis mutakhir untuk deteksi dini risiko penyakit Alzheimer berbasis 32 biomarker dan machine learning berakurasi tinggi.">
-  <!-- Neura Brand Favicons / Browser Tab Icons -->
+  
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
@@ -28,7 +28,6 @@
 
 <body>
 
-  <!-- Sub Nav / Minimalist Clinical Announcement Ribbon (Top Ribbon) -->
   <aside class="announcement-bar" id="announcement-bar">
     <div class="announcement-content">
       <span class="announcement-pill" data-i18n="announcement_pill">&#9662; RISET KLINIS</span>
@@ -46,10 +45,9 @@
     </button>
   </aside>
 
-  <!-- Main Nav: Minimalist, Modern, Glass Header -->
   <header class="site-header" id="site-header">
     <div class="nav-container">
-      <!-- Brand on Left -->
+      
       <a href="/" class="brand-container" title="Neura AI - Halaman Utama" data-no-transition
         onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
         <div class="brand-badge-icon">
@@ -60,7 +58,6 @@
         <span class="brand-tag">Clinical AI</span>
       </a>
 
-      <!-- Center Minimalist Navigation Links -->
       <nav class="nav-center-menu" aria-label="Menu Utama">
         <a href="#about" class="nav-menu-link" data-i18n="nav_about">Tentang</a>
         <a href="#pipeline" class="nav-menu-link" data-i18n="nav_pipeline">Alur Analisis</a>
@@ -69,16 +66,14 @@
         <a href="/app" class="nav-menu-link" data-i18n="nav_workspace">Workspace</a>
       </nav>
 
-      <!-- Right Action Items -->
       <div class="nav-actions">
-        <!-- Integrated Modern System Status Pill (Replacing black ceiling notch) -->
+        
         <a href="/app" class="nav-status-pill" title="Status Model XGBoost & Evaluasi Klinis">
           <span class="nav-status-dot"></span>
           <span class="nav-status-title">XGBoost 3.x</span>
           <span class="nav-status-badge">Skrining</span>
         </a>
 
-        <!-- Button Masuk (Portal Login / Register Trigger) -->
         <button type="button" class="nav-login-btn" id="nav-login-btn" title="Buka Form Masuk / Registrasi">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round">
@@ -89,8 +84,7 @@
           <span id="nav-login-text" data-i18n="nav_login">Masuk</span>
         </button>
 
-
-        <!-- Language Selector Dropdown -->
+        
         <div class="lang-dropdown-wrapper" id="lang-dropdown-wrapper" style="position:relative;display:inline-block;">
           <button class="nav-lang-btn" id="lang-toggle-btn" title="Ganti Bahasa" aria-haspopup="true"
             aria-expanded="false">
@@ -123,7 +117,6 @@
           </div>
         </div>
 
-        <!-- Mobile Menu Toggle Button -->
         <button class="nav-mobile-toggle" id="nav-mobile-toggle" aria-label="Buka Menu Navigasi">
           <span class="hamburger-bar"></span>
           <span class="hamburger-bar"></span>
@@ -131,7 +124,6 @@
       </div>
     </div>
 
-    <!-- Mobile Drawer Dropdown -->
     <div class="nav-mobile-drawer" id="nav-mobile-drawer">
       <a href="#about" class="mobile-nav-link" data-i18n="mobile_about">Tentang Platform</a>
       <a href="#pipeline" class="mobile-nav-link" data-i18n="mobile_pipeline">Alur Analisis</a>
@@ -152,9 +144,8 @@
     </div>
   </header>
 
-  <!-- Hero Section (Editorial Split Layout) -->
   <section class="hero-section">
-    <!-- Left Column: Text -->
+    
     <div class="hero-left">
       <div class="hero-left-inner">
         <h1 class="hero-headline" data-i18n="hero_headline">
@@ -179,12 +170,11 @@
       </div>
     </div>
 
-    <!-- Right Column: Neural Precision Mapping Visual (Interactive Particle Brain Network) -->
     <div class="hero-right" id="hero-right">
       <canvas id="hero-brain-canvas" class="hero-brain-canvas"
         aria-label="Jaringan Partikel Otak Neura &#9662; Neural Precision Mapping"
         style="transform:translateZ(0);will-change:transform;contain:paint layout;"></canvas>
-      <!-- Interactive Brain Region Tooltip HUD -->
+      
       <div class="brain-tooltip" id="brain-tooltip" aria-hidden="true">
         <div class="bt-badge">
           <div class="bt-badge-main">
@@ -198,13 +188,11 @@
     </div>
   </section>
 
-  <!-- Backdrop Overlay for 50vw Auth Drawer -->
   <div class="auth-drawer-overlay" id="auth-drawer-overlay" aria-hidden="true"></div>
 
-  <!-- Neura Clinical Auth Drawer (Height 100vh, Width 50%, Slide-In dari Kanan Layar ke Kiri) -->
   <aside class="hero-auth-drawer" id="hero-auth-card" aria-hidden="true" role="dialog" aria-modal="true"
     aria-label="Portal Masuk Klinis Neura">
-    <!-- Close button (x) -->
+    
     <button type="button" class="auth-card-close-btn" id="auth-card-close-btn" title="Tutup Form Masuk"
       aria-label="Tutup Form">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -217,16 +205,10 @@
     <div class="auth-drawer-inner">
       <div class="neura-auth-flow-container" data-auth-view="welcome">
 
-        <!-- ========================================================================
-             MAIN BLACK CARD (Image 1, 2, 3, 4)
-             ======================================================================== -->
         <div class="neura-auth-main-card is-welcome-view" id="neura-auth-main-card">
-
-          <!-- Interactive Particle Canvas (Antigravity Dots Effect) -->
 
           <canvas class="auth-card-particles" id="auth-card-particles"></canvas>
 
-          <!-- Back to Welcome Button (Apple Circular Glass Button - Top Left) -->
           <button type="button" class="auth-back-to-welcome-btn" id="auth-back-to-welcome-btn"
             title="Kembali ke Welcome" aria-label="Kembali ke Welcome">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -235,7 +217,6 @@
             </svg>
           </button>
 
-          <!-- Top Right 3 Pill Tabs Indicator (Login, Register, Forgot) -->
           <div class="auth-top-pills" id="auth-top-pills">
             <div class="top-pill-item">
               <button type="button" class="top-pill-btn active" id="top-pill-login" aria-label="Login" data-pane="login"
@@ -257,13 +238,11 @@
             </div>
           </div>
 
-          <!-- Card Header (Dynamic Title & Subtitle) -->
           <div class="auth-card-header">
             <h2 class="auth-card-title" id="auth-dynamic-title">Welcome</h2>
             <p class="auth-card-subtitle" id="auth-dynamic-subtitle">Mulai Konsultasi dan kenali gejala lebih awal</p>
           </div>
 
-          <!-- Alert Notification Box -->
           <div class="auth-alert" id="auth-alert" role="alert" aria-live="polite">
             <div class="auth-alert-badge">
               <svg class="auth-alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -280,20 +259,13 @@
               aria-label="Tutup notifikasi">&#9662;</button>
           </div>
 
-          <!-- ====================================================================
-               PANE 1: WELCOME PANE (Image 1)
-               ==================================================================== -->
           <div class="auth-view-pane active" id="pane-view-welcome">
             <div class="welcome-view-spacer"></div>
           </div>
 
-          <!-- ====================================================================
-               PANE 2: LOGIN PANE (Image 2)
-               ==================================================================== -->
           <div class="auth-view-pane" id="pane-view-login">
             <form class="auth-form" id="auth-login-form" novalidate>
 
-              <!-- Pill Input 1: Email -->
               <div class="neura-pill-input-row" id="login-email-pill">
                 <span class="pill-leading-icon">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -314,7 +286,6 @@
                 </span>
               </div>
 
-              <!-- Pill Input 2: Password -->
               <div class="neura-pill-input-row" id="login-password-pill">
                 <span class="pill-leading-icon">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -335,7 +306,6 @@
                 </button>
               </div>
 
-              <!-- Admin Security Identity Card (Replaces Password in Admin Mode) -->
               <div class="admin-identity-card" id="admin-detected-notice" style="display:none;" role="status"
                 aria-live="polite">
                 <div class="admin-identity-badge">
@@ -357,7 +327,6 @@
                 </div>
               </div>
 
-              <!-- Bottom Controls Row: Remember Me & Submit Button -->
               <div class="neura-form-bottom-row">
                 <button type="button" class="comp-remember-btn is-active" id="login-remember-btn" role="switch"
                   aria-checked="true" title="Simpan sesi login 30 hari">
@@ -379,14 +348,11 @@
             </form>
           </div>
 
-          <!-- ====================================================================
-               PANE 3: REGISTER PANE
-               ==================================================================== -->
           <div class="auth-view-pane" id="pane-view-register">
             <form class="auth-form" id="auth-register-form" novalidate>
-              <!-- Slide 1: Full Name & Gmail -->
+              
               <div class="reg-step-pane is-active" id="register-step-1">
-                <!-- Name Input -->
+                
                 <div class="neura-pill-input-row" id="register-name-pill">
                   <span class="pill-leading-icon">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -399,7 +365,6 @@
                     autocomplete="name" />
                 </div>
 
-                <!-- Email Input -->
                 <div class="neura-pill-input-row" id="register-email-pill">
                   <span class="pill-leading-icon">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -420,9 +385,8 @@
                 </div>
               </div>
 
-              <!-- Slide 2: Password & Strength Meter -->
               <div class="reg-step-pane" id="register-step-2" hidden>
-                <!-- Password Input -->
+                
                 <div class="neura-pill-input-row" id="register-password-pill">
                   <span class="pill-leading-icon">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -443,7 +407,6 @@
                   </button>
                 </div>
 
-                <!-- Password Strength & Criteria Progress -->
                 <div class="reg-pw-meter" id="reg-pw-meter" aria-live="polite">
                   <div class="reg-pw-bars">
                     <span class="reg-pw-bar"></span>
@@ -459,7 +422,6 @@
                   </div>
                 </div>
 
-                <!-- Bottom Row: Back & Next Button -->
                 <div class="neura-form-bottom-row" style="justify-content: space-between; gap: 10px;">
                   <button type="button" class="reg-back-btn" id="register-prev-btn">&#9662; Kembali</button>
                   <button type="button" class="neura-auth-submit-btn" id="register-next2-btn"
@@ -469,7 +431,6 @@
                 </div>
               </div>
 
-              <!-- Slide 3: Confirm Password -->
               <div class="reg-step-pane" id="register-step-3" hidden>
                 <div class="neura-pill-input-row" id="register-confirm-pill">
                   <span class="pill-leading-icon">
@@ -504,9 +465,6 @@
             </form>
           </div>
 
-          <!-- ====================================================================
-               PANE 3.5: VERIFY EMAIL PANE
-               ==================================================================== -->
           <div class="auth-view-pane" id="pane-view-verify">
             <div class="auth-form">
               <div class="neura-pill-input-row" style="justify-content: space-between; cursor: default;">
@@ -543,12 +501,9 @@
             </div>
           </div>
 
-          <!-- ====================================================================
-               PANE 4: FORGOT PASS PANE (Image 3)
-               ==================================================================== -->
           <div class="auth-view-pane" id="pane-view-forgot">
             <form class="auth-form" id="auth-forgot-form">
-              <!-- Email Input -->
+              
               <div class="neura-pill-input-row" id="forgot-email-pill">
                 <span class="pill-leading-icon">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -562,10 +517,8 @@
                 <span class="pill-domain-badge">Gmail.com</span>
               </div>
 
-              <!-- Hidden trigger to leverage existing forgot password logic -->
               <button type="button" id="login-forgot-btn" style="display:none;"></button>
 
-              <!-- Bottom Row: Submit Button (Verify) -->
               <div class="neura-form-bottom-row" style="justify-content: flex-end;">
                 <button type="submit" class="neura-auth-submit-btn" id="forgot-submit-btn"
                   title="Kirim Tautan Verifikasi">
@@ -576,9 +529,6 @@
             </form>
           </div>
 
-          <!-- ====================================================================
-               PANE 5: PROFILE PANE (Image 4 - Logged In State)
-               ==================================================================== -->
           <div class="auth-view-pane" id="pane-view-profile">
             <div class="profile-card-box"
               style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 20px 16px 18px; height: auto; min-height: 0; max-height: none; border-radius: 20px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
@@ -602,7 +552,6 @@
               </div>
             </div>
 
-            <!-- Profile Action Pills -->
             <div class="profile-actions-stack">
               <button type="button" class="profile-action-pill" id="btn-logged-workspace"
                 onclick="var r=localStorage.getItem('neura_user_role'); window.location.href = (r==='Admin'||localStorage.getItem('neura_admin_authenticated')==='true') ? '/admin' : (r==='Nakes' ? '/nakes' : '/app');">
@@ -626,19 +575,15 @@
             </div>
           </div>
 
-          <!-- ====================================================================
-               PANE 6: ADMIN 2FA OTP PANE
-               ==================================================================== -->
           <div class="auth-view-pane" id="auth-admin-verify-pane">
             <div class="admin-otp-view">
-              <!-- Destination Email Pill Card -->
+              
               <div class="admin-otp-target-card">
                 <span class="otp-target-label">Masukkan 6 digit kode OTP yang dikirimkan ke email terdaftar:</span>
                 <span class="otp-target-email" id="admin-custom-email-display">admin@neura.dr.id</span>
                 <span class="otp-target-masked" id="admin-real-email-display"></span>
               </div>
 
-              <!-- 6 Squircle Digit Boxes -->
               <div class="admin-otp-boxes-wrap" id="admin-otp-boxes-wrap">
                 <input type="text" maxlength="1" class="admin-otp-digit" data-idx="0" inputmode="numeric"
                   autocomplete="one-time-code" />
@@ -650,13 +595,11 @@
               </div>
               <input type="hidden" id="admin-full-otp" />
 
-              <!-- Resend Meta Row -->
               <div class="admin-otp-meta-row">
                 <span class="otp-timer-badge" id="admin-otp-timer">(05:00)</span>
                 <button type="button" id="btn-resend-admin-otp" class="otp-resend-btn">Kirim ulang kode</button>
               </div>
 
-              <!-- Bottom Actions Row -->
               <div class="neura-form-bottom-row otp-bottom-actions">
                 <button type="button" class="otp-cancel-btn" id="btn-cancel-admin-verify"
                   title="Kembali ke Login">Batal</button>
@@ -668,14 +611,11 @@
               </div>
             </div>
           </div>
-        </div> <!-- /neura-auth-main-card -->
+        </div> 
 
-
-        <!-- ========================================================================
-             BOTTOM STACK (Capsule Buttons Outside Main Card - Image 1, 2, 3)
-             ======================================================================== -->
+        
         <div class="neura-auth-sub-stack" id="neura-auth-sub-stack">
-          <!-- Button 1: Login With Email (Visible on Welcome Screen - Image 1) -->
+          
           <button type="button" class="sub-stack-capsule-btn" id="btn-goto-login-email" title="Masuk dengan Email">
             <span class="capsule-leading-circle">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -690,7 +630,6 @@
             </div>
           </button>
 
-          <!-- Button 2: Login With Google (Visible on Welcome, Login, Register, Forgot - Image 1, 2) -->
           <button type="button" class="sub-stack-capsule-btn" id="auth-google-btn" title="Masuk dengan Akun Google">
             <span class="capsule-leading-circle capsule-leading-circle--google">
               <svg class="comp1-google-icon" viewBox="0 0 24 24" width="20" height="20">
@@ -711,19 +650,17 @@
             <span class="auth-btn-spinner" style="margin-left:auto;"></span>
           </button>
 
-          <!-- Button 3: Placeholder / Footer Capsule (Image 1 bottom capsule) -->
           <div class="sub-stack-capsule-placeholder" id="sub-stack-placeholder"></div>
         </div>
 
-      </div> <!-- /neura-auth-flow-container -->
-    </div> <!-- /auth-drawer-inner -->
+      </div> 
+    </div> 
   </aside>
 
-
-  <!-- Live App Interactive Showcase Window Frame (Silhouette) -->
+  
   <section class="showcase-section">
     <div class="sil-window">
-      <!-- Title bar -->
+      
       <div class="sil-titlebar">
         <div class="sil-dots">
           <span class="sil-dot sil-dot-r"></span>
@@ -745,13 +682,11 @@
         </div>
       </div>
 
-      <!-- Video Preview Player with Magnetic Smooth Cursor Play Follower (Image 1 & 2) -->
       <div class="showcase-video-wrap" id="showcase-video-wrap" role="region"
         aria-label="Pemutar Pratinjau Video Neura AI">
         <video id="showcase-video" class="showcase-video" data-src="/assets/NeuraVideo.mp4" playsinline loop muted
           preload="none" disablepictureinpicture aria-label="Pratinjau Video Neura AI"></video>
 
-        <!-- Magnetic Smooth Cursor Play Pill (Image 2) -->
         <div class="video-cursor-pill" id="video-cursor-pill" aria-hidden="true">
           <span class="vcp-icon" id="vcp-icon">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
@@ -761,12 +696,10 @@
           <span class="vcp-text" id="vcp-text">Putar intro</span>
         </div>
 
-        <!-- Hairline Progress Line -->
         <div class="video-progress-bar" aria-hidden="true">
           <div class="video-progress-fill" id="video-progress-fill"></div>
         </div>
 
-        <!-- Mute / Unmute Corner Toggle Button -->
         <button type="button" class="video-sound-btn" id="video-sound-btn" aria-label="Beralih Suara"
           title="Beralih Suara">
           <svg class="v-sound-muted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -785,11 +718,9 @@
     </div>
   </section>
 
-  <!-- Horizontal Tool Icons Parallax Strip -->
-
   <section class="tools-carousel-section" id="tools-carousel-section">
     <div class="tools-carousel-track" id="tools-carousel-track">
-      <!-- Row 1 (slides left on scroll) -->
+      
       <div class="tools-row tools-row-1" id="tools-row-1">
         <div class="tool-icon-bubble" title="Ringkasan Skrining">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -892,7 +823,7 @@
             <circle cx="19" cy="12" r="2" />
           </svg>
         </div>
-        <!-- Duplicates for infinite loop -->
+        
         <div class="tool-icon-bubble" title="Ringkasan Skrining">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
             <path fill-rule="evenodd"
@@ -937,7 +868,6 @@
     </div>
   </section>
 
-  <!-- Tentang Platform / Editorial Two-Column Description -->
   <section class="statement-section" id="about" style="min-height: 100vh; display: flex; align-items: center;">
     <div class="statement-container">
       <div class="statement-left-col">
@@ -975,10 +905,8 @@
     </div>
   </section>
 
-  <!-- 4 Core Showcase Rows -->
   <section class="products-section" id="products">
 
-    <!-- 2. Docker-Style Sticky Accordion + Scrolling Visual Cards -->
     <section class="neura-showcase-section" id="security">
       <div class="neura-showcase-bg" id="neura-showcase-bg" aria-hidden="true"></div>
       <div class="neura-showcase-grid">
@@ -1023,7 +951,7 @@
           <div class="neura-mobile-preview" id="neura-mobile-preview">
             <img id="neura-mobile-preview-img" src="/assets/mobile-card-proses.png" alt="Preview Arsitektur Neura AI" />
           </div>
-          <!-- Card 1: Pemrosesan Input -> Output Model -->
+          
           <article class="neura-visual-card" id="neura-card-1" data-acc-index="0">
             <div class="neura-vc-header">
               <h3>Pemrosesan Input &rarr; Output</h3>
@@ -1050,7 +978,6 @@
             </div>
           </article>
 
-          <!-- Card 2: Data Unggulan Neura (Abstrak, Minimalis, Bercorak, Ekspresif) -->
           <article class="neura-visual-card neura-card-abstract" id="neura-card-2" data-acc-index="1">
             <div class="neura-vc-header">
               <h3>Data Unggulan Neura</h3>
@@ -1096,7 +1023,6 @@
             </div>
           </article>
 
-          <!-- Card 3: Statistik Model XGBoost (Cohort Scatter Matrix) -->
           <article class="neura-visual-card" id="neura-card-3" data-acc-index="2">
             <div class="neura-vc-header">
               <h3>Statistik Model XGBoost</h3>
@@ -1124,7 +1050,6 @@
       </div>
     </section>
 
-    <!-- 4. Neura Clinical CLI -->
     <div class="product-row reverse" id="specification">
       <img class="mobile-card-img" src="/assets/mobile-card-cli.png" alt="Neura CLI Terminal Klinis" loading="lazy" />
       <div class="cli-card-preview">
@@ -1137,7 +1062,7 @@
             <span class="cli-header-status-badge">READY</span>
           </div>
           <div class="cli-terminal-body">
-            <!-- 1. ASCII Art Title -->
+            
             <div class="cli-banner-wrapper">
               <pre class="cli-ascii-banner"> _   _  _____  _   _  ____      _    
 | \ | || ____|| | | ||  _ \    / \   
@@ -1149,7 +1074,6 @@
 
             <div class="cli-divider-line"></div>
 
-            <!-- 2. Specifications & Benchmarks -->
             <div class="cli-specs-section">
               <div class="cli-specs-header">// ENGINE SPECIFICATIONS &amp; BENCHMARKS</div>
               <div class="cli-specs-grid">
@@ -1196,7 +1120,6 @@
               </div>
             </div>
 
-            <!-- Footer Action & Prompt -->
             <div class="cli-footer-bar">
               <span class="cli-next-btn">[Export Report]</span>
               <div class="cli-command-row">
@@ -1220,7 +1143,6 @@
 
   </section>
 
-  <!-- Blog / Latest Updates Section (Carousel) -->
   <section class="blog-section" id="blog">
     <div class="blog-header">
       <h2 class="blog-headline" data-i18n="blog_headline">Riset Klinis &amp; Publikasi Terkini</h2>
@@ -1229,7 +1151,7 @@
     </div>
 
     <div class="blog-carousel-track" id="blog-carousel-track">
-      <!-- Card 1: Model XGBoost -->
+      
       <article class="blog-card" onclick="openPublicResearchModal(this)">
         <div class="blog-card-media blog-media-argon">
           <div class="neon-glow-ribbon"></div>
@@ -1251,7 +1173,6 @@
         </div>
       </article>
 
-      <!-- Card 2: 32 Biomarkers -->
       <article class="blog-card" onclick="openPublicResearchModal(this)">
         <div class="blog-card-media blog-media-plugin">
           <div class="plugin-mockup-card">
@@ -1282,7 +1203,6 @@
         </div>
       </article>
 
-      <!-- Card 3: MCI Detection -->
       <article class="blog-card" onclick="openPublicResearchModal(this)">
         <div class="blog-card-media blog-media-flash">
           <div class="neon-glow-brackets">&lt; &gt;</div>
@@ -1304,7 +1224,6 @@
         </div>
       </article>
 
-      <!-- Card 4: Clinical Teamwork -->
       <article class="blog-card" onclick="openPublicResearchModal(this)">
         <div class="blog-card-media blog-media-dive">
           <div class="dive-mini-widget">
@@ -1334,7 +1253,6 @@
         </div>
       </article>
 
-      <!-- Card 5: Cohort Validation -->
       <article class="blog-card" onclick="openPublicResearchModal(this)">
         <div class="blog-card-media blog-media-vision">
           <div class="vision-radial-glow"></div>
@@ -1357,7 +1275,6 @@
       </article>
     </div>
 
-    <!-- Carousel Nav Buttons -->
     <div class="blog-carousel-controls">
       <div class="carousel-pill-nav">
         <button class="carousel-nav-arrow" onclick="scrollBlogCarousel(-1)" aria-label="Previous blog post">
@@ -1374,10 +1291,7 @@
     </div>
   </section>
 
-
-  <!-- ====================================================================
-       SECTION: FAQ & HELP CENTER (6 KATEGORI)
-       ==================================================================== -->
+  
   <section id="faq-section" class="neura-faq-section" aria-labelledby="faq-heading">
         <style>
       .neura-faq-section {
@@ -1700,7 +1614,7 @@
 
     <div class="neura-faq-right-col">
       <div class="neura-faq-list" id="faq-list">
-      <!-- 1. Akun & Login -->
+      
       <div class="neura-faq-item" data-cat="akun">
         <button type="button" class="neura-faq-q">
           <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Akun &amp; Login</span>Apakah saya harus
@@ -1746,7 +1660,6 @@
         </div>
       </div>
 
-      <!-- 2. Verifikasi Email -->
       <div class="neura-faq-item" data-cat="verifikasi">
         <button type="button" class="neura-faq-q">
           <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Verifikasi Email</span>Email verifikasi belum
@@ -1791,7 +1704,6 @@
         </div>
       </div>
 
-      <!-- 3. Keamanan & Sesi -->
       <div class="neura-faq-item" data-cat="keamanan">
         <button type="button" class="neura-faq-q">
           <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Keamanan &amp; Sesi</span>Mengapa login saya
@@ -1820,7 +1732,6 @@
             Keluar</strong>.</div>
       </div>
 
-      <!-- 4. Klinis & Biomarker -->
       <div class="neura-faq-item" data-cat="klinis">
         <button type="button" class="neura-faq-q">
           <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Klinis &amp; Biomarker</span>Apa itu Workspace
@@ -1848,7 +1759,6 @@
           resmi.</div>
       </div>
 
-      <!-- 5. Nakes & Admin -->
       <div class="neura-faq-item" data-cat="nakes">
         <button type="button" class="neura-faq-q">
           <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Nakes &amp; Admin</span>Bagaimana cara login
@@ -1864,7 +1774,6 @@
         </div>
       </div>
 
-      <!-- 6. Teknis -->
       <div class="neura-faq-item" data-cat="teknis">
         <button type="button" class="neura-faq-q">
           <span class="neura-faq-q-text"><span class="neura-faq-cat-pill">Teknis</span>Tampilan terasa tertinggal atau
@@ -1970,13 +1879,12 @@
     </script>
   </section>
 
-  <!-- Site Footer (Abstract, Minimalist, Professional) -->
   <footer class="site-footer">
     <div class="footer-abstract-watermark" aria-hidden="true">NEURA</div>
 
     <div class="footer-container">
       <div class="footer-top">
-        <!-- Brand & Vision Column -->
+        
         <div class="footer-brand-col">
           <div class="footer-brand-header">
             <div class="footer-brand-logo">
@@ -1998,7 +1906,6 @@
           </div>
         </div>
 
-        <!-- Col 1: Platform -->
         <div class="footer-col">
           <div class="footer-col-title"><span class="col-num">01</span> <span data-i18n="footer_col1">Platform</span>
           </div>
@@ -2011,7 +1918,6 @@
           </ul>
         </div>
 
-        <!-- Col 2: Model & Riset -->
         <div class="footer-col">
           <div class="footer-col-title"><span class="col-num">02</span> <span data-i18n="footer_col2">Model &amp;
               Riset</span></div>
@@ -2026,7 +1932,6 @@
           </ul>
         </div>
 
-        <!-- Col 3: Protokol -->
         <div class="footer-col">
           <div class="footer-col-title"><span class="col-num">03</span> <span data-i18n="footer_col3">Protokol &amp;
               Standar</span></div>
@@ -2038,7 +1943,6 @@
           </ul>
         </div>
 
-        <!-- Col 4: Perusahaan -->
         <div class="footer-col">
           <div class="footer-col-title"><span class="col-num">04</span> <span data-i18n="footer_col4">Navigasi &amp;
               Layanan</span></div>
@@ -2052,10 +1956,8 @@
         </div>
       </div>
 
-      <!-- Abstract Hairline Divider -->
       <div class="footer-divider-line"></div>
 
-      <!-- Bottom Bar -->
       <div class="footer-bottom">
         <div class="footer-copy" data-i18n="footer_copy">
           &copy; <span data-about="legal.copyright_year">2026</span>
@@ -2083,7 +1985,6 @@
   <script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js" defer></script>
   <script src="/js/voice-consultation.js?v=64"></script>
 
-  <!-- Firebase Authentication & Cloud Firestore Database -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
@@ -2091,7 +1992,6 @@
   <script src="/js/notification-manager.js?v=1"></script>
   <script src="/js/auth-hero.js?v=112"></script>
 
-  <!-- NeuraPet Welcome Preview Interactions (Optimized: Viewport-aware, zero layout thrashing) -->
   <script>
     (function () {
       const face = document.getElementById('neurapet-demo-face');
@@ -2187,8 +2087,7 @@
     })();
   </script>
 
-
-  <!-- Antigravity Particle Dots Effect (Optimized: Viewport-aware, Squared Distance Physics) -->
+  
   <script>
     (function () {
       'use strict';

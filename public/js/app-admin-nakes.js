@@ -1,13 +1,5 @@
-/**
- * public/js/app-admin-nakes.js
- * ============================
- * Role: Admin (Administrator)
- * Admin Nakes Management & Registration Controller (@neura.ns.id).
- */
 
-// ==========================================================================
-// Admin Nakes Management & Registration Controller (@neura.ns.id)
-// ==========================================================================
+
 let _nakesDirectoryCache = [];
 let _nakesActiveView = 'table';
 
@@ -97,10 +89,6 @@ function switchNakesAdminView(view) {
 }
 window.switchNakesAdminView = switchNakesAdminView;
 
-/**
- * Auto-generate Email Nakes Resmi dengan domain @neura.ns.id
- * Mengambil nama atau username dari Email Asli pribadi nakes.
- */
 function handleNakesNameOrEmailInput() {
   const realEmailInput = document.getElementById('nakes-input-real-email');
   const nameInput = document.getElementById('nakes-input-name');
@@ -115,11 +103,11 @@ function handleNakesNameOrEmailInput() {
   let generatedUsername = '';
 
   if (realEmail && realEmail.includes('@')) {
-    // Ekstrak bagian lokal email asli (e.g. citra.anindita92 dari citra.anindita92@gmail.com)
+    
     const localPart = realEmail.split('@')[0];
     generatedUsername = localPart.replace(/[^a-z0-9._-]/g, '');
   } else if (name) {
-    // Generate slug dari nama (e.g. dr. Citra Anindita, Sp.N -> citra.anindita)
+    
     let clean = name.toLowerCase();
     clean = clean.replace(/^(dr\.|dr|dokter|ns\.|ners|prof\.|apt\.)\s*/i, '');
     clean = clean.replace(/,\s*(sp\.[a-z()]+|s\.kep|m\.kes|ph\.d|m\.biomed).*$/i, '');
@@ -165,7 +153,6 @@ async function fetchAndRenderNakesTable() {
   if (counter) counter.textContent = _nakesDirectoryCache.length;
   renderNakesTableRows(_nakesDirectoryCache);
 
-  // Otomatis sinkronkan cache data nakes ke Firestore
   setTimeout(() => {
     if (typeof syncAllNakesToFirestore === 'function') {
       syncAllNakesToFirestore(false);
@@ -323,7 +310,6 @@ async function handleNakesFormSubmit(event) {
     return;
   }
 
-  // Normalisasi username nakes domain
   domainUser = domainUser.replace(/[^a-z0-9._-]/g, '') || realEmail.split('@')[0].replace(/[^a-z0-9._-]/g, '');
   const nakesEmail = `${domainUser}@neura.ns.id`;
 
@@ -358,11 +344,9 @@ async function handleNakesFormSubmit(event) {
         showToast(`Sukses! Data nakes ${name} berhasil didaftarkan dengan email resmi ${nakesEmail}.`, 'success');
       }
 
-      // Reset form
       document.getElementById('nakes-create-form')?.reset();
       handleNakesNameOrEmailInput();
 
-      // Sinkronkan data nakes baru ke Firestore collection 'nakes'
       if (window.firebase && window.firebase.firestore) {
         try {
           const db = window.firebase.firestore();
@@ -379,7 +363,6 @@ async function handleNakesFormSubmit(event) {
         }
       }
 
-      // Switch ke view table dan reload data
       switchNakesAdminView('table');
       await fetchAndRenderNakesTable();
     } else {
@@ -389,7 +372,7 @@ async function handleNakesFormSubmit(event) {
     }
   } catch (err) {
     console.error('Error creating nakes:', err);
-    // Offline local fallback
+    
     payload.id = `NKS-${new Date().getFullYear()}-${_nakesDirectoryCache.length + 1}`;
     _nakesDirectoryCache.unshift(payload);
     localStorage.setItem('neura_nakes_directory', JSON.stringify(_nakesDirectoryCache));
@@ -413,9 +396,6 @@ async function handleNakesFormSubmit(event) {
 }
 window.handleNakesFormSubmit = handleNakesFormSubmit;
 
-// ==========================================================================
-// Edit Nakes Modal & Action Handlers (Admin Controller)
-// ==========================================================================
 function openEditNakesAdminModal(id) {
   const item = _nakesDirectoryCache.find(it => it.id === id);
   if (!item) {
@@ -529,7 +509,7 @@ async function handleEditNakesAdminSubmit(event) {
   }
 
   try {
-    // 1. Kirim update ke endpoint backend
+    
     const res = await fetch(`/api/admin/nakes/${encodeURIComponent(id)}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
@@ -541,7 +521,6 @@ async function handleEditNakesAdminSubmit(event) {
       throw new Error(data.error || 'Gagal menyimpan perubahan nakes ke server.');
     }
 
-    // 2. Simpan juga ke Cloud Firestore (collection 'nakes')
     if (window.firebase && window.firebase.firestore) {
       try {
         const db = window.firebase.firestore();
@@ -597,7 +576,6 @@ async function deleteNakesAdmin(id, name) {
         showToast(`Data nakes ${name || id} berhasil dihapus.`, 'info');
       }
 
-      // Hapus juga dari Cloud Firestore
       if (window.firebase && window.firebase.firestore) {
         try {
           const db = window.firebase.firestore();
@@ -612,7 +590,7 @@ async function deleteNakesAdmin(id, name) {
       }
     }
   } catch (e) {
-    // Local fallback
+    
     _nakesDirectoryCache = _nakesDirectoryCache.filter(item => item.id !== id);
     localStorage.setItem('neura_nakes_directory', JSON.stringify(_nakesDirectoryCache));
     if (typeof showToast === 'function') {
@@ -624,9 +602,6 @@ async function deleteNakesAdmin(id, name) {
 }
 window.deleteNakesAdmin = deleteNakesAdmin;
 
-/**
- * Sinkronisasi Seluruh Direktori Nakes & Akun Admin ke Cloud Firestore
- */
 async function syncAllNakesToFirestore(showFeedback = false) {
   if (!window.firebase || !window.firebase.firestore) {
     if (showFeedback && typeof showToast === 'function') {
@@ -638,7 +613,6 @@ async function syncAllNakesToFirestore(showFeedback = false) {
   try {
     const db = window.firebase.firestore();
 
-    // 1. Sinkronkan seluruh data nakes
     if (_nakesDirectoryCache && _nakesDirectoryCache.length > 0) {
       const batch = db.batch();
       _nakesDirectoryCache.forEach(item => {
@@ -663,7 +637,6 @@ async function syncAllNakesToFirestore(showFeedback = false) {
       await batch.commit();
     }
 
-    // 2. Sinkronkan seluruh akun Admin ke collection 'admins'
     await syncAdminsToFirestore(false);
 
     if (showFeedback && typeof showToast === 'function') {
@@ -678,9 +651,6 @@ async function syncAllNakesToFirestore(showFeedback = false) {
 }
 window.syncAllNakesToFirestore = syncAllNakesToFirestore;
 
-/**
- * Sinkronisasi seluruh akun Administrator Neura AI ke Firestore collection 'admins'
- */
 async function syncAdminsToFirestore(showFeedback = false) {
   if (!window.firebase || !window.firebase.firestore) return;
   try {
@@ -722,7 +692,6 @@ function copyNakesEmail(email) {
 }
 window.copyNakesEmail = copyNakesEmail;
 
-// Eksekusi sync visibility pada saat file selesai dimuat
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', syncAdminNavVisibility);
 } else {

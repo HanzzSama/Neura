@@ -1,14 +1,7 @@
-/**
- * public/js/app-ml-commands.js
- * ============================
- * ML Commands Catalog, Role-Based Visibility Filtering, & Accordion Controls.
- * - Admin Role: Focused on Platform Statistics & Monitoring (/stats, /count_user, /count_doc, /count_nakes, /data_summary, /status, /help, /intro)
- * - Nakes Role: Clinical Diagnostics & Patient Verification (/profile, /predict, /dokumen, /periksa, /eval, /status, /help, /intro)
- * - User Role: Personal Memory Screening & Consultation (/profile, /predict, /dokumen, /status, /help, /intro)
- */
+
 
 const ML_COMMANDS_CONFIG = [
-  // 1. User & Nakes Commands
+  
   {
     cmd: '/profile',
     tag: '/profile',
@@ -58,7 +51,6 @@ const ML_COMMANDS_CONFIG = [
     roles: ['Nakes']
   },
 
-  // 2. Admin Statistics & Platform Monitoring Commands (Khusus Admin)
   {
     cmd: '/stats',
     tag: '/stats',
@@ -105,7 +97,6 @@ const ML_COMMANDS_CONFIG = [
     roles: ['Admin']
   },
 
-  // 3. Shared Utility Commands
   {
     cmd: '/status',
     tag: '/status',
@@ -145,7 +136,6 @@ function renderRoleMLCommands(roleOverride = null) {
   const currentRole = roleOverride || (typeof getCurrentUserRole === 'function' ? getCurrentUserRole() : 'User');
   const lang = typeof getAppLanguage === 'function' ? getAppLanguage() : 'id';
 
-  // 1. Render Sidebar #ml-commands-list
   const sidebarList = document.getElementById('ml-commands-list');
   if (sidebarList) {
     const allowedCommands = ML_COMMANDS_CONFIG.filter(item => item.roles.includes(currentRole));
@@ -163,7 +153,6 @@ function renderRoleMLCommands(roleOverride = null) {
     sidebarList.innerHTML = html;
   }
 
-  // 2. Update Header Title
   const headerBtn = document.getElementById('ml-commands-toggle-btn');
   if (headerBtn) {
     const titleSpan = headerBtn.querySelector('.nav-group-title');
@@ -178,10 +167,9 @@ function renderRoleMLCommands(roleOverride = null) {
     }
   }
 
-  // 3. Render Quick Menu in Chat Box
   const quickMenu = document.getElementById('quick-menu');
   if (quickMenu) {
-    // Keep the static Smart System & Data Features Menu defined in index.html
+    
     return;
   }
   if (quickMenu) {
@@ -241,10 +229,6 @@ function initMLCommandsDropdown() {
   } catch (e) { }
   renderRoleMLCommands();
 }
-
-// =============================================================================
-// Statistical Output Renderers for Admin
-// =============================================================================
 
 function renderCountUserOutput(data) {
   const b = data.breakdown || {};
@@ -539,7 +523,6 @@ function renderPlatformStatsOutput(data) {
   });
 }
 
-// Window exports
 window.ML_COMMANDS_CONFIG = ML_COMMANDS_CONFIG;
 window.renderRoleMLCommands = renderRoleMLCommands;
 window.toggleMLCommandsDropdown = toggleMLCommandsDropdown;

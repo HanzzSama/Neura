@@ -1,18 +1,4 @@
-/**
- * Global Dynamic Island — Bot Pet
- * ================================
- * Compact ceiling-mounted notch with interactive pixel bot pet.
- * Reacts to app states: ready, thinking, generating, training,
- * predicting, evaluating, idle, voice-speaking, voice-listening, voice-stopped.
- *
- * Preserved public API (no breaking changes to callers):
- *   window.setDynamicIslandState(state, options)
- *   window.startIslandTimer()
- *   window.stopIslandTimer(keepVisibleMs)
- *   window.handleIslandClick()
- *   window.triggerIslandPrompt(query)
- *   window.globalIslandAction(action)
- */
+
 
 (function () {
   'use strict';
@@ -33,8 +19,7 @@
   }
   window.getDefaultReadySubText = getDefaultReadySubText;
 
-
-  // ─── Bot Pet Config ────────────────────────────────────────────────────────
+  
   const BOT_MOODS = {
     ready:           { speech: 'Halo! Siap mengevaluasi rekam medis.', mood: 'Ready',      moodClass: 'mood-happy' },
     intake:          { speech: 'Mencatat data klinis pasien...',       mood: 'Intake',     moodClass: 'mood-intake' },
@@ -53,7 +38,6 @@
     'voice-stopped': { speech: 'Suara dihentikan.',              mood: 'Silent',    moodClass: 'mood-idle' },
   };
 
-  // SVG faces (compact 20px pixel art)
   function getBotFaceSVG(state) {
     const faces = {
       ready:           `<circle cx="7" cy="9" r="2.2" fill="#4ade80"/>
@@ -98,12 +82,11 @@
     return faces[state] || faces.ready;
   }
 
-  // Large bot face for expanded panel (like Image 2: cute white mochi / pebble bot)
   function getBotFaceLargeSVG(state) {
     let eyesHtml = '';
     switch (state) {
       case 'intake':
-        // Melirik ke bawah mencatat data formulir
+        
         eyesHtml = `
           <ellipse cx="33" cy="47" rx="5.5" ry="7.5" transform="rotate(2 33 47)" fill="#000000"/>
           <ellipse cx="67" cy="47" rx="5.5" ry="7.5" transform="rotate(-2 67 47)" fill="#000000"/>
@@ -111,21 +94,21 @@
         break;
       case 'xgboost':
       case 'validating':
-        // Mata tajam menyipit analitis
+        
         eyesHtml = `
           <ellipse cx="32" cy="42" rx="6" ry="6.5" transform="rotate(-6 32 42)" fill="#000000"/>
           <ellipse cx="68" cy="42" rx="6" ry="6.5" transform="rotate(6 68 42)" fill="#000000"/>
         `;
         break;
       case 'success':
-        // Mata melengkung bahagia tersenyum ^ ^
+        
         eyesHtml = `
           <path d="M 27 45 Q 33 37 39 45" stroke="#000000" stroke-width="3.2" stroke-linecap="round" fill="none"/>
           <path d="M 61 45 Q 67 37 73 45" stroke="#000000" stroke-width="3.2" stroke-linecap="round" fill="none"/>
         `;
         break;
       case 'warning':
-        // Mata membulat waspada
+        
         eyesHtml = `
           <ellipse cx="33" cy="43" rx="7" ry="8.5" fill="#000000"/>
           <ellipse cx="67" cy="43" rx="7" ry="8.5" fill="#000000"/>
@@ -177,7 +160,7 @@
       case 'ready':
       case 'evaluating':
       default:
-        // Default Image 2: cute solid white mochi head with wide slightly-tilted black oval eyes
+        
         eyesHtml = `
           <ellipse cx="33" cy="44" rx="5.5" ry="8" transform="rotate(6 33 44)" fill="#000000"/>
           <ellipse cx="67" cy="44" rx="5.5" ry="8" transform="rotate(-6 67 44)" fill="#000000"/>
@@ -197,7 +180,6 @@
     </svg>`;
   }
 
-  // ─── Inject DOM ────────────────────────────────────────────────────────────
   function ensureDynamicIslandDOM() {
     let island = document.getElementById('dynamic-island');
     if (!island) {
@@ -274,13 +256,12 @@
       document.body.appendChild(wrapper);
       island = document.getElementById('dynamic-island');
     } else {
-      // Clean up legacy expanded dropdown or old speech bubble if present
+      
       const oldExpanded = island.querySelector('.island-expanded');
       if (oldExpanded) oldExpanded.remove();
       const oldSpeech = island.querySelector('#bot-speech');
       if (oldSpeech) oldSpeech.remove();
 
-      // Ensure bot pet panel exists with new centered layout
       if (!document.getElementById('island-bot-panel')) {
         const botPanel = document.createElement('div');
         botPanel.className = 'island-bot-panel';
@@ -312,17 +293,15 @@
         `;
         island.appendChild(botPanel);
       } else {
-        // Refresh face with Image 2 design
+        
         const faceContainer = document.getElementById('bot-face-large');
         if (faceContainer) faceContainer.innerHTML = getBotFaceLargeSVG('ready');
       }
     }
 
-    // Setup interactions
     _setupBotInteractions();
   }
 
-  // ─── Living Bot Interactions (Random Gaze Engine, Blinking & Physics) ─────
   let _botInteractionsInitialized = false;
   let _danceClickCount = 0;
   let _danceTimer = null;
@@ -334,9 +313,8 @@
   let _isPetting = false;
   let _isHoveringIsland = false;
   let _collapseTimer = null;
-  const COLLAPSE_DELAY_MS = 550; // Delay sembunyi saat non-hover (550ms)
+  const COLLAPSE_DELAY_MS = 550; 
 
-  // Natural Gaze Poses ("Menoleh" arah acak dengan gerakan kepala & mata yang selaras)
   const GAZE_POSES = [
     { name: 'left',        eyeX: -6.5, eyeY:  0.0, headRot: -5.0, headX: -2.8, headY:  0.0 },
     { name: 'right',       eyeX:  6.5, eyeY:  0.0, headRot:  5.0, headX:  2.8, headY:  0.0 },
@@ -365,7 +343,7 @@
       island.classList.add('is-floating-capsule');
       island.classList.add('is-expanded');
       if (wrapper) wrapper.classList.add('wrapper-floating');
-      // Berikan reaksi squish lembut menyapa saat kapsul mengambang aktif
+      
       setTimeout(() => {
         _triggerPetInteraction();
       }, 150);
@@ -387,7 +365,6 @@
     const island = document.getElementById('dynamic-island');
     if (!island) return;
 
-    // Hover delay: smooth expansion with delay on leave
     island.addEventListener('mouseenter', () => {
       _isHoveringIsland = true;
       clearTimeout(_collapseTimer);
@@ -404,8 +381,7 @@
       }, COLLAPSE_DELAY_MS);
     });
 
-    // Click on island / pet
-    // Klik 2x (double-click) saat hover untuk mengubah menjadi kapsul mengambang (detached floating pill)
+    
     island.addEventListener('dblclick', function (e) {
       if (e.target.closest('#island-notch-stop-btn')) return;
       e.stopPropagation();
@@ -428,10 +404,8 @@
       _triggerPetInteraction();
     });
 
-    // 1. Mouse Tracking: Bot eyes follow cursor smoothly
     window.addEventListener('mousemove', _onMouseMove, { passive: true });
 
-    // 2. Start Living Autonomous Behaviors (Random Gazing, Blinking & Double-Takes)
     _startIdleBehaviors();
   }
 
@@ -452,7 +426,7 @@
     if (!trackEl || !faceEl) return;
 
     const rect = faceEl.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return; // collapsed/hidden
+    if (rect.width === 0 || rect.height === 0) return; 
 
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -467,7 +441,6 @@
       return;
     }
 
-    // Displacement limit: ±5.8px horizontal, ±4.2px vertical
     const maxRadius = 380;
     const factor = Math.min(distance / maxRadius, 1);
     const offsetX = (deltaX / distance) * factor * 5.8;
@@ -475,7 +448,6 @@
 
     trackEl.style.transform = `translate(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px)`;
 
-    // Organic subtle head tilt & turn towards mouse pointer (±3.5 deg)
     if (headBody) {
       const tiltAngle = (deltaX / distance) * factor * 3.5;
       const headShiftX = (deltaX / distance) * factor * 1.8;
@@ -483,7 +455,6 @@
     }
   }
 
-  // ─── Autonomous Random Gaze & Blinking Engine ───────────────────────────────
   function _startIdleBehaviors() {
     _scheduleNextBlink();
     _scheduleNextGaze();
@@ -512,12 +483,12 @@
 
   function _scheduleNextGaze() {
     clearTimeout(_gazeTimer);
-    // Realistis & hidup: menoleh secara berkala setiap 1.5s - 3.2s
+    
     const delay = Math.random() * 1700 + 1500;
 
     _gazeTimer = setTimeout(() => {
       const timeSinceMouse = Date.now() - _lastMouseMoveTime;
-      // Aktifkan menoleh random saat kursor tidak bergerak > 700ms
+      
       if (timeSinceMouse > 700 && !_isPetting) {
         _performRandomGlance();
       }
@@ -526,27 +497,24 @@
   }
 
   function _performRandomGlance() {
-    // 35% kemungkinan kedipan mikro tepat saat menoleh (saccadic blink)
+    
     if (Math.random() < 0.35) {
       _triggerMicroBlink();
     }
 
-    // 15% kemungkinan aksi "Double-Take" (menoleh ke satu sisi, lalu cepat melirik ke sisi lain)
     if (Math.random() < 0.15) {
       _performDoubleTake();
       return;
     }
 
-    // Pilih pose acak
     const pose = GAZE_POSES[Math.floor(Math.random() * GAZE_POSES.length)];
     _applyGazePose(pose);
 
-    // Tahan tatapan selama 750ms - 1500ms agar ekspresi menoleh terlihat jelas
     const holdDuration = Math.random() * 750 + 750;
     setTimeout(() => {
       const timeSinceMouse = Date.now() - _lastMouseMoveTime;
       if (timeSinceMouse > 700 && !_isPetting) {
-        // 45% kemungkinan kembali menatap lurus ke depan
+        
         if (Math.random() < 0.45 && pose.name !== 'center') {
           _applyGazePose(GAZE_POSES[GAZE_POSES.length - 1]);
         }
@@ -555,9 +523,9 @@
   }
 
   function _performDoubleTake() {
-    const leftPose = GAZE_POSES[0];   // left
-    const rightPose = GAZE_POSES[1];  // right
-    const centerPose = GAZE_POSES[GAZE_POSES.length - 1]; // center
+    const leftPose = GAZE_POSES[0];   
+    const rightPose = GAZE_POSES[1];  
+    const centerPose = GAZE_POSES[GAZE_POSES.length - 1]; 
 
     _applyGazePose(leftPose);
     setTimeout(() => {
@@ -580,7 +548,7 @@
 
   function _scheduleNextBlink() {
     clearTimeout(_blinkTimer);
-    // Kedipan alami spontan setiap 2.0s - 4.2s
+    
     const delay = Math.random() * 2200 + 2000;
     _blinkTimer = setTimeout(() => {
       _triggerOrganicBlink(() => {
@@ -615,7 +583,6 @@
     }, 110);
   }
 
-  // Petting interaction on Click: soft squish bounce + happy curved eyes
   function _triggerPetInteraction() {
     const faceEl = document.getElementById('bot-face-large');
     const eyesTrack = document.getElementById('bot-eyes-track');
@@ -623,12 +590,10 @@
 
     _isPetting = true;
 
-    // Elastic jelly squish on pet
     faceEl.classList.remove('bot-squish', 'bot-dance');
-    void faceEl.offsetWidth; // reflow
+    void faceEl.offsetWidth; 
     faceEl.classList.add('bot-squish');
 
-    // Switch eyes to cheerful squint curves ^ ^
     if (eyesTrack) {
       clearTimeout(_petTimeout);
       eyesTrack.innerHTML = `
@@ -649,20 +614,17 @@
     const pet = document.getElementById('bot-face-large');
     if (!pet) return;
     pet.classList.remove('bot-dance', 'bot-squish');
-    void pet.offsetWidth; // reflow
+    void pet.offsetWidth; 
     pet.classList.add('bot-dance');
     setTimeout(() => pet.classList.remove('bot-dance'), 700);
   }
 
-  // ─── Update Bot Pet UI ─────────────────────────────────────────────────────
   function _updateBotPet(state) {
     const cfg = BOT_MOODS[state] || BOT_MOODS.ready;
 
-    // Update large face SVG
     const faceEl = document.getElementById('bot-face-large');
     if (faceEl) faceEl.innerHTML = getBotFaceLargeSVG(state);
 
-    // Mood dot & label
     const moodDot = document.getElementById('bot-mood-dot');
     const moodLabel = document.getElementById('bot-mood-label');
     if (moodDot) {
@@ -673,7 +635,6 @@
     }
   }
 
-  // ─── Timer ────────────────────────────────────────────────────────────────
   function formatElapsedTime(ms) {
     const totalSeconds = Math.floor(ms / 1000);
     const minutes = Math.floor(totalSeconds / 60);
@@ -715,7 +676,6 @@
     }
   };
 
-  // ─── State Setter ──────────────────────────────────────────────────────────
   window.setDynamicIslandState = function (state, options = {}) {
     currentIslandState = state;
     window.currentIslandState = state;
@@ -746,7 +706,6 @@
     );
     island.classList.add('state-' + state);
 
-    // Default icon states
     if (pixelLoader) pixelLoader.style.display = 'flex';
     if (soundwave) soundwave.style.display = 'none';
     if (notchStopBtn) notchStopBtn.style.display = 'none';
@@ -847,11 +806,9 @@
         break;
     }
 
-    // Update bot pet expression
     _updateBotPet(state);
   };
 
-  // ─── Action Handlers ───────────────────────────────────────────────────────
   window.handleIslandClick = function () {
     if (window.openModelModal) {
       window.openModelModal();
@@ -899,7 +856,6 @@
     }
   };
 
-  // ─── Name Formatter ────────────────────────────────────────────────────────
   function formatDisplayName(name, maxLen = 14) {
     if (!name) return 'Guest';
     const trimmed = String(name).trim();
@@ -913,7 +869,6 @@
     return trimmed.slice(0, maxLen - 1) + '…';
   }
 
-  // ─── Background Status Poller ──────────────────────────────────────────────
   const pollModelStatus = syncStatus;
   window.pollModelStatus = syncStatus;
 
@@ -923,7 +878,6 @@
       if (!res.ok) return;
       const data = await res.json();
 
-      // Jangan ganggu proses yang sedang aktif berjalan
       if (
         currentIslandState === 'voice-speaking' ||
         currentIslandState === 'voice-listening' ||
@@ -948,7 +902,7 @@
           const targetSub = data.model_ready ? getDefaultReadySubText() : 'No Checkpoint';
           const targetMain = data.model_ready ? 'Ready' : 'Idle';
           const island = document.getElementById('dynamic-island');
-          // Jika kelas terdesinkronisasi (misal tersisa theme-orange), re-apply state bersih
+          
           if (island && (!island.classList.contains('state-' + targetState) || island.classList.contains('theme-orange'))) {
             window.setDynamicIslandState(targetState, { sub: targetSub, main: targetMain });
           }
@@ -957,22 +911,18 @@
     } catch (_) {}
   }
 
-  // ─── Initial Welcome Greeting on Load / Refresh ────────────────────────────
   function _showInitialWelcomeGreeting() {
     const island = document.getElementById('dynamic-island');
     if (!island) return;
 
-    // Tunggu sebentar (400ms) agar transisi render halaman selesai
     setTimeout(() => {
-      // Munculkan panel pet saat baru refresh / buka halaman
+      
       island.classList.add('is-expanded');
 
-      // Lakukan interaksi menyapa ceria (squish elastis & senyum ^ ^)
       setTimeout(() => {
         _triggerPetInteraction();
       }, 400);
 
-      // Tampilkan sebentar (~2.4 detik), lalu sembunyikan kembali sebagai default
       setTimeout(() => {
         if (!_isHoveringIsland) {
           island.classList.remove('is-expanded');
@@ -981,16 +931,13 @@
     }, 400);
   }
 
-  // ─── Init ──────────────────────────────────────────────────────────────────
   function init() {
     ensureDynamicIslandDOM();
     syncStatus();
     setInterval(syncStatus, 8000);
 
-    // Tampilkan sebentar pet saat baru refresh lalu sembunyikan sebagai default
     _showInitialWelcomeGreeting();
 
-    // Check for pending action in sessionStorage on /app
     if (typeof window.submitCommand === 'function') {
       const pending = sessionStorage.getItem('pending_neura_action');
       if (pending) {
@@ -1004,7 +951,6 @@
     }
   }
 
-  // ─── Interactive Clinical Pipeline Demo Runner ─────────────────────────────
   window.demoIslandPipeline = function (intervalMs = 3200) {
     const states = [
       { state: 'intake',     sub: 'Rekam Medis • Data Intake',          main: 'Inputting...' },
@@ -1029,7 +975,6 @@
     }, intervalMs);
   };
 
-  // ─── Automatic Form Intake Listener ───────────────────────────────────────
   function setupAutoIntakeListener() {
     let intakeDebounce = null;
 
@@ -1064,7 +1009,6 @@
       }, 3500);
     }
 
-    // Capture on both input and focusin (clicking or focusing immediately triggers intake state!)
     document.addEventListener('input', (e) => handleIntakeTrigger(e.target), { passive: true });
     document.addEventListener('focusin', (e) => handleIntakeTrigger(e.target), { passive: true });
   }
@@ -1079,7 +1023,6 @@
     _showInitialWelcomeGreeting();
     setupAutoIntakeListener();
 
-    // Check if there was a pending island prompt from welcome/landing page
     const pending = sessionStorage.getItem('pending_neura_action');
     if (pending) {
       sessionStorage.removeItem('pending_neura_action');

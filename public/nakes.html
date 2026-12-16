@@ -38,7 +38,6 @@
 <body class="admin-hub-body nakes-hub-body">
   <div class="hub-shell" id="hub-shell">
 
-    <!-- â•â•â• TOP BAR â•â•â• -->
     <header class="hub-topbar">
       <div class="hub-topbar-left">
         <button class="hub-mobile-menu-btn" id="hub-mobile-menu-btn" title="Menu" aria-label="Toggle Menu">
@@ -101,7 +100,6 @@
         <button type="button" class="hub-avatar-pill" id="nh-avatar-btn" title="Profil Tenaga Kesehatan"
           aria-haspopup="true" aria-expanded="false">N</button>
 
-        <!-- Profile Popover -->
         <div class="hub-popover hub-profile-popover" id="nh-profile-popover" role="dialog" aria-label="Profil Nakes"
           hidden>
           <div class="profile-hero">
@@ -134,10 +132,8 @@
       </div>
     </header>
 
-    <!-- â•â•â• 3-ZONE WORKSPACE â•â•â• -->
     <div class="hub-workspace">
 
-      <!-- SIDEBAR 1: Primary Menu -->
       <aside class="hub-sidebar-1" id="hub-sidebar-1" aria-label="Menu Utama Nakes">
         <div class="sb1-scroll">
           <div class="sb1-section-label">Clinical</div>
@@ -211,7 +207,6 @@
         </div>
       </aside>
 
-      <!-- SIDEBAR 2: Patient Worklist (Closed by default) -->
       <aside class="hub-sidebar-2" id="hub-sidebar-2" aria-label="Antrean Pasien">
         <div class="sb2-inner">
           <div class="sb2-header">
@@ -237,11 +232,9 @@
         </div>
       </aside>
 
-      <!-- MAIN HUB CONTENT -->
       <main class="hub-main" id="hub-main">
         <div class="hub-content-wrap">
 
-          <!-- HERO WELCOME BANNER -->
           <section class="hub-welcome-hero">
             <div class="welcome-abstract-art" aria-hidden="true">
               <svg class="welcome-draft-svg" viewBox="0 0 380 160" fill="none">
@@ -294,7 +287,6 @@
             </div>
           </section>
 
-          <!-- PERSISTENT PATIENT & DOCUMENT SWITCHER BAR -->
           <div class="nh-switcher-bar" id="nh-patient-switcher-bar">
             <div class="nh-switcher-left">
               <span class="nh-switcher-kicker">DOKUMEN AKTIF</span>
@@ -314,7 +306,6 @@
             </div>
           </div>
 
-          <!-- 6-STEP CLINICAL TELEMETRY STEPPER -->
           <nav class="nh-stepper" id="nh-stepper-rail" aria-label="Tahapan Pemeriksaan Klinis">
             <div class="nh-stepper-track">
               <div class="nh-stepper-fill" id="nh-step-progress-fill" style="width:16.66%"></div>
@@ -353,12 +344,11 @@
             </div>
           </nav>
 
-          <!-- STEP PANES CONTAINER -->
           <div class="nh-pipeline-stage" id="nh-pipeline-stage">
-            <!-- STEP 01: KODE DOKUMEN & TELEMETRI -->
+            
             <section class="nh-step-pane is-active" data-nh-pane="1">
               <div class="nh-bento-asymmetric">
-                <!-- Card 1 (7 cols): Input Kode Dokumen Pasien -->
+                
                 <article class="bento-card nh-card nh-span-7">
                   <svg class="nh-card-geo" viewBox="0 0 120 120" fill="none" aria-hidden="true">
                     <circle cx="100" cy="20" r="46" stroke="currentColor" stroke-dasharray="3 4" />
@@ -387,7 +377,6 @@
                   </div>
                 </article>
 
-                <!-- Card 2 (5 cols): Clinical Telemetry Ring -->
                 <article class="bento-card nh-card nh-span-5">
                   <svg class="nh-card-geo" viewBox="0 0 120 120" fill="none" aria-hidden="true">
                     <line x1="20" y1="0" x2="120" y2="100" stroke="currentColor" stroke-dasharray="2 4" />
@@ -438,7 +427,6 @@
                   <button type="button" class="bento-pill-btn bento-pill-btn--accent" data-nh-goto="2">Next: Verifikasi &amp; Validasi →</button>
                 </div>
 
-                <!-- Card 3 (12 cols): History Pasien & History Dokumen -->
                 <article class="bento-card nh-card nh-span-12">
                   <div class="bento-card-header">
                     <div>
@@ -457,7 +445,6 @@
               </div>
             </section>
 
-            <!-- STEP 02: VERIFIKASI & VALIDASI -->
             <section class="nh-step-pane" data-nh-pane="2">
               <div class="nh-bento-asymmetric">
                 <article class="bento-card nh-card nh-span-12">
@@ -600,7 +587,6 @@
               </div>
             </section>
 
-            <!-- STEP 03: ANALISA & STATISTIK -->
             <section class="nh-step-pane" data-nh-pane="3">
               <div class="nh-bento-asymmetric">
                 <article class="bento-card nh-card nh-span-7">
@@ -642,7 +628,6 @@
               </div>
             </section>
 
-            <!-- STEP 04: TINDAK LANJUT & INPUT OBAT -->
             <section class="nh-step-pane" data-nh-pane="4">
               <div class="nh-bento-asymmetric">
                 <article class="bento-card nh-card nh-span-7">
@@ -706,7 +691,6 @@
               </div>
             </section>
 
-            <!-- STEP 05: REKOMENDASI & PENGESAHAN -->
             <section class="nh-step-pane" data-nh-pane="5">
               <div class="nh-bento-asymmetric">
                 <article class="bento-card nh-card nh-span-6">
@@ -756,7 +740,6 @@
               </div>
             </section>
 
-            <!-- STEP 06: OUTPUT DOKUMEN RESMI, SIMPAN & CETAK -->
             <section class="nh-step-pane" data-nh-pane="6">
               <div class="nh-bento-asymmetric">
                 <article class="bento-card nh-card nh-span-12">
@@ -788,7 +771,6 @@
             </section>
           </div>
 
-          <!-- ROW 3: Clinical Ecosystem (3 Abstract Wireframe Bento Cards) -->
           <section class="hub-section">
             <div class="hub-section-head">
               <div>
@@ -870,7 +852,6 @@
     </div>
   </div>
 
-  <!-- â•â•â• SLIDE-OVER CLINICAL DRAWER â•â•â• -->
   <div class="nh-drawer-backdrop" id="nh-drawer-backdrop" hidden>
     <aside class="nh-drawer" id="nh-drawer" role="dialog" aria-modal="true" aria-labelledby="nh-drawer-title">
       <div class="drawer-header">
@@ -884,7 +865,6 @@
     </aside>
   </div>
 
-  <!-- â•â•â• CLINICAL COMMAND PALETTE (Ctrl+K) â•â•â• -->
   <div class="nh-cmd-backdrop" id="nh-cmd-backdrop" hidden>
     <div class="nh-cmd-modal" role="dialog" aria-modal="true" aria-label="Clinical Command Palette">
       <div class="nh-cmd-head">
@@ -896,7 +876,6 @@
     </div>
   </div>
 
-  <!-- â•â•â• OFFICIAL PRINT DOSSIER SHEET (Print-Only) â•â•â• -->
   <section class="nh-print-sheet" id="nh-print-sheet" aria-hidden="true"></section>
 
   <script src="/js/auth-guard.js?v=2.0"></script>

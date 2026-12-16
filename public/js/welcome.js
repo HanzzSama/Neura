@@ -1,16 +1,10 @@
-/**
- * Neura Alzheimer AI - Welcome Page Interactions
- * Includes neural particle simulation, bilingual support, and clinical IDE interactions.
- */
+
 
 (function () {
   'use strict';
 
+  
 
-
-  // -------------------------------------------------------------------------
-  // 2. Minimalist Announcement Banner Dismissal & Persistence
-  // -------------------------------------------------------------------------
   const announcementClose = document.getElementById('announcement-close');
   const announcementBar = document.getElementById('announcement-bar');
   if (announcementClose && announcementBar) {
@@ -26,16 +20,15 @@
     });
   }
 
-  // -------------------------------------------------------------------------
-  // 2.1 Mobile Nav Drawer Toggle
-  // -------------------------------------------------------------------------
+  
+  
   const mobileToggle = document.getElementById('nav-mobile-toggle');
   const mobileDrawer = document.getElementById('nav-mobile-drawer');
   if (mobileToggle && mobileDrawer) {
     mobileToggle.addEventListener('click', function () {
       mobileDrawer.classList.toggle('open');
     });
-    // Close drawer when any mobile link is clicked
+    
     mobileDrawer.querySelectorAll('.mobile-nav-link').forEach(link => {
       link.addEventListener('click', () => {
         mobileDrawer.classList.remove('open');
@@ -43,9 +36,8 @@
     });
   }
 
-  // -------------------------------------------------------------------------
-  // 2.2 Active Section Scroll Spy for Main Nav Links
-  // -------------------------------------------------------------------------
+  
+  
   const navLinks = document.querySelectorAll('.nav-menu-link');
   const trackedSections = [
     { id: 'about', el: document.getElementById('about') },
@@ -73,9 +65,8 @@
     });
   }, { passive: true });
 
-  // -------------------------------------------------------------------------
-  // 3. Clinical Code Tab Switching Demo
-  // -------------------------------------------------------------------------
+  
+  
   const ideTabs = document.querySelectorAll('.editor-tab');
   const codeContent = document.getElementById('ide-code-content');
 
@@ -141,10 +132,8 @@
     });
   }
 
-  // -------------------------------------------------------------------------
-  // -------------------------------------------------------------------------
-  // 4. Bilingual Toggle (Indonesian / English Subtitle / Language Engine)
-  // -------------------------------------------------------------------------
+  
+
   const langBtn = document.getElementById('lang-toggle-btn');
   const langMenu = document.getElementById('lang-dropdown-menu');
   const langWrapper = document.getElementById('lang-dropdown-wrapper');
@@ -161,13 +150,11 @@
       ? window.NeuraTranslate.setLanguage(lang)
       : (['ID', 'EN', 'ZH', 'JA'].includes(String(lang || 'ID').toUpperCase()) ? String(lang).toUpperCase() : 'ID');
 
-    // Update Language Toggle Button in Nav
     if (langBtn) {
       langBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>${currentLang}</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;"><polyline points="6 9 12 15 18 9"/></svg>`;
     }
   }
 
-  // Initialize saved or default language
   setLanguage(currentLang);
 
   if (langBtn && langMenu) {
@@ -193,7 +180,6 @@
     });
   }
 
-  // Also hook up footer language tag
   document.querySelectorAll('.footer-lang-tag').forEach(tag => {
     tag.style.cursor = 'pointer';
     tag.setAttribute('title', 'Ganti Bahasa / Switch Language');
@@ -203,8 +189,7 @@
     });
   });
 
-  // Cross-tab sync: when app.js changes the language in another tab,
-  // welcome.js reflects it instantly via the storage event
+  
   window.addEventListener('storage', function (e) {
     if (e.key === 'neura_lang' && e.newValue) {
       const incoming = e.newValue.toLowerCase() === 'en' ? 'EN' : 'ID';
@@ -212,9 +197,8 @@
     }
   });
 
-  // -------------------------------------------------------------------------
-  // 5. Play Intro Interaction
-  // -------------------------------------------------------------------------
+  
+  
   const playIntroBtn = document.getElementById('play-intro-btn');
   if (playIntroBtn) {
     playIntroBtn.addEventListener('click', function () {
@@ -222,10 +206,8 @@
     });
   }
 
-  // -------------------------------------------------------------------------
-  // 7. Interactive Magnetic Particles & Celestial Nebula for Download CTA Card
-  // (Optimized: Viewport-aware, Squared Distance Physics, Auto-sleep when offscreen)
-  // -------------------------------------------------------------------------
+  
+
   function initCtaStarsCanvas() {
     const canvas = document.getElementById('cta-stars-canvas');
     const container = document.getElementById('bottom-cta-container') || (canvas ? canvas.parentElement : null);
@@ -242,24 +224,22 @@
     let rafId = null;
     let isVisible = false;
 
-    // Physics parameters matching Welcome Login Card
     const PARTICLE_COUNT = 96;
     const MAX_RADIUS = 2.8;
     const MIN_RADIUS = 0.8;
     const MOUSE_RADIUS = 240;
-    const MOUSE_RADIUS_SQ = 240 * 240; // 57600
+    const MOUSE_RADIUS_SQ = 240 * 240; 
     const CONNECT_DIST = 105;
-    const CONNECT_DIST_SQ = 105 * 105; // 11025
+    const CONNECT_DIST_SQ = 105 * 105; 
     const BASE_SPEED = 0.28;
     const ATTRACT_FORCE = 0.07;
     const MIN_CURSOR_DIST = 34;
     const REPULSION_DIST = 24;
-    const REPULSION_DIST_SQ = 24 * 24; // 576
+    const REPULSION_DIST_SQ = 24 * 24; 
     const REPULSION_FORCE = 0.12;
     const DAMPING = 0.89;
     const MAX_SPEED = 3.2;
 
-    // 3 Blurred Gradient Bubbles (Luminous Aurora Nebulae positioned on the center-right)
     const blurBubbles = [
       {
         name: 'Electric Azure',
@@ -312,10 +292,10 @@
     ];
 
     const particleColors = [
-      'rgba(255, 255, 255, ',   // Pure White
-      'rgba(147, 197, 253, ',  // Sky Blue
-      'rgba(56, 189, 248, ',   // Vivid Cyan
-      'rgba(96, 165, 250, '    // Electric Azure
+      'rgba(255, 255, 255, ',   
+      'rgba(147, 197, 253, ',  
+      'rgba(56, 189, 248, ',   
+      'rgba(96, 165, 250, '    
     ];
 
     function resize() {
@@ -390,9 +370,8 @@
 
       animTime += 0.015;
 
-      // ---------------------------------------------------------------------
-      // 1. Draw 3 Chromatic Ambient Aurora Orbs (Center-Right positioning)
-      // ---------------------------------------------------------------------
+      
+      
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
 
@@ -420,12 +399,10 @@
 
       ctx.restore();
 
-      // ---------------------------------------------------------------------
-      // 2. Interactive Magnetic Physics on Particles (Squared-Distance Optimization)
-      // ---------------------------------------------------------------------
+      
+      
       const isMouseActive = mouseX > 0 && mouseY > 0 && mouseX <= width && mouseY <= height;
 
-      // 2a. Magnetic Attraction to Cursor
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.twinkle += p.twinkleSpeed;
@@ -467,7 +444,6 @@
         }
       }
 
-      // 2b. Inter-Particle Repulsion (Fast Squared Distance Check)
       for (let i = 0; i < particles.length; i++) {
         const pi = particles[i];
         for (let j = i + 1; j < particles.length; j++) {
@@ -491,7 +467,6 @@
         }
       }
 
-      // 2c. Update Positions & Render Particles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
@@ -512,7 +487,6 @@
         p.x += p.vx;
         p.y += p.vy;
 
-        // Wrap around boundaries with comfortable margins
         if (p.x < -14) p.x = width + 14;
         if (p.x > width + 14) p.x = -14;
         if (p.y < -14) p.y = height + 14;
@@ -524,10 +498,9 @@
         ctx.shadowColor = p.color + '0.7)';
         ctx.shadowBlur = p.drawR > 2 ? 8 : 4;
         ctx.fill();
-        ctx.shadowBlur = 0; // reset
+        ctx.shadowBlur = 0; 
       }
 
-      // 2d. Draw Dynamic Constellation Connecting Lines (Squared Distance)
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const a = particles[i], b = particles[j];
@@ -566,7 +539,6 @@
       rafId = requestAnimationFrame(loop);
     }
 
-    // Attach click handler to Download Clinical Suite button for smooth feedback
     const btnSuite = document.getElementById('btn-download-suite');
     if (btnSuite) {
       btnSuite.addEventListener('click', function (e) {
@@ -591,7 +563,6 @@
     window.addEventListener('resize', resize, { passive: true });
     resize();
 
-    // Viewport-Aware Observer: Only run when bottom CTA is approaching or in viewport
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         const inView = entries[0].isIntersecting;
@@ -624,19 +595,17 @@
     initCtaStarsCanvas();
   }
 
-  // -------------------------------------------------------------------------
-  // 8. Blog Carousel Navigation
-  // -------------------------------------------------------------------------
+  
+  
   window.scrollBlogCarousel = function (direction) {
     const track = document.getElementById('blog-carousel-track');
     if (!track) return;
-    const scrollAmount = 309; // card 285px + 24px gap
+    const scrollAmount = 309; 
     track.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
   };
 
-  // -------------------------------------------------------------------------
-  // 8.1 Dynamic Research Updates Loader (from Admin Logs API)
-  // -------------------------------------------------------------------------
+  
+  
   function renderPublicResearchCards(items) {
     const track = document.getElementById('blog-carousel-track');
     if (!track || !Array.isArray(items) || items.length === 0) return;

@@ -1,7 +1,4 @@
-/* ==========================================================================
-   NEURA NAKES HUB — Clinical Workspace Controller
-   Handles patient code lookup, 32-biomarker analysis, dossier, history, & validation
-   ========================================================================== */
+
 (function () {
   'use strict';
 

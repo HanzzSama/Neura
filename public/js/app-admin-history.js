@@ -1,9 +1,4 @@
-/**
- * public/js/app-admin-history.js
- * ==============================
- * Role: Admin (Administrator & ML Engineer)
- * Audit Log & System History Tracker.
- */
+
 
 const ADMIN_AUDIT_LOG_KEY = 'neura_admin_audit_log_v1';
 

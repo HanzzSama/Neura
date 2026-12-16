@@ -1,18 +1,10 @@
-/**
- * public/js/admin-presence.js
- * =============================
- * Real-Time Admin Presence & Multi-User Collaboration Engine for Neura AI.
- * 
- * Melacak status aktif, sedang login, halaman terkini, dan waktu login terakhir
- * dari seluruh Administrator & Peneliti secara persisten di database MySQL
- * dengan sinkronisasi real-time.
- */
+
 
 (function () {
   'use strict';
 
-  var HEARTBEAT_INTERVAL_MS = 15000;   // 15 detik kirim heartbeat
-  var REFRESH_COLLAB_MS     = 12000;   // 12 detik polling daftar rekan
+  var HEARTBEAT_INTERVAL_MS = 15000;   
+  var REFRESH_COLLAB_MS     = 12000;   
   var heartbeatTimer = null;
   var collabTimer    = null;
 

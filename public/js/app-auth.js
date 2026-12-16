@@ -1,9 +1,4 @@
-/**
- * public/js/app-auth.js
- * =====================
- * User Profile & Authentication Synchronization with Firebase Auth & Local Storage.
- * Manages user roles (Admin, Nakes, User), logout flow, and UI profile badges.
- */
+
 
 function isCurrentUserAdmin() {
   try {
@@ -125,13 +120,12 @@ function syncUserProfileUI() {
 }
 
 function initAuthListeners() {
-  // Sync profile info immediately from localStorage if available
+  
   syncUserProfileUI();
   if (typeof syncAdminNavVisibility === 'function') {
     syncAdminNavVisibility();
   }
 
-  // Hook Firebase Auth state change if initialized
   function hookFirebase() {
     if (window.NeuraFirebase && window.NeuraFirebase.auth) {
       try {
@@ -148,7 +142,6 @@ function initAuthListeners() {
             } catch (e) { }
             syncUserProfileUI();
 
-            // Sinkronkan sesi login user ke server Flask & set HTTPOnly cookie serta MySQL
             if (typeof user.getIdToken === 'function') {
               user.getIdToken().then(function (token) {
                 fetch('/api/user/session', {
@@ -207,7 +200,6 @@ async function handleLogout() {
         showToast('Sedang keluar dari akun...', 'info');
       }
 
-    // Invalidate server session & clear cookies
     try {
       await fetch('/api/user/logout-session', { method: 'POST', credentials: 'include' }).catch(function () {});
       await fetch('/api/admin/logout', { method: 'POST', credentials: 'include' }).catch(function () {});
@@ -276,7 +268,6 @@ async function handleLogout() {
   }
 }
 
-// Window exports
 window.isCurrentUserAdmin = isCurrentUserAdmin;
 window.getCurrentUserRole = getCurrentUserRole;
 window.syncUserProfileUI = syncUserProfileUI;
@@ -286,7 +277,8 @@ window.handleLogout = handleLogout;
 function syncHubButtonByRole() {
   try {
     const isAdmin = typeof isCurrentUserAdmin === 'function' && isCurrentUserAdmin();
-    const isNakes = typeof isCurrentUserNakes === 'function' && isCurrentUserNakes();
+    const rawRole = (localStorage.getItem('neura_user_role') || '').toLowerCase().trim();
+    const isNakes = (typeof isCurrentUserNakes === 'function' && isCurrentUserNakes()) || rawRole === 'nakes' || rawRole === 'tenaga kesehatan';
     const dashLink = document.getElementById('sidebar-dashboard-link');
     if (dashLink) {
       if (isAdmin) {
@@ -312,6 +304,10 @@ function syncHubButtonByRole() {
     const adminHubLink = document.getElementById('sidebar-admin-hub-link');
     if (adminHubLink) {
       adminHubLink.style.setProperty('display', isAdmin ? 'flex' : 'none', 'important');
+    }
+    const nakesSection = document.getElementById('nakes-menu-dropdown-section');
+    if (nakesSection) {
+      nakesSection.style.setProperty('display', isNakes ? 'block' : 'none', 'important');
     }
   } catch (e) { }
 }

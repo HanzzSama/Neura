@@ -1,9 +1,4 @@
-/**
- * public/js/app-voice-input.js
- * ============================
- * Speech-to-Text Voice Dictation using Web Speech API (id-ID).
- * Provides microphone input into the main chat textarea with anti-noise filtering.
- */
+
 
 let lastVoiceBtnClick = 0;
 let chatVoiceShouldKeepListening = false;
@@ -11,17 +6,16 @@ let chatVoiceRestartAttempts = 0;
 let chatVoiceInactivityTimer = null;
 let lastChatVoiceText = '';
 let lastChatVoiceChangeTime = 0;
-const CHAT_VOICE_SILENCE_TIMEOUT_MS = 1100; // Auto-commits 1.1s after speech finishes
+const CHAT_VOICE_SILENCE_TIMEOUT_MS = 1100; 
 
 function handleSendClick() {
   const now = Date.now();
-  if (now - lastVoiceBtnClick < 300) return; // Debounce rapid accidental double-clicks
+  if (now - lastVoiceBtnClick < 300) return; 
   lastVoiceBtnClick = now;
 
   const input = document.getElementById('chat-input-textarea');
   const hasText = input && input.value.trim().length > 0;
 
-  // If user typed text, send it (if AI is currently busy, it will be queued as pending send)
   if (hasText) {
     if (typeof sendUserMessage === 'function') {
       sendUserMessage();
@@ -29,7 +23,6 @@ function handleSendClick() {
     return;
   }
 
-  // If input is empty and AI is generating, button acts as Stop
   if (window.isTyping) {
     window.stopRequested = true;
     return;
@@ -72,7 +65,6 @@ function startChatVoiceInput() {
     updateSendBtnState();
   }
 
-  // Inactivity timeout: stop after 20 seconds if user never speaks
   if (chatVoiceInactivityTimer) clearTimeout(chatVoiceInactivityTimer);
   chatVoiceInactivityTimer = setTimeout(function () {
     if (window.isChatVoiceListening && (!input || !input.value.trim())) {
@@ -127,8 +119,7 @@ function startChatVoiceInput() {
         if (currentText) {
           const now = Date.now();
 
-          // ANTI-FAN / BACKGROUND NOISE FILTER:
-          // Only reset the silence timer if real NEW speech words were added!
+          
           if (currentText !== lastChatVoiceText) {
             lastChatVoiceText = currentText;
             lastChatVoiceChangeTime = now;
@@ -142,13 +133,11 @@ function startChatVoiceInput() {
               statusText.textContent = `Mendengar: "${currentText.length > 28 ? currentText.slice(0, 28) + '...' : currentText}"`;
             }
 
-            // Reset inactivity timer since user is speaking
             if (chatVoiceInactivityTimer) {
               clearTimeout(chatVoiceInactivityTimer);
               chatVoiceInactivityTimer = null;
             }
 
-            // Reset silence timer: commits quickly (1.1s) after user stops speaking
             if (window.chatVoiceSilenceTimer) clearTimeout(window.chatVoiceSilenceTimer);
             window.chatVoiceSilenceTimer = setTimeout(function () {
               if (window.isChatVoiceListening && input && input.value.trim().length > 0) {
@@ -156,7 +145,7 @@ function startChatVoiceInput() {
               }
             }, CHAT_VOICE_SILENCE_TIMEOUT_MS);
           } else {
-            // Text unchanged (ambient fan noise repeating same transcript)
+            
             if (lastChatVoiceChangeTime > 0 && (now - lastChatVoiceChangeTime >= CHAT_VOICE_SILENCE_TIMEOUT_MS)) {
               if (window.isChatVoiceListening && input && input.value.trim().length > 0) {
                 stopChatVoiceInput(true);
@@ -179,7 +168,7 @@ function startChatVoiceInput() {
           }
           cancelChatVoiceInput();
         } else if (e.error === 'no-speech') {
-          // Chrome pauses on quietness; seamless restart
+          
         }
       };
 
@@ -295,7 +284,6 @@ function cancelChatVoiceInput(event = null) {
   }
 }
 
-// Window exports
 window.handleSendClick = handleSendClick;
 window.startChatVoiceInput = startChatVoiceInput;
 window.stopChatVoiceInput = stopChatVoiceInput;

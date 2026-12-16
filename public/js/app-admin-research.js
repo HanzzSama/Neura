@@ -1,11 +1,4 @@
-/**
- * public/js/app-admin-research.js
- * =============================================================================
- * Neura Clinical AI — Research Update Log & Publication Admin Controller
- * Manages research update logs, thumbnail customization (Style 1-6),
- * real-time live preview, and dual synchronization (REST API + Firestore).
- * =============================================================================
- */
+
 
 (function () {
   'use strict';
@@ -13,7 +6,6 @@
   let _researchLogsCache = [];
   let _activeView = 'table';
 
-  // ── Helper: Render Thumbnail HTML according to Type & Config ───────────────
   function renderThumbnailHTML(type, cfg) {
     cfg = cfg || {};
     switch (type) {
@@ -98,7 +90,6 @@
     }
   }
 
-  // ── 1. Switch View (Table vs Form) ──────────────────────────────────────────
   function switchResearchAdminView(view) {
     _activeView = view;
     const tablePanel = document.getElementById('research-view-table');
@@ -120,7 +111,6 @@
     }
   }
 
-  // ── 2. Handle Thumbnail Type Selection Change ──────────────────────────────
   function handleThumbnailTypeChange() {
     const select = document.getElementById('research-input-thumb-type');
     if (!select) return;
@@ -139,7 +129,6 @@
     updateResearchLivePreview();
   }
 
-  // ── 3. Real-Time Live Preview Renderer ─────────────────────────────────────
   function updateResearchLivePreview() {
     const previewBox = document.getElementById('research-live-preview-box');
     if (!previewBox) return;
@@ -150,11 +139,9 @@
     const linkText = document.getElementById('research-input-link-text')?.value || 'Baca riset';
     const thumbType = document.getElementById('research-input-thumb-type')?.value || 'badge_glow';
 
-    // Build categories spans
     const cats = categoriesRaw.split(',').map(c => c.trim()).filter(Boolean);
     const catSpans = cats.map(c => `<span>${escapeHtml(c)}</span>`).join('');
 
-    // Thumbnail Config Object
     const cfg = {};
     if (thumbType === 'badge_glow' || thumbType === 'neon_code' || thumbType === 'vision_glow') {
       cfg.badgeIcon = document.getElementById('research-badge-icon')?.value || '✦';
@@ -192,7 +179,6 @@
     `;
   }
 
-  // ── 4. Load Research Logs from API / Cache ──────────────────────────────────
   async function loadAdminResearchLogs() {
     try {
       const res = await fetch('/api/admin/research');
@@ -211,7 +197,6 @@
       console.warn('[Research Admin] Failed to fetch from backend, trying localStorage cache...', err);
     }
 
-    // Fallback cache
     try {
       const local = localStorage.getItem('neura_research_updates');
       if (local) {
@@ -221,7 +206,6 @@
     } catch (e) { }
   }
 
-  // ── 5. Render Admin Table ───────────────────────────────────────────────────
   function renderResearchTable(items) {
     const tbody = document.getElementById('research-table-tbody');
     const emptyBox = document.getElementById('research-table-empty');
@@ -296,7 +280,6 @@
     });
   }
 
-  // ── 6. Filter / Search Table ────────────────────────────────────────────────
   function handleResearchTableSearch() {
     const q = (document.getElementById('research-search-input')?.value || '').toLowerCase().trim();
     if (!q) {
@@ -312,7 +295,6 @@
     renderResearchTable(filtered);
   }
 
-  // ── 7. Reset Form ───────────────────────────────────────────────────────────
   function resetResearchForm() {
     const f = document.getElementById('research-edit-form');
     if (f) f.reset();
@@ -323,7 +305,6 @@
     updateResearchLivePreview();
   }
 
-  // ── 8. Edit Research Log ────────────────────────────────────────────────────
   function editResearchLog(id) {
     const item = _researchLogsCache.find(it => it.id === id);
     if (!item) return;
@@ -362,7 +343,6 @@
     switchResearchAdminView('form');
   }
 
-  // ── 9. Form Submit Handler (Create / Update) ────────────────────────────────
   async function handleResearchFormSubmit(e) {
     if (e && e.preventDefault) e.preventDefault();
 
@@ -378,7 +358,6 @@
 
     const categories = categoriesRaw.split(',').map(s => s.trim()).filter(Boolean);
 
-    // Build Thumbnail Config
     const thumbnailConfig = {};
     if (thumbType === 'badge_glow' || thumbType === 'neon_code' || thumbType === 'vision_glow') {
       thumbnailConfig.badgeIcon = document.getElementById('research-badge-icon').value.trim() || '✦';
@@ -424,7 +403,6 @@
         const savedItem = data.data || payload;
         const targetId = isEdit ? id : savedItem.id;
 
-        // Sync Firestore
         if (window.firebase && window.firebase.firestore) {
           try {
             const db = window.firebase.firestore();
@@ -453,7 +431,6 @@
     }
   }
 
-  // ── 10. Toggle Publish Status ───────────────────────────────────────────────
   async function toggleResearchPublish(id) {
     const item = _researchLogsCache.find(it => it.id === id);
     if (!item) return;
@@ -477,7 +454,6 @@
     }
   }
 
-  // ── 11. Delete Research Log ─────────────────────────────────────────────────
   async function deleteResearchLog(id) {
     const item = _researchLogsCache.find(it => it.id === id);
     const title = item ? item.title : id;
@@ -489,7 +465,7 @@
       });
       const data = await res.json();
       if (res.ok && data.status === 'success') {
-        // Hapus dari Firestore
+        
         if (window.firebase && window.firebase.firestore) {
           try {
             await window.firebase.firestore().collection('research_updates').doc(id).delete();
@@ -508,7 +484,6 @@
     }
   }
 
-  // ── 12. Sync All to Firestore ───────────────────────────────────────────────
   async function syncAllResearchToFirestore(notify) {
     if (!window.firebase || !window.firebase.firestore) {
       if (notify && typeof showToast === 'function') showToast('Firebase Firestore belum terhubung', 'warning');
@@ -531,7 +506,6 @@
     }
   }
 
-  // ── Expose to Window ────────────────────────────────────────────────────────
   window.loadAdminResearchLogs = loadAdminResearchLogs;
   window.switchResearchAdminView = switchResearchAdminView;
   window.handleThumbnailTypeChange = handleThumbnailTypeChange;
@@ -544,7 +518,6 @@
   window.resetResearchForm = resetResearchForm;
   window.handleResearchTableSearch = handleResearchTableSearch;
 
-  // Initialize on DOM ready
   document.addEventListener('DOMContentLoaded', () => {
     updateResearchLivePreview();
   });

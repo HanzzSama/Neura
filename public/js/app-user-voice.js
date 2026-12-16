@@ -1,13 +1,5 @@
-/**
- * public/js/app-user-voice.js
- * ===========================
- * Role: User (Pasien)
- * Voice Consultation Session Exporter to Main Chat & Clamp Handlers.
- */
 
-// --------------------------------------------------------------------------
-// Voice Consultation Session Exporter to Main Chat
-// --------------------------------------------------------------------------
+
 window.appendVoiceSessionToChat = function (summaryMarkdown) {
   if (!summaryMarkdown) return;
   if (!activeSessionId) {
@@ -28,13 +20,11 @@ window.appendVoiceSessionToChat = function (summaryMarkdown) {
     if (hero) hero.remove();
   }
 
-  // 1. Strip raw markdown hr delimiters ("---") from top and bottom
   let cleanMarkdown = String(summaryMarkdown)
     .replace(/^(\s*---\s*[\r\n]*)+/g, '')
     .replace(/([\r\n]*\s*---\s*)+$/g, '')
     .trim();
 
-  // 2. Extract duration if present: e.g. "Voice Session (7m 56s)"
   let duration = '';
   const durMatch = cleanMarkdown.match(/Voice Session\s*\(([^)]+)\)/i);
   if (durMatch) {
@@ -42,7 +32,6 @@ window.appendVoiceSessionToChat = function (summaryMarkdown) {
     cleanMarkdown = cleanMarkdown.replace(/^[^\n]*Voice Session[^\n]*\n*/i, '').trim();
   }
 
-  // 3. Format turns into structured HTML
   const bodyHtml = cleanMarkdown
     .replace(/\n\n/g, '<br><br>')
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');

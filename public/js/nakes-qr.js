@@ -1,14 +1,10 @@
-/* ==========================================================================
-   NEURA AI — Nakes QR Telemetry & Pure-JS ISO-18004 QR SVG Generator
-   Zero external dependencies, zero glow, 3-minute auto-rotation sync
-   ========================================================================== */
+
 
 (function () {
   "use strict";
 
-  // ------------------------------------------------------------------------
-  // 1. Minimalist Spec-Compliant QR Code Encoder (Byte Mode, ECC Level M)
-  // ------------------------------------------------------------------------
+  
+  
   const QR = (function () {
     const EXP = new Uint8Array(512);
     const LOG = new Uint8Array(256);
@@ -55,8 +51,7 @@
       return res.slice(data.length);
     }
 
-    // Version 1..8 Capacity & EC Blocks for ECC Level M
-    // [version, size, dataCodewords, ecPerBlock, blocksG1, dataG1, blocksG2, dataG2]
+    
     const VERSIONS_M = [
       null,
       [1, 21, 16, 10, 1, 16, 0, 0],
@@ -82,7 +77,7 @@
     ];
 
     function pickVersion(byteLen) {
-      // 4-bit mode (0100) + 8-bit count + 8*byteLen + 4-bit terminator
+      
       const neededBits = 4 + 8 + byteLen * 8;
       for (let v = 1; v < VERSIONS_M.length; v++) {
         const capBits = VERSIONS_M[v][2] * 8;
@@ -101,7 +96,7 @@
         for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
       }
 
-      pushBits(0b0100, 4); // Byte mode
+      pushBits(0b0100, 4); 
       pushBits(bytes.length, 8);
       for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
 
@@ -123,7 +118,6 @@
         pIdx++;
       }
 
-      // Split into blocks and compute RS ECC
       const dataBlocks = [];
       const ecBlocks = [];
       let offset = 0;
@@ -184,16 +178,13 @@
       placeFinder(0, size - 7);
       placeFinder(size - 7, 0);
 
-      // Timing patterns
       for (let i = 8; i < size - 8; i++) {
         setMod(6, i, i % 2 === 0, true);
         setMod(i, 6, i % 2 === 0, true);
       }
 
-      // Dark module
       setMod(size - 8, 8, 1, true);
 
-      // Alignment patterns
       const pos = ALIGN_POS[version] || [];
       for (const r0 of pos) {
         for (const c0 of pos) {
@@ -208,7 +199,6 @@
         }
       }
 
-      // Reserve format info areas
       for (let i = 0; i < 9; i++) {
         if (i !== 6) {
           reserved[8][i] = 1;
@@ -220,7 +210,6 @@
         reserved[size - 1 - i][8] = 1;
       }
 
-      // Reserve version info for v >= 7
       if (version >= 7) {
         for (let i = 0; i < 6; i++) {
           for (let j = 0; j < 3; j++) {
@@ -230,7 +219,6 @@
         }
       }
 
-      // Place data bits zig-zag
       const bits = [];
       for (const cw of codewords) {
         for (let b = 7; b >= 0; b--) bits.push((cw >> b) & 1);
@@ -252,7 +240,6 @@
         upward = !upward;
       }
 
-      // Apply best mask (0..7)
       function maskFn(mask, r, c) {
         switch (mask) {
           case 0: return (r + c) % 2 === 0;
@@ -267,7 +254,6 @@
         }
       }
 
-      // Format info (ECC M = 00) BCH(15,5)
       function computeFormatBits(mask) {
         const data5 = (0b00 << 3) | mask;
         let d = data5 << 10;
@@ -289,8 +275,7 @@
 
       function applyFormatAndVersion(mat, mask) {
         const fmt = computeFormatBits(mask);
-        // Copy 1 (top-left): b14..b9 -> (8, 0..5), b8 -> (8,7), b7 -> (8,8), b6 -> (7,8), b5..b0 -> (5..0, 8)
-        // Copy 2 (bottom-left & top-right): b14..b8 -> (size-1..size-7, 8), b7..b0 -> (8, size-8..size-1)
+
         const bit = (idx) => (fmt >> idx) & 1;
         for (let i = 0; i < 6; i++) {
           const b = bit(14 - i);
@@ -388,9 +373,8 @@
     return { toSvg };
   })();
 
-  // ------------------------------------------------------------------------
-  // 2. Page Telemetry & 3-Minute Auto-Rotation Controller
-  // ------------------------------------------------------------------------
+  
+  
   const params = new URLSearchParams(window.location.search);
   const liveId = (params.get("live") || "").trim();
 
@@ -559,7 +543,6 @@
     });
   }
 
-  // Initial fetch & timers
   fetchSession();
   tickTimer = setInterval(() => {
     if (!state.active) return;
@@ -572,6 +555,5 @@
     }
   }, 1000);
 
-  // Periodic sync every 15s so admin toggle or external rotation reflects promptly
   syncTimer = setInterval(fetchSession, 15000);
 })();

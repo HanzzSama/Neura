@@ -1,7 +1,4 @@
-/* ==========================================================================
-   NEURA AI — Nakes QR Registration Telemetry Page
-   Aesthetic: Minimalist, Abstract, Telemetry, Geometry, Premium, ZERO GLOW
-   ========================================================================== */
+
 
 :root {
   --nqr-bg: #0b0c0e;
@@ -61,7 +58,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Abstract Geometric Grid & Hairlines (No Glow) */
 .nqr-grid-bg {
   position: fixed;
   inset: 0;
@@ -103,7 +99,6 @@ body {
   opacity: 0.7;
 }
 
-/* Layout Shell */
 .nqr-shell {
   position: relative;
   z-index: 1;
@@ -114,7 +109,6 @@ body {
   padding: 20px 28px;
 }
 
-/* Topbar */
 .nqr-topbar {
   display: flex;
   align-items: center;
@@ -208,7 +202,6 @@ body {
   border-color: var(--nqr-accent);
 }
 
-/* Main Card */
 .nqr-main {
   display: flex;
   align-items: center;
@@ -244,7 +237,6 @@ body {
   min-width: 0;
 }
 
-/* Crisp Geometric Corner Brackets */
 .nqr-corner {
   position: absolute;
   width: 10px;
@@ -316,7 +308,6 @@ body {
   color: var(--nqr-muted);
 }
 
-/* QR Stage */
 .nqr-qr-stage {
   display: flex;
   flex-direction: column;
@@ -367,7 +358,6 @@ body {
   font-size: 11px;
 }
 
-/* Telemetry Timer */
 .nqr-telemetry-block {
   display: flex;
   flex-direction: column;
@@ -412,7 +402,6 @@ body {
   transition: width 0.5s linear;
 }
 
-/* Random-Unique Code Box */
 .nqr-code-panel {
   border: 1px solid var(--nqr-border);
   background: var(--nqr-surface-2);
@@ -514,7 +503,6 @@ body {
   opacity: 0.92;
 }
 
-/* Locked Panel */
 .nqr-locked-card {
   text-align: center;
   align-items: center;
@@ -555,7 +543,6 @@ body {
   border-color: var(--nqr-accent);
 }
 
-/* Footer */
 .nqr-footer {
   max-width: 1040px;
   width: 100%;

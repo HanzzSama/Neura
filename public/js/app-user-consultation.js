@@ -1,13 +1,5 @@
-/**
- * public/js/app-user-consultation.js
- * =================================
- * Role: User (Pasien)
- * Consultation Document & Nakes Referral Code Card Generator (Single Card System).
- */
 
-// --------------------------------------------------------------------------
-// Dokumen Hasil Konsultasi & Kode Rujukan Nakes (Single Card System)
-// --------------------------------------------------------------------------
+
 function renderConsultationDocument(doc) {
   if (!doc) return;
 
@@ -88,9 +80,6 @@ function renderConsultationDocument(doc) {
   });
 }
 
-// --------------------------------------------------------------------------
-// Nakes Code Modal & Copy Helpers
-// --------------------------------------------------------------------------
 async function copyNakesCode(code, triggerEl = null) {
   let targetCode = code;
   if (!targetCode) {
@@ -112,7 +101,6 @@ async function copyNakesCode(code, triggerEl = null) {
 
   let copied = false;
 
-  // 1. Coba navigator.clipboard (Modern, asynchronous)
   if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
     try {
       await navigator.clipboard.writeText(targetCode);
@@ -122,7 +110,6 @@ async function copyNakesCode(code, triggerEl = null) {
     }
   }
 
-  // 2. Fallback text area (100% kompatibel di HTTP dan desktop/mobile)
   if (!copied) {
     try {
       const ta = document.createElement('textarea');
@@ -143,7 +130,6 @@ async function copyNakesCode(code, triggerEl = null) {
     }
   }
 
-  // 3. Visual feedback langsung pada elemen tombol / banner yang diklik
   if (triggerEl) {
     const hint = triggerEl.querySelector('.nakes-copy-hint') || triggerEl.querySelector('span:last-child') || triggerEl;
     const oldHtml = hint.innerHTML;
@@ -156,7 +142,6 @@ async function copyNakesCode(code, triggerEl = null) {
     }, 2200);
   }
 
-  // 4. Feedback toast notifikasi
   if (typeof showToast === 'function') {
     showToast(`Kode Rujukan Nakes (${targetCode}) berhasil disalin ke clipboard!`, 'success');
   }
@@ -206,10 +191,8 @@ async function openNakesDetailModal(code) {
   const breakdowns = doc.biomarkers_breakdown || [];
   const nakesCode = doc.nakes_code || doc.doc_id;
 
-  // Bangun URL verifikasi unik yang dapat di-scan oleh HP
   const scanUrl = `${window.location.origin}/app?code=${encodeURIComponent(nakesCode)}`;
 
-  // Hasilkan QR Code SVG murni & scannable
   let qrVisualHtml = '';
   if (typeof window.renderScannableQRCode === 'function') {
     qrVisualHtml = window.renderScannableQRCode(scanUrl, 76);
@@ -218,7 +201,6 @@ async function openNakesDetailModal(code) {
     qrVisualHtml = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=76x76&data=${safeUrl}&color=1F1E1D&bgcolor=FFFFFF" alt="QR Code" width="76" height="76" style="display:block;border-radius:4px" />`;
   }
 
-  // Evaluasi BMI & Tekanan Darah
   const bmiVal = parseFloat(patient.bmi) || 21.0;
   let bmiBadge = 'Normal';
   let bmiColor = 'var(--accent-green, #10B981)';
@@ -242,7 +224,6 @@ async function openNakesDetailModal(code) {
     bpColor = '#F59E0B';
   }
 
-  // Evaluasi Risiko XGBoost & Label Resmi Machine Learning
   const prob = parseFloat(pred.probability ?? pred.probability_positive ?? 36.2);
   const prob0 = parseFloat(pred.probability_negative ?? (100.0 - prob));
   const isPos = pred.prediction === 1 || pred.is_positive || pred.ml_label === 1 || (pred.diagnosis_label && pred.diagnosis_label.toLowerCase().includes('alzheimer') && !pred.diagnosis_label.toLowerCase().includes('non-'));
@@ -252,7 +233,6 @@ async function openNakesDetailModal(code) {
   const riskClass = isPos ? '#EF4444' : (prob >= 35 ? '#F59E0B' : 'var(--accent-green, #10B981)');
   const diagnosisTitle = pred.diagnosis_label || (isPos ? 'Terindikasi Risiko Alzheimer' : 'Batas Normal / Non-Alzheimer');
 
-  // Calculation details
   const calc = doc.calculation_details || pred.calculation_details || {};
   const zScore = calc.raw_logit_z !== undefined ? calc.raw_logit_z : 0.0;
   const baseMargin = calc.base_margin !== undefined ? calc.base_margin : 0.0;
@@ -260,7 +240,6 @@ async function openNakesDetailModal(code) {
   const posDrivers = calc.top_positive_drivers || [];
   const protDrivers = calc.top_protective_drivers || [];
 
-  // 7 Cognitive symptoms
   const sym = doc.symptom_summary || pred.symptom_summary || {};
   const symItems = sym.items || {};
   const symActive = sym.active_count !== undefined ? sym.active_count : 0;
@@ -522,7 +501,6 @@ function printConsultationDoc() {
   window.print();
 }
 
-// Attach helpers to window scope for inline onclick handlers
 window.copyNakesCode = copyNakesCode;
 window.openNakesDetailModal = openNakesDetailModal;
 window.closeNakesDetailModal = closeNakesDetailModal;

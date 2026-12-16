@@ -1,25 +1,16 @@
-/**
- * public/js/app-settings.js
- * =========================
- * Application Settings Panel, Preferences & Edit Profile Modal Controller.
- */
 
-// Settings Panel & App Preferences Manager
-// --------------------------------------------------------------------------
 
 function initAppSettingsModifiers() {
   try {
-    // 1. Font Size
+    
     const fontSize = localStorage.getItem('neura_font_size') || 'medium';
     document.body.classList.remove('font-size-small', 'font-size-large');
     if (fontSize === 'small') document.body.classList.add('font-size-small');
     if (fontSize === 'large') document.body.classList.add('font-size-large');
 
-    // 2. Reduce Motion
     const reduceMotion = localStorage.getItem('neura_reduce_motion') === 'true';
     document.body.classList.toggle('reduce-motion', reduceMotion);
 
-    // 3. Compact Mode
     const compactMode = localStorage.getItem('neura_compact_mode') === 'true';
     document.body.classList.toggle('compact-mode', compactMode);
   } catch (e) { }
@@ -34,13 +25,12 @@ function playSuccessChime() {
     const ctx = new AudioCtx();
     const now = ctx.currentTime;
 
-    // Pleasant 2-tone harmonic chime (C6 -> G6)
     const osc = ctx.createOscillator();
     const gainNode = ctx.createGain();
 
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(1046.50, now); // C6
-    osc.frequency.exponentialRampToValueAtTime(1567.98, now + 0.12); // G6
+    osc.frequency.setValueAtTime(1046.50, now); 
+    osc.frequency.exponentialRampToValueAtTime(1567.98, now + 0.12); 
 
     gainNode.gain.setValueAtTime(0.06, now);
     gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
@@ -64,36 +54,30 @@ function openSettingsSubpanel(subpanelId, titleId, titleEn) {
   const titleEl = document.getElementById('settings-title');
   const pane = document.getElementById('settings-subpanel-pane');
 
-  // Deactivate all subpanels and activate target
   document.querySelectorAll('.settings-subpanel').forEach(p => p.classList.remove('active'));
   const target = document.getElementById(subpanelId);
   if (target) target.classList.add('active');
 
-  // Slide track to subpanel view
   if (track) {
     track.classList.remove('is-root');
     track.classList.add('is-subpanel');
   }
 
-  // Show back button
   if (backBtn) backBtn.style.display = 'inline-flex';
 
-  // Set title
   if (titleEl) {
     const lang = getAppLanguage();
     titleEl.textContent = lang === 'en' ? currentSettingsSubpanelTitle.en : currentSettingsSubpanelTitle.id;
   }
 
-  // Scroll subpanel pane to top
   if (pane) pane.scrollTop = 0;
 
-  // Render About panel data when subpanel-about is opened
   if (subpanelId === 'subpanel-about' && window.NeuraAbout) {
     window.NeuraAbout.get().then(function (data) {
       if (!data) return;
-      // Re-populate data-about elements inside this subpanel
+      
       if (target) window.NeuraAbout.populate(target);
-      // Render changelog
+      
       const changelogBody = document.getElementById('settings-changelog-body');
       if (changelogBody && Array.isArray(data.changelog) && data.changelog.length > 0) {
         changelogBody.innerHTML = data.changelog.map(function (entry) {
@@ -122,16 +106,13 @@ function backToSettingsRoot() {
   const backBtn = document.getElementById('settings-back-btn');
   const titleEl = document.getElementById('settings-title');
 
-  // Slide track back to root
   if (track) {
     track.classList.remove('is-subpanel');
     track.classList.add('is-root');
   }
 
-  // Hide back button
   if (backBtn) backBtn.style.display = 'none';
 
-  // Reset title
   if (titleEl) {
     const lang = getAppLanguage();
     titleEl.textContent = lang === 'en' ? 'Settings' : 'Pengaturan';
@@ -145,14 +126,12 @@ function updateSettingsNavBadges() {
     const lang = getAppLanguage();
     const theme = document.documentElement.getAttribute('data-theme') || 'light';
 
-    // 1. Appearance
     const badgeApp = document.getElementById('menu-badge-appearance');
     if (badgeApp) {
       const themeLabel = theme === 'dark' ? (lang === 'en' ? 'Dark' : 'Gelap') : (lang === 'en' ? 'Light' : 'Terang');
       badgeApp.textContent = `${themeLabel} • ${lang.toUpperCase()}`;
     }
 
-    // 2. Input & Chat
     const badgeInput = document.getElementById('menu-badge-input');
     if (badgeInput) {
       const enter = localStorage.getItem('neura_send_on_enter') !== 'false';
@@ -161,7 +140,6 @@ function updateSettingsNavBadges() {
       badgeInput.textContent = `${enter ? 'Enter' : 'Click'} • ${fChar}`;
     }
 
-    // 3. Notifikasi & Suara
     const badgeNotif = document.getElementById('menu-badge-notif');
     if (badgeNotif) {
       const sound = localStorage.getItem('neura_sound_enabled') === 'true';
@@ -169,14 +147,12 @@ function updateSettingsNavBadges() {
       badgeNotif.textContent = sound ? `${dur} • ♪` : dur;
     }
 
-    // 4. Model & Klinis
     const badgeClin = document.getElementById('menu-badge-clinical');
     if (badgeClin) {
       const ep = localStorage.getItem('neura_default_epochs') || '50';
       badgeClin.textContent = `${ep} Ep`;
     }
 
-    // 5. Voice Consultation
     const badgeVoice = document.getElementById('menu-badge-voice');
     if (badgeVoice) {
       const vDelay = ((parseInt(localStorage.getItem('neura_voice_delay') || '2500')) / 1000).toFixed(1) + 's';
@@ -184,7 +160,6 @@ function updateSettingsNavBadges() {
       badgeVoice.textContent = `${vDelay} • ${autoPlay ? 'Auto' : 'Off'}`;
     }
 
-    // 6. Aksesibilitas
     const badgeA11y = document.getElementById('menu-badge-a11y');
     if (badgeA11y) {
       const mot = localStorage.getItem('neura_reduce_motion') === 'true';
@@ -195,20 +170,17 @@ function updateSettingsNavBadges() {
       else badgeA11y.textContent = lang === 'en' ? 'Normal' : 'Normal';
     }
 
-    // 7. Profil
     const badgeProf = document.getElementById('menu-badge-profile');
     if (badgeProf) {
       const role = localStorage.getItem('neura_user_role') || 'User';
       badgeProf.textContent = role;
     }
 
-    // 8. Model & Chat
     const badgeChat = document.getElementById('menu-badge-chat');
     if (badgeChat) {
       badgeChat.textContent = 'XGBoost';
     }
 
-    // 9. Data & Penyimpanan
     const badgeStore = document.getElementById('menu-badge-storage');
     if (badgeStore) {
       let totalBytes = 0;
@@ -221,7 +193,6 @@ function updateSettingsNavBadges() {
       badgeStore.textContent = `${kb} KB`;
     }
 
-    // 10. Tentang
     const badgeAbout = document.getElementById('menu-badge-about');
     if (badgeAbout) {
       badgeAbout.textContent = 'v2.5.1';
@@ -258,15 +229,12 @@ function syncSettingsPanel() {
   const lang = getAppLanguage();
   const theme = document.documentElement.getAttribute('data-theme') || 'light';
 
-  // ── Theme chips active state
   document.getElementById('stg-light-btn')?.classList.toggle('active', theme === 'light');
   document.getElementById('stg-dark-btn')?.classList.toggle('active', theme === 'dark');
 
-  // ── Lang chips active state
   document.getElementById('stg-id-btn')?.classList.toggle('active', lang === 'id');
   document.getElementById('stg-en-btn')?.classList.toggle('active', lang === 'en');
 
-  // ── Input & Chat settings
   const enterCb = document.getElementById('stg-toggle-enter');
   if (enterCb) enterCb.checked = localStorage.getItem('neura_send_on_enter') !== 'false';
 
@@ -278,38 +246,32 @@ function syncSettingsPanel() {
   document.getElementById('stg-font-md')?.classList.toggle('active', curFontSize === 'medium');
   document.getElementById('stg-font-lg')?.classList.toggle('active', curFontSize === 'large');
 
-  // ── Notifications & Sound
   const soundCb = document.getElementById('stg-toggle-sound');
   if (soundCb) soundCb.checked = localStorage.getItem('neura_sound_enabled') === 'true';
 
   const toastSel = document.getElementById('stg-toast-select');
   if (toastSel) toastSel.value = localStorage.getItem('neura_toast_duration') || '3500';
 
-  // ── Model & Clinical
   const epochsSel = document.getElementById('stg-epochs-select');
   if (epochsSel) epochsSel.value = localStorage.getItem('neura_default_epochs') || '50';
 
   const probCb = document.getElementById('stg-toggle-prob');
   if (probCb) probCb.checked = localStorage.getItem('neura_detailed_prob') !== 'false';
 
-  // ── Voice Consultation
   const voiceDelaySel = document.getElementById('stg-voice-delay-select');
   if (voiceDelaySel) voiceDelaySel.value = localStorage.getItem('neura_voice_delay') || '2500';
 
   const voicePlayCb = document.getElementById('stg-toggle-voiceplay');
   if (voicePlayCb) voicePlayCb.checked = localStorage.getItem('neura_voice_autoplay') !== 'false';
 
-  // ── Accessibility
   const motionCb = document.getElementById('stg-toggle-motion');
   if (motionCb) motionCb.checked = localStorage.getItem('neura_reduce_motion') === 'true';
 
   const compactCb = document.getElementById('stg-toggle-compact');
   if (compactCb) compactCb.checked = localStorage.getItem('neura_compact_mode') === 'true';
 
-  // ── Storage usage display
   updateStorageUsage();
 
-  // ── Profile info from sidebar / auth storage
   try {
     const raw = localStorage.getItem('neura_auth_user');
     const user = raw ? JSON.parse(raw) : null;
@@ -331,7 +293,6 @@ function syncSettingsPanel() {
     }
   } catch (e) { }
 
-  // ── Role select (Hanya ditampilkan untuk Admin; User & Nakes TIDAK MENAMPILKAN fitur ini sama sekali)
   try {
     const savedRole = localStorage.getItem('neura_user_role') || 'User';
     const roleRow = document.getElementById('stg-role-row');
@@ -340,14 +301,14 @@ function syncSettingsPanel() {
 
     if (roleRow) {
       if (isAdmin) {
-        // Admin: Tampilkan row dan aktifkan dropdown
+        
         roleRow.style.display = 'flex';
         if (roleSelect) {
           roleSelect.value = savedRole;
           roleSelect.disabled = false;
         }
       } else {
-        // User & Nakes: HILANGKAN FITUR INI (tidak ditampilkan sama sekali)
+        
         roleRow.style.display = 'none';
         if (roleSelect) {
           roleSelect.disabled = true;
@@ -355,14 +316,12 @@ function syncSettingsPanel() {
       }
     }
 
-    // Admin tidak memiliki menu ganti password
     const changePwdBtn = document.getElementById('stg-change-pwd-btn');
     if (changePwdBtn) {
       changePwdBtn.style.display = isAdmin ? 'none' : 'inline-flex';
     }
   } catch (e) { }
 
-  // ── Active model info
   const modelValEl = document.getElementById('stg-model-val');
   if (modelValEl) {
     const sbStatus = document.getElementById('sb-status-text')?.textContent;
@@ -370,11 +329,10 @@ function syncSettingsPanel() {
       ? sbStatus : 'Alzheimer v2.5';
   }
 
-  // ── Translate all settings labels (ID / EN)
   const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
   if (lang === 'en') {
-    // English
+    
     if (currentSettingsSubpanel && currentSettingsSubpanelTitle) {
       set('settings-title', currentSettingsSubpanelTitle.en);
     } else {
@@ -382,7 +340,6 @@ function syncSettingsPanel() {
     }
     set('settings-back-label', 'Back');
 
-    // Root Menu Titles & Subtitles
     set('menu-title-appearance', 'Appearance');
     set('menu-sub-appearance', 'Interface theme & language');
     set('menu-title-input', 'Input & Chat');
@@ -475,7 +432,7 @@ function syncSettingsPanel() {
     set('stg-about-desc', 'Clinical AI platform for early Alzheimer\'s detection based on 32 multimodal biomarkers.');
     set('dot-settings-label', 'Settings');
   } else {
-    // Indonesian
+    
     if (currentSettingsSubpanel && currentSettingsSubpanelTitle) {
       set('settings-title', currentSettingsSubpanelTitle.id);
     } else {
@@ -483,7 +440,6 @@ function syncSettingsPanel() {
     }
     set('settings-back-label', 'Kembali');
 
-    // Root Menu Titles & Subtitles
     set('menu-title-appearance', 'Tampilan');
     set('menu-sub-appearance', 'Tema antarmuka & bahasa');
     set('menu-title-input', 'Input & Chat');
@@ -578,7 +534,6 @@ function syncSettingsPanel() {
     set('dot-settings-label', 'Pengaturan');
   }
 
-  // Keep root menu status badges synced
   updateSettingsNavBadges();
 }
 
@@ -601,7 +556,7 @@ function formatRoleLabel(role) {
 }
 
 function applySettingsRole(role) {
-  // Keamanan: Validasi bahwa khusus role User dan Nakes TIDAK BISA switch, hanya Admin
+  
   if (!isCurrentUserAdmin()) {
     const currentRole = localStorage.getItem('neura_user_role') || 'User';
     const roleSelect = document.getElementById('stg-role-select');
@@ -796,9 +751,6 @@ window.applyVoiceDelay = applyVoiceDelay;
 window.exportChatHistory = exportChatHistory;
 window.confirmResetAllSettings = confirmResetAllSettings;
 
-
-
-// Avatar Photo State in Edit Profile Modal
 let pendingAvatarUrl = undefined;
 let currentActivePhotoUrl = '';
 
@@ -843,7 +795,6 @@ async function handleAvatarFileSelected(event) {
   try {
     if (typeof showToast === 'function') showToast('Mengompres dan memproses foto...', 'info');
 
-    // 1. Baca dan kompres gambar via Canvas (max 256x256 WebP / JPEG)
     const dataUrl = await new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -852,7 +803,7 @@ async function handleAvatarFileSelected(event) {
           const maxDim = 256;
           let w = img.width;
           let h = img.height;
-          // Crop square center
+          
           const size = Math.min(w, h);
           const startX = (w - size) / 2;
           const startY = (h - size) / 2;
@@ -875,10 +826,8 @@ async function handleAvatarFileSelected(event) {
       reader.readAsDataURL(file);
     });
 
-    // 2. Render preview seketika
     renderEditAvatarPreview(dataUrl, currentName);
 
-    // 3. Upload ke server endpoint /api/user/upload-avatar
     let user = null;
     try {
       const raw = localStorage.getItem('neura_auth_user');
@@ -898,7 +847,7 @@ async function handleAvatarFileSelected(event) {
       pendingAvatarUrl = result.photoURL;
       if (typeof showToast === 'function') showToast('Foto profil baru berhasil diunggah! Klik Simpan untuk menerapkan.', 'success');
     } else {
-      // Fallback ke dataUrl lokal
+      
       pendingAvatarUrl = dataUrl;
       if (typeof showToast === 'function') showToast('Foto profil siap. Klik Simpan untuk menerapkan.', 'success');
     }
@@ -912,7 +861,6 @@ window.handleAvatarFileSelected = handleAvatarFileSelected;
 function syncAvatarFromGoogle() {
   let googlePhoto = '';
 
-  // Coba ambil dari Firebase currentUser
   try {
     if (window.NeuraFirebase && window.NeuraFirebase.auth) {
       const auth = typeof window.NeuraFirebase.auth === 'function' ? window.NeuraFirebase.auth() : window.NeuraFirebase.auth;
@@ -932,7 +880,6 @@ function syncAvatarFromGoogle() {
     }
   } catch (e) { }
 
-  // Coba ambil dari localStorage auth user jika ada photoURL dari Google
   if (!googlePhoto) {
     try {
       const raw = localStorage.getItem('neura_auth_user');
@@ -974,13 +921,10 @@ function handleRemoveAvatar() {
 }
 window.handleRemoveAvatar = handleRemoveAvatar;
 
-// Edit Profile & Password Controller
-// ==========================================================================
 function openEditProfileModal(initialTab = 'info') {
   const modal = document.getElementById('edit-profile-modal');
   if (!modal) return;
 
-  // Baca data profil terkini
   let user = null;
   try {
     const raw = localStorage.getItem('neura_auth_user');
@@ -1007,12 +951,10 @@ function openEditProfileModal(initialTab = 'info') {
   const currentPhone = user?.phone || localStorage.getItem('neura_user_phone') || '';
   const currentBio = user?.bio || localStorage.getItem('neura_user_bio') || 'Platform kecerdasan buatan klinis untuk evaluasi dini resiko Alzheimer berbasis 32 biomarker multimodal, dengan akurasi 95,2% yang telah divalidasi pada 430 rekam medis.';
 
-  // Reset avatar state & render preview
   currentActivePhotoUrl = user?.photoURL || localStorage.getItem('neura_user_photo') || '';
   pendingAvatarUrl = undefined;
   renderEditAvatarPreview(currentActivePhotoUrl, currentName);
 
-  // Isi ke Form Update
   const nameInput = document.getElementById('edit-profile-input-name');
   const emailInput = document.getElementById('edit-profile-input-email');
   const instInput = document.getElementById('edit-profile-input-institution');
@@ -1025,7 +967,6 @@ function openEditProfileModal(initialTab = 'info') {
   if (phoneInput) phoneInput.value = currentPhone;
   if (bioInput) bioInput.value = (user?.bio || localStorage.getItem('neura_user_bio') || '');
 
-  // Isi ke Profile Preview Elements
   const heroName = document.getElementById('edit-avatar-name-display');
   const heroHandle = document.getElementById('edit-avatar-role-badge');
   const prevBio = document.getElementById('preview-profile-bio');
@@ -1040,19 +981,16 @@ function openEditProfileModal(initialTab = 'info') {
   if (prevInst) prevInst.textContent = currentInst || '—';
   if (prevPhone) prevPhone.textContent = currentPhone || '—';
 
-  // Reset form password
   const pwdForm = document.getElementById('form-edit-password');
   if (pwdForm) pwdForm.reset();
   handlePasswordStrengthInput('');
 
-  // Untuk Admin: sembunyikan menu/tab Keamanan & Kata Sandi
   const isAdmin = typeof isCurrentUserAdmin === 'function' ? isCurrentUserAdmin() : (currentRole === 'Admin');
   const tabSecBtn = document.getElementById('tab-nav-security');
   if (tabSecBtn) {
     tabSecBtn.style.display = isAdmin ? 'none' : 'inline-block';
   }
 
-  // Tampilkan modal dan buka tab yang diminta
   modal.classList.add('open');
   if (initialTab === 'info') initialTab = 'profile';
   switchEditProfileTab(initialTab || 'profile');
@@ -1098,12 +1036,10 @@ function switchEditProfileTab(tabName) {
   const isUpdate = tabName === 'update';
   const isProfile = !isSecurity && !isUpdate;
 
-  // Active navigation tab indicators
   if (tabNavProfile) tabNavProfile.classList.toggle('active', isProfile);
   if (tabNavUpdate) tabNavUpdate.classList.toggle('active', isUpdate);
   if (tabNavSec) tabNavSec.classList.toggle('active', isSecurity);
 
-  // Toggle modal card and banner sizing smoothly
   if (modalCard) {
     modalCard.classList.toggle('mode-preview', isProfile);
     modalCard.classList.toggle('mode-update', isUpdate);
@@ -1114,7 +1050,6 @@ function switchEditProfileTab(tabName) {
     bannerContainer.classList.toggle('is-compact', !isProfile);
   }
 
-  // Smooth panel fade-in trigger
   const panels = [
     { el: panelProfile, active: isProfile },
     { el: panelUpdate, active: isUpdate },
@@ -1126,7 +1061,7 @@ function switchEditProfileTab(tabName) {
     if (p.active) {
       p.el.style.display = 'block';
       p.el.classList.remove('panel-fade-in');
-      void p.el.offsetWidth; // Force reflow so animation always triggers smoothly
+      void p.el.offsetWidth; 
       p.el.classList.add('panel-fade-in');
     } else {
       p.el.style.display = 'none';
@@ -1239,7 +1174,7 @@ async function handleSaveProfile(event) {
   const isNakes = currentRole === 'Nakes' || currentEmail.endsWith('@neura.ns.id');
 
   try {
-    // 1. Jika peran Nakes: Simpan ke backend nakes_directory.json
+    
     if (isNakes) {
       try {
         const res = await fetch('/api/nakes/update-profile', {
@@ -1271,7 +1206,6 @@ async function handleSaveProfile(event) {
 
     const finalPhotoURL = (pendingAvatarUrl !== undefined) ? pendingAvatarUrl : (currentActivePhotoUrl || user?.photoURL || '');
 
-    // 2. Update ke Firebase Auth jika aktif (khusus akun Google/Firebase biasa)
     let fbUser = null;
     if (window.NeuraFirebase && window.NeuraFirebase.auth && !isNakes) {
       try {
@@ -1288,11 +1222,10 @@ async function handleSaveProfile(event) {
       }
     }
 
-    // 3. Simpan ke Firestore (collection 'nakes' dan 'users')
     if (window.firebase && window.firebase.firestore) {
       try {
         const db = window.firebase.firestore();
-        // Jika Nakes, simpan langsung ke collection 'nakes'
+        
         if (isNakes) {
           const nakesDocId = user?.uid || user?.id || (currentEmail ? currentEmail.replace(/[^a-zA-Z0-9_-]/g, '_') : 'nakes_current');
           await db.collection('nakes').doc(nakesDocId).set({
@@ -1307,7 +1240,6 @@ async function handleSaveProfile(event) {
           }, { merge: true });
         }
 
-        // Simpan ke collection 'users'
         const userDocId = fbUser ? fbUser.uid : (user?.uid || (currentEmail ? currentEmail.replace(/[^a-zA-Z0-9_-]/g, '_') : 'user_current'));
         await db.collection('users').doc(userDocId).set({
           uid: userDocId,
@@ -1326,7 +1258,6 @@ async function handleSaveProfile(event) {
       }
     }
 
-    // 4. Update localStorage profile & user
     let userObj = {};
     try {
       const raw = localStorage.getItem('neura_auth_user');
@@ -1351,11 +1282,9 @@ async function handleSaveProfile(event) {
     localStorage.setItem('neura_user_phone', phone);
     localStorage.setItem('neura_user_bio', bio);
 
-    // Update active cache in modal
     currentActivePhotoUrl = finalPhotoURL;
     pendingAvatarUrl = undefined;
 
-    // 5. Update UI di seluruh komponen
     syncUserProfileUI();
     const stgNameEl = document.getElementById('stg-profile-name');
     if (stgNameEl) stgNameEl.textContent = name;
@@ -1368,7 +1297,6 @@ async function handleSaveProfile(event) {
       }
     }
 
-    // Update Profile Preview Elements inside modal
     const heroName = document.getElementById('edit-avatar-name-display');
     const prevBio = document.getElementById('preview-profile-bio');
     const prevInst = document.getElementById('preview-profile-inst');
@@ -1379,7 +1307,6 @@ async function handleSaveProfile(event) {
     if (prevPhone) prevPhone.textContent = phone || '—';
     renderEditAvatarPreview(finalPhotoURL, name);
 
-    // Jika tabel nakes admin sedang terbuka, refresh otomatis
     if (typeof fetchAndRenderNakesTable === 'function') {
       fetchAndRenderNakesTable();
     }
@@ -1388,7 +1315,6 @@ async function handleSaveProfile(event) {
       showToast('Profil pengguna berhasil diperbarui!', 'success');
     }
 
-    // Kembali ke tab Profile preview agar user dapat melihat hasil update
     switchEditProfileTab('profile');
   } catch (err) {
     console.error('Error saving profile:', err);
@@ -1446,7 +1372,7 @@ async function handleUpdatePassword(event) {
 
   try {
     if (isNakes) {
-      // 1. Update kata sandi Nakes di server direktori Neura
+      
       const res = await fetch('/api/nakes/update-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1462,14 +1388,12 @@ async function handleUpdatePassword(event) {
         throw new Error(json.error || 'Gagal mengubah kata sandi Nakes.');
       }
 
-      // Update session nakes di localStorage
       try {
         const nakesSess = JSON.parse(localStorage.getItem('neura_nakes_session') || '{}');
         nakesSess.password = newPassword;
         localStorage.setItem('neura_nakes_session', JSON.stringify(nakesSess));
       } catch (e) { }
 
-      // Simpan kata sandi baru ke Firestore collection 'nakes'
       if (window.firebase && window.firebase.firestore) {
         try {
           const db = window.firebase.firestore();
@@ -1483,25 +1407,24 @@ async function handleUpdatePassword(event) {
         }
       }
 
-      // Refresh tabel nakes admin jika sedang aktif
       if (typeof fetchAndRenderNakesTable === 'function') {
         fetchAndRenderNakesTable();
       }
 
     } else {
-      // 2. Coba via Firebase Auth untuk pengguna biasa
+      
       if (window.NeuraFirebase && window.NeuraFirebase.auth) {
         try {
           const auth = typeof window.NeuraFirebase.auth === 'function' ? window.NeuraFirebase.auth() : window.NeuraFirebase.auth;
           const currentUser = auth ? auth.currentUser : null;
 
           if (currentUser && currentUser.email) {
-            // Re-authenticate dulu dengan credential kata sandi lama
+            
             if (window.firebase && window.firebase.auth && window.firebase.auth.EmailAuthProvider) {
               const credential = window.firebase.auth.EmailAuthProvider.credential(currentUser.email, oldPassword);
               await currentUser.reauthenticateWithCredential(credential);
             }
-            // Perbarui kata sandi di Firebase
+            
             await currentUser.updatePassword(newPassword);
           }
         } catch (fbErr) {
@@ -1516,7 +1439,6 @@ async function handleUpdatePassword(event) {
       }
     }
 
-    // Simpan metadata waktu update sandi
     localStorage.setItem('neura_password_last_updated', new Date().toISOString());
 
     if (typeof showToast === 'function') {
@@ -1545,5 +1467,4 @@ async function handleUpdatePassword(event) {
   }
 }
 window.handleUpdatePassword = handleUpdatePassword;
-
 

@@ -1,27 +1,13 @@
-/* =============================================================================
-   NEURA APP — RESPONSIVE LAYER
-   Covers: Tablet (768px–1024px) · Mobile (≤767px) · Short screens (height ≤600px)
-   Strategy: mobile-first overrides, all scoped to @media to never break desktop.
-   Author: Neura Team | v1.0
-   ============================================================================= */
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   0. BASE SAFETY — prevent horizontal overflow on any viewport
-   ───────────────────────────────────────────────────────────────────────────── */
+
 html,
 body {
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   1. TABLET & MOBILE DRAWER (≤ 1024px)
-      Sidebar collapses automatically on tablet and mobile viewports,
-      functioning as an overlay drawer so main content is never squeezed.
-   ───────────────────────────────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
 
-  /* ── Sidebar: fixed overlay drawer ── */
   .sidebar {
     position: fixed !important;
     left: 0 !important;
@@ -35,14 +21,12 @@ body {
     box-shadow: 6px 0 28px rgba(0, 0, 0, 0.18);
   }
 
-  /* Closed state: slide completely off-screen */
   .sidebar.collapsed {
     transform: translateX(-100%) !important;
     margin-left: 0 !important;
     box-shadow: none !important;
   }
 
-  /* Backdrop behind drawer when opened */
   .sidebar-mobile-backdrop {
     display: none;
     position: fixed;
@@ -57,46 +41,36 @@ body {
     display: block;
   }
 
-  /* Open button in top navigation bar always available when collapsed */
   .open-sidebar-btn {
     display: grid !important;
   }
 
-  /* Main view expands to 100% viewport width without sidebar pushing it */
   .main-view {
     width: 100% !important;
     min-width: 0 !important;
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   1.1 TABLET SPECIFIC  (768px – 1024px)
-   ───────────────────────────────────────────────────────────────────────────── */
 @media (min-width: 768px) and (max-width: 1024px) {
 
-  /* Dynamic Island: medium compact */
   .dynamic-island {
     width: 220px !important;
   }
 
-  /* Top Nav */
   .top-nav {
     padding: 0 20px;
     height: 54px;
   }
 
-  /* Hero greeting */
   .hero-greeting {
     font-size: 30px;
   }
 
-  /* Hero cards: 2 columns on tablet */
   .hero-cards-grid {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 12px;
   }
 
-  /* Floating Input container */
   .floating-input-container {
     padding: 0 20px 16px;
   }
@@ -105,42 +79,33 @@ body {
     max-width: 720px;
   }
 
-  /* Chat scroll area */
   .chat-scroll-area {
     padding-bottom: 135px;
   }
 
-  /* Model switcher label — hide tier badge on tablet */
   .ib-model-tier {
     display: none;
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   2. MOBILE SPECIFIC  (≤ 767px)
-   ───────────────────────────────────────────────────────────────────────────── */
 @media (max-width: 767px) {
 
-  /* ── Layout dynamic height ── */
   .claude-layout {
     height: 100dvh;
     height: 100vh;
   }
 
-  /* ── Top Nav ── */
   .top-nav {
     height: 52px;
     padding: 0 14px;
   }
 
-  /* Hide lang toggle on very small screens */
   @media (max-width: 400px) {
     .top-nav-lang-btn {
       display: none;
     }
   }
 
-  /* ── Dynamic Island ── */
   .dynamic-island {
     width: 200px !important;
     height: 38px !important;
@@ -154,7 +119,6 @@ body {
     font-size: 12px;
   }
 
-  /* ── Hero Section ── */
   .claude-hero {
     padding: 24px 16px 16px;
     align-items: flex-start;
@@ -175,7 +139,6 @@ body {
     height: 36px;
   }
 
-  /* Hero cards: single column */
   .hero-cards-grid {
     grid-template-columns: 1fr;
     gap: 8px;
@@ -185,7 +148,6 @@ body {
     padding: 14px 16px;
   }
 
-  /* ── Chat scroll area ── */
   .chat-scroll-area {
     padding-bottom: 130px;
     padding-left: 0;
@@ -196,13 +158,11 @@ body {
     padding: 0 12px;
   }
 
-  /* ── Message bubbles: wider on mobile ── */
   .message-bubble,
   .cl-message-block {
     max-width: 100% !important;
   }
 
-  /* ── Floating Input ── */
   .floating-input-container {
     padding: 0 10px 12px;
   }
@@ -218,7 +178,6 @@ body {
     max-height: 120px;
   }
 
-  /* Model label — truncate */
   .ib-model-label {
     max-width: 80px;
     overflow: hidden;
@@ -230,14 +189,12 @@ body {
     display: none;
   }
 
-  /* Model dropdown: full-width from bottom on mobile */
   .ib-model-dropdown {
     left: auto !important;
     right: 0 !important;
     min-width: 200px;
   }
 
-  /* ── Settings Panel ── */
   .settings-panel {
     width: 100% !important;
     max-width: 100% !important;
@@ -251,14 +208,12 @@ body {
     overflow-y: auto;
   }
 
-  /* ── User dot popup ── */
   .user-dot-popup {
     right: 0;
     left: auto;
     bottom: 100%;
   }
 
-  /* ── Admin / Nakes room panels ── */
   .db-main-content {
     padding: 12px;
   }
@@ -273,7 +228,6 @@ body {
     gap: 8px;
   }
 
-  /* ── Voice consultation modal ── */
   .voice-modal-wrap,
   .voice-consultation-modal {
     width: 100% !important;
@@ -287,7 +241,6 @@ body {
     transform: none !important;
   }
 
-  /* ── Profile card / modals: full-width ── */
   .modal-box,
   .profile-modal,
   .edit-profile-modal {
@@ -297,7 +250,6 @@ body {
     border-radius: 16px;
   }
 
-  /* Sidebar footer: compress user row */
   .user-meta-name {
     font-size: 12px;
   }
@@ -307,29 +259,22 @@ body {
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   3. SMALL MOBILE  (≤ 480px)
-   ───────────────────────────────────────────────────────────────────────────── */
 @media (max-width: 480px) {
 
-  /* Dynamic Island even more compact */
   .dynamic-island {
     width: 180px !important;
     height: 36px !important;
   }
 
-  /* Hero text */
   .hero-greeting {
     font-size: 22px;
   }
 
-  /* Top nav padding */
   .top-nav {
     padding: 0 10px;
     height: 48px;
   }
 
-  /* Input */
   .floating-input-container {
     padding: 0 8px 10px;
   }
@@ -339,7 +284,6 @@ body {
     border-radius: 14px;
   }
 
-  /* Sidebar width narrower on small phone */
   .sidebar {
     width: 260px;
     min-width: 260px;
@@ -349,28 +293,21 @@ body {
     transform: translateX(-100%);
   }
 
-  /* Nakes KPI: single column */
   .nakes-kpi-grid {
     grid-template-columns: 1fr;
   }
 
-  /* Chat content extra padding off */
   .chat-content-container {
     padding: 0 8px;
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   4. SHORT SCREENS  (height ≤ 600px — landscape phone, small laptop)
-   ───────────────────────────────────────────────────────────────────────────── */
 @media (max-height: 600px) {
 
-  /* Reduce top nav */
   .top-nav {
     height: 44px;
   }
 
-  /* Compress hero */
   .claude-hero {
     padding-top: 12px;
     padding-bottom: 8px;
@@ -385,7 +322,6 @@ body {
     display: none;
   }
 
-  /* Hero cards: 2 columns even on mobile */
   .hero-cards-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 6px;
@@ -395,7 +331,6 @@ body {
     padding: 10px 12px;
   }
 
-  /* Reduce input padding */
   .floating-input-container {
     padding-bottom: 8px;
   }
@@ -408,12 +343,10 @@ body {
     max-height: 80px;
   }
 
-  /* Dynamic island */
   .dynamic-island {
     height: 36px !important;
   }
 
-  /* Sidebar footer compress */
   .sidebar-footer {
     padding: 8px 12px;
   }
@@ -423,9 +356,6 @@ body {
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   5. VERY SHORT  (height ≤ 450px — landscape phone + notch)
-   ───────────────────────────────────────────────────────────────────────────── */
 @media (max-height: 450px) {
 
   .hero-neura-logo {
@@ -440,7 +370,6 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Voice modal: allow scroll */
   .voice-modal-wrap,
   .voice-consultation-modal {
     max-height: 95dvh;
@@ -448,9 +377,6 @@ body {
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   6. TABLET PORTRAIT  (768px – 900px) — tighter sidebar brand row
-   ───────────────────────────────────────────────────────────────────────────── */
 @media (min-width: 768px) and (max-width: 900px) {
 
   .brand-title {
@@ -475,9 +401,6 @@ body {
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   7. TOUCH / POINTER COARSE — improve tap targets
-   ───────────────────────────────────────────────────────────────────────────── */
 @media (pointer: coarse) {
 
   .ib-icon-btn,
@@ -495,12 +418,10 @@ body {
     min-height: 44px;
   }
 
-  /* Increase chat history item height */
   .chat-history-item {
     min-height: 40px;
   }
 
-  /* Scroll areas: momentum scrolling on iOS */
   .chat-scroll-area,
   .sidebar-body,
   .settings-nav-viewport {
@@ -508,16 +429,10 @@ body {
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   8. DARK THEME — mobile backdrop tinted darker
-   ───────────────────────────────────────────────────────────────────────────── */
 :root[data-theme="dark"] .sidebar-mobile-backdrop {
   background: rgba(0, 0, 0, 0.55);
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   9. SAFE AREA INSETS — iPhone X+ notch & home bar
-   ───────────────────────────────────────────────────────────────────────────── */
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
   .floating-input-container {
     padding-bottom: calc(12px + env(safe-area-inset-bottom));
@@ -543,10 +458,6 @@ body {
   }
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   10. ADMIN DEVICE RESTRICTION OVERLAY (MOBILE & TABLET MINI <= 1024px)
-   Full-page blocker for Admin Governance pages when accessed on mobile/tablets.
-   ───────────────────────────────────────────────────────────────────────────── */
 body.admin-device-blocked {
   overflow: hidden !important;
   touch-action: none !important;
@@ -847,7 +758,6 @@ body.admin-device-blocked {
     padding: 24px 18px;
   }
 }
-
 
 @media (max-width: 768px) {
 

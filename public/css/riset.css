@@ -1,10 +1,5 @@
-/* =============================================================================
-   NEURA RESEARCH STUDIO — MINIMALIST PRECISION WORKSPACE CSS
-   Faithfully inspired by the high-craft Scribe & Figma layout
-   Author: Neura Clinical AI | v2.0
-   ============================================================================= */
 
-/* ── Block Chrome Extension Injected Images ───────────────────────────────── */
+
 img[src^="chrome-extension://"] {
   display: none !important;
   visibility: hidden !important;
@@ -60,9 +55,6 @@ body.riset-studio-body {
   flex-direction: column;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   1. TOP HEADER NAVIGATION BAR
-   ═══════════════════════════════════════════════════════════════════════════ */
 .riset-header {
   height: 60px;
   background: transparent;
@@ -80,7 +72,6 @@ body.riset-studio-body {
   gap: 16px;
 }
 
-/* < Dashboard pill button */
 .btn-dashboard-pill {
   display: inline-flex;
   align-items: center;
@@ -123,7 +114,6 @@ body.riset-studio-body {
   color: var(--riset-text-secondary);
 }
 
-/* Header Right Actions */
 .riset-header-right {
   display: flex;
   align-items: center;
@@ -137,7 +127,6 @@ body.riset-studio-body {
   margin-right: 6px;
 }
 
-/* Draft & Publish status pills */
 .btn-status-pill {
   display: inline-flex;
   align-items: center;
@@ -191,9 +180,6 @@ body.riset-studio-body {
   display: inline-block;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   2. MAIN WORKSPACE (4-COLUMN LAYOUT)
-   ═══════════════════════════════════════════════════════════════════════════ */
 .riset-main-workspace {
   display: flex;
   flex: 1;
@@ -204,7 +190,6 @@ body.riset-studio-body {
   align-items: stretch;
 }
 
-/* ── COLUMN 1: LEFT SIDEBAR (Layer Pages & Data Relationship) ── */
 .col-layers-sidebar {
   width: 200px;
   min-width: 200px;
@@ -224,7 +209,6 @@ body.riset-studio-body {
   border-radius: 999px;
 }
 
-/* Merapikan Title Option: Segmented Pill Navigation Bar */
 .layer-tabs-nav {
   display: flex;
   align-items: center;
@@ -277,7 +261,6 @@ body.riset-studio-body {
   width: 100%;
 }
 
-/* VIEW A: Layer Pages (A4 Miniature Mockups) */
 .page-cards-stack {
   display: flex;
   flex-direction: column;
@@ -403,7 +386,6 @@ body.riset-studio-body {
   color: var(--riset-accent);
 }
 
-/* VIEW B: Daftar Riset Option Pane (Dedicated Clean Workspace) */
 .sidebar-saved-docs-tray {
   display: flex;
   flex-direction: column;
@@ -512,7 +494,7 @@ body.riset-studio-body {
   color: var(--riset-text-muted);
   margin-top: 3px;
 }
-/* Status dot for published/draft in daftar riset */
+
 .doc-status-dot {
   display: inline-block;
   width: 6px;
@@ -530,8 +512,6 @@ body.riset-studio-body {
   background: #f59e0b;
 }
 
-
-/* VIEW C: Data Relationship Card */
 .data-rel-card {
   background: var(--riset-bg-paper);
   border: 1px solid var(--riset-border);
@@ -575,7 +555,6 @@ body.riset-studio-body {
   color: var(--riset-accent);
 }
 
-/* ── COLUMN 2: CENTER DOCUMENT SHEET (Continuous Proper A4 Canvas Stack) ── */
 .col-center-canvas {
   flex: 1;
   min-width: 0;
@@ -597,7 +576,6 @@ body.riset-studio-body {
   border-radius: 999px;
 }
 
-/* Continuous Stack of A4 Sheets (All pages stacked vertically) */
 .pages-canvas-stack {
   display: flex;
   flex-direction: column;
@@ -607,7 +585,6 @@ body.riset-studio-body {
   padding-bottom: 90px;
 }
 
-/* Authentic A4 Paper Sheet (794px x 1123px standard A4 ratio ~ 1 : 1.414, Zero Shadow) */
 .clean-paper-sheet {
   width: 794px;
   max-width: 794px;
@@ -643,7 +620,6 @@ body.riset-studio-body {
   user-select: none;
 }
 
-/* Header untuk lembar halaman 2 dan seterusnya */
 .paper-sheet-header {
   display: flex;
   align-items: center;
@@ -704,7 +680,7 @@ body.riset-studio-body {
   outline: none;
   min-height: 500px;
 }
-/* Empty canvas placeholder hint */
+
 .doc-rich-body:empty::before,
 .doc-rich-body[data-empty="true"]::before {
   content: attr(data-placeholder);
@@ -714,7 +690,6 @@ body.riset-studio-body {
   pointer-events: none;
   opacity: 0.45;
 }
-
 
 .doc-rich-body h1 {
   font-family: var(--riset-font-serif);
@@ -786,7 +761,6 @@ body.riset-studio-body {
   margin-bottom: 6px;
 }
 
-/* Distinct Page Mockup Variations in Thumbnail Sidebar */
 .mock-h2 {
   height: 6.5px;
   width: 55%;
@@ -812,7 +786,6 @@ body.riset-studio-body {
   border-radius: 0 4px 4px 0;
 }
 
-/* ── COLUMN 3: FLOATING TOOLBAR & UNDO/REDO (MODULAR POWER CAPSULE) ── */
 .col-floating-toolbar {
   width: 44px;
   flex-shrink: 0;
@@ -956,7 +929,6 @@ body.riset-studio-body {
   transform: rotate(45deg) scale(1.12);
 }
 
-/* Tooltip floating to the left */
 .capsule-btn[data-tooltip],
 .floating-round-btn[data-tooltip] {
   position: relative;
@@ -997,7 +969,6 @@ body.riset-studio-body {
   z-index: 999;
 }
 
-/* ── COLUMN 4: RIGHT MODULAR WIDGET STACK ── */
 .col-right-widgets {
   width: 320px;
   min-width: 320px;
@@ -1008,8 +979,8 @@ body.riset-studio-body {
   flex-direction: column;
   gap: 12px;
   padding-bottom: 48px;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
 }
 
 .col-right-widgets::-webkit-scrollbar {
@@ -1024,7 +995,6 @@ body.riset-studio-body {
   background: transparent;
 }
 
-/* Modular Card Components — Dynamic Auto Height, No Collision */
 .widget-card {
   background: var(--riset-bg-card);
   border: 1px solid var(--riset-border);
@@ -1048,7 +1018,6 @@ body.riset-studio-body {
   box-shadow: none !important;
 }
 
-/* Widget 1: Live Showcase Card */
 .widget-showcase {
   padding: 10px 10px 12px;
   display: flex;
@@ -1147,7 +1116,6 @@ body.riset-studio-body {
   text-transform: lowercase;
 }
 
-/* Widget 2: Customize Font (Exact Match to Gambar 2 - Tanpa Box Shadow) */
 .widget-font-card {
   border-radius: 18px !important;
   background: var(--riset-bg-paper) !important;
@@ -1266,7 +1234,6 @@ body.riset-studio-body {
   display: block;
 }
 
-/* Active Font Controls (Kondisi saat active, tanpa container - Sesuai Gambar 2) */
 .font-active-controls {
   display: none;
   flex-direction: column;
@@ -1347,7 +1314,6 @@ body.riset-studio-body {
   line-height: 1.2;
 }
 
-/* Horizontal Pills: Font Family & Font Size */
 .font-row-pill {
   background: var(--riset-bg-paper);
   border: 1px solid var(--riset-border);
@@ -1376,7 +1342,6 @@ body.riset-studio-body {
   letter-spacing: -0.01em;
 }
 
-/* Font Family Dropdown Wrap & Menu */
 .font-dropdown-wrap {
   position: relative;
   width: 100%;
@@ -1467,7 +1432,6 @@ body.riset-studio-body {
   gap: 12px;
 }
 
-/* Font Size Input (Editable saat nomor ditekan) */
 .font-size-input {
   width: 38px;
   height: 28px;
@@ -1542,7 +1506,6 @@ body.riset-studio-body {
   color: var(--riset-accent);
 }
 
-/* Seamless Minimalist Drawer for Customize Font */
 .widget-drawer-content {
   margin-top: 14px;
   padding-top: 14px;
@@ -1559,7 +1522,6 @@ body.riset-studio-body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* 1. Font Family Segmented Control Bar */
 .font-segmented-bar {
   display: flex;
   background: var(--riset-bg-workspace);
@@ -1597,7 +1559,6 @@ body.riset-studio-body {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-/* 2. Format Toolbar (B, I, U, S) */
 .format-segmented-bar {
   display: flex;
   background: var(--riset-bg-workspace);
@@ -1633,7 +1594,6 @@ body.riset-studio-body {
   color: var(--riset-accent);
 }
 
-/* Widget 3: Media Blocks (Exact Match to Gambar Referensi) */
 .widget-media-card {
   border-radius: 18px !important;
   background: var(--riset-bg-paper) !important;
@@ -1745,7 +1705,6 @@ body.riset-studio-body {
   opacity: 1;
 }
 
-/* Widget 4: Neura AI Poles Riset (Exact Match to Gambar Referensi) */
 .widget-ai-card {
   background: #000000 !important;
   color: #FFFFFF !important;
@@ -1840,7 +1799,6 @@ body.riset-studio-body {
   display: block;
 }
 
-/* Widgets 5-8: Row Items (Color, Media, Settings, Help) */
 .widget-row-item {
   padding: 12px 14px;
   display: flex;
@@ -1874,7 +1832,6 @@ body.riset-studio-body {
   color: var(--riset-text-primary);
 }
 
-/* Accordion Drawer Panels */
 .widget-drawer-panel {
   background: var(--riset-bg-card);
   border: 1px solid var(--riset-border);
@@ -1912,7 +1869,6 @@ body.riset-studio-body {
 .swatch-btn.c4 { background: #059669; }
 .swatch-btn.c5 { background: #FEF08A; }
 
-/* Settings Drawer: Thumbnail Pills */
 .thumb-style-pills {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1990,7 +1946,6 @@ body.riset-studio-body {
   gap: 6px;
 }
 
-/* Responsive Breakpoints */
 @media (max-width: 1080px) {
   .col-layers-sidebar {
     display: none;
@@ -2009,7 +1964,6 @@ body.riset-studio-body {
   }
 }
 
-/* ── Riset Studio Toast Notification ── */
 #riset-toast {
   position: fixed;
   bottom: 28px;
@@ -2039,11 +1993,6 @@ body.riset-studio-body {
   background: #92400e;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   MEDIA EMBED, UPLOAD & INSERTION MODAL
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* Canvas Inserted Media Blocks */
 figure.canvas-media-block {
   margin: 24px auto;
   padding: 0;
@@ -2090,7 +2039,6 @@ figure.canvas-media-block {
   margin: 0 auto;
 }
 
-/* Hover Delete Button on Media */
 .canvas-media-block .media-delete-btn {
   position: absolute;
   top: 8px;
@@ -2120,7 +2068,6 @@ figure.canvas-media-block {
   background: #DC2626;
 }
 
-/* Media Figcaption */
 .canvas-media-block figcaption {
   font-size: 12px;
   color: var(--riset-text-muted);
@@ -2144,7 +2091,6 @@ figure.canvas-media-block {
   opacity: 0.6;
 }
 
-/* Canvas Inserted Link Block */
 .canvas-media-link {
   margin: 20px 0;
   display: flex;
@@ -2218,15 +2164,10 @@ figure.canvas-media-block {
   background: rgba(220, 38, 38, 0.1);
 }
 
-/* Drag Active State on Paper Sheet */
 .clean-paper-sheet.drag-active {
   border: 2px dashed var(--riset-accent) !important;
   background: rgba(217, 119, 87, 0.03) !important;
 }
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   MEDIA INSERTION MODAL DIALOG
-   ═══════════════════════════════════════════════════════════════════════════ */
 
 .riset-modal-overlay {
   position: fixed;
@@ -2303,7 +2244,6 @@ figure.canvas-media-block {
   background: var(--riset-border);
 }
 
-/* Modal Tab Pills */
 .modal-tabs-nav {
   display: flex;
   background: var(--riset-bg-workspace);
@@ -2332,7 +2272,6 @@ figure.canvas-media-block {
   border: 1px solid var(--riset-border);
 }
 
-/* Dropzone */
 .modal-dropzone {
   border: 1.5px dashed var(--riset-border-strong);
   border-radius: 12px;
@@ -2370,7 +2309,6 @@ figure.canvas-media-block {
   color: var(--riset-text-muted);
 }
 
-/* Live Preview in Modal */
 .modal-preview-box {
   border-radius: 10px;
   overflow: hidden;
@@ -2465,11 +2403,6 @@ figure.canvas-media-block {
   background: var(--riset-accent-hover);
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   CARD COLOR & CARD SETTINGS REDESIGN (PRECISION MINIMALIST — REFINED)
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* ── Card Color, Settings & Help Headers ── */
 .widget-color-card,
 .widget-settings-card,
 .widget-help-card {
@@ -2499,7 +2432,6 @@ figure.canvas-media-block {
   justify-content: space-between;
 }
 
-/* Color Specimen Graphic */
 .color-specimen-wrap {
   display: flex;
   align-items: center;
@@ -2561,7 +2493,6 @@ figure.canvas-media-block {
   color: var(--riset-text-muted);
 }
 
-/* Settings Specimen Graphic */
 .settings-specimen-wrap {
   width: 32px;
   height: 32px;
@@ -2574,7 +2505,6 @@ figure.canvas-media-block {
   color: var(--riset-text-secondary);
 }
 
-/* Help Specimen Graphic (Ciri Khas Beacon & Keyboard Badges) */
 .help-specimen-wrap {
   display: flex;
   align-items: center;
@@ -2627,11 +2557,6 @@ figure.canvas-media-block {
   color: var(--riset-text-muted);
 }
 
-/* ── Active Controls Container ── */
-/* ═══════════════════════════════════════════════════════════════════════════
-   PRECISION REFINED COLOR PALETTE & SETTINGS PANELS (V4.6)
-   ═══════════════════════════════════════════════════════════════════════════ */
-
 .color-active-controls,
 .settings-active-controls,
 .help-active-controls {
@@ -2648,7 +2573,6 @@ figure.canvas-media-block {
   width: 100%;
 }
 
-/* Sub-Tab Navigation for Color, Settings & Help (Modern Sleek Segmented) */
 .color-mode-nav,
 .settings-subtabs-nav,
 .help-subtabs-nav {
@@ -2700,11 +2624,6 @@ figure.canvas-media-block {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   SETTINGS PANEL BODY — Groups, Labels, Segmented Toggle, Select, Input
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* Settings & Help Panel Section Container */
 .settings-panel-section,
 .help-panel-section {
   display: flex;
@@ -2712,10 +2631,6 @@ figure.canvas-media-block {
   gap: 12px;
   width: 100%;
 }
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   HELP SHORTCUTS CHEAT SHEET & QUICK GUIDE
-   ═══════════════════════════════════════════════════════════════════════════ */
 
 .shortcut-list-wrap {
   display: flex;
@@ -2780,7 +2695,6 @@ figure.canvas-media-block {
   padding: 0 2px;
 }
 
-/* Help Guide Cards */
 .help-guide-cards {
   display: flex;
   flex-direction: column;
@@ -2830,7 +2744,6 @@ figure.canvas-media-block {
   color: var(--riset-text-muted);
 }
 
-/* Settings Item Group (full-width stacked) */
 .settings-item-group {
   display: flex;
   flex-direction: column;
@@ -2838,7 +2751,6 @@ figure.canvas-media-block {
   width: 100%;
 }
 
-/* Item Header Row (label + badge) */
 .settings-item-header {
   display: flex;
   align-items: center;
@@ -2847,7 +2759,6 @@ figure.canvas-media-block {
   width: 100%;
 }
 
-/* Label */
 .settings-item-label {
   font-size: 11.5px;
   font-weight: 600;
@@ -2857,7 +2768,6 @@ figure.canvas-media-block {
   line-height: 1;
 }
 
-/* Value Badge (e.g. "72px") */
 .settings-value-badge {
   font-size: 10.5px;
   font-weight: 700;
@@ -2870,7 +2780,6 @@ figure.canvas-media-block {
   line-height: 1.4;
 }
 
-/* Segmented Toggle Row (Normal | Compact | Wide) */
 .settings-segmented-toggle {
   display: flex;
   background: var(--riset-bg-workspace);
@@ -2916,7 +2825,6 @@ figure.canvas-media-block {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
-/* Status dot inside seg-toggle */
 .status-dot {
   width: 6px;
   height: 6px;
@@ -2927,7 +2835,6 @@ figure.canvas-media-block {
 .dot-draft { background: var(--riset-text-muted); }
 .dot-pub   { background: #22C55E; }
 
-/* Select Wrapper */
 .settings-select-wrapper {
   position: relative;
   width: 100%;
@@ -2964,7 +2871,6 @@ figure.canvas-media-block {
   border-color: var(--riset-accent);
 }
 
-/* Text Input Field */
 .settings-input-field {
   width: 100%;
   height: 34px;
@@ -2990,11 +2896,6 @@ figure.canvas-media-block {
   border-color: var(--riset-accent);
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   THUMBNAIL SHOWCASE GRID & DYNAMIC CONFIG PANEL
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* Thumbnail Style Grid (Precision 2-Column Symmetrical Layout) */
 .thumb-style-pills,
 .thumb-style-grid {
   display: grid;
@@ -3053,7 +2954,6 @@ figure.canvas-media-block {
   opacity: 1;
 }
 
-/* Settings Textarea Field */
 .settings-textarea-field {
   width: 100%;
   min-height: 56px;
@@ -3076,7 +2976,6 @@ figure.canvas-media-block {
   border-color: var(--riset-accent);
 }
 
-/* Dynamic Config Panel inside Settings */
 .thumb-config-panel {
   display: flex;
   flex-direction: column;
@@ -3084,7 +2983,6 @@ figure.canvas-media-block {
   width: 100%;
 }
 
-/* Section group title (sub-heading inside panel) */
 .setting-field-group-title {
   font-size: 11px;
   font-weight: 600;
@@ -3101,7 +2999,6 @@ figure.canvas-media-block {
   width: 100%;
 }
 
-/* Color Swatches Grid */
 .palette-swatches-grid {
   display: flex;
   align-items: center;
@@ -3137,7 +3034,6 @@ figure.canvas-media-block {
   box-shadow: 0 0 0 2px var(--riset-bg-card), 0 0 0 4px var(--riset-accent);
 }
 
-/* Unified Custom Color Pill Bar (Precision Single Unit) */
 .color-unified-bar {
   height: 38px;
   background: var(--riset-bg-workspace);
@@ -3156,12 +3052,6 @@ figure.canvas-media-block {
   border-color: var(--riset-accent);
 }
 
-/* Perfect Circular Swatch Button - Never Squashes */
-/* ═══════════════════════════════════════════════════════════════════════════
-   ANIMATED CHROMATIC COLOR WHEEL (CIRCLE COLORING)
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* Highlight Clear Swatch & Circles */
 .hl-circle {
   box-shadow: 0 0 0 1px var(--riset-border);
 }
@@ -3182,7 +3072,6 @@ figure.canvas-media-block {
   color: var(--riset-accent);
 }
 
-/* Paper Tint Buttons Grid */
 .paper-tint-options-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -3234,11 +3123,6 @@ figure.canvas-media-block {
 .warm-preview { background: #F8F5EE; }
 .slate-preview { background: #27272A; border-color: rgba(255, 255, 255, 0.2); }
 
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   CENTRAL INTERACTIVE COLOR WHEEL STUDIO (HIGH-DPI CHROMATIC DISC)
-   ═══════════════════════════════════════════════════════════════════════════ */
-
 .color-wheel-container {
   display: flex;
   align-items: center;
@@ -3264,7 +3148,6 @@ figure.canvas-media-block {
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55), 0 0 0 1.5px var(--riset-border-strong);
 }
 
-/* Conic Spectrum Hue Gradient Layer */
 .wheel-conic-layer {
   position: absolute;
   inset: 0;
@@ -3288,7 +3171,6 @@ figure.canvas-media-block {
   overflow: hidden;
 }
 
-/* Radial Saturation & Lightness Layer (Soft center white to pure outer saturation) */
 .wheel-radial-layer {
   position: absolute;
   inset: 0;
@@ -3303,7 +3185,6 @@ figure.canvas-media-block {
   pointer-events: none;
 }
 
-/* Specular Lens Reflection Sheen */
 .wheel-specular-sheen {
   position: absolute;
   inset: 0;
@@ -3316,7 +3197,6 @@ figure.canvas-media-block {
   pointer-events: none;
 }
 
-/* Interactive Handle / Pip */
 .color-wheel-picker-handle {
   position: absolute;
   width: 18px;
@@ -3335,7 +3215,6 @@ figure.canvas-media-block {
   transform: translate(-50%, -50%) scale(1.25);
 }
 
-/* Clean Solid Color Preview Dot (Near Hex Code) */
 .color-swatch-preview-dot {
   width: 22px;
   height: 22px;
@@ -3361,10 +3240,6 @@ figure.canvas-media-block {
 .color-swatch-preview-dot:active {
   transform: scale(0.95);
 }
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   HEX INPUT BAR & APPLY BUTTON (Precision Dark Theme)
-   ═══════════════════════════════════════════════════════════════════════════ */
 
 .color-hex-input-wrap {
   flex: 1;

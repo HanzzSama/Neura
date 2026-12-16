@@ -1,9 +1,4 @@
-/**
- * public/js/app-nakes-auth.js
- * ===========================
- * Role: Nakes (Tenaga Kesehatan)
- * Nakes Session Management & Authentication Helpers (@neura.ns.id).
- */
+
 
 function getNakesSession() {
   try {

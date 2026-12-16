@@ -1,6 +1,4 @@
-/* ==========================================================================
-   CLAUDE AI DESIGN SYSTEM & DESIGN TOKENS (95%+ ACCURACY)
-   ========================================================================== */
+
 *,
 *::before,
 *::after {
@@ -13,7 +11,6 @@
   user-select: none;
 }
 
-/* Tetap izinkan interaksi seleksi teks pada input form, textarea, dan elemen teks yang memang butuh disalin */
 input,
 textarea,
 select,
@@ -31,7 +28,7 @@ pre,
 }
 
 :root[data-theme="light"] {
-  /* Claude Light Warm Linen Palette */
+  
   --bg-app: #FAF9F5;
   --bg-sidebar: #F0EEE6;
   --bg-sidebar-hover: #E6E3D8;
@@ -54,7 +51,6 @@ pre,
   --border-input: #E2DDD2;
   --border-focus: #B8B09F;
 
-  /* Claude Signature Terracotta Accent */
   --accent-terracotta: #D97757;
   --accent-terracotta-hover: #C66545;
   --accent-terracotta-light: #FBF2EE;
@@ -74,7 +70,7 @@ pre,
 }
 
 :root[data-theme="dark"] {
-  /* Claude Obsidian Dark Palette */
+  
   --bg-app: #21201C;
   --bg-sidebar: #191815;
   --bg-sidebar-hover: #252320;
@@ -115,9 +111,6 @@ pre,
   --scrollbar-thumb-hover: rgba(220, 215, 205, 0.45);
 }
 
-/* ==========================================================================
-   Neura Page Transition & Loading Screen Lock (Zero Overflow & Edge-to-Edge)
-   ========================================================================== */
 html.neura-transitioning,
 html.neura-transitioning body {
   overflow: hidden !important;
@@ -132,18 +125,11 @@ html.neura-transitioning body::-webkit-scrollbar {
   height: 0 !important;
 }
 
-/* ==========================================================================
-   MINIMALIST & MODERN GLOBAL SCROLLBAR SYSTEM
-   Applied universally to all scrollable elements, modals, panels & body
-   ========================================================================== */
-
-/* Firefox Standard */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 
-/* WebKit / Chromium (Chrome, Edge, Safari, Opera, Brave) */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -185,7 +171,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Layout Container */
 .claude-layout {
   display: flex;
   height: 100vh;
@@ -194,9 +179,6 @@ body {
   background-color: var(--bg-app);
 }
 
-/* ==========================================================================
-   SIDEBAR (Claude Minimalist Aesthetic)
-   ========================================================================== */
 .sidebar {
   width: 260px;
   min-width: 260px;
@@ -213,7 +195,6 @@ body {
   margin-left: -260px;
 }
 
-/* Sidebar Top */
 .sidebar-top {
   padding: 16px 16px 14px;
   display: flex;
@@ -288,7 +269,6 @@ body {
   color: var(--text-primary);
 }
 
-/* New Chat Pill Button */
 .new-chat-btn {
   display: flex;
   align-items: center;
@@ -327,7 +307,6 @@ body {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Sidebar Primary Navigation Menu (Dashboard Link) */
 .sidebar-nav-menu {
   display: flex;
   flex-direction: column;
@@ -395,7 +374,6 @@ body {
   line-height: 1.2;
 }
 
-/* Sidebar Scrollable Body */
 .sidebar-body {
   flex: 1;
   overflow-y: auto;
@@ -510,7 +488,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Collapsible ML Commands Dropdown */
 .nav-group-section {
   margin-top: 18px;
 }
@@ -566,7 +543,6 @@ body {
   display: none !important;
 }
 
-/* ML Quick Commands in Sidebar */
 .ml-command-item {
   display: flex;
   align-items: center;
@@ -619,7 +595,6 @@ body {
   color: #FFA588;
 }
 
-/* ML Command Role Pill Badges */
 .ml-role-pill {
   display: inline-block;
   font-size: 10px;
@@ -656,7 +631,6 @@ body {
   border: 1px solid rgba(217, 119, 87, 0.32);
 }
 
-/* Admin Menu Dropdown & Items in Sidebar */
 .admin-item-label {
   display: flex;
   align-items: center;
@@ -693,7 +667,6 @@ body {
   border-color: rgba(217, 119, 87, 0.42) !important;
 }
 
-/* Sidebar Footer */
 .sidebar-footer {
   padding: 12px 14px;
   border-top: 1px solid var(--border-subtle);
@@ -703,7 +676,6 @@ body {
   background-color: var(--bg-sidebar);
 }
 
-/* Model Status Pill in Sidebar */
 .model-status-strip {
   display: flex;
   align-items: center;
@@ -844,7 +816,6 @@ body {
   flex-shrink: 0;
 }
 
-/* â”€â”€ 3-dot User Context Menu â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .user-dot-menu {
   position: relative;
   flex-shrink: 0;
@@ -876,7 +847,6 @@ body {
   transform: rotate(90deg);
 }
 
-/* Popup Panel */
 .user-dot-popup {
   position: absolute;
   bottom: calc(100% + 8px);
@@ -888,7 +858,7 @@ body {
   padding: 5px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
   z-index: 999;
-  /* Hidden by default */
+  
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -907,7 +877,6 @@ body {
   transform: translateY(0) scale(1);
 }
 
-/* Arrow caret */
 .user-dot-popup::after {
   content: '';
   position: absolute;
@@ -921,7 +890,6 @@ body {
   transform: rotate(45deg);
 }
 
-/* Menu Items */
 .dot-menu-item {
   width: 100%;
   display: flex;
@@ -983,7 +951,6 @@ body {
   margin: 4px 0;
 }
 
-/* Danger (Logout) */
 .dot-menu-item--danger {
   color: var(--text-muted);
 }
@@ -1010,10 +977,6 @@ body {
   color: #F87171;
 }
 
-
-/* ==========================================================================
-   MAIN VIEW AREA
-   ========================================================================== */
 .main-view {
   flex: 1;
   height: 100%;
@@ -1024,13 +987,11 @@ body {
   overflow: hidden;
 }
 
-/* â”€â”€ Chat dims as voice room enters â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .main-view.chat-is-exiting {
   animation: chat-blur-out 0.38s cubic-bezier(0.4, 0, 1, 1) forwards;
   pointer-events: none;
 }
 
-/* â”€â”€ Chat comes back as voice room exits â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .main-view.chat-is-entering {
   animation: chat-blur-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -1063,7 +1024,6 @@ body {
   }
 }
 
-/* Clean Modern Top Navigation (Borderless & Transparent) */
 .top-nav {
   height: 60px;
   display: flex;
@@ -1263,9 +1223,6 @@ body {
   color: var(--text-primary);
 }
 
-/* ==========================================================================
-   CHAT MESSAGES SCROLL CONTAINER
-   ========================================================================== */
 .chat-scroll-area {
   flex: 1;
   overflow-y: auto;
@@ -1296,9 +1253,6 @@ body {
   gap: 28px;
 }
 
-/* ==========================================================================
-   CLAUDE AI HERO / EMPTY STATE (The Iconic Warm Center Screen)
-   ========================================================================== */
 .claude-hero {
   display: flex;
   flex-direction: column;
@@ -1358,8 +1312,6 @@ body {
   margin-bottom: 32px;
 }
 
-/* Claude Action Cards Grid (Hero state) */
-/* Reset cl-card margin — gap handles all spacing uniformly */
 .hero-cards-grid .cl-card {
   margin: 0;
 }
@@ -1415,9 +1367,6 @@ body {
   line-height: 1.45;
 }
 
-/* ==========================================================================
-   MESSAGE ROWS (Claude In-Chat Representation)
-   ========================================================================== */
 .message-row {
   display: flex;
   width: 100%;
@@ -1436,7 +1385,6 @@ body {
   }
 }
 
-/* User Message â€” Rounded warm bubble on the right */
 .message-row.user {
   justify-content: flex-end;
   flex-direction: column;
@@ -1456,7 +1404,6 @@ body {
   white-space: pre-wrap;
 }
 
-/* Standalone Card Menunggu Antrean (Terpisah dari Card Pesan) */
 .msg-pending-card,
 .msg-pending-badge {
   display: inline-flex;
@@ -1510,7 +1457,6 @@ body {
   }
 }
 
-/* Assistant Message â€” Borderless prose on the left with Claude star */
 .message-row.assistant {
   flex-direction: column;
   align-items: flex-start;
@@ -1601,7 +1547,6 @@ body {
   color: inherit;
 }
 
-/* Headings within Assistant Prose */
 .assistant-prose h1,
 .assistant-prose h2 {
   font-family: 'Newsreader', Georgia, serif;
@@ -1653,7 +1598,6 @@ body {
   margin-top: 0;
 }
 
-/* Modular Ordered & Unordered Lists in Prose */
 .assistant-prose ul,
 .assistant-prose .neura-unordered-list {
   list-style: none;
@@ -1735,7 +1679,6 @@ body {
   color: var(--accent-terracotta, #e07a5f);
 }
 
-/* Quotes / Callout without AI-slop border-left */
 .assistant-prose blockquote {
   margin: 12px 0;
   padding: 12px 16px;
@@ -1775,7 +1718,6 @@ body {
   line-height: 1.5;
 }
 
-/* Message Actions Footer (Copy, feedback like Claude) */
 .msg-actions-row {
   display: flex;
   align-items: center;
@@ -1803,9 +1745,6 @@ body {
   color: var(--text-secondary);
 }
 
-/* ==========================================================================
-   VOICE SESSION SUMMARY CARD (Exported Voice Consultation with Clamp)
-   ========================================================================== */
 .voice-session-summary {
   width: 100%;
   max-width: 100%;
@@ -1819,7 +1758,7 @@ body {
   margin-top: 6px;
   box-shadow: var(--shadow-sm);
   position: relative;
-  /* JANGAN overflow:hidden di sini â€” akan memotong expand bar yang ada di luar body */
+  
   overflow: visible;
   box-sizing: border-box;
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1864,7 +1803,6 @@ body {
   transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Clamped State: Only the body is clamped, while the expand button is always pinned and visible below */
 .voice-session-summary.is-clamped .voice-session-body {
   max-height: 180px !important;
   overflow: hidden !important;
@@ -1887,7 +1825,6 @@ body {
   background: linear-gradient(to bottom, rgba(40, 38, 34, 0) 0%, var(--bg-card) 95%);
 }
 
-/* Expanded State */
 .voice-session-summary.is-expanded .voice-session-body {
   max-height: none !important;
   overflow: visible !important;
@@ -1897,7 +1834,6 @@ body {
   display: none !important;
 }
 
-/* Footer Action Bar with "Selengkapnya" button - ALWAYS VISIBLE BELOW THE BODY */
 .voice-session-expand-bar {
   display: flex;
   align-items: center;
@@ -1945,9 +1881,6 @@ body {
   transform: rotate(180deg);
 }
 
-/* ------------------------------------------------------------------ */
-/* Training Progress Card â€” Collapsible (sama pola voice session card) */
-/* ------------------------------------------------------------------ */
 .training-progress-card {
   position: relative;
   border: 1px solid var(--border-subtle);
@@ -1963,7 +1896,6 @@ body {
   transition: max-height 0.36s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Clamped state */
 .training-progress-card.is-clamped .training-card-body {
   max-height: 220px;
   overflow: hidden;
@@ -1985,7 +1917,6 @@ body {
   background: linear-gradient(to bottom, rgba(30, 28, 26, 0) 0%, var(--bg-card) 95%);
 }
 
-/* Expanded state */
 .training-progress-card.is-expanded .training-card-body {
   max-height: none;
   overflow: visible;
@@ -1995,7 +1926,6 @@ body {
   display: none;
 }
 
-/* Expand/Collapse footer bar */
 .training-card-expand-bar {
   display: flex;
   align-items: center;
@@ -2043,7 +1973,6 @@ body {
   transform: rotate(180deg);
 }
 
-/* Minimalist Anti-SLOP In-Chat Metric System (No Bulky White Container) */
 .claude-card {
   background-color: transparent;
   border: none;
@@ -2155,7 +2084,6 @@ body {
   color: var(--text-secondary);
 }
 
-/* Precision Biomarkers Grid for Diagnosis */
 .biomarkers-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -2194,7 +2122,6 @@ body {
   color: var(--text-primary);
 }
 
-/* Elegant Hairline Tables */
 .claude-table {
   width: 100%;
   border-collapse: collapse;
@@ -2224,7 +2151,6 @@ body {
   border-bottom: none;
 }
 
-/* Command Reference List â€” general two-column: code badge | description */
 .cmd-list {
   width: 100%;
   border-collapse: collapse;
@@ -2287,8 +2213,6 @@ body {
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
-
-/* Terracotta Progress Bars */
 .terracotta-progress-wrap {
   margin-top: 12px;
 }
@@ -2332,7 +2256,6 @@ body {
   }
 }
 
-/* Prediction Probabilities */
 .prob-row {
   display: flex;
   align-items: center;
@@ -2375,7 +2298,6 @@ body {
   color: var(--text-primary);
 }
 
-/* Typing Indicator (Claude AI Signature Load Animation) */
 .claude-loading-row {
   display: flex;
   align-items: center;
@@ -2463,7 +2385,6 @@ body {
   }
 }
 
-/* Typewriter Cursor & Streaming Caret (Claude AI Minimalist Caret) */
 .streaming-cursor {
   display: inline-block;
   width: 2px;
@@ -2487,7 +2408,6 @@ body {
   }
 }
 
-/* Stop Generating Button State (Claude AI) */
 .send-icon-btn.is-generating {
   background-color: var(--text-primary) !important;
   color: var(--bg-surface) !important;
@@ -2517,7 +2437,6 @@ body {
   }
 }
 
-/* Interactive Consultation Suggestion Chips */
 .chat-suggestions-bar {
   display: flex;
   flex-wrap: wrap;
@@ -2609,9 +2528,6 @@ body {
   color: #FFA588;
 }
 
-/* ==========================================================================
-   BOTTOM INPUT AREA (Claude Floating Bottom Box - Minimal Redesign)
-   ========================================================================== */
 .floating-input-container {
   position: absolute;
   bottom: 0;
@@ -2677,7 +2593,6 @@ body {
   color: var(--text-placeholder);
 }
 
-/* Bottom action strip inside input card */
 .input-bottom-bar {
   display: flex;
   align-items: center;
@@ -2692,7 +2607,6 @@ body {
   position: relative;
 }
 
-/* Minimal icon button (e.g. + button) */
 .ib-icon-btn {
   width: 28px;
   height: 28px;
@@ -2721,7 +2635,6 @@ body {
   color: #f3f3f1;
 }
 
-/* Popup Quick Command Menu on + button click */
 .quick-menu {
   position: absolute;
   bottom: calc(100% + 10px);
@@ -2820,7 +2733,6 @@ body {
   color: #FFA588;
 }
 
-/* Right side actions (Model Label + Mic + Waveform) */
 .input-actions-right {
   display: flex;
   align-items: center;
@@ -2828,7 +2740,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Model Switcher Component ("Neura Clinical" / "Neura LLM") */
 .ib-model-switcher-wrapper {
   position: relative;
   display: inline-flex;
@@ -2915,7 +2826,6 @@ body {
   opacity: 1;
 }
 
-/* Model Switcher Dropdown (Matches Quick Menu Style - Gambar 2) */
 .ib-model-dropdown {
   position: absolute;
   bottom: calc(100% + 10px);
@@ -3022,7 +2932,6 @@ body {
   border-color: rgba(217, 119, 87, 0.35);
 }
 
-/* Model LLM separator label */
 .ib-model-separator {
   display: flex;
   align-items: center;
@@ -3044,7 +2953,6 @@ body {
   background: rgba(200,184,154,.12);
 }
 
-/* Checkmark active model di multi-LLM list */
 .ib-model-dropdown .qm-check-slot {
   display: flex;
   align-items: center;
@@ -3073,7 +2981,6 @@ body {
   color: var(--accent-terracotta);
 }
 
-/* Send / Voice Button Base */
 .send-icon-btn {
   width: 30px;
   height: 30px;
@@ -3094,7 +3001,6 @@ body {
   transform: scale(1.05);
 }
 
-/* Voice state when input is empty (minimal mic icon matching Claude) */
 .send-icon-btn.is-voice {
   background-color: transparent !important;
   color: var(--text-secondary) !important;
@@ -3120,7 +3026,6 @@ body {
   color: #f3f3f1 !important;
 }
 
-/* Voice Button Actively Listening / Recording State */
 .send-icon-btn.is-listening {
   background-color: #ef4444 !important;
   color: #ffffff !important;
@@ -3149,7 +3054,6 @@ body {
   }
 }
 
-/* Waveform icon button */
 .ib-waveform-btn {
   width: 28px;
   height: 28px;
@@ -3178,7 +3082,6 @@ body {
   color: #f3f3f1;
 }
 
-/* Live Voice Status Banner inside chat input bar */
 .chat-voice-status-banner {
   display: flex;
   align-items: center;
@@ -3250,7 +3153,6 @@ body {
   transform: none;
 }
 
-/* Hide floating widget on app/chat workspace since voice is integrated directly into the send button */
 .floating-voice-widget {
   display: none !important;
 }
@@ -3263,9 +3165,6 @@ body {
   pointer-events: auto;
 }
 
-/* ==========================================================================
-   MODEL DETAILS MODAL (Claude Architecture Popover)
-   ========================================================================== */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -3335,7 +3234,6 @@ body {
   color: var(--text-primary);
 }
 
-/* Toast Notification (Minimal Claude pill) */
 .toast-box {
   position: fixed;
   top: 20px;
@@ -3376,7 +3274,6 @@ body {
   }
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .sidebar {
     position: fixed;
@@ -3403,9 +3300,6 @@ body {
   }
 }
 
-/* ==========================================================================
-   DYNAMIC ISLAND (Top Center Notch with Smooth Inverted Ears & Dropdown)
-   ========================================================================== */
 .dynamic-island-wrapper {
   position: fixed;
   top: 0;
@@ -3447,7 +3341,6 @@ body {
     0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
-/* Glow States during Activity (Softer ambient glow) */
 .dynamic-island.is-thinking {
   box-shadow: 0 6px 20px -3px rgba(0, 0, 0, 0.16),
     0 0 16px -2px rgba(217, 119, 87, 0.22),
@@ -3460,7 +3353,6 @@ body {
     0 0 0 1px rgba(245, 158, 11, 0.25);
 }
 
-/* Inverted Corner Ears (Concave Transition to Top Ceiling) */
 .dynamic-island::before {
   content: '';
   position: absolute;
@@ -3494,7 +3386,6 @@ body {
     0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
-/* Compact Notch State (Claude Pixel & Dynamic Subtext as in Image 2) */
 .island-notch-compact {
   display: flex;
   flex-direction: column;
@@ -3522,7 +3413,6 @@ body {
     transform 0.3s ease;
 }
 
-/* Sub-label in Top Row (Activity Detail / Context) */
 .island-notch-sub {
   font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
   font-size: 10.5px;
@@ -3537,7 +3427,6 @@ body {
   transition: color 0.3s ease, opacity 0.3s ease;
 }
 
-/* Main Row: Pixel Loader + Main Title + Live Timer */
 .island-notch-main-row {
   display: flex;
   align-items: center;
@@ -3547,7 +3436,6 @@ body {
   white-space: nowrap;
 }
 
-/* Claude Pixel Loader Cluster */
 .island-pixel-loader {
   display: inline-flex;
   align-items: center;
@@ -3557,7 +3445,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Claude / Cursor 3x3 Seamless Pixel Loader */
 .pixel-loader-svg {
   width: 13px;
   height: 13px;
@@ -3572,7 +3459,6 @@ body {
   transition: fill 0.15s ease, opacity 0.15s ease;
 }
 
-/* 8 Perimeter cells moving clockwise around the 3x3 matrix (Zero Gap) */
 .px-0-0 {
   animation: px-chase-green 1.3s infinite ease-in-out;
   animation-delay: 0s;
@@ -3613,16 +3499,10 @@ body {
   animation-delay: -1.1375s;
 }
 
-/* Center pixel */
 .px-1-1 {
   animation: px-center-chase-green 1.3s infinite ease-in-out;
 }
 
-/* ==========================================================================
-   DYNAMIC ISLAND COLOR THEMES (Soft Ambient Glow & Refined Shadows)
-   ========================================================================== */
-
-/* 1. ORANGE THEME (Thinking / Training / Generating) */
 .dynamic-island.theme-orange {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
     0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -3654,7 +3534,6 @@ body {
   border-color: rgba(217, 119, 87, 0.45);
 }
 
-/* 2. PURPLE / UNGU THEME (Predicting / Inference) */
 .dynamic-island.theme-purple {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
     0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -3686,7 +3565,6 @@ body {
   border-color: rgba(168, 85, 247, 0.45);
 }
 
-/* 3. GREEN / HIJAU THEME (Ready / Evaluating / Complete) */
 .dynamic-island.theme-green {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
     0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -3718,7 +3596,6 @@ body {
   border-color: rgba(34, 197, 94, 0.45);
 }
 
-/* 4. DEFAULT THEME (Neutral / Idle) */
 .dynamic-island.theme-default {
   box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.12),
     0 10px 24px -4px rgba(0, 0, 0, 0.18),
@@ -3749,11 +3626,6 @@ body {
   border-color: rgba(148, 163, 184, 0.35);
 }
 
-/* ==========================================================================
-   PIXEL LOADER KEYFRAMES FOR EACH THEME
-   ========================================================================== */
-
-/* ORANGE KEYFRAMES (Cascading warm amber & terracotta) */
 @keyframes px-chase-orange {
   0% {
     fill: #FED7AA;
@@ -3806,7 +3678,6 @@ body {
   }
 }
 
-/* PURPLE KEYFRAMES (Cascading neon violet & lavender) */
 @keyframes px-chase-purple {
   0% {
     fill: #F3E8FF;
@@ -3859,7 +3730,6 @@ body {
   }
 }
 
-/* GREEN KEYFRAMES (Cascading emerald & mint) */
 @keyframes px-chase-green {
   0% {
     fill: #DCFCE7;
@@ -3912,7 +3782,6 @@ body {
   }
 }
 
-/* DEFAULT KEYFRAMES (Cascading cool platinum & slate) */
 @keyframes px-chase-default {
   0% {
     fill: #F8FAFC;
@@ -3965,7 +3834,6 @@ body {
   }
 }
 
-/* Fallback for generic px-chase if needed */
 @keyframes px-chase {
   0% {
     fill: #DCFCE7;
@@ -4027,7 +3895,6 @@ body {
   white-space: nowrap;
 }
 
-/* Stopwatch / Elapsed Time Badge */
 .island-notch-timer {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10.5px;
@@ -4052,7 +3919,6 @@ body {
   }
 }
 
-/* Expanded Dropdown State (Hover with Smooth Drop) */
 .island-expanded {
   position: absolute;
   top: 0;
@@ -4129,7 +3995,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Metrics Row */
 .island-metrics-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -4202,7 +4067,6 @@ body {
   white-space: nowrap;
 }
 
-/* Quick Actions in Island */
 .island-quick-actions {
   display: flex;
   align-items: center;
@@ -4239,8 +4103,6 @@ body {
   transform: scale(1.1);
 }
 
-/* Distinct Button Theming (Orange, Purple, Green, Default) */
-/* 1. Orange Action Button (Train 5) */
 .island-btn.btn-orange {
   background: rgba(234, 88, 12, 0.12);
   border-color: rgba(234, 88, 12, 0.32);
@@ -4259,7 +4121,6 @@ body {
   transform: translateY(-1.5px);
 }
 
-/* 2. Purple Action Button (Predict) */
 .island-btn.btn-purple {
   background: rgba(168, 85, 247, 0.12);
   border-color: rgba(168, 85, 247, 0.32);
@@ -4278,7 +4139,6 @@ body {
   transform: translateY(-1.5px);
 }
 
-/* 3. Green Action Button (Eval) */
 .island-btn.btn-green {
   background: rgba(34, 197, 94, 0.12);
   border-color: rgba(34, 197, 94, 0.32);
@@ -4297,7 +4157,6 @@ body {
   transform: translateY(-1.5px);
 }
 
-/* 4. Default / Slate Action Button (Specs) */
 .island-btn.btn-default {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.16);
@@ -4316,9 +4175,6 @@ body {
   transform: translateY(-1.5px);
 }
 
-/* ==========================================================================
-   OFFLINE / ONLINE BANNER
-   ========================================================================== */
 .offline-banner {
   position: fixed;
   top: -72px;
@@ -4398,7 +4254,6 @@ body {
   }
 }
 
-/* System notice messages inside chat */
 .system-notice {
   display: flex;
   align-items: center;
@@ -4449,7 +4304,6 @@ body {
   }
 }
 
-/* Dim disabled input area when offline */
 .chat-input-area.is-offline .chat-input-textarea,
 .chat-input-area.is-offline #msg-input {
   opacity: 0.45;
@@ -4462,11 +4316,6 @@ body {
   cursor: not-allowed;
   pointer-events: none;
 }
-
-/* ==========================================================================
-   ROTATING BORDER GLOW EFFECT (NEURA PULSE RING)
-   Spins continuously around the floating input box
-   ========================================================================== */
 
 @property --glow-angle {
   syntax: '<angle>';
@@ -4497,7 +4346,6 @@ body {
   transition: box-shadow 0.25s ease;
 }
 
-/* Crisp rotating outer border rim - mathematically concentric (18px + 1px) */
 .glow-ring::after {
   content: '';
   position: absolute;
@@ -4521,7 +4369,6 @@ body {
   transition: opacity 0.35s ease;
 }
 
-/* Atmospheric blurred halo around the input - mathematically concentric (18px + 2.5px) */
 .glow-ring::before {
   content: '';
   position: absolute;
@@ -4546,14 +4393,12 @@ body {
   transition: opacity 0.35s ease, filter 0.35s ease;
 }
 
-/* Ensure inner wrapper stays on top of the glowing pseudo-elements */
 .glow-ring>.input-box-wrapper {
   position: relative;
   z-index: 2;
   width: 100%;
 }
 
-/* Hover state: increase brightness & aura */
 .glow-ring:hover {
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
 }
@@ -4567,7 +4412,6 @@ body {
   filter: blur(10px);
 }
 
-/* Focus state: vibrant full glow & slightly faster rotation */
 .glow-ring:focus-within {
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
 }
@@ -4587,7 +4431,6 @@ body {
   border-color: rgba(217, 119, 87, 0.35);
 }
 
-/* Dark mode adjustments for maximum luminescence */
 :root[data-theme="dark"] .glow-ring {
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
 }
@@ -4630,11 +4473,6 @@ body {
 [data-theme="dark"] .glow-ring:focus-within>.input-box-wrapper {
   border-color: rgba(217, 119, 87, 0.45);
 }
-
-/* ==========================================================================
-   MULTI-STEP PROFILE SLIDE FORM (CONSULTATION INTAKE)
-   Interactive step-by-step health profile collection inside chat bubble
-   ========================================================================== */
 
 .profile-slide-card {
   width: 100%;
@@ -4697,7 +4535,6 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* â”€â”€â”€ Phase Bar & Progress â”€â”€â”€ */
 .profile-phase-bar {
   display: flex;
   align-items: center;
@@ -4725,7 +4562,6 @@ body {
   line-height: 1.35;
 }
 
-/* Reguler Tag States */
 .profile-phase-tag.phase-reguler.is-active {
   background: rgba(217, 119, 87, 0.14);
   border: 1px solid rgba(217, 119, 87, 0.32);
@@ -4739,7 +4575,6 @@ body {
   color: #22c55e;
 }
 
-/* Advanced Tag States */
 .profile-phase-tag.phase-advanced.is-upcoming {
   background: rgba(255, 255, 255, 0.02);
   border: 1px dashed var(--border-subtle, rgba(255, 255, 255, 0.14));
@@ -4773,7 +4608,6 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* Progress Track and Fill */
 .profile-progress-bar {
   width: 100%;
   height: 6px;
@@ -4799,7 +4633,6 @@ body {
   transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Sliding Window and Track */
 .slide-track-viewport {
   width: 100%;
   position: relative;
@@ -4812,7 +4645,6 @@ body {
   position: relative;
 }
 
-/* â”€â”€â”€ Section Label per slide (fixed flex stretch) â”€â”€â”€ */
 .tf-section-label {
   display: inline-flex;
   align-self: flex-start;
@@ -4839,14 +4671,12 @@ body {
   color: #5c9bf5;
 }
 
-/* â”€â”€â”€ Advanced Group Wrapper â”€â”€â”€ */
 .tf-adv-group {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-/* â”€â”€â”€ Advanced Slider â”€â”€â”€ */
 .tf-adv-slider-group {
   display: flex;
   flex-direction: column;
@@ -4885,7 +4715,6 @@ body {
   color: var(--text-tertiary);
 }
 
-/* â”€â”€â”€ Binary Toggle (Ya/Tidak) â”€â”€â”€ */
 .tf-binary-row {
   display: flex;
   align-items: center;
@@ -4933,7 +4762,6 @@ body {
   color: var(--accent-terracotta);
 }
 
-/* â”€â”€â”€ Chip Select Row (single-select) â”€â”€â”€ */
 .tf-chip-row {
   display: flex;
   flex-wrap: wrap;
@@ -4964,7 +4792,6 @@ body {
   color: var(--accent-terracotta);
 }
 
-/* â”€â”€â”€ Advanced Two-Column Grid (Cholesterol) â”€â”€â”€ */
 .tf-adv-two-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -4985,7 +4812,6 @@ body {
   letter-spacing: 0.3px;
 }
 
-/* â”€â”€â”€ MMSE Legend â”€â”€â”€ */
 .tf-mmse-legend {
   display: flex;
   flex-wrap: wrap;
@@ -5021,7 +4847,6 @@ body {
   color: #4CAF50;
 }
 
-/* â”€â”€â”€ Confirmation Box (Slide 16) â”€â”€â”€ */
 .tf-confirmation-box {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -5105,7 +4930,6 @@ body {
   margin-bottom: 2px;
 }
 
-/* Form Controls */
 .profile-field {
   display: flex;
   flex-direction: column;
@@ -5152,7 +4976,6 @@ body {
   gap: 12px;
 }
 
-/* Radio & Segmented Buttons */
 .profile-segmented {
   display: flex;
   gap: 8px;
@@ -5189,7 +5012,6 @@ body {
   font-weight: 600;
 }
 
-/* Live BMI Preview */
 .profile-bmi-box {
   display: flex;
   align-items: center;
@@ -5232,7 +5054,6 @@ body {
   color: #C62828;
 }
 
-/* Interactive Chips (Multi-Select) */
 .profile-chips-grid {
   display: flex;
   flex-wrap: wrap;
@@ -5276,7 +5097,6 @@ body {
   transform: scale(1.1);
 }
 
-/* Slide Navigation Footer */
 .slide-nav-footer {
   display: flex;
   justify-content: space-between;
@@ -5337,7 +5157,6 @@ body {
   transform: translateY(-1px);
 }
 
-/* Profile Summary Badge */
 .profile-summary-card {
   width: 100%;
   background: rgba(217, 119, 87, 0.05);
@@ -5386,7 +5205,6 @@ body {
   padding: 0;
 }
 
-/* Dark Mode Overrides */
 [data-theme="dark"] .profile-slide-card {
   background: #1e1e1e;
   border-color: rgba(255, 255, 255, 0.08);
@@ -5445,12 +5263,6 @@ body {
   color: #ddd;
 }
 
-
-/* ==========================================================================
-   TYPEFORM-STYLE PROFILE SLIDES â€” Unique per-field UI components
-   ========================================================================== */
-
-/* ---- Question number + label + hint ---- */
 .tf-question-number {
   display: inline-flex;
   align-items: center;
@@ -5487,7 +5299,6 @@ body {
   margin-bottom: 2px;
 }
 
-/* ---- Typeform main text input ---- */
 .tf-input {
   width: 100%;
   padding: 12px 16px;
@@ -5515,7 +5326,6 @@ body {
   font-size: 16px;
 }
 
-/* ---- Age display (big number) ---- */
 .tf-age-display {
   font-size: 52px;
   font-weight: 800;
@@ -5533,7 +5343,6 @@ body {
   letter-spacing: 0;
 }
 
-/* ---- Range Slider ---- */
 .tf-slider-wrap {
   display: flex;
   align-items: center;
@@ -5604,7 +5413,6 @@ body {
   margin-top: 4px;
 }
 
-/* ---- Gender large icon buttons ---- */
 .tf-gender-grid {
   display: flex;
   gap: 16px;
@@ -5662,7 +5470,6 @@ body {
   transform: scale(1.06);
 }
 
-/* ---- Unit input (height / weight) ---- */
 .tf-unit-input-wrap {
   display: flex;
   align-items: stretch;
@@ -5716,7 +5523,6 @@ body {
   margin-top: 2px;
 }
 
-/* ---- Family History card grid ---- */
 .tf-family-grid {
   display: flex;
   gap: 10px;
@@ -5798,7 +5604,6 @@ body {
   color: var(--accent-terracotta);
 }
 
-/* ---- Dark mode overrides for Typeform elements ---- */
 [data-theme="dark"] .tf-input {
   color: #f0f0f0;
   border-bottom-color: rgba(255, 255, 255, 0.15);
@@ -5837,7 +5642,6 @@ body {
   color: #f0f0f0;
 }
 
-
 [data-theme="dark"] .tf-unit-badge {
   background: rgba(217, 119, 87, 0.12);
 }
@@ -5846,11 +5650,6 @@ body {
   background: rgba(217, 119, 87, 0.12);
 }
 
-/* ==========================================================================
-   SETTINGS PANEL
-   ========================================================================== */
-
-/* Backdrop overlay */
 .settings-overlay {
   position: fixed;
   inset: 0;
@@ -5867,7 +5666,6 @@ body {
   visibility: visible;
 }
 
-/* Slide-in Panel */
 .settings-panel {
   position: fixed;
   top: 0;
@@ -5889,7 +5687,6 @@ body {
   transform: translateX(0);
 }
 
-/* Header */
 .settings-header {
   display: flex;
   align-items: center;
@@ -5972,7 +5769,6 @@ body {
   color: var(--text-primary);
 }
 
-/* â”€â”€ Sliding Viewport & Track Engine â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .settings-nav-viewport {
   flex: 1;
   overflow: hidden;
@@ -6011,7 +5807,6 @@ body {
   padding: 0;
 }
 
-/* â”€â”€ Level 1: Root Menu Cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .settings-menu-list {
   display: flex;
   flex-direction: column;
@@ -6119,7 +5914,6 @@ body {
   transform: translateX(2px);
 }
 
-/* â”€â”€ Level 2: Sub-panels â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .settings-subpanel {
   display: none;
   padding: 4px 0 24px;
@@ -6129,7 +5923,6 @@ body {
   display: block;
 }
 
-/* Section */
 .settings-section {
   padding: 16px 20px 4px;
   border-bottom: 1px solid var(--border-subtle);
@@ -6148,7 +5941,6 @@ body {
   margin-bottom: 12px;
 }
 
-/* Row */
 .settings-row {
   display: flex;
   align-items: center;
@@ -6181,7 +5973,6 @@ body {
   margin-top: 2px;
 }
 
-/* Theme Chips */
 .settings-theme-switcher,
 .settings-lang-switcher {
   display: flex;
@@ -6223,7 +6014,6 @@ body {
   color: var(--bg-app);
 }
 
-/* Lang Chips */
 .lang-chip {
   display: inline-flex;
   align-items: center;
@@ -6253,7 +6043,6 @@ body {
   box-shadow: 0 2px 8px rgba(217, 119, 87, 0.25);
 }
 
-/* Profile Card */
 .settings-profile-card {
   display: flex;
   align-items: center;
@@ -6304,7 +6093,6 @@ body {
   text-overflow: ellipsis;
 }
 
-/* Select */
 .settings-select {
   padding: 6px 10px;
   border-radius: 7px;
@@ -6334,7 +6122,6 @@ body {
   user-select: none;
 }
 
-/* Buttons */
 .settings-btn-ghost {
   padding: 6px 12px;
   border-radius: 7px;
@@ -6386,7 +6173,6 @@ body {
   background: rgba(239, 68, 68, 0.15);
 }
 
-/* About Card */
 .settings-section--about {
   padding-bottom: 16px;
 }
@@ -6506,7 +6292,6 @@ body {
   line-height: 1.5;
 }
 
-/* Meta info grid (2-column balanced grid) */
 .settings-about-meta-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -6569,7 +6354,7 @@ body {
 
 .settings-about-meta-val--acc {
   color: #34d399;
-  /* Vibrant mint green */
+  
 }
 
 .settings-status-indicator {
@@ -6596,7 +6381,6 @@ body {
   }
 }
 
-/* Changelog */
 .settings-about-changelog {
   margin-top: 12px;
   border: 1px solid var(--border-subtle);
@@ -6718,7 +6502,6 @@ body {
   opacity: 0.75;
 }
 
-/* Copyright */
 .settings-about-copy {
   margin-top: 14px;
   font-size: 10.5px;
@@ -6729,7 +6512,6 @@ body {
   line-height: 1.4;
 }
 
-/* Quick Action Links */
 .settings-about-links {
   display: flex;
   gap: 6px;
@@ -6768,7 +6550,6 @@ body {
   opacity: 1;
 }
 
-/* Light Mode Overrides for About subpanel */
 [data-theme="light"] .settings-about-card {
   background: #ffffff;
   border-color: rgba(0, 0, 0, 0.08);
@@ -6814,7 +6595,6 @@ body {
   color: #0f172a;
 }
 
-/* â”€â”€ iOS / Claude-style Toggle Switch â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .settings-switch {
   position: relative;
   display: inline-block;
@@ -6863,7 +6643,6 @@ body {
   transform: translateX(18px);
 }
 
-/* â”€â”€ Segmented Control Chips (S / M / L) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .settings-segmented-group {
   display: inline-flex;
   align-items: center;
@@ -6904,7 +6683,6 @@ body {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 
-/* â”€â”€ Storage Usage Bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .storage-meta-row {
   display: flex;
   justify-content: space-between;
@@ -6928,7 +6706,6 @@ body {
   transition: width 0.3s ease;
 }
 
-/* â”€â”€ Dynamic Modifier Classes (Font Size, Compact, Reduce Motion) â”€ */
 body.font-size-small .assistant-prose,
 body.font-size-small .user-bubble {
   font-size: 13px !important;
@@ -6961,16 +6738,11 @@ body.reduce-motion *::after {
   transition-duration: 0.001s !important;
 }
 
-/* Responsive: on mobile panel is full width */
 @media (max-width: 480px) {
   .settings-panel {
     width: 100vw;
   }
 }
-
-/* ==========================================================================
-   CONSULTATION DOCUMENT CARD & NAKES CODE SYSTEM (Anti-Slop Clinical UI)
-   ========================================================================== */
 
 .consultation-doc-card {
   background: var(--bg-surface);
@@ -7130,7 +6902,6 @@ body.reduce-motion *::after {
   color: var(--text-muted);
 }
 
-/* Patient Demographics Bar */
 .doc-patient-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -7235,7 +7006,6 @@ body.reduce-motion *::after {
   margin-bottom: 4px;
 }
 
-/* Nakes Share Section (Inside the Single Card) */
 .nakes-share-section {
   background: linear-gradient(135deg, rgba(217, 119, 87, 0.06) 0%, rgba(34, 197, 94, 0.04) 100%);
   border: 1px dashed var(--accent-terracotta);
@@ -7364,7 +7134,6 @@ body.reduce-motion *::after {
   color: var(--text-primary);
 }
 
-/* Nakes Detail Modal */
 .nakes-modal-wide {
   max-width: 780px !important;
   width: 95% !important;
@@ -7407,8 +7176,6 @@ body.reduce-motion *::after {
   margin-bottom: 8px;
 }
 
-
-/* â”€â”€ QR Code Verification Card (Minimalist & Modern) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .nakes-qr-card {
   display: flex;
   align-items: center;
@@ -7420,7 +7187,6 @@ body.reduce-motion *::after {
   margin-bottom: 14px;
 }
 
-/* Minimalist QR Tile */
 .nakes-qr-visual {
   flex-shrink: 0;
   display: flex;
@@ -7446,7 +7212,6 @@ body.reduce-motion *::after {
   display: block;
 }
 
-/* Meta info */
 .nakes-qr-meta {
   display: flex;
   flex-direction: column;
@@ -7473,9 +7238,6 @@ body.reduce-motion *::after {
   }
 }
 
-
-
-/* â”€â”€ Patient Identity Medical Card Grid â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .nakes-patient-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -7543,7 +7305,6 @@ body.reduce-motion *::after {
   }
 }
 
-/* â”€â”€ Inference AI Summary Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .nakes-inference-panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -7636,7 +7397,6 @@ body.reduce-motion *::after {
   margin: 12px 0 6px 0;
 }
 
-/* Nakes Validation Modal, Stamps & Lookup Card */
 .nakes-validation-modal-box {
   max-width: 660px !important;
   width: 95% !important;
@@ -7754,7 +7514,6 @@ body.reduce-motion *::after {
   border: 1px solid rgba(217, 119, 87, 0.3);
 }
 
-/* â”€â”€ Nakes Active Patient Sticky Header Bar â”€â”€ */
 .nakes-active-patient-bar {
   display: flex;
   align-items: center;
@@ -7857,7 +7616,6 @@ body.reduce-motion *::after {
   background: rgba(239, 68, 68, 0.2);
 }
 
-/* â”€â”€ Nakes Clinical Dossier Styling â”€â”€ */
 .nakes-dossier-card {
   background: var(--bg-surface, #1e1d1b);
   border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
@@ -7963,16 +7721,12 @@ body.reduce-motion *::after {
   color: #ef4444;
 }
 
-/* ==========================================================================
-   Print Optimization — A4 Hospital Dossier Standard (Zero Cutoff & Clean Layout)
-   ========================================================================== */
 @media print {
   @page {
     size: A4 portrait;
     margin: 10mm 12mm 12mm 12mm;
   }
 
-  /* Reset all canvas and background */
   html, body {
     background: #ffffff !important;
     color: #111111 !important;
@@ -7985,7 +7739,6 @@ body.reduce-motion *::after {
     print-color-adjust: exact !important;
   }
 
-  /* Hide interactive web UI */
   body * {
     visibility: hidden;
   }
@@ -7997,7 +7750,6 @@ body.reduce-motion *::after {
     visibility: hidden !important;
   }
 
-  /* Print targets: Modal content or chat consultation card or dossier */
   .consultation-doc-card,
   .consultation-doc-card *,
   .nakes-modal-wide,
@@ -8065,9 +7817,6 @@ body.reduce-motion *::after {
   }
 }
 
-/* ==========================================================================
-   Admin Nakes Management & Form Modal Styling (@neura.ns.id)
-   ========================================================================== */
 .nakes-admin-tag {
   background: rgba(224, 122, 95, 0.15) !important;
   color: var(--accent-terracotta, #e07a5f) !important;
@@ -8128,7 +7877,6 @@ body.reduce-motion *::after {
   gap: 6px;
 }
 
-/* Tabs Bar */
 .nakes-admin-tabs-bar {
   display: flex;
   align-items: center;
@@ -8198,14 +7946,12 @@ body.reduce-motion *::after {
   transform: translateY(-1px);
 }
 
-/* View Panels */
 .nakes-admin-view-panel {
   padding: 20px 24px;
   overflow-y: auto;
   flex: 1;
 }
 
-/* Table Toolbar */
 .nakes-table-toolbar {
   display: flex;
   align-items: center;
@@ -8254,7 +8000,6 @@ body.reduce-motion *::after {
   cursor: pointer;
 }
 
-/* Responsive Table */
 .nakes-table-responsive-box {
   background: var(--bg-app, #141312);
   border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
@@ -8296,7 +8041,6 @@ body.reduce-motion *::after {
   background: rgba(255, 255, 255, 0.03);
 }
 
-/* Column width distribution */
 .nakes-admin-table th:nth-child(1) {
   width: 40px;
   min-width: 36px;
@@ -8488,8 +8232,6 @@ body.reduce-motion *::after {
   border-color: var(--accent-terracotta, #D97757);
 }
 
-
-/* Password cell with masked display + eye toggle */
 .nakes-pwd-cell {
   display: inline-flex;
   align-items: center;
@@ -8557,9 +8299,6 @@ body.reduce-motion *::after {
   cursor: pointer;
 }
 
-/* ==========================================================================
-   Form Input Nakes Profesional
-   ========================================================================== */
 .nakes-form-intro-banner {
   display: flex;
   gap: 12px;
@@ -8633,7 +8372,6 @@ body.reduce-motion *::after {
   line-height: 1.3;
 }
 
-/* Highlighted Fields (Email Asli & Generated Domain) */
 .nakes-field-highlight {
   background: rgba(224, 122, 95, 0.05);
   border: 1px dashed rgba(224, 122, 95, 0.35);
@@ -8761,23 +8499,17 @@ body.reduce-motion *::after {
   transform: translateY(-1px);
 }
 
-/* ==========================================================================
-   Edit Profile & Edit Password Modal Styling
-   ========================================================================== */
-/* ==========================================================================
-   Redesigned Profile Modal (Profile Preview & Update Data)
-   ========================================================================== */
 .profile-custom-modal-card {
   max-width: 580px !important;
   width: 94% !important;
   height: 560px !important;
-  /* EXACT consistent height across Preview, Update, and Keamanan */
+  
   max-height: 90vh !important;
   background: #121110 !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 24px !important;
   overflow: hidden !important;
-  /* Eliminate scrollbars and overflow completely */
+  
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.04) !important;
   display: flex !important;
   flex-direction: column !important;
@@ -8786,19 +8518,17 @@ body.reduce-motion *::after {
   box-sizing: border-box !important;
 }
 
-/* Custom Scrollbar for modal (hidden when not needed) */
 .profile-custom-modal-card::-webkit-scrollbar {
   display: none !important;
   width: 0 !important;
   height: 0 !important;
 }
 
-/* Hero Banner & Floating Avatar Container */
 .profile-hero-banner-container {
   position: relative;
   width: 100%;
   height: 335px;
-  /* Dominant banner in preview mode */
+  
   border-radius: 18px;
   overflow: visible;
   margin-bottom: 0;
@@ -8808,7 +8538,6 @@ body.reduce-motion *::after {
   flex-shrink: 0;
 }
 
-/* Preview Mode: Dominant banner showing full majestic orb filling upper card */
 .profile-hero-banner-container.is-preview,
 .profile-custom-modal-card.mode-preview .profile-hero-banner-container {
   height: 335px;
@@ -8819,7 +8548,6 @@ body.reduce-motion *::after {
   background-position: center 50%;
 }
 
-/* Update & Security Mode: Compact banner so form fields fit comfortably */
 .profile-hero-banner-container.is-compact,
 .profile-custom-modal-card.mode-update .profile-hero-banner-container,
 .profile-custom-modal-card.mode-security .profile-hero-banner-container {
@@ -8853,7 +8581,6 @@ body.reduce-motion *::after {
   pointer-events: none;
 }
 
-/* Absolute Top Navigation Overlay on Banner */
 .profile-banner-top-overlay {
   position: absolute;
   top: 14px;
@@ -8934,7 +8661,6 @@ body.reduce-motion *::after {
   transform: scale(1.06);
 }
 
-/* Floating Avatar */
 .profile-floating-avatar-wrap {
   position: absolute;
   left: 18px;
@@ -8999,7 +8725,6 @@ body.reduce-motion *::after {
   transform: scale(1.1);
 }
 
-/* Banner Action Controls (Google Pill + Circle Actions) */
 .profile-banner-action-controls {
   position: absolute;
   right: 14px;
@@ -9068,7 +8793,6 @@ body.reduce-motion *::after {
   background: rgba(248, 113, 113, 0.12);
 }
 
-/* User Identification Header (Name & @handle) */
 .profile-hero-user-header {
   margin-top: 54px;
   margin-bottom: 14px;
@@ -9092,7 +8816,6 @@ body.reduce-motion *::after {
   letter-spacing: 0.01em;
 }
 
-/* Panel Containers */
 .profile-view-panel {
   padding: 0 4px;
 }
@@ -9113,9 +8836,6 @@ body.reduce-motion *::after {
   }
 }
 
-/* ============================================================ */
-/* PANEL 1: PROFILE PREVIEW (Clean 1:1 matching reference image) */
-/* ============================================================ */
 .profile-preview-bio-text {
   font-size: 13.5px;
   line-height: 1.62;
@@ -9128,9 +8848,6 @@ body.reduce-motion *::after {
   border: none !important;
 }
 
-/* ============================================================ */
-/* PANEL 2 & 3: FORM INPUTS (Desain pill minimalis seperti gambar bawah) */
-/* ============================================================ */
 .profile-update-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -9274,7 +8991,6 @@ body.reduce-motion *::after {
   box-shadow: 0 6px 20px rgba(224, 122, 95, 0.45);
 }
 
-/* Clean Security Banner */
 .profile-security-banner-clean {
   display: flex;
   align-items: center;
@@ -9334,7 +9050,6 @@ body.reduce-motion *::after {
   }
 }
 
-/* Forms Grid */
 .profile-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -9388,7 +9103,6 @@ body.reduce-motion *::after {
   color: var(--text-muted, #9e9d99);
 }
 
-/* Password Form Fields */
 .profile-security-banner {
   display: flex;
   gap: 12px;
@@ -9442,7 +9156,6 @@ body.reduce-motion *::after {
   color: var(--text-primary, #f5f4ef);
 }
 
-/* Password Strength Meter */
 .password-strength-container {
   margin-top: 5px;
 }
@@ -9468,7 +9181,6 @@ body.reduce-motion *::after {
   color: var(--text-muted, #9e9d99);
 }
 
-/* Settings Profile Card Actions */
 .settings-profile-card-actions {
   display: flex;
   gap: 8px;
@@ -9483,7 +9195,6 @@ body.reduce-motion *::after {
   border-radius: 6px;
 }
 
-/* Form Actions Footer */
 .profile-form-actions-footer {
   display: flex;
   align-items: center;
@@ -9532,26 +9243,6 @@ body.reduce-motion *::after {
   transform: translateY(-1px);
 }
 
-/* ==========================================================================
-   NEURA UNIVERSAL MODULAR DESIGN SYSTEM & DATA TEMPLATES
-   ==========================================================================
-   Sistem CSS Modular Umum untuk seluruh antarmuka Neura:
-   - Chat Assistant Messages
-   - Form Inputs & Data Intake
-   - Modals & Floating Dialogs
-   - Cards, Statistics & Metadata Grids
-   - Lists, Bullets, Command Rows & Key-Values
-   - Clean Modern Notes & Callouts (NO AI-Slop border-left)
-   
-   Saat ada data atau tampilan baru, cukup gunakan template class ini
-   tanpa perlu menulis CSS berulang.
-   ========================================================================== */
-
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   1. TYPOGRAPHY & TITLE HIERARCHY (HIGH, MID, LOW, MICRO)
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-
-/* Title High: Headline Utama, Hero Title, Judul Dokumen/Asesmen */
 .neura-title-high,
 .neura-title-xl {
   font-family: 'Newsreader', Georgia, serif;
@@ -9575,7 +9266,6 @@ body.reduce-motion *::after {
   }
 }
 
-/* Title Medium: Card Header, Section Header, Modal Header, Diagnosis Result */
 .neura-title-mid,
 .neura-title-lg {
   font-family: 'Newsreader', Georgia, serif;
@@ -9596,7 +9286,6 @@ body.reduce-motion *::after {
   margin-top: 0;
 }
 
-/* Title Low: Sub-section Header, Input Group Label, Accordion Header, Item Title */
 .neura-title-low,
 .neura-title-md {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -9616,7 +9305,6 @@ body.reduce-motion *::after {
   margin-top: 0;
 }
 
-/* Title Micro / Eyebrow: Label Kategori Kecil Uppercase di atas Title */
 .neura-title-micro,
 .neura-eyebrow {
   font-family: 'JetBrains Mono', 'Inter', monospace;
@@ -9640,7 +9328,6 @@ body.reduce-motion *::after {
   color: #34d399;
 }
 
-/* Subtitle / Subhead Keterangan di bawah Title */
 .neura-subtitle,
 .neura-subhead {
   font-size: 12.5px;
@@ -9650,11 +9337,6 @@ body.reduce-motion *::after {
   margin-bottom: 12px;
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   2. DESCRIPTIONS, PARAGRAPHS & TEXT MODIFIERS
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-
-/* Deskripsi Lead: Paragraf Pengantar Utama (sedikit lebih tebal dan elegan) */
 .neura-desc-lead {
   font-size: 14.5px;
   line-height: 1.62;
@@ -9663,7 +9345,6 @@ body.reduce-motion *::after {
   font-weight: 450;
 }
 
-/* Deskripsi Standar: Body Text serbaguna */
 .neura-desc,
 .neura-text {
   font-size: 13.5px;
@@ -9677,7 +9358,6 @@ body.reduce-motion *::after {
   margin-bottom: 0;
 }
 
-/* Deskripsi Kecil / Muted Text: Keterangan tambahan, disclaimer, footnote */
 .neura-desc-sm,
 .neura-desc-muted {
   font-size: 12px;
@@ -9685,7 +9365,6 @@ body.reduce-motion *::after {
   color: var(--text-muted);
 }
 
-/* Color & Format Text Modifiers */
 .neura-text-primary {
   color: var(--text-primary) !important;
 }
@@ -9734,11 +9413,6 @@ body.reduce-motion *::after {
   font-weight: 650 !important;
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   3. LISTS, BULLETS, POINTS & DATA ROWS (MODULAR & CLEAN)
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-
-/* Unordered List dengan Custom Bullet Terracotta yang Rapi */
 .neura-list,
 .neura-list-bullet {
   list-style: none;
@@ -9777,7 +9451,6 @@ body.reduce-motion *::after {
   opacity: 0.85;
 }
 
-/* Numbered List dengan Indeks Angka Elegan */
 .neura-list-num,
 .neura-list-numbered {
   list-style: none;
@@ -9814,7 +9487,6 @@ body.reduce-motion *::after {
   color: var(--accent-terracotta, #e07a5f);
 }
 
-/* Point Stack Item: Icon/Badge + Label Bold + Keterangan */
 .neura-points {
   display: flex;
   flex-direction: column;
@@ -9863,7 +9535,6 @@ body.reduce-motion *::after {
   margin-top: 2px;
 }
 
-/* Key-Value Rows (untuk rincian status, data pasien, parameter, hasil tes) */
 .neura-kv-list {
   display: flex;
   flex-direction: column;
@@ -9896,7 +9567,6 @@ body.reduce-motion *::after {
   font-family: inherit;
 }
 
-/* Two-Column Command Table / Data Table (seperti /profile, /predict, /help) */
 .neura-data-table {
   width: 100%;
   border-collapse: collapse;
@@ -9946,10 +9616,6 @@ body.reduce-motion *::after {
   line-height: 1.5;
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   4. NOTES, CALLOUTS & NOTICES (MODERN APPLE/CLAUDE STYLE â€” NO AI-SLOP BORDER-LEFT)
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-
 .neura-note,
 .neura-callout {
   display: flex;
@@ -9997,7 +9663,6 @@ body.reduce-motion *::after {
   margin-bottom: 0;
 }
 
-/* Varian Terracotta (Signature Neura Brand) */
 .neura-note--terracotta {
   background: rgba(224, 122, 95, 0.08);
   border-color: rgba(224, 122, 95, 0.25);
@@ -10011,7 +9676,6 @@ body.reduce-motion *::after {
   color: var(--accent-terracotta, #e07a5f);
 }
 
-/* Varian Info (Biru Klinis Lembut) */
 .neura-note--info {
   background: rgba(59, 130, 246, 0.08);
   border-color: rgba(59, 130, 246, 0.24);
@@ -10025,7 +9689,6 @@ body.reduce-motion *::after {
   color: #60a5fa;
 }
 
-/* Varian Success (Hijau Tervalidasi) */
 .neura-note--success {
   background: rgba(34, 197, 94, 0.08);
   border-color: rgba(34, 197, 94, 0.25);
@@ -10039,7 +9702,6 @@ body.reduce-motion *::after {
   color: #4ade80;
 }
 
-/* Varian Warning (Amber Peringatan) */
 .neura-note--warning {
   background: rgba(245, 158, 11, 0.08);
   border-color: rgba(245, 158, 11, 0.26);
@@ -10053,7 +9715,6 @@ body.reduce-motion *::after {
   color: #fbbf24;
 }
 
-/* Varian Danger / Error (Merah Kritis) */
 .neura-note--danger,
 .neura-note--error {
   background: rgba(239, 68, 68, 0.08);
@@ -10070,11 +9731,6 @@ body.reduce-motion *::after {
   color: #f87171;
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   5. MODULAR FORM & INPUT SYSTEM (TEXT, SELECT, TEXTAREA, AFFIX, GRID)
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-
-/* Container Form Field / Group */
 .neura-form-group,
 .neura-field {
   display: flex;
@@ -10088,7 +9744,6 @@ body.reduce-motion *::after {
   margin-bottom: 0;
 }
 
-/* Form Label */
 .neura-label {
   font-size: 12px;
   font-weight: 600;
@@ -10104,7 +9759,6 @@ body.reduce-motion *::after {
   font-weight: 700;
 }
 
-/* Inputs, Selects, and Textareas */
 .neura-input,
 .neura-select,
 .neura-textarea {
@@ -10143,7 +9797,6 @@ body.reduce-motion *::after {
   background: var(--bg-hover);
 }
 
-/* Size Variants */
 .neura-input--sm,
 .neura-select--sm {
   padding: 6px 9px;
@@ -10164,7 +9817,6 @@ body.reduce-motion *::after {
   line-height: 1.5;
 }
 
-/* Affix Box (Prefix / Suffix untuk satuan mmHg, @domain, dll) */
 .neura-input-affix-box {
   display: flex;
   align-items: center;
@@ -10208,7 +9860,6 @@ body.reduce-motion *::after {
   border-left: 1px solid rgba(224, 122, 95, 0.2);
 }
 
-/* Hint & Error Text */
 .neura-hint {
   font-size: 11px;
   color: var(--text-muted);
@@ -10225,7 +9876,6 @@ body.reduce-motion *::after {
   gap: 4px;
 }
 
-/* Responsive Form Grids */
 .neura-form-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -10253,11 +9903,6 @@ body.reduce-motion *::after {
   }
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   6. DATA TEMPLATES (CARDS, METRICS, STATS, BADGES, METADATA)
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-
-/* Modular Container Card */
 .neura-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -10302,7 +9947,6 @@ body.reduce-motion *::after {
   border-top: 1px solid var(--border-subtle);
 }
 
-/* Stat Grid & Pills (untuk metrik akurasi, sensitivitas, jumlah pasien, dll) */
 .neura-stat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -10344,7 +9988,6 @@ body.reduce-motion *::after {
   line-height: 1.2;
 }
 
-/* Metadata Grid 2 & 3 Columns */
 .neura-meta-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -10382,7 +10025,6 @@ body.reduce-motion *::after {
   text-overflow: ellipsis;
 }
 
-/* Modular Badges & Chips */
 .neura-badge,
 .neura-chip {
   display: inline-flex;
@@ -10448,10 +10090,6 @@ body.reduce-motion *::after {
   border: 1px solid var(--border-subtle);
 }
 
-/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-   7. BUTTON SYSTEM (MODULAR TOKENS)
-   â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-
 .neura-btn,
 .cl-btn,
 .claude-btn,
@@ -10504,7 +10142,6 @@ body.reduce-motion *::after {
   box-shadow: 0 0 0 3px var(--cl-accent-terracotta-border, rgba(217, 119, 87, 0.28));
 }
 
-/* Primary Button (Terracotta Signature) */
 .neura-btn--primary,
 .cl-btn--primary,
 .claude-btn.primary,
@@ -10538,7 +10175,6 @@ body.reduce-motion *::after {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* Secondary Button (Dark Surface / Hairline Border) */
 .neura-btn--secondary,
 .cl-btn--secondary,
 .claude-btn.secondary,
@@ -10571,7 +10207,6 @@ body.reduce-motion *::after {
   transform: translateY(0);
 }
 
-/* Ghost Button (Transparent / Text only) */
 .neura-btn--ghost,
 .cl-btn--ghost,
 .claude-btn.ghost,
@@ -10599,7 +10234,6 @@ body.reduce-motion *::after {
   background: var(--bg-active, rgba(255, 255, 255, 0.09));
 }
 
-/* Danger Button */
 .neura-btn--danger,
 .cl-btn--danger,
 .claude-btn.danger,
@@ -10644,9 +10278,6 @@ body.reduce-motion *::after {
   border-radius: 10px;
 }
 
-/* ================================================================
-   Admin Panel Modals — Shared Base Styles
-   ================================================================ */
 .admin-modal-overlay {
   display: none;
   position: fixed;
@@ -10771,7 +10402,6 @@ body.reduce-motion *::after {
   display: flex;
 }
 
-/* Sidebar nav tag variants - Harmonized with Dashboard & Data Nakes (Terracotta theme) */
 .sidebar-nav-tag--db,
 .sidebar-nav-tag--stats,
 .sidebar-nav-tag--files {
@@ -10792,9 +10422,6 @@ body.reduce-motion *::after {
   color: var(--text-primary) !important;
 }
 
-/* ================================================================
-   Database Modal Styles
-   ================================================================ */
 .database-modal-panel {
   width: 92vw;
   max-width: 1100px;
@@ -11051,9 +10678,6 @@ body.reduce-motion *::after {
   color: #fbbf24;
 }
 
-/* ================================================================
-   Statistics Modal Styles
-   ================================================================ */
 .stats-modal-panel {
   width: 92vw;
   max-width: 1000px;
@@ -11322,9 +10946,6 @@ body.reduce-motion *::after {
   background: var(--bg-hover);
 }
 
-/* ================================================================
-   File Explorer Modal — Windows 11 Style
-   ================================================================ */
 .explorer-modal-panel {
   width: 94vw;
   max-width: 1200px;
@@ -11571,7 +11192,6 @@ body.reduce-motion *::after {
   padding: 14px;
 }
 
-/* List view */
 .explorer-list-view {
   display: flex;
   flex-direction: column;
@@ -11678,7 +11298,6 @@ body.reduce-motion *::after {
   color: var(--text-muted);
 }
 
-/* Grid view */
 .explorer-grid-view {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
@@ -11729,9 +11348,6 @@ body.reduce-motion *::after {
   flex-shrink: 0;
 }
 
-/* ================================================================
-   Admin Rooms — In-page panels replacing the chat area
-   ================================================================ */
 .admin-room {
   position: absolute;
   inset: 0;
@@ -11941,12 +11557,10 @@ body.reduce-motion *::after {
   display: flex;
 }
 
-/* Make the main-view position:relative so admin-room can be positioned absolute */
 .main-view {
   position: relative;
 }
 
-/* When admin room is active, hide the floating input */
 .main-view.admin-room-active .floating-input-container {
   display: none !important;
 }
@@ -11956,9 +11570,6 @@ body.reduce-motion *::after {
   pointer-events: none;
 }
 
-/* ============================================================
-   NAKES CLINICAL WORKSPACE ROOMS (Theme Native: Claude Warm Palette)
-   ============================================================ */
 .nakes-room-body {
   flex-direction: column;
   overflow-y: auto;
@@ -11974,7 +11585,6 @@ body.reduce-motion *::after {
   }
 }
 
-/* ── KPI Cards ── */
 .nakes-kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -12048,7 +11658,6 @@ body.reduce-motion *::after {
   margin-top: 1px;
 }
 
-/* ── Toolbar: Modern, Minimalist, Theme Native ── */
 .nakes-toolbar {
   display: flex;
   align-items: center;
@@ -12113,7 +11722,6 @@ body.reduce-motion *::after {
   opacity: 0.85;
 }
 
-/* Select Dropdown Mengikuti Tema Website */
 .nakes-select {
   appearance: none;
   -webkit-appearance: none;
@@ -12171,7 +11779,6 @@ body.reduce-motion *::after {
   letter-spacing: 0.01em;
 }
 
-/* ── Table Mengikuti Desain Token Website ── */
 .nakes-table-wrapper {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -12276,7 +11883,6 @@ body.reduce-motion *::after {
   color: var(--text-muted);
 }
 
-/* ── Badges ── */
 .nakes-badge {
   display: inline-flex;
   align-items: center;
@@ -12320,7 +11926,6 @@ body.reduce-motion *::after {
   border: 1px solid var(--border-subtle);
 }
 
-/* ── Action Buttons ── */
 .nakes-action-group {
   display: inline-flex;
   align-items: center;

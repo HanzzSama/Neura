@@ -1,12 +1,5 @@
-/* ==========================================================================
-   VOICE CONSULTATION — VOICE CHAT MODE
-   Layout identical to the normal Neura chat room.
-   All colors use var(--*) tokens from style.css.
-   ========================================================================== */
 
-/* ==========================================================================
-   VOICE CHAT VIEW — Full Panel
-   ========================================================================== */
+
 #voice-chat-view {
   position: absolute;
   inset: 0;
@@ -15,10 +8,9 @@
   flex-direction: column;
   background-color: var(--bg-app);
   overflow: hidden;
-  /* No permanent animation — controlled by .is-entering / .is-exiting classes */
+  
 }
 
-/* ── ENTER: Chat → Voice ────────────────────────────────────────────────── */
 #voice-chat-view.is-entering {
   animation: voice-panel-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -34,7 +26,6 @@
   }
 }
 
-/* ── EXIT: Voice → Chat ─────────────────────────────────────────────────── */
 #voice-chat-view.is-exiting {
   animation: voice-panel-out 0.38s cubic-bezier(0.4, 0, 1, 1) both;
   pointer-events: none;
@@ -51,9 +42,6 @@
   }
 }
 
-/* ==========================================================================
-   VOICE TOP BAR — matches .top-nav exactly
-   ========================================================================== */
 #voice-top-bar {
   display: flex;
   align-items: center;
@@ -96,7 +84,6 @@
   transform: translateX(-50%);
 }
 
-/* Mini orb in top bar */
 #voice-orb-mini {
   display: flex;
   align-items: center;
@@ -136,7 +123,6 @@
   gap: 6px;
 }
 
-/* Mute button */
 #voice-mute-btn {
   display: inline-flex;
   align-items: center;
@@ -163,7 +149,6 @@
   border-color: transparent;
 }
 
-/* End button */
 #voice-end-btn {
   display: inline-flex;
   align-items: center;
@@ -186,18 +171,10 @@
   box-shadow: 0 3px 10px rgba(217, 119, 87, 0.35);
 }
 
-/* ==========================================================================
-   VOICE SCROLL AREA — uses same .chat-scroll-area class
-   but needs reduced bottom padding (no giant input bar)
-   ========================================================================== */
 #voice-scroll-area {
   padding-bottom: 60px !important;
 }
 
-/* ==========================================================================
-   LIVE BUBBLE (Real-time speech typing indicator)
-   Appears as a user bubble that updates as you speak
-   ========================================================================== */
 .voice-live-bubble-row {
   display: flex;
   justify-content: flex-end;
@@ -220,7 +197,6 @@
   position: relative;
 }
 
-/* Pulsing mic indicator on live bubble */
 .voice-live-bubble::after {
   content: '';
   display: inline-block;
@@ -247,7 +223,6 @@
   }
 }
 
-/* User voice bubble (finalized — same as .user-bubble but with mic badge) */
 .voice-user-sent {
   position: relative;
 }
@@ -262,19 +237,16 @@
   white-space: nowrap;
 }
 
-/* ==========================================================================
-   AMBIENT BOTTOM GLOW (Warm Terracotta Orange Theme Spotlight - Pinned to Bottom)
-   ========================================================================== */
 #voice-bottom-ambient-glow {
   position: absolute;
-  bottom: 0; /* Pinned directly to the bottom floor - NEVER lifts or detaches */
+  bottom: 0; 
   left: 0;
   right: 0;
   height: 360px;
   pointer-events: none;
-  z-index: 1; /* Sits behind #voice-status-bar (z-index 10) and bubbles (z-index 6) */
+  z-index: 1; 
   overflow: hidden;
-  transform-origin: bottom center; /* ALWAYS scale from the bottom edge */
+  transform-origin: bottom center; 
   background: radial-gradient(
     ellipse 85% 75% at 50% 100%,
     rgba(217, 119, 87, 0.45) 0%,
@@ -288,7 +260,6 @@
   animation: voice-spotlight-pulse 5.5s ease-in-out infinite alternate;
 }
 
-/* Layer 1: Focused Warm Orange / Amber Spotlight Beam */
 #voice-bottom-ambient-glow::before {
   content: '';
   position: absolute;
@@ -311,7 +282,6 @@
   pointer-events: none;
 }
 
-/* Layer 2: Brilliant Warm Golden-White Core Flare Arc */
 #voice-bottom-ambient-glow::after {
   content: '';
   position: absolute;
@@ -382,7 +352,6 @@
   }
 }
 
-/* Speaking State: intense spotlight beam expansion */
 #voice-chat-view.is-speaking #voice-bottom-ambient-glow {
   opacity: 1;
   transform: scaleY(1.15);
@@ -392,9 +361,6 @@
   filter: blur(7px);
 }
 
-/* ==========================================================================
-   CENTER FLOATING BUBBLE CLUSTER (3 Solid Warm Blurred Orbs - Futuristic & Modern)
-   ========================================================================== */
 #voice-center-bubble-wrapper {
   display: flex;
   justify-content: center;
@@ -435,7 +401,6 @@
   }
 }
 
-/* Orbital Rotation Container ("Berputar") */
 .v-bubble-orbit {
   position: absolute;
   inset: 0;
@@ -455,7 +420,6 @@
   }
 }
 
-/* Faster orbit when AI or user is speaking */
 .voice-bubble-cluster.orb-speaking .v-bubble-orbit {
   animation-duration: 4.8s;
 }
@@ -464,7 +428,6 @@
   filter: drop-shadow(0 0 50px rgba(255, 150, 0, 1)) drop-shadow(0 0 90px rgba(255, 80, 80, 0.85));
 }
 
-/* Base Bubble Structure: SOLID WARNA, MEMUDAR LUAS, TANPA GRADIENT & TANPA GLASS */
 .v-bubble {
   position: absolute;
   border-radius: 50%;
@@ -480,13 +443,12 @@
   opacity: 1;
 }
 
-/* BOLA 1: Solid Solar Amber (Futuristik, Modern, Warm) */
 .v-bubble-1 {
   width: 68px;
   height: 68px;
   top: 4px;
   right: 6px;
-  background-color: #FFA500; /* Warna SOLID murni tanpa gradient */
+  background-color: #FFA500; 
   box-shadow:
     0 0 40px #FFA500,
     0 0 75px rgba(255, 165, 0, 0.75);
@@ -508,13 +470,12 @@
   }
 }
 
-/* BOLA 2: Solid Warm Rose Terracotta / Coral */
 .v-bubble-2 {
   width: 66px;
   height: 66px;
   bottom: 4px;
   left: 6px;
-  background-color: #FF5A5F; /* Warna SOLID murni tanpa gradient */
+  background-color: #FF5A5F; 
   box-shadow:
     0 0 40px #FF5A5F,
     0 0 75px rgba(255, 90, 95, 0.75);
@@ -536,13 +497,12 @@
   }
 }
 
-/* BOLA 3: Solid Warm Apricot / Peach Sunlight */
 .v-bubble-3 {
   width: 62px;
   height: 62px;
   top: 10px;
   left: 4px;
-  background-color: #FFB347; /* Warna SOLID murni tanpa gradient */
+  background-color: #FFB347; 
   box-shadow:
     0 0 40px #FFB347,
     0 0 75px rgba(255, 179, 71, 0.75);
@@ -564,9 +524,6 @@
   }
 }
 
-/* ==========================================================================
-   VOICE STATUS BAR — Solid Color Bottom Bar
-   ========================================================================== */
 #voice-status-bar {
   display: flex;
   align-items: center;
@@ -654,7 +611,6 @@
   to { opacity: 1; transform: scale(1); }
 }
 
-/* ── Stop Speaking Button & Pulse Shockwave ──────────────────────────────── */
 .voice-stop-btn {
   margin-left: auto;
   display: inline-flex;
@@ -696,9 +652,6 @@
   100% { transform: scale(1); filter: brightness(1); }
 }
 
-/* ==========================================================================
-   LEGACY CLEANUP
-   ========================================================================== */
 #voice-modal-backdrop,
 #voice-orb-wrapper,
 #voice-bottom-bar,
@@ -707,12 +660,6 @@
   display: none !important;
 }
 
-/* ==========================================================================
-   VOICE PROSE TYPOGRAPHY — International paragraph standards
-   Applied to all formatProse() output in voice message bubbles
-   ========================================================================== */
-
-/* Base paragraph inside assistant prose */
 .assistant-prose .voice-prose-para {
   margin: 0 0 0.85em 0;
   line-height: 1.75;
@@ -723,7 +670,6 @@
   margin-bottom: 0;
 }
 
-/* Section headings (##) */
 .assistant-prose .voice-prose-heading {
   font-size: 14.5px;
   font-weight: 700;
@@ -738,7 +684,6 @@
   margin-top: 0;
 }
 
-/* Sub-headings (###) */
 .assistant-prose .voice-prose-subheading {
   font-size: 13.5px;
   font-weight: 600;
@@ -747,7 +692,6 @@
   line-height: 1.4;
 }
 
-/* Unordered and ordered lists */
 .assistant-prose .voice-prose-list {
   margin: 0.55em 0 0.85em 0;
   padding-left: 1.3em;
@@ -768,7 +712,6 @@
   list-style-type: disc;
 }
 
-/* Blockquotes */
 .assistant-prose .voice-prose-quote {
   margin: 0.7em 0;
   padding: 8px 14px;
@@ -781,7 +724,6 @@
   font-style: italic;
 }
 
-/* Inline code */
 .assistant-prose .voice-inline-code {
   font-family: 'Fira Code', 'Menlo', 'Consolas', monospace;
   font-size: 12.5px;
@@ -793,7 +735,6 @@
   white-space: nowrap;
 }
 
-/* Bold & Italic within prose */
 .assistant-prose strong {
   font-weight: 600;
   color: var(--text-primary);

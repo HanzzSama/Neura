@@ -1,7 +1,4 @@
-/**
- * NeuraLogoutModal — Shared Admin-style Logout Confirmation Popup
- * Used by Nakes Hub (/nakes), User Workspace (/chat), and Welcome (/welcome).
- */
+
 (function (global) {
   'use strict';
 

@@ -1,13 +1,4 @@
-/**
- * public/js/showcase-video.js  v1.1 (Optimized Performance)
- * ==========================================================
- * High-Performance Video Showcase Player
- * - Zero CPU/GPU idle: RAF loop sleeps automatically when not hovered or offscreen
- * - Just-in-Time Lazy Loading: Video stream only loads when approaching viewport (saves 4.6MB on load)
- * - Auto-pauses decoding when scrolled out of view or tab is hidden
- * - Fluid spring-damped magnetic cursor tracking (60/120 FPS)
- * - Full touch & mobile responsive support
- */
+
 
 (function () {
   'use strict';
@@ -23,11 +14,9 @@
 
     if (!wrapEl || !videoEl || !pillEl) return;
 
-    // Icons SVG templates (Enlarged)
     const PLAY_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3" /></svg>';
     const PAUSE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
 
-    // Physics Lerp State
     let mouseX = -9999;
     let mouseY = -9999;
     let lerpX = -9999;
@@ -46,7 +35,6 @@
 
     const isTouchDevice = () => window.matchMedia('(hover: none), (max-width: 768px)').matches;
 
-    // ── 1. Just-in-Time Lazy Video Stream Loader ──
     function ensureVideoLoaded() {
       if (videoLoaded) return;
       const dataSrc = videoEl.getAttribute('data-src');
@@ -57,7 +45,6 @@
       videoLoaded = true;
     }
 
-    // ── 2. On-Demand RAF Follower Loop (Zero Waste) ──
     function startFollowerLoop() {
       if (isTouchDevice()) return;
       if (!rafId) {
@@ -92,7 +79,7 @@
       } else {
         currentScale += (0.6 - currentScale) * 0.15;
         currentOpacity += (0 - currentOpacity) * 0.15;
-        // When completely faded, kill the RAF loop to save 100% CPU/GPU
+        
         if (currentOpacity < 0.005) {
           currentOpacity = 0;
           lerpX = -9999;
@@ -109,7 +96,6 @@
       rafId = requestAnimationFrame(renderFollower);
     }
 
-    // ── 3. Pointer Listeners ──
     wrapEl.addEventListener('mouseenter', (e) => {
       if (isTouchDevice()) return;
       const rect = wrapEl.getBoundingClientRect();
@@ -140,7 +126,7 @@
       isPressing = false;
       targetOpacity = 0;
       targetScale = 0.6;
-      // Let it fade out, renderFollower will stop itself once opacity hits 0
+      
     });
 
     wrapEl.addEventListener('mousedown', (e) => {
@@ -152,7 +138,6 @@
       isPressing = false;
     });
 
-    // ── 4. Playback Management ──
     function updatePillState() {
       if (videoEl.paused) {
         if (iconEl) iconEl.innerHTML = PLAY_SVG;
@@ -189,7 +174,6 @@
     videoEl.addEventListener('pause', updatePillState);
     videoEl.addEventListener('ended', updatePillState);
 
-    // Throttled progress bar updates (only write DOM when diff > 0.2%)
     videoEl.addEventListener('timeupdate', () => {
       if (!progressFill || !videoEl.duration) return;
       const pct = (videoEl.currentTime / videoEl.duration) * 100;
@@ -199,7 +183,6 @@
       }
     });
 
-    // ── 5. Sound Controls ──
     function updateSoundIcons(isMuted) {
       if (!soundBtn) return;
       const mutedSvg = soundBtn.querySelector('.v-sound-muted');
@@ -219,7 +202,6 @@
       updateSoundIcons(videoEl.muted);
     }
 
-    // ── 6. IntersectionObserver (Lazy Load & Power Saver) ──
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -230,7 +212,7 @@
               videoEl.play().catch(() => {});
             }
           } else {
-            // Free decoding thread when offscreen
+            
             if (!videoEl.paused) {
               videoEl.pause();
             }
@@ -239,7 +221,7 @@
         });
       }, {
         threshold: 0.15,
-        rootMargin: '250px 0px 250px 0px' // Preload 250px before entering screen
+        rootMargin: '250px 0px 250px 0px' 
       });
 
       observer.observe(wrapEl);
@@ -247,7 +229,6 @@
       ensureVideoLoaded();
     }
 
-    // ── 7. Page Visibility Listener (Pause on Tab Switch) ──
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         if (!videoEl.paused) videoEl.pause();

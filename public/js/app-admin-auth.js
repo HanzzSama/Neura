@@ -1,15 +1,10 @@
-/**
- * public/js/app-admin-auth.js
- * ===========================
- * Role: Admin (Administrator & ML Engineer)
- * Admin 2FA OTP Authentication & Session Validation (@neura.dr.id).
- */
+
 
 async function verifyAdminSessionToken() {
   const token = localStorage.getItem('neura_admin_token') || '';
 
   try {
-    // Mengirim cookie sesi neura_session secara otomatis; token dikirim sebagai fallback
+    
     const res = await fetchJSON('/api/admin/verify-session', 'POST', { token });
     if (res && res.valid) {
       localStorage.setItem('neura_admin_authenticated', 'true');
@@ -60,7 +55,7 @@ async function verifyAdminOtp(email, otp) {
 async function logoutAdmin() {
   const token = localStorage.getItem('neura_admin_token') || '';
   try {
-    // Invalidate session di backend dan hapus HTTPOnly cookie
+    
     await fetchJSON('/api/admin/logout', 'POST', { token });
   } catch (e) { }
 

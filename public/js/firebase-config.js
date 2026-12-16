@@ -1,16 +1,9 @@
-/**
- * public/js/firebase-config.js
- * Inisialisasi Firebase Authentication & Cloud Firestore untuk Neura AI.
- * 
- * Mendukung konfigurasi otomatis dari server /api/firebase-config atau
- * dari window.FIREBASE_CONFIG / fallback lokal.
- */
+
 
 (function () {
   'use strict';
 
-  // Fallback configuration template.
-  // Anda dapat mengisi kredensial di file .env atau langsung di objek ini:
+  
   var DEFAULT_CONFIG = {
     apiKey: "AIzaSyD8XfBnr37fKwudLuJRWRAi2wMjU9KG838",
     authDomain: "neura-f20b9.firebaseapp.com",
@@ -35,7 +28,7 @@
     if (initPromise) return initPromise;
 
     initPromise = new Promise(function (resolve) {
-      // Coba fetch dari server /api/firebase-config, dengan fallback langsung ke DEFAULT_CONFIG
+      
       fetch('/api/firebase-config')
         .then(function (res) {
           if (!res.ok) return DEFAULT_CONFIG;
@@ -103,7 +96,6 @@
     return initPromise;
   }
 
-  // Expose global module
   window.NeuraFirebase = {
     init: initFirebase,
     get app() { return app; },
@@ -117,6 +109,5 @@
     isConfigured: function () { return isInitialized; }
   };
 
-  // Start initialization immediately
   initFirebase();
 })();

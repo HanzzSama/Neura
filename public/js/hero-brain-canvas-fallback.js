@@ -1,15 +1,8 @@
-/**
- * public/js/hero-brain-canvas-fallback.js  v1.7
- * =================================================
- * Main-thread fallback renderer for browsers that do NOT support OffscreenCanvas Worker.
- * Identical rendering logic to brain-canvas-worker.js but runs on the main thread.
- * Loaded dynamically by hero-brain-canvas.js v2.0 only when needed.
- */
+
 
 (function () {
   'use strict';
 
-  // Skip if already initialized by GPU worker path (canvas control was transferred)
   const canvas = document.getElementById('hero-brain-canvas');
   if (!canvas || canvas._brainFallbackInit) return;
   canvas._brainFallbackInit = true;
