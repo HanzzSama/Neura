@@ -47,7 +47,7 @@ def handle_command(sdk: NeuraSDK, text: str) -> bool:
         return False
     if low == "/clear":
         os.system("cls" if sys.platform == "win32" else "clear")
-        print(banner())
+        print(banner(sdk.active_model["name"]))
         return True
     if low == "/help":
         print(HELP_TEXT)
@@ -115,14 +115,58 @@ def handle_command(sdk: NeuraSDK, text: str) -> bool:
         return True
     if low.startswith("/predict"):
         raw = cmd[len("/predict"):].strip()
-        if not raw:
-            print(f"{MUTED}Masukkan JSON fitur (contoh: {{\"Age\":72,\"MMSE\":18,...}}):{RESET}")
-            raw = input("json> ").strip()
-        try:
-            features = json.loads(raw)
-        except json.JSONDecodeError as exc:
-            print_error(f"JSON tidak valid: {exc}")
-            return True
+        if raw:
+            try:
+                features = json.loads(raw)
+            except json.JSONDecodeError as exc:
+                print_error(f"JSON tidak valid: {exc}")
+                return True
+        else:
+            defaults = {
+                "Age": 70, "Gender": 0, "Ethnicity": 0, "EducationLevel": 2,
+                "BMI": 24.5, "Smoking": 0, "AlcoholConsumption": 2.0,
+                "PhysicalActivity": 5.0, "DietQuality": 6.0, "SleepQuality": 7.0,
+                "FamilyHistoryAlzheimers": 0, "CardiovascularDisease": 0,
+                "Diabetes": 0, "Depression": 0, "HeadInjury": 0, "Hypertension": 0,
+                "SystolicBP": 120, "DiastolicBP": 80, "CholesterolTotal": 200.0,
+                "CholesterolLDL": 110.0, "CholesterolHDL": 55.0, "CholesterolTriglycerides": 130.0,
+                "MMSE": 25.0, "FunctionalAssessment": 7.0, "MemoryComplaints": 0,
+                "BehavioralProblems": 0, "ADL": 7.0, "Confusion": 0,
+                "Disorientation": 0, "PersonalityChanges": 0,
+                "DifficultyCompletingTasks": 0, "Forgetfulness": 0,
+            }
+            prompts = [
+                ("Age", "umur", int),
+                ("Gender", "jenis kelamin (0=L, 1=P)", int),
+                ("_height_cm", "tinggi badan (cm)", float),
+                ("_weight_kg", "berat badan (kg)", float),
+                ("SystolicBP", "tekanan darah sistolik", int),
+                ("DiastolicBP", "tekanan darah diastolik", int),
+                ("MMSE", "skor mmse (0-30)", float),
+                ("FunctionalAssessment", "functional assessment (0-10)", float),
+                ("ADL", "skor adl (0-10)", float),
+                ("MemoryComplaints", "keluhan memori (0=Tidak, 1=Ya)", int),
+                ("Forgetfulness", "sering lupa (0=Tidak, 1=Ya)", int),
+                ("FamilyHistoryAlzheimers", "riwayat keluarga alzheimer (0=Tidak, 1=Ya)", int),
+            ]
+            print(f"\n{TERRACOTTA}Input Data Pasien{RESET}")
+            features = dict(defaults)
+            height_cm, weight_kg = None, None
+            for key, label, cast in prompts:
+                val = input(f"{CYAN}{label}>{RESET} ").strip()
+                if val:
+                    try:
+                        parsed = cast(val)
+                        if key == "_height_cm":
+                            height_cm = parsed
+                        elif key == "_weight_kg":
+                            weight_kg = parsed
+                        else:
+                            features[key] = parsed
+                    except ValueError:
+                        pass
+            if height_cm and weight_kg and height_cm > 0:
+                features["BMI"] = round(weight_kg / ((height_cm / 100.0) ** 2), 2)
         res = sdk.predict(features)
         if "error" in res:
             print_error(res["error"])
@@ -164,7 +208,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
     os.system("cls" if sys.platform == "win32" else "clear")
-    print(banner())
+    print(banner(sdk.active_model["name"]))
     while True:
         try:
             line = input(f"{GREEN}neura>{RESET} ").strip()
