@@ -553,6 +553,7 @@ Di dalam Workspace AI ([http://localhost:5000/app](http://localhost:5000/app)), 
 
 ### 1. Sumber Data Primer
 
+- **Sumber Referensi (Kaggle):** [Alzheimer's Disease Prediction — Kaggle](https://www.kaggle.com/code/adhamtarek147/alzheimer-s-disease-prediction#-Alzheimer's-Analysis-and-Prediction-)
 - **Berkas Utama:** `database/datasets/alzheimers_disease_data.csv`
 - **Volume Total:** **2.149 baris** data dengan **35 kolom** (`PatientID`, **32 fitur biomarker**, `Diagnosis`, dan `DoctorInCharge`).
 - **6 Domain Biomarker (32 Fitur):**
