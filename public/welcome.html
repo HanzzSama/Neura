@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css?v=1">
-  <link rel="stylesheet" href="/css/welcome.css?v=89">
+  <link rel="stylesheet" href="/css/welcome.css?v=92">
   <link rel="stylesheet" href="/css/template.css?v=1.2">
   <link rel="stylesheet" href="/css/dynamic-island.css?v=70">
   <link rel="stylesheet" href="/css/smooth-scroll.css?v=44">
@@ -1020,6 +1020,9 @@
         </div>
 
         <div class="neura-cards-col">
+          <div class="neura-mobile-preview" id="neura-mobile-preview">
+            <img id="neura-mobile-preview-img" src="/assets/mobile-card-proses.png" alt="Preview Arsitektur Neura AI" />
+          </div>
           <!-- Card 1: Pemrosesan Input -> Output Model -->
           <article class="neura-visual-card" id="neura-card-1" data-acc-index="0">
             <div class="neura-vc-header">
@@ -1639,6 +1642,26 @@
         }
         .neura-faq-item::before {
           left: -10px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .neura-faq-section {
+          padding: 56px 16px 72px;
+        }
+        .neura-faq-title {
+          font-size: 1.75rem;
+        }
+        .neura-faq-tab {
+          padding: 5px 12px;
+          font-size: 12.5px;
+        }
+        .neura-faq-q {
+          font-size: 15.5px;
+          padding: 18px 0;
+        }
+        .neura-faq-a p {
+          font-size: 14.5px;
         }
       }
     </style>
@@ -2547,8 +2570,24 @@
       const cards = Array.from(document.querySelectorAll('.neura-cards-col .neura-visual-card'));
       if (!accItems.length || !cards.length) return;
 
+      const mobileImgs = [
+        '/assets/mobile-card-proses.png',
+        '/assets/mobile-card-data.png',
+        '/assets/mobile-card-statistik.png'
+      ];
+      let currentMobileIdx = 0;
+
       function setActive(index) {
         accItems.forEach((item, i) => item.classList.toggle('is-active', i === index));
+        const mImg = document.getElementById('neura-mobile-preview-img');
+        if (mImg && mobileImgs[index] && currentMobileIdx !== index) {
+          currentMobileIdx = index;
+          mImg.style.opacity = '0';
+          setTimeout(function () {
+            mImg.src = mobileImgs[index];
+            mImg.style.opacity = '1';
+          }, 160);
+        }
       }
 
       accItems.forEach((item, idx) => {
@@ -2579,8 +2618,24 @@
             bestIdx = idx;
           }
         });
-        const stickyCol = document.querySelector('.neura-sticky-col');
         const showcaseSec = document.getElementById('security');
+        if (window.innerWidth <= 960 && showcaseSec) {
+          const sr = showcaseSec.getBoundingClientRect();
+          const total = Math.max(1, sr.height - window.innerHeight);
+          const scrolled = Math.max(0, Math.min(total, 72 - sr.top));
+          const ratio = scrolled / total;
+          const mIdx = ratio < 0.34 ? 0 : (ratio < 0.68 ? 1 : 2);
+          const segStart = mIdx === 0 ? 0 : (mIdx === 1 ? 0.34 : 0.68);
+          const segLen = mIdx === 0 ? 0.34 : (mIdx === 1 ? 0.34 : 0.32);
+          const segP = Math.max(0, Math.min(100, ((ratio - segStart) / segLen) * 100));
+          setActive(mIdx);
+          accItems.forEach(function (it, idx) {
+            const bar = it.querySelector('.neura-acc-progress');
+            if (bar) bar.style.width = (idx === mIdx && sr.top <= 74) ? segP.toFixed(1) + '%' : '0%';
+          });
+          return;
+        }
+        const stickyCol = document.querySelector('.neura-sticky-col');
         if (showcaseSec) {
           const sr = showcaseSec.getBoundingClientRect();
           const inZone = sr.top <= window.innerHeight * 0.45 && sr.bottom >= window.innerHeight * 0.35;
