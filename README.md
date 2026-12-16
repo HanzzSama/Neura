@@ -551,17 +551,71 @@ Di dalam Workspace AI ([http://localhost:5000/app](http://localhost:5000/app)), 
 
 ## 📊 Dataset & Model Machine Learning
 
-### Sumber Data Primer
+### 1. Sumber Data Primer
 
-- **Berkas:** `database/datasets/alzheimers_disease_data.csv`
-- **Volume:** 2.149 baris rekam medis pasien dengan 35 kolom data.
-- **Kategori Biomarker:** Demografi (Usia, Gender, Edukasi), Penilaian Kognitif (MMSE, ADL, Fungsional), Pemeriksaan Klinis (Tekanan Darah, Kolesterol, BMI), dan Riwayat Medis (Diabetes, Hipertensi, Genetik).
+- **Berkas Utama:** `database/datasets/alzheimers_disease_data.csv`
+- **Volume Total:** **2.149 baris** data dengan **35 kolom** (`PatientID`, **32 fitur biomarker**, `Diagnosis`, dan `DoctorInCharge`).
+- **6 Domain Biomarker (32 Fitur):**
+  1. **Demografi:** Usia (`Age`), Jenis Kelamin (`Gender`), Etnis (`Ethnicity`), Tingkat Pendidikan (`EducationLevel`), `BMI`.
+  2. **Gaya Hidup:** Merokok (`Smoking`), Konsumsi Alkohol (`AlcoholConsumption`), Aktivitas Fisik (`PhysicalActivity`), Kualitas Diet (`DietQuality`), Kualitas Tidur (`SleepQuality`).
+  3. **Riwayat Medis:** Riwayat Keluarga (`FamilyHistoryAlzheimers`), Kardiovaskular (`CardiovascularDisease`), Diabetes (`Diabetes`), Depresi (`Depression`), Cedera Kepala (`HeadInjury`), Hipertensi (`Hypertension`).
+  4. **Pemeriksaan Klinis:** Sistolik (`SystolicBP`), Diastolik (`DiastolicBP`), Kolesterol Total, `LDL`, `HDL`, Trigliserida.
+  5. **Kognitif & Fungsional:** Skor `MMSE` (0–30), `FunctionalAssessment` (0–10), `ADL` (0–10).
+  6. **Gejala Klinis:** Keluhan Memori, Masalah Perilaku, Kebingungan (`Confusion`), Disorientasi, Perubahan Kepribadian, Kesulitan Tugas, Pelupa (`Forgetfulness`).
 
-### Pure Python Tree Evaluator (Zero Native Overhead)
+---
 
-Model XGBoost dieksekusi secara deterministik menggunakan file checkpoint JSON (`storage/checkpoints/xgboost_alzheimers.json`) dengan traversal pohon biner murni:
-$$\text{Logit } z = \sum_{t=1}^{25} \text{LeafScore}_t(x) - 0.05$$
-$$\text{Probabilitas } P(\text{Alzheimer}) = \frac{1}{1 + e^{-z}}$$
+### 2. Pembagian Dataset (80% Training & 20% Testing) dengan Python
+
+Dari **2.149 baris** dataset original, data dibagi secara *stratified* agar proporsi kelas `Diagnosis` (`0` vs `1`) tetap seimbang di kedua subset:
+- **80% Data Latih (`alzheimers_training.csv`):** **1.719 baris** (untuk melatih model & 10-Fold Cross-Validation).
+- **20% Data Uji (`alzheimers_testing.csv`):** **430 baris** (untuk mengukur akurasi & ROC-AUC pada data yang belum pernah dilihat model).
+
+```python
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
+# 1. Muat dataset original (2.149 baris)
+df = pd.read_csv("database/datasets/alzheimers_disease_data.csv")
+
+# 2. Pisahkan 32 fitur biomarker (X) dan target Diagnosis (y)
+X = df.drop(columns=["PatientID", "Diagnosis", "DoctorInCharge"])
+y = df["Diagnosis"]
+
+# 3. Bagi 80% Training (1.719 baris) dan 20% Testing (430 baris)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.20,      # 20% untuk testing, 80% untuk training
+    random_state=42,     # Reproduksibilitas hasil
+    stratify=y           # Menjaga rasio kelas 0 dan 1 tetap seimbang
+)
+
+print(f"Total: {len(df)} | Train (80%): {len(X_train)} | Test (20%): {len(X_test)}")
+```
+
+---
+
+### 3. Rumus Penyelesaian Step-by-Step
+
+1. **Langkah 1 — Ekstraksi Vektor Fitur ($x \in \mathbb{R}^{32}$):**
+   Seluruh 32 nilai input pasien disusun menjadi vektor numerik $x = [x_1, x_2, \dots, x_{32}]$.
+2. **Langkah 2 — Traversal Ensemble 25 Pohon Keputusan (XGBoost):**
+   Model mengevaluasi vektor $x$ pada $T = 25$ pohon keputusan (`max_depth = 5`, `learning_rate = 0.15`) yang tersimpan di `storage/checkpoints/xgboost_alzheimers.json`. Setiap pohon menghasilkan skor daun (*leaf score*) $\text{LeafScore}_t(x)$.
+3. **Langkah 3 — Penjumlahan Logit ($z$):**
+   $$\text{Logit } z = \sum_{t=1}^{25} \text{LeafScore}_t(x) - 0.05$$
+4. **Langkah 4 — Transformasi Sigmoid menjadi Probabilitas Risiko:**
+   $$\text{Probabilitas } P(\text{Alzheimer}) = \frac{1}{1 + e^{-z}}$$
+   - Jika $P \ge 0.50$, model mengklasifikasikan risiko **Tinggi / Terindikasi** (`1`).
+   - Jika $P < 0.50$, model mengklasifikasikan risiko **Rendah / Tidak Terindikasi** (`0`).
+
+### 4. Metrik Evaluasi (`storage/reports/alzheimers_xgboost_metrics.json`)
+
+| Metrik Evaluasi | Nilai | Keterangan |
+| :--- | :--- | :--- |
+| **Test Accuracy** | `94.42%` | Akurasi pada 430 data uji (20%) |
+| **Test ROC-AUC** | `0.9314` | Kemampuan pemisahan kelas risiko |
+| **10-Fold CV Accuracy** | `95.21%` | Rata-rata validasi silang 10 lipatan |
+| **F1-Score** | `91.78%` | Keseimbangan Precision (`95.71%`) & Recall (`88.16%`) |
 
 ---
 
