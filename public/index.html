@@ -1718,45 +1718,69 @@
                     <span>Check Status</span>
                     <span class="qm-tag cl-code">/status</span>
                   </button>
+                  <div style="font-size:11px;font-weight:700;letter-spacing:0.04em;color:#8A857A;padding:6px 12px 4px;">DOKUMEN &amp; PORTABILITAS</div>
+                  <button type="button" class="qm-item cl-dropdown-item"
+                    onclick="exportPatientDocument();closeQuickMenu()">
+                    <span style="display:inline-flex;align-items:center;gap:8px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      <span>Export Dokumen Pasien</span>
+                    </span>
+                    <span class="qm-tag cl-code">.json</span>
+                  </button>
+                  <button type="button" class="qm-item cl-dropdown-item"
+                    onclick="document.getElementById('neura-import-doc-input').click();closeQuickMenu()">
+                    <span style="display:inline-flex;align-items:center;gap:8px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      <span>Import Dokumen Pasien</span>
+                    </span>
+                    <span class="qm-tag cl-code">.json</span>
+                  </button>
+                  <button type="button" class="qm-item cl-dropdown-item"
+                    onclick="if(window.printConsultationDoc)printConsultationDoc();closeQuickMenu()">
+                    <span style="display:inline-flex;align-items:center;gap:8px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                      <span>Cetak Dokumen</span>
+                    </span>
+                    <span class="qm-tag cl-code">PDF</span>
+                  </button>
+                  <div style="border-top:1px solid rgba(138,133,122,0.2);margin:6px 8px 4px;"></div>
+                  <div style="font-size:11px;font-weight:700;letter-spacing:0.04em;color:#8A857A;padding:4px 12px;">AKSI &amp; PERINTAH ML</div>
                   <button type="button" class="qm-item cl-dropdown-item"
                     onclick="submitCommand('/profile');closeQuickMenu()">
-                    <span>Data Diri Pasien</span>
-                    <span class="qm-tag cl-code">/profile</span>
+                    <span style="display:inline-flex;align-items:center;gap:8px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      <span>Edit Data Diri &amp; Biomarker</span>
+                    </span>
+                  </button>
+                  <div style="border-top:1px solid rgba(138,133,122,0.2);margin:6px 8px 4px;"></div>
+                  <div style="font-size:11px;font-weight:700;letter-spacing:0.04em;color:#8A857A;padding:4px 12px;">SISTEM &amp; PREFERENSI</div>
+                  <button type="button" class="qm-item cl-dropdown-item"
+                    onclick="if(window.startNewChat)startNewChat();closeQuickMenu()">
+                    <span style="display:inline-flex;align-items:center;gap:8px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      <span>Percakapan Baru</span>
+                    </span>
                   </button>
                   <button type="button" class="qm-item cl-dropdown-item"
-                    onclick="submitCommand('/predict');closeQuickMenu()">
-                    <span>Run Prediction</span>
-                    <span class="qm-tag cl-code">/predict</span>
+                    onclick="if(window.openModelModal)openModelModal();closeQuickMenu()">
+                    <span style="display:inline-flex;align-items:center;gap:8px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+                      <span>Spesifikasi Model AI</span>
+                    </span>
                   </button>
                   <button type="button" class="qm-item cl-dropdown-item"
-                    onclick="submitCommand('/train 5');closeQuickMenu()">
-                    <span>Train 5 Epochs</span>
-                    <span class="qm-tag cl-code">/train 5</span>
+                    onclick="if(window.toggleTheme)toggleTheme();closeQuickMenu()">
+                    <span style="display:inline-flex;align-items:center;gap:8px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                      <span>Ganti Tema</span>
+                    </span>
                   </button>
                   <button type="button" class="qm-item cl-dropdown-item"
-                    onclick="submitCommand('/eval');closeQuickMenu()">
-                    <span>Evaluate Model</span>
-                    <span class="qm-tag cl-code">/eval</span>
-                  </button>
-                  <button type="button" class="qm-item cl-dropdown-item"
-                    onclick="submitCommand('/progress');closeQuickMenu()">
-                    <span>Live Progress</span>
-                    <span class="qm-tag cl-code">/progress</span>
-                  </button>
-                  <button type="button" class="qm-item cl-dropdown-item"
-                    onclick="submitCommand('/help');closeQuickMenu()">
-                    <span>Command List</span>
-                    <span class="qm-tag cl-code">/help</span>
-                  </button>
-                  <button type="button" class="qm-item cl-dropdown-item"
-                    onclick="if(window.openVoiceChat)window.openVoiceChat();closeQuickMenu()">
-                    <span>Voice Room</span>
-                    <span class="qm-tag cl-code">/voice</span>
-                  </button>
-                  <button type="button" class="qm-item cl-dropdown-item"
-                    onclick="submitCommand('/konsul');closeQuickMenu()">
-                    <span>Konsultasi Klinis</span>
-                    <span class="qm-tag cl-code">/konsul</span>
+                    onclick="var b=document.getElementById('neura-help-fab');if(b)b.click();closeQuickMenu()">
+                    <span style="display:inline-flex;align-items:center;gap:8px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                      <span>Pusat Bantuan &amp; FAQ</span>
+                    </span>
                   </button>
                   <button type="button" class="qm-item cl-dropdown-item"
                     onclick="submitCommand('/dokumen');closeQuickMenu()">

@@ -181,6 +181,10 @@ function renderRoleMLCommands(roleOverride = null) {
   // 3. Render Quick Menu in Chat Box
   const quickMenu = document.getElementById('quick-menu');
   if (quickMenu) {
+    // Keep the static Smart System & Data Features Menu defined in index.html
+    return;
+  }
+  if (quickMenu) {
     const allowedCommands = ML_COMMANDS_CONFIG.filter(item => item.roles.includes(currentRole));
     let qmHtml = '';
     allowedCommands.forEach(item => {
