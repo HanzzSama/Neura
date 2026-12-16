@@ -72747,5 +72747,2213 @@
       "DifficultyCompletingTasks": 0,
       "Forgetfulness": 0
     }
+  },
+  "NKS-26-2998-ALZ": {
+    "document_id": "DOC-NEURA-2026-2998",
+    "nakes_code": "NKS-26-2998-ALZ",
+    "created_at": "16 December 2026, 18:41 WIB",
+    "timestamp_iso": "2026-12-16T18:41:30.951114",
+    "status": "VALID_ACTIVE",
+    "patient": {
+      "name": "taden",
+      "id": "taden",
+      "age": 19,
+      "gender": "Laki-laki (0)",
+      "bmi": 17.6,
+      "systolic_bp": 119,
+      "diastolic_bp": 80,
+      "source": "user_profile"
+    },
+    "cognitive_scores": {
+      "mmse": 25.0,
+      "adl": 7.0,
+      "functional_assessment": 7.0
+    },
+    "prediction": {
+      "model_name": "XGBoost 3.x (25 Trees • 10-Fold CV RapidMiner)",
+      "ml_label": 0,
+      "ml_label_name": "Diagnosis = 0 (Non-Alzheimer's / Negative)",
+      "ml_label_badge": "Diagnosis = 0",
+      "diagnosis_label": "Non-Alzheimer's",
+      "is_positive": false,
+      "risk_level": "Low Risk (Negative)",
+      "risk_level_id": "Risiko Rendah (Negatif)",
+      "probability": 11.65,
+      "probability_positive": 11.65,
+      "probability_negative": 88.35,
+      "confidence": "88.3%",
+      "calculation_details": {
+        "raw_logit_z": -2.0259,
+        "base_margin": 0.0002,
+        "sum_tree_weights": -2.0261,
+        "num_trees": 25,
+        "formula": "σ(z) = 1 / (1 + exp(-z))",
+        "latex_formula": "P(\\text{Diagnosis}=1) = \\frac{1}{1 + e^{-z}}",
+        "formula_evaluated": "P(1) = 1 / (1 + e^(--2.0259)) = 11.65%",
+        "math_steps": "z = base_margin + Σ(w_tree) = 0.0002 - 2.0261 = -2.0259\nP(Diagnosis=1) = σ(z) = 1 / (1 + e^(-(-2.0259))) = 0.1165 (11.65%)\nP(Diagnosis=0) = 1 - P(Diagnosis=1) = 0.8835 (88.35%)",
+        "top_positive_drivers": [
+          {
+            "feature": "DietQuality",
+            "impact": 0.0968,
+            "impact_abs": 0.0968
+          },
+          {
+            "feature": "PhysicalActivity",
+            "impact": 0.0391,
+            "impact_abs": 0.0391
+          },
+          {
+            "feature": "SleepQuality",
+            "impact": 0.0265,
+            "impact_abs": 0.0265
+          },
+          {
+            "feature": "Age",
+            "impact": 0.0155,
+            "impact_abs": 0.0155
+          },
+          {
+            "feature": "BMI",
+            "impact": 0.0116,
+            "impact_abs": 0.0116
+          }
+        ],
+        "top_protective_drivers": [
+          {
+            "feature": "BehavioralProblems",
+            "impact": -0.5267,
+            "impact_abs": 0.5267
+          },
+          {
+            "feature": "MemoryComplaints",
+            "impact": -0.4852,
+            "impact_abs": 0.4852
+          },
+          {
+            "feature": "FunctionalAssessment",
+            "impact": -0.4522,
+            "impact_abs": 0.4522
+          },
+          {
+            "feature": "MMSE",
+            "impact": -0.3668,
+            "impact_abs": 0.3668
+          }
+        ]
+      },
+      "rapidminer_tree": {
+        "diagnosis": 0,
+        "label": "Non-Alzheimer",
+        "confidence": 96.1,
+        "leaf_counts": {
+          "0": 394,
+          "1": 16
+        },
+        "rule_path": "MMSE > 24.010 -> FunctionalAssessment <= 9.894",
+        "source": "RapidMiner modelML.rmp (Rule Tree)"
+      },
+      "consensus": {
+        "agreement": true,
+        "status": "Konsisten (XGBoost & RapidMiner sejalan)",
+        "xgboost_prediction": 0,
+        "rapidminer_prediction": 0
+      },
+      "symptom_summary": {
+        "items": {
+          "MemoryComplaints": {
+            "name": "Keluhan Memori / Sering Lupa",
+            "val": 0,
+            "desc": "Kesulitan mengingat informasi baru atau percakapan baru-baru ini"
+          },
+          "BehavioralProblems": {
+            "name": "Gangguan Perilaku / Emosi",
+            "val": 0,
+            "desc": "Agitasi, kecemasan, atau respon emosional tak biasa"
+          },
+          "Confusion": {
+            "name": "Kebingungan Mental",
+            "val": 1,
+            "desc": "Sulit memproses instruksi atau bingung dalam alur berpikir"
+          },
+          "Disorientation": {
+            "name": "Disorientasi Waktu & Tempat",
+            "val": 0,
+            "desc": "Lupa tanggal, musim, atau tersesat di tempat yang dikenal"
+          },
+          "PersonalityChanges": {
+            "name": "Perubahan Kepribadian",
+            "val": 0,
+            "desc": "Penarikan diri dari sosial atau perubahan watak drastis"
+          },
+          "DifficultyCompletingTasks": {
+            "name": "Sulit Menyelesaikan Tugas Rutin",
+            "val": 0,
+            "desc": "Kesulitan menyusun rencana atau mengurus keuangan/tugas rumah"
+          },
+          "Forgetfulness": {
+            "name": "Sering Lupa Menaruh Barang",
+            "val": 0,
+            "desc": "Menaruh barang di tempat janggal dan tidak dapat menelusuri kembali"
+          }
+        },
+        "active_count": 1,
+        "total_count": 7,
+        "active_percentage": 14.3,
+        "has_cognitive_alert": false
+      }
+    },
+    "biomarkers_breakdown": [
+      {
+        "category": "Demografi & Fisik",
+        "items": [
+          {
+            "name": "Usia",
+            "label": "Usia",
+            "value": "19 tahun",
+            "normal": "18 - 100 thn",
+            "status": "Normal"
+          },
+          {
+            "name": "Jenis Kelamin",
+            "label": "Jenis Kelamin",
+            "value": "Laki-laki (0)",
+            "normal": "—",
+            "status": "Normal"
+          },
+          {
+            "name": "Indeks Massa Tubuh (BMI)",
+            "label": "Indeks Massa Tubuh (BMI)",
+            "value": "17.6 kg/m²",
+            "normal": "18.5 - 24.9 kg/m²",
+            "status": "Waspada"
+          },
+          {
+            "name": "Tingkat Pendidikan",
+            "label": "Tingkat Pendidikan",
+            "value": "Level 2",
+            "normal": "Level 0 - 3",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Kognitif & Fungsional",
+        "items": [
+          {
+            "name": "Mini-Mental State Exam (MMSE)",
+            "label": "Mini-Mental State Exam (MMSE)",
+            "value": "25.0 / 30",
+            "normal": "24 - 30",
+            "status": "Normal"
+          },
+          {
+            "name": "Activities of Daily Living (ADL)",
+            "label": "Activities of Daily Living (ADL)",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          },
+          {
+            "name": "Functional Assessment",
+            "label": "Functional Assessment",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Vaskular & Lipid",
+        "items": [
+          {
+            "name": "Tekanan Darah",
+            "label": "Tekanan Darah",
+            "value": "119/80 mmHg",
+            "normal": "90/60 - 120/80 mmHg",
+            "status": "Normal"
+          },
+          {
+            "name": "Kolesterol Total",
+            "label": "Kolesterol Total",
+            "value": "200.0 mg/dL",
+            "normal": "< 200 mg/dL",
+            "status": "Waspada"
+          },
+          {
+            "name": "LDL / HDL",
+            "label": "LDL / HDL",
+            "value": "100.0 / 50.0 mg/dL",
+            "normal": "LDL < 100 · HDL ≥ 40",
+            "status": "Normal"
+          },
+          {
+            "name": "Trigliserida",
+            "label": "Trigliserida",
+            "value": "150.0 mg/dL",
+            "normal": "< 150 mg/dL",
+            "status": "Waspada"
+          }
+        ]
+      }
+    ],
+    "all_32_biomarkers": {
+      "Age": 19,
+      "Gender": "Laki-laki (0)",
+      "Ethnicity": 1,
+      "EducationLevel": 2,
+      "BMI": 17.6,
+      "Smoking": 1,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 8.0,
+      "DietQuality": 0.0,
+      "SleepQuality": 6.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 119,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 1,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    },
+    "symptom_summary": {
+      "items": {
+        "MemoryComplaints": {
+          "name": "Keluhan Memori / Sering Lupa",
+          "val": 0,
+          "desc": "Kesulitan mengingat informasi baru atau percakapan baru-baru ini"
+        },
+        "BehavioralProblems": {
+          "name": "Gangguan Perilaku / Emosi",
+          "val": 0,
+          "desc": "Agitasi, kecemasan, atau respon emosional tak biasa"
+        },
+        "Confusion": {
+          "name": "Kebingungan Mental",
+          "val": 1,
+          "desc": "Sulit memproses instruksi atau bingung dalam alur berpikir"
+        },
+        "Disorientation": {
+          "name": "Disorientasi Waktu & Tempat",
+          "val": 0,
+          "desc": "Lupa tanggal, musim, atau tersesat di tempat yang dikenal"
+        },
+        "PersonalityChanges": {
+          "name": "Perubahan Kepribadian",
+          "val": 0,
+          "desc": "Penarikan diri dari sosial atau perubahan watak drastis"
+        },
+        "DifficultyCompletingTasks": {
+          "name": "Sulit Menyelesaikan Tugas Rutin",
+          "val": 0,
+          "desc": "Kesulitan menyusun rencana atau mengurus keuangan/tugas rumah"
+        },
+        "Forgetfulness": {
+          "name": "Sering Lupa Menaruh Barang",
+          "val": 0,
+          "desc": "Menaruh barang di tempat janggal dan tidak dapat menelusuri kembali"
+        }
+      },
+      "active_count": 1,
+      "total_count": 7,
+      "active_percentage": 14.3,
+      "has_cognitive_alert": false
+    },
+    "recommendations": [
+      "Lakukan pemantauan fungsi kognitif berkala minimal 1 kali setiap 6 bulan.",
+      "Terapkan diet neuroprotektif (Mediterranean-DASH Diet Intervention for Neurodegenerative Delay / MIND Diet).",
+      "Rutin melakukan stimulasi otak (membaca kritis, teka-teki, interaksi sosial aktif) minimal 30 menit sehari.",
+      "Bawa dan serahkan Kode Konsultasi Nakes ini ke Dokter Spesialis Saraf / Neurologi di Faskes rujukan untuk pemeriksaan lanjutan (MoCA, MRI Brain, atau PET Scan jika diindikasikan)."
+    ],
+    "verification_hash": "SHA256-890F2C57BEA08AB9",
+    "source": "user_profile",
+    "raw_features": {
+      "Age": 19,
+      "Gender": 0,
+      "Ethnicity": 1,
+      "EducationLevel": 2,
+      "BMI": 17.6,
+      "Smoking": 1,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 8.0,
+      "DietQuality": 0.0,
+      "SleepQuality": 6.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 119,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 1,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    }
+  },
+  "DOC-NEURA-2026-2998": {
+    "document_id": "DOC-NEURA-2026-2998",
+    "nakes_code": "NKS-26-2998-ALZ",
+    "created_at": "16 December 2026, 18:41 WIB",
+    "timestamp_iso": "2026-12-16T18:41:30.951114",
+    "status": "VALID_ACTIVE",
+    "patient": {
+      "name": "taden",
+      "id": "taden",
+      "age": 19,
+      "gender": "Laki-laki (0)",
+      "bmi": 17.6,
+      "systolic_bp": 119,
+      "diastolic_bp": 80,
+      "source": "user_profile"
+    },
+    "cognitive_scores": {
+      "mmse": 25.0,
+      "adl": 7.0,
+      "functional_assessment": 7.0
+    },
+    "prediction": {
+      "model_name": "XGBoost 3.x (25 Trees • 10-Fold CV RapidMiner)",
+      "ml_label": 0,
+      "ml_label_name": "Diagnosis = 0 (Non-Alzheimer's / Negative)",
+      "ml_label_badge": "Diagnosis = 0",
+      "diagnosis_label": "Non-Alzheimer's",
+      "is_positive": false,
+      "risk_level": "Low Risk (Negative)",
+      "risk_level_id": "Risiko Rendah (Negatif)",
+      "probability": 11.65,
+      "probability_positive": 11.65,
+      "probability_negative": 88.35,
+      "confidence": "88.3%",
+      "calculation_details": {
+        "raw_logit_z": -2.0259,
+        "base_margin": 0.0002,
+        "sum_tree_weights": -2.0261,
+        "num_trees": 25,
+        "formula": "σ(z) = 1 / (1 + exp(-z))",
+        "latex_formula": "P(\\text{Diagnosis}=1) = \\frac{1}{1 + e^{-z}}",
+        "formula_evaluated": "P(1) = 1 / (1 + e^(--2.0259)) = 11.65%",
+        "math_steps": "z = base_margin + Σ(w_tree) = 0.0002 - 2.0261 = -2.0259\nP(Diagnosis=1) = σ(z) = 1 / (1 + e^(-(-2.0259))) = 0.1165 (11.65%)\nP(Diagnosis=0) = 1 - P(Diagnosis=1) = 0.8835 (88.35%)",
+        "top_positive_drivers": [
+          {
+            "feature": "DietQuality",
+            "impact": 0.0968,
+            "impact_abs": 0.0968
+          },
+          {
+            "feature": "PhysicalActivity",
+            "impact": 0.0391,
+            "impact_abs": 0.0391
+          },
+          {
+            "feature": "SleepQuality",
+            "impact": 0.0265,
+            "impact_abs": 0.0265
+          },
+          {
+            "feature": "Age",
+            "impact": 0.0155,
+            "impact_abs": 0.0155
+          },
+          {
+            "feature": "BMI",
+            "impact": 0.0116,
+            "impact_abs": 0.0116
+          }
+        ],
+        "top_protective_drivers": [
+          {
+            "feature": "BehavioralProblems",
+            "impact": -0.5267,
+            "impact_abs": 0.5267
+          },
+          {
+            "feature": "MemoryComplaints",
+            "impact": -0.4852,
+            "impact_abs": 0.4852
+          },
+          {
+            "feature": "FunctionalAssessment",
+            "impact": -0.4522,
+            "impact_abs": 0.4522
+          },
+          {
+            "feature": "MMSE",
+            "impact": -0.3668,
+            "impact_abs": 0.3668
+          }
+        ]
+      },
+      "rapidminer_tree": {
+        "diagnosis": 0,
+        "label": "Non-Alzheimer",
+        "confidence": 96.1,
+        "leaf_counts": {
+          "0": 394,
+          "1": 16
+        },
+        "rule_path": "MMSE > 24.010 -> FunctionalAssessment <= 9.894",
+        "source": "RapidMiner modelML.rmp (Rule Tree)"
+      },
+      "consensus": {
+        "agreement": true,
+        "status": "Konsisten (XGBoost & RapidMiner sejalan)",
+        "xgboost_prediction": 0,
+        "rapidminer_prediction": 0
+      },
+      "symptom_summary": {
+        "items": {
+          "MemoryComplaints": {
+            "name": "Keluhan Memori / Sering Lupa",
+            "val": 0,
+            "desc": "Kesulitan mengingat informasi baru atau percakapan baru-baru ini"
+          },
+          "BehavioralProblems": {
+            "name": "Gangguan Perilaku / Emosi",
+            "val": 0,
+            "desc": "Agitasi, kecemasan, atau respon emosional tak biasa"
+          },
+          "Confusion": {
+            "name": "Kebingungan Mental",
+            "val": 1,
+            "desc": "Sulit memproses instruksi atau bingung dalam alur berpikir"
+          },
+          "Disorientation": {
+            "name": "Disorientasi Waktu & Tempat",
+            "val": 0,
+            "desc": "Lupa tanggal, musim, atau tersesat di tempat yang dikenal"
+          },
+          "PersonalityChanges": {
+            "name": "Perubahan Kepribadian",
+            "val": 0,
+            "desc": "Penarikan diri dari sosial atau perubahan watak drastis"
+          },
+          "DifficultyCompletingTasks": {
+            "name": "Sulit Menyelesaikan Tugas Rutin",
+            "val": 0,
+            "desc": "Kesulitan menyusun rencana atau mengurus keuangan/tugas rumah"
+          },
+          "Forgetfulness": {
+            "name": "Sering Lupa Menaruh Barang",
+            "val": 0,
+            "desc": "Menaruh barang di tempat janggal dan tidak dapat menelusuri kembali"
+          }
+        },
+        "active_count": 1,
+        "total_count": 7,
+        "active_percentage": 14.3,
+        "has_cognitive_alert": false
+      }
+    },
+    "biomarkers_breakdown": [
+      {
+        "category": "Demografi & Fisik",
+        "items": [
+          {
+            "name": "Usia",
+            "label": "Usia",
+            "value": "19 tahun",
+            "normal": "18 - 100 thn",
+            "status": "Normal"
+          },
+          {
+            "name": "Jenis Kelamin",
+            "label": "Jenis Kelamin",
+            "value": "Laki-laki (0)",
+            "normal": "—",
+            "status": "Normal"
+          },
+          {
+            "name": "Indeks Massa Tubuh (BMI)",
+            "label": "Indeks Massa Tubuh (BMI)",
+            "value": "17.6 kg/m²",
+            "normal": "18.5 - 24.9 kg/m²",
+            "status": "Waspada"
+          },
+          {
+            "name": "Tingkat Pendidikan",
+            "label": "Tingkat Pendidikan",
+            "value": "Level 2",
+            "normal": "Level 0 - 3",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Kognitif & Fungsional",
+        "items": [
+          {
+            "name": "Mini-Mental State Exam (MMSE)",
+            "label": "Mini-Mental State Exam (MMSE)",
+            "value": "25.0 / 30",
+            "normal": "24 - 30",
+            "status": "Normal"
+          },
+          {
+            "name": "Activities of Daily Living (ADL)",
+            "label": "Activities of Daily Living (ADL)",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          },
+          {
+            "name": "Functional Assessment",
+            "label": "Functional Assessment",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Vaskular & Lipid",
+        "items": [
+          {
+            "name": "Tekanan Darah",
+            "label": "Tekanan Darah",
+            "value": "119/80 mmHg",
+            "normal": "90/60 - 120/80 mmHg",
+            "status": "Normal"
+          },
+          {
+            "name": "Kolesterol Total",
+            "label": "Kolesterol Total",
+            "value": "200.0 mg/dL",
+            "normal": "< 200 mg/dL",
+            "status": "Waspada"
+          },
+          {
+            "name": "LDL / HDL",
+            "label": "LDL / HDL",
+            "value": "100.0 / 50.0 mg/dL",
+            "normal": "LDL < 100 · HDL ≥ 40",
+            "status": "Normal"
+          },
+          {
+            "name": "Trigliserida",
+            "label": "Trigliserida",
+            "value": "150.0 mg/dL",
+            "normal": "< 150 mg/dL",
+            "status": "Waspada"
+          }
+        ]
+      }
+    ],
+    "all_32_biomarkers": {
+      "Age": 19,
+      "Gender": "Laki-laki (0)",
+      "Ethnicity": 1,
+      "EducationLevel": 2,
+      "BMI": 17.6,
+      "Smoking": 1,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 8.0,
+      "DietQuality": 0.0,
+      "SleepQuality": 6.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 119,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 1,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    },
+    "symptom_summary": {
+      "items": {
+        "MemoryComplaints": {
+          "name": "Keluhan Memori / Sering Lupa",
+          "val": 0,
+          "desc": "Kesulitan mengingat informasi baru atau percakapan baru-baru ini"
+        },
+        "BehavioralProblems": {
+          "name": "Gangguan Perilaku / Emosi",
+          "val": 0,
+          "desc": "Agitasi, kecemasan, atau respon emosional tak biasa"
+        },
+        "Confusion": {
+          "name": "Kebingungan Mental",
+          "val": 1,
+          "desc": "Sulit memproses instruksi atau bingung dalam alur berpikir"
+        },
+        "Disorientation": {
+          "name": "Disorientasi Waktu & Tempat",
+          "val": 0,
+          "desc": "Lupa tanggal, musim, atau tersesat di tempat yang dikenal"
+        },
+        "PersonalityChanges": {
+          "name": "Perubahan Kepribadian",
+          "val": 0,
+          "desc": "Penarikan diri dari sosial atau perubahan watak drastis"
+        },
+        "DifficultyCompletingTasks": {
+          "name": "Sulit Menyelesaikan Tugas Rutin",
+          "val": 0,
+          "desc": "Kesulitan menyusun rencana atau mengurus keuangan/tugas rumah"
+        },
+        "Forgetfulness": {
+          "name": "Sering Lupa Menaruh Barang",
+          "val": 0,
+          "desc": "Menaruh barang di tempat janggal dan tidak dapat menelusuri kembali"
+        }
+      },
+      "active_count": 1,
+      "total_count": 7,
+      "active_percentage": 14.3,
+      "has_cognitive_alert": false
+    },
+    "recommendations": [
+      "Lakukan pemantauan fungsi kognitif berkala minimal 1 kali setiap 6 bulan.",
+      "Terapkan diet neuroprotektif (Mediterranean-DASH Diet Intervention for Neurodegenerative Delay / MIND Diet).",
+      "Rutin melakukan stimulasi otak (membaca kritis, teka-teki, interaksi sosial aktif) minimal 30 menit sehari.",
+      "Bawa dan serahkan Kode Konsultasi Nakes ini ke Dokter Spesialis Saraf / Neurologi di Faskes rujukan untuk pemeriksaan lanjutan (MoCA, MRI Brain, atau PET Scan jika diindikasikan)."
+    ],
+    "verification_hash": "SHA256-890F2C57BEA08AB9",
+    "source": "user_profile",
+    "raw_features": {
+      "Age": 19,
+      "Gender": 0,
+      "Ethnicity": 1,
+      "EducationLevel": 2,
+      "BMI": 17.6,
+      "Smoking": 1,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 8.0,
+      "DietQuality": 0.0,
+      "SleepQuality": 6.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 119,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 1,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    }
+  },
+  "NKS-26-6483-ALZ": {
+    "document_id": "DOC-NEURA-2026-6483",
+    "nakes_code": "NKS-26-6483-ALZ",
+    "created_at": "16 December 2026, 18:53 WIB",
+    "timestamp_iso": "2026-12-16T18:53:14.665902",
+    "status": "VALID_ACTIVE",
+    "patient": {
+      "name": "taden",
+      "id": "taden",
+      "age": 19,
+      "gender": "Laki-laki (0)",
+      "bmi": 17.6,
+      "systolic_bp": 119,
+      "diastolic_bp": 80,
+      "source": "user_profile"
+    },
+    "cognitive_scores": {
+      "mmse": 25.0,
+      "adl": 7.0,
+      "functional_assessment": 7.0
+    },
+    "prediction": {
+      "model_name": "XGBoost 3.x (25 Trees • 10-Fold CV RapidMiner)",
+      "ml_label": 0,
+      "ml_label_name": "Diagnosis = 0 (Non-Alzheimer's / Negative)",
+      "ml_label_badge": "Diagnosis = 0",
+      "diagnosis_label": "Non-Alzheimer's",
+      "is_positive": false,
+      "risk_level": "Low Risk (Negative)",
+      "risk_level_id": "Risiko Rendah (Negatif)",
+      "probability": 11.65,
+      "probability_positive": 11.65,
+      "probability_negative": 88.35,
+      "confidence": "88.3%",
+      "calculation_details": {
+        "raw_logit_z": -2.0259,
+        "base_margin": 0.0002,
+        "sum_tree_weights": -2.0261,
+        "num_trees": 25,
+        "formula": "σ(z) = 1 / (1 + exp(-z))",
+        "latex_formula": "P(\\text{Diagnosis}=1) = \\frac{1}{1 + e^{-z}}",
+        "formula_evaluated": "P(1) = 1 / (1 + e^(--2.0259)) = 11.65%",
+        "math_steps": "z = base_margin + Σ(w_tree) = 0.0002 - 2.0261 = -2.0259\nP(Diagnosis=1) = σ(z) = 1 / (1 + e^(-(-2.0259))) = 0.1165 (11.65%)\nP(Diagnosis=0) = 1 - P(Diagnosis=1) = 0.8835 (88.35%)",
+        "top_positive_drivers": [
+          {
+            "feature": "DietQuality",
+            "impact": 0.0968,
+            "impact_abs": 0.0968
+          },
+          {
+            "feature": "PhysicalActivity",
+            "impact": 0.0391,
+            "impact_abs": 0.0391
+          },
+          {
+            "feature": "SleepQuality",
+            "impact": 0.0265,
+            "impact_abs": 0.0265
+          },
+          {
+            "feature": "Age",
+            "impact": 0.0155,
+            "impact_abs": 0.0155
+          },
+          {
+            "feature": "BMI",
+            "impact": 0.0116,
+            "impact_abs": 0.0116
+          }
+        ],
+        "top_protective_drivers": [
+          {
+            "feature": "BehavioralProblems",
+            "impact": -0.5267,
+            "impact_abs": 0.5267
+          },
+          {
+            "feature": "MemoryComplaints",
+            "impact": -0.4852,
+            "impact_abs": 0.4852
+          },
+          {
+            "feature": "FunctionalAssessment",
+            "impact": -0.4522,
+            "impact_abs": 0.4522
+          },
+          {
+            "feature": "MMSE",
+            "impact": -0.3668,
+            "impact_abs": 0.3668
+          }
+        ]
+      },
+      "rapidminer_tree": {
+        "diagnosis": 0,
+        "label": "Non-Alzheimer",
+        "confidence": 96.1,
+        "leaf_counts": {
+          "0": 394,
+          "1": 16
+        },
+        "rule_path": "MMSE > 24.010 -> FunctionalAssessment <= 9.894",
+        "source": "RapidMiner modelML.rmp (Rule Tree)"
+      },
+      "consensus": {
+        "agreement": true,
+        "status": "Konsisten (XGBoost & RapidMiner sejalan)",
+        "xgboost_prediction": 0,
+        "rapidminer_prediction": 0
+      },
+      "symptom_summary": {
+        "items": {
+          "MemoryComplaints": {
+            "name": "Keluhan Memori / Sering Lupa",
+            "val": 0,
+            "desc": "Kesulitan mengingat informasi baru atau percakapan baru-baru ini"
+          },
+          "BehavioralProblems": {
+            "name": "Gangguan Perilaku / Emosi",
+            "val": 0,
+            "desc": "Agitasi, kecemasan, atau respon emosional tak biasa"
+          },
+          "Confusion": {
+            "name": "Kebingungan Mental",
+            "val": 1,
+            "desc": "Sulit memproses instruksi atau bingung dalam alur berpikir"
+          },
+          "Disorientation": {
+            "name": "Disorientasi Waktu & Tempat",
+            "val": 0,
+            "desc": "Lupa tanggal, musim, atau tersesat di tempat yang dikenal"
+          },
+          "PersonalityChanges": {
+            "name": "Perubahan Kepribadian",
+            "val": 0,
+            "desc": "Penarikan diri dari sosial atau perubahan watak drastis"
+          },
+          "DifficultyCompletingTasks": {
+            "name": "Sulit Menyelesaikan Tugas Rutin",
+            "val": 0,
+            "desc": "Kesulitan menyusun rencana atau mengurus keuangan/tugas rumah"
+          },
+          "Forgetfulness": {
+            "name": "Sering Lupa Menaruh Barang",
+            "val": 0,
+            "desc": "Menaruh barang di tempat janggal dan tidak dapat menelusuri kembali"
+          }
+        },
+        "active_count": 1,
+        "total_count": 7,
+        "active_percentage": 14.3,
+        "has_cognitive_alert": false
+      }
+    },
+    "biomarkers_breakdown": [
+      {
+        "category": "Demografi & Fisik",
+        "items": [
+          {
+            "name": "Usia",
+            "label": "Usia",
+            "value": "19 tahun",
+            "normal": "18 - 100 thn",
+            "status": "Normal"
+          },
+          {
+            "name": "Jenis Kelamin",
+            "label": "Jenis Kelamin",
+            "value": "Laki-laki (0)",
+            "normal": "—",
+            "status": "Normal"
+          },
+          {
+            "name": "Indeks Massa Tubuh (BMI)",
+            "label": "Indeks Massa Tubuh (BMI)",
+            "value": "17.6 kg/m²",
+            "normal": "18.5 - 24.9 kg/m²",
+            "status": "Waspada"
+          },
+          {
+            "name": "Tingkat Pendidikan",
+            "label": "Tingkat Pendidikan",
+            "value": "Level 2",
+            "normal": "Level 0 - 3",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Kognitif & Fungsional",
+        "items": [
+          {
+            "name": "Mini-Mental State Exam (MMSE)",
+            "label": "Mini-Mental State Exam (MMSE)",
+            "value": "25.0 / 30",
+            "normal": "24 - 30",
+            "status": "Normal"
+          },
+          {
+            "name": "Activities of Daily Living (ADL)",
+            "label": "Activities of Daily Living (ADL)",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          },
+          {
+            "name": "Functional Assessment",
+            "label": "Functional Assessment",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Vaskular & Lipid",
+        "items": [
+          {
+            "name": "Tekanan Darah",
+            "label": "Tekanan Darah",
+            "value": "119/80 mmHg",
+            "normal": "90/60 - 120/80 mmHg",
+            "status": "Normal"
+          },
+          {
+            "name": "Kolesterol Total",
+            "label": "Kolesterol Total",
+            "value": "200.0 mg/dL",
+            "normal": "< 200 mg/dL",
+            "status": "Waspada"
+          },
+          {
+            "name": "LDL / HDL",
+            "label": "LDL / HDL",
+            "value": "100.0 / 50.0 mg/dL",
+            "normal": "LDL < 100 · HDL ≥ 40",
+            "status": "Normal"
+          },
+          {
+            "name": "Trigliserida",
+            "label": "Trigliserida",
+            "value": "150.0 mg/dL",
+            "normal": "< 150 mg/dL",
+            "status": "Waspada"
+          }
+        ]
+      }
+    ],
+    "all_32_biomarkers": {
+      "Age": 19,
+      "Gender": "Laki-laki (0)",
+      "Ethnicity": 1,
+      "EducationLevel": 2,
+      "BMI": 17.6,
+      "Smoking": 1,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 8.0,
+      "DietQuality": 0.0,
+      "SleepQuality": 6.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 119,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 1,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    },
+    "symptom_summary": {
+      "items": {
+        "MemoryComplaints": {
+          "name": "Keluhan Memori / Sering Lupa",
+          "val": 0,
+          "desc": "Kesulitan mengingat informasi baru atau percakapan baru-baru ini"
+        },
+        "BehavioralProblems": {
+          "name": "Gangguan Perilaku / Emosi",
+          "val": 0,
+          "desc": "Agitasi, kecemasan, atau respon emosional tak biasa"
+        },
+        "Confusion": {
+          "name": "Kebingungan Mental",
+          "val": 1,
+          "desc": "Sulit memproses instruksi atau bingung dalam alur berpikir"
+        },
+        "Disorientation": {
+          "name": "Disorientasi Waktu & Tempat",
+          "val": 0,
+          "desc": "Lupa tanggal, musim, atau tersesat di tempat yang dikenal"
+        },
+        "PersonalityChanges": {
+          "name": "Perubahan Kepribadian",
+          "val": 0,
+          "desc": "Penarikan diri dari sosial atau perubahan watak drastis"
+        },
+        "DifficultyCompletingTasks": {
+          "name": "Sulit Menyelesaikan Tugas Rutin",
+          "val": 0,
+          "desc": "Kesulitan menyusun rencana atau mengurus keuangan/tugas rumah"
+        },
+        "Forgetfulness": {
+          "name": "Sering Lupa Menaruh Barang",
+          "val": 0,
+          "desc": "Menaruh barang di tempat janggal dan tidak dapat menelusuri kembali"
+        }
+      },
+      "active_count": 1,
+      "total_count": 7,
+      "active_percentage": 14.3,
+      "has_cognitive_alert": false
+    },
+    "recommendations": [
+      "Lakukan pemantauan fungsi kognitif berkala minimal 1 kali setiap 6 bulan.",
+      "Terapkan diet neuroprotektif (Mediterranean-DASH Diet Intervention for Neurodegenerative Delay / MIND Diet).",
+      "Rutin melakukan stimulasi otak (membaca kritis, teka-teki, interaksi sosial aktif) minimal 30 menit sehari.",
+      "Bawa dan serahkan Kode Konsultasi Nakes ini ke Dokter Spesialis Saraf / Neurologi di Faskes rujukan untuk pemeriksaan lanjutan (MoCA, MRI Brain, atau PET Scan jika diindikasikan)."
+    ],
+    "verification_hash": "SHA256-4E5F1E9ADECD8A5B",
+    "source": "user_profile",
+    "raw_features": {
+      "Age": 19,
+      "Gender": 0,
+      "Ethnicity": 1,
+      "EducationLevel": 2,
+      "BMI": 17.6,
+      "Smoking": 1,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 8.0,
+      "DietQuality": 0.0,
+      "SleepQuality": 6.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 119,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 1,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    }
+  },
+  "DOC-NEURA-2026-6483": {
+    "document_id": "DOC-NEURA-2026-6483",
+    "nakes_code": "NKS-26-6483-ALZ",
+    "created_at": "16 December 2026, 18:53 WIB",
+    "timestamp_iso": "2026-12-16T18:53:14.665902",
+    "status": "VALID_ACTIVE",
+    "patient": {
+      "name": "taden",
+      "id": "taden",
+      "age": 19,
+      "gender": "Laki-laki (0)",
+      "bmi": 17.6,
+      "systolic_bp": 119,
+      "diastolic_bp": 80,
+      "source": "user_profile"
+    },
+    "cognitive_scores": {
+      "mmse": 25.0,
+      "adl": 7.0,
+      "functional_assessment": 7.0
+    },
+    "prediction": {
+      "model_name": "XGBoost 3.x (25 Trees • 10-Fold CV RapidMiner)",
+      "ml_label": 0,
+      "ml_label_name": "Diagnosis = 0 (Non-Alzheimer's / Negative)",
+      "ml_label_badge": "Diagnosis = 0",
+      "diagnosis_label": "Non-Alzheimer's",
+      "is_positive": false,
+      "risk_level": "Low Risk (Negative)",
+      "risk_level_id": "Risiko Rendah (Negatif)",
+      "probability": 11.65,
+      "probability_positive": 11.65,
+      "probability_negative": 88.35,
+      "confidence": "88.3%",
+      "calculation_details": {
+        "raw_logit_z": -2.0259,
+        "base_margin": 0.0002,
+        "sum_tree_weights": -2.0261,
+        "num_trees": 25,
+        "formula": "σ(z) = 1 / (1 + exp(-z))",
+        "latex_formula": "P(\\text{Diagnosis}=1) = \\frac{1}{1 + e^{-z}}",
+        "formula_evaluated": "P(1) = 1 / (1 + e^(--2.0259)) = 11.65%",
+        "math_steps": "z = base_margin + Σ(w_tree) = 0.0002 - 2.0261 = -2.0259\nP(Diagnosis=1) = σ(z) = 1 / (1 + e^(-(-2.0259))) = 0.1165 (11.65%)\nP(Diagnosis=0) = 1 - P(Diagnosis=1) = 0.8835 (88.35%)",
+        "top_positive_drivers": [
+          {
+            "feature": "DietQuality",
+            "impact": 0.0968,
+            "impact_abs": 0.0968
+          },
+          {
+            "feature": "PhysicalActivity",
+            "impact": 0.0391,
+            "impact_abs": 0.0391
+          },
+          {
+            "feature": "SleepQuality",
+            "impact": 0.0265,
+            "impact_abs": 0.0265
+          },
+          {
+            "feature": "Age",
+            "impact": 0.0155,
+            "impact_abs": 0.0155
+          },
+          {
+            "feature": "BMI",
+            "impact": 0.0116,
+            "impact_abs": 0.0116
+          }
+        ],
+        "top_protective_drivers": [
+          {
+            "feature": "BehavioralProblems",
+            "impact": -0.5267,
+            "impact_abs": 0.5267
+          },
+          {
+            "feature": "MemoryComplaints",
+            "impact": -0.4852,
+            "impact_abs": 0.4852
+          },
+          {
+            "feature": "FunctionalAssessment",
+            "impact": -0.4522,
+            "impact_abs": 0.4522
+          },
+          {
+            "feature": "MMSE",
+            "impact": -0.3668,
+            "impact_abs": 0.3668
+          }
+        ]
+      },
+      "rapidminer_tree": {
+        "diagnosis": 0,
+        "label": "Non-Alzheimer",
+        "confidence": 96.1,
+        "leaf_counts": {
+          "0": 394,
+          "1": 16
+        },
+        "rule_path": "MMSE > 24.010 -> FunctionalAssessment <= 9.894",
+        "source": "RapidMiner modelML.rmp (Rule Tree)"
+      },
+      "consensus": {
+        "agreement": true,
+        "status": "Konsisten (XGBoost & RapidMiner sejalan)",
+        "xgboost_prediction": 0,
+        "rapidminer_prediction": 0
+      },
+      "symptom_summary": {
+        "items": {
+          "MemoryComplaints": {
+            "name": "Keluhan Memori / Sering Lupa",
+            "val": 0,
+            "desc": "Kesulitan mengingat informasi baru atau percakapan baru-baru ini"
+          },
+          "BehavioralProblems": {
+            "name": "Gangguan Perilaku / Emosi",
+            "val": 0,
+            "desc": "Agitasi, kecemasan, atau respon emosional tak biasa"
+          },
+          "Confusion": {
+            "name": "Kebingungan Mental",
+            "val": 1,
+            "desc": "Sulit memproses instruksi atau bingung dalam alur berpikir"
+          },
+          "Disorientation": {
+            "name": "Disorientasi Waktu & Tempat",
+            "val": 0,
+            "desc": "Lupa tanggal, musim, atau tersesat di tempat yang dikenal"
+          },
+          "PersonalityChanges": {
+            "name": "Perubahan Kepribadian",
+            "val": 0,
+            "desc": "Penarikan diri dari sosial atau perubahan watak drastis"
+          },
+          "DifficultyCompletingTasks": {
+            "name": "Sulit Menyelesaikan Tugas Rutin",
+            "val": 0,
+            "desc": "Kesulitan menyusun rencana atau mengurus keuangan/tugas rumah"
+          },
+          "Forgetfulness": {
+            "name": "Sering Lupa Menaruh Barang",
+            "val": 0,
+            "desc": "Menaruh barang di tempat janggal dan tidak dapat menelusuri kembali"
+          }
+        },
+        "active_count": 1,
+        "total_count": 7,
+        "active_percentage": 14.3,
+        "has_cognitive_alert": false
+      }
+    },
+    "biomarkers_breakdown": [
+      {
+        "category": "Demografi & Fisik",
+        "items": [
+          {
+            "name": "Usia",
+            "label": "Usia",
+            "value": "19 tahun",
+            "normal": "18 - 100 thn",
+            "status": "Normal"
+          },
+          {
+            "name": "Jenis Kelamin",
+            "label": "Jenis Kelamin",
+            "value": "Laki-laki (0)",
+            "normal": "—",
+            "status": "Normal"
+          },
+          {
+            "name": "Indeks Massa Tubuh (BMI)",
+            "label": "Indeks Massa Tubuh (BMI)",
+            "value": "17.6 kg/m²",
+            "normal": "18.5 - 24.9 kg/m²",
+            "status": "Waspada"
+          },
+          {
+            "name": "Tingkat Pendidikan",
+            "label": "Tingkat Pendidikan",
+            "value": "Level 2",
+            "normal": "Level 0 - 3",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Kognitif & Fungsional",
+        "items": [
+          {
+            "name": "Mini-Mental State Exam (MMSE)",
+            "label": "Mini-Mental State Exam (MMSE)",
+            "value": "25.0 / 30",
+            "normal": "24 - 30",
+            "status": "Normal"
+          },
+          {
+            "name": "Activities of Daily Living (ADL)",
+            "label": "Activities of Daily Living (ADL)",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          },
+          {
+            "name": "Functional Assessment",
+            "label": "Functional Assessment",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Vaskular & Lipid",
+        "items": [
+          {
+            "name": "Tekanan Darah",
+            "label": "Tekanan Darah",
+            "value": "119/80 mmHg",
+            "normal": "90/60 - 120/80 mmHg",
+            "status": "Normal"
+          },
+          {
+            "name": "Kolesterol Total",
+            "label": "Kolesterol Total",
+            "value": "200.0 mg/dL",
+            "normal": "< 200 mg/dL",
+            "status": "Waspada"
+          },
+          {
+            "name": "LDL / HDL",
+            "label": "LDL / HDL",
+            "value": "100.0 / 50.0 mg/dL",
+            "normal": "LDL < 100 · HDL ≥ 40",
+            "status": "Normal"
+          },
+          {
+            "name": "Trigliserida",
+            "label": "Trigliserida",
+            "value": "150.0 mg/dL",
+            "normal": "< 150 mg/dL",
+            "status": "Waspada"
+          }
+        ]
+      }
+    ],
+    "all_32_biomarkers": {
+      "Age": 19,
+      "Gender": "Laki-laki (0)",
+      "Ethnicity": 1,
+      "EducationLevel": 2,
+      "BMI": 17.6,
+      "Smoking": 1,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 8.0,
+      "DietQuality": 0.0,
+      "SleepQuality": 6.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 119,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 1,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    },
+    "symptom_summary": {
+      "items": {
+        "MemoryComplaints": {
+          "name": "Keluhan Memori / Sering Lupa",
+          "val": 0,
+          "desc": "Kesulitan mengingat informasi baru atau percakapan baru-baru ini"
+        },
+        "BehavioralProblems": {
+          "name": "Gangguan Perilaku / Emosi",
+          "val": 0,
+          "desc": "Agitasi, kecemasan, atau respon emosional tak biasa"
+        },
+        "Confusion": {
+          "name": "Kebingungan Mental",
+          "val": 1,
+          "desc": "Sulit memproses instruksi atau bingung dalam alur berpikir"
+        },
+        "Disorientation": {
+          "name": "Disorientasi Waktu & Tempat",
+          "val": 0,
+          "desc": "Lupa tanggal, musim, atau tersesat di tempat yang dikenal"
+        },
+        "PersonalityChanges": {
+          "name": "Perubahan Kepribadian",
+          "val": 0,
+          "desc": "Penarikan diri dari sosial atau perubahan watak drastis"
+        },
+        "DifficultyCompletingTasks": {
+          "name": "Sulit Menyelesaikan Tugas Rutin",
+          "val": 0,
+          "desc": "Kesulitan menyusun rencana atau mengurus keuangan/tugas rumah"
+        },
+        "Forgetfulness": {
+          "name": "Sering Lupa Menaruh Barang",
+          "val": 0,
+          "desc": "Menaruh barang di tempat janggal dan tidak dapat menelusuri kembali"
+        }
+      },
+      "active_count": 1,
+      "total_count": 7,
+      "active_percentage": 14.3,
+      "has_cognitive_alert": false
+    },
+    "recommendations": [
+      "Lakukan pemantauan fungsi kognitif berkala minimal 1 kali setiap 6 bulan.",
+      "Terapkan diet neuroprotektif (Mediterranean-DASH Diet Intervention for Neurodegenerative Delay / MIND Diet).",
+      "Rutin melakukan stimulasi otak (membaca kritis, teka-teki, interaksi sosial aktif) minimal 30 menit sehari.",
+      "Bawa dan serahkan Kode Konsultasi Nakes ini ke Dokter Spesialis Saraf / Neurologi di Faskes rujukan untuk pemeriksaan lanjutan (MoCA, MRI Brain, atau PET Scan jika diindikasikan)."
+    ],
+    "verification_hash": "SHA256-4E5F1E9ADECD8A5B",
+    "source": "user_profile",
+    "raw_features": {
+      "Age": 19,
+      "Gender": 0,
+      "Ethnicity": 1,
+      "EducationLevel": 2,
+      "BMI": 17.6,
+      "Smoking": 1,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 8.0,
+      "DietQuality": 0.0,
+      "SleepQuality": 6.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 119,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 1,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    }
+  },
+  "NKS-26-8406-ALZ": {
+    "document_id": "DOC-NEURA-2026-8406",
+    "nakes_code": "NKS-26-8406-ALZ",
+    "created_at": "16 December 2026, 18:53 WIB",
+    "timestamp_iso": "2026-12-16T18:53:56.003562",
+    "status": "VALID_ACTIVE",
+    "patient": {
+      "name": "taden",
+      "id": "taden",
+      "age": 19,
+      "gender": "Laki-laki (0)",
+      "bmi": 17.6,
+      "systolic_bp": 119,
+      "diastolic_bp": 80,
+      "source": "user_profile"
+    },
+    "cognitive_scores": {
+      "mmse": 25.0,
+      "adl": 7.0,
+      "functional_assessment": 7.0
+    },
+    "prediction": {
+      "model_name": "XGBoost 3.x (25 Trees • 10-Fold CV RapidMiner)",
+      "ml_label": 0,
+      "ml_label_name": "Diagnosis = 0 (Non-Alzheimer's / Negative)",
+      "ml_label_badge": "Diagnosis = 0",
+      "diagnosis_label": "Non-Alzheimer's",
+      "is_positive": false,
+      "risk_level": "Low Risk (Negative)",
+      "risk_level_id": "Risiko Rendah (Negatif)",
+      "probability": 11.65,
+      "probability_positive": 11.65,
+      "probability_negative": 88.35,
+      "confidence": "88.3%",
+      "calculation_details": {
+        "raw_logit_z": -2.0259,
+        "base_margin": 0.0002,
+        "sum_tree_weights": -2.0261,
+        "num_trees": 25,
+        "formula": "σ(z) = 1 / (1 + exp(-z))",
+        "latex_formula": "P(\\text{Diagnosis}=1) = \\frac{1}{1 + e^{-z}}",
+        "formula_evaluated": "P(1) = 1 / (1 + e^(--2.0259)) = 11.65%",
+        "math_steps": "z = base_margin + Σ(w_tree) = 0.0002 - 2.0261 = -2.0259\nP(Diagnosis=1) = σ(z) = 1 / (1 + e^(-(-2.0259))) = 0.1165 (11.65%)\nP(Diagnosis=0) = 1 - P(Diagnosis=1) = 0.8835 (88.35%)",
+        "top_positive_drivers": [
+          {
+            "feature": "DietQuality",
+            "impact": 0.0968,
+            "impact_abs": 0.0968
+          },
+          {
+            "feature": "PhysicalActivity",
+            "impact": 0.0391,
+            "impact_abs": 0.0391
+          },
+          {
+            "feature": "SleepQuality",
+            "impact": 0.0265,
+            "impact_abs": 0.0265
+          },
+          {
+            "feature": "Age",
+            "impact": 0.0155,
+            "impact_abs": 0.0155
+          },
+          {
+            "feature": "BMI",
+            "impact": 0.0116,
+            "impact_abs": 0.0116
+          }
+        ],
+        "top_protective_drivers": [
+          {
+            "feature": "BehavioralProblems",
+            "impact": -0.5267,
+            "impact_abs": 0.5267
+          },
+          {
+            "feature": "MemoryComplaints",
+            "impact": -0.4852,
+            "impact_abs": 0.4852
+          },
+          {
+            "feature": "FunctionalAssessment",
+            "impact": -0.4522,
+            "impact_abs": 0.4522
+          },
+          {
+            "feature": "MMSE",
+            "impact": -0.3668,
+            "impact_abs": 0.3668
+          }
+        ]
+      },
+      "rapidminer_tree": {
+        "diagnosis": 0,
+        "label": "Non-Alzheimer",
+        "confidence": 96.1,
+        "leaf_counts": {
+          "0": 394,
+          "1": 16
+        },
+        "rule_path": "MMSE > 24.010 -> FunctionalAssessment <= 9.894",
+        "source": "RapidMiner modelML.rmp (Rule Tree)"
+      },
+      "consensus": {
+        "agreement": true,
+        "status": "Konsisten (XGBoost & RapidMiner sejalan)",
+        "xgboost_prediction": 0,
+        "rapidminer_prediction": 0
+      },
+      "symptom_summary": {
+        "items": {
+          "MemoryComplaints": {
+            "name": "Keluhan Memori / Sering Lupa",
+            "val": 0,
+            "desc": "Kesulitan mengingat informasi baru atau percakapan baru-baru ini"
+          },
+          "BehavioralProblems": {
+            "name": "Gangguan Perilaku / Emosi",
+            "val": 0,
+            "desc": "Agitasi, kecemasan, atau respon emosional tak biasa"
+          },
+          "Confusion": {
+            "name": "Kebingungan Mental",
+            "val": 1,
+            "desc": "Sulit memproses instruksi atau bingung dalam alur berpikir"
+          },
+          "Disorientation": {
+            "name": "Disorientasi Waktu & Tempat",
+            "val": 0,
+            "desc": "Lupa tanggal, musim, atau tersesat di tempat yang dikenal"
+          },
+          "PersonalityChanges": {
+            "name": "Perubahan Kepribadian",
+            "val": 0,
+            "desc": "Penarikan diri dari sosial atau perubahan watak drastis"
+          },
+          "DifficultyCompletingTasks": {
+            "name": "Sulit Menyelesaikan Tugas Rutin",
+            "val": 0,
+            "desc": "Kesulitan menyusun rencana atau mengurus keuangan/tugas rumah"
+          },
+          "Forgetfulness": {
+            "name": "Sering Lupa Menaruh Barang",
+            "val": 0,
+            "desc": "Menaruh barang di tempat janggal dan tidak dapat menelusuri kembali"
+          }
+        },
+        "active_count": 1,
+        "total_count": 7,
+        "active_percentage": 14.3,
+        "has_cognitive_alert": false
+      }
+    },
+    "biomarkers_breakdown": [
+      {
+        "category": "Demografi & Fisik",
+        "items": [
+          {
+            "name": "Usia",
+            "label": "Usia",
+            "value": "19 tahun",
+            "normal": "18 - 100 thn",
+            "status": "Normal"
+          },
+          {
+            "name": "Jenis Kelamin",
+            "label": "Jenis Kelamin",
+            "value": "Laki-laki (0)",
+            "normal": "—",
+            "status": "Normal"
+          },
+          {
+            "name": "Indeks Massa Tubuh (BMI)",
+            "label": "Indeks Massa Tubuh (BMI)",
+            "value": "17.6 kg/m²",
+            "normal": "18.5 - 24.9 kg/m²",
+            "status": "Waspada"
+          },
+          {
+            "name": "Tingkat Pendidikan",
+            "label": "Tingkat Pendidikan",
+            "value": "Level 2",
+            "normal": "Level 0 - 3",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Kognitif & Fungsional",
+        "items": [
+          {
+            "name": "Mini-Mental State Exam (MMSE)",
+            "label": "Mini-Mental State Exam (MMSE)",
+            "value": "25.0 / 30",
+            "normal": "24 - 30",
+            "status": "Normal"
+          },
+          {
+            "name": "Activities of Daily Living (ADL)",
+            "label": "Activities of Daily Living (ADL)",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          },
+          {
+            "name": "Functional Assessment",
+            "label": "Functional Assessment",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Vaskular & Lipid",
+        "items": [
+          {
+            "name": "Tekanan Darah",
+            "label": "Tekanan Darah",
+            "value": "119/80 mmHg",
+            "normal": "90/60 - 120/80 mmHg",
+            "status": "Normal"
+          },
+          {
+            "name": "Kolesterol Total",
+            "label": "Kolesterol Total",
+            "value": "200.0 mg/dL",
+            "normal": "< 200 mg/dL",
+            "status": "Waspada"
+          },
+          {
+            "name": "LDL / HDL",
+            "label": "LDL / HDL",
+            "value": "100.0 / 50.0 mg/dL",
+            "normal": "LDL < 100 · HDL ≥ 40",
+            "status": "Normal"
+          },
+          {
+            "name": "Trigliserida",
+            "label": "Trigliserida",
+            "value": "150.0 mg/dL",
+            "normal": "< 150 mg/dL",
+            "status": "Waspada"
+          }
+        ]
+      }
+    ],
+    "all_32_biomarkers": {
+      "Age": 19,
+      "Gender": "Laki-laki (0)",
+      "Ethnicity": 1,
+      "EducationLevel": 2,
+      "BMI": 17.6,
+      "Smoking": 1,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 8.0,
+      "DietQuality": 0.0,
+      "SleepQuality": 6.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 119,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 1,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    },
+    "symptom_summary": {
+      "items": {
+        "MemoryComplaints": {
+          "name": "Keluhan Memori / Sering Lupa",
+          "val": 0,
+          "desc": "Kesulitan mengingat informasi baru atau percakapan baru-baru ini"
+        },
+        "BehavioralProblems": {
+          "name": "Gangguan Perilaku / Emosi",
+          "val": 0,
+          "desc": "Agitasi, kecemasan, atau respon emosional tak biasa"
+        },
+        "Confusion": {
+          "name": "Kebingungan Mental",
+          "val": 1,
+          "desc": "Sulit memproses instruksi atau bingung dalam alur berpikir"
+        },
+        "Disorientation": {
+          "name": "Disorientasi Waktu & Tempat",
+          "val": 0,
+          "desc": "Lupa tanggal, musim, atau tersesat di tempat yang dikenal"
+        },
+        "PersonalityChanges": {
+          "name": "Perubahan Kepribadian",
+          "val": 0,
+          "desc": "Penarikan diri dari sosial atau perubahan watak drastis"
+        },
+        "DifficultyCompletingTasks": {
+          "name": "Sulit Menyelesaikan Tugas Rutin",
+          "val": 0,
+          "desc": "Kesulitan menyusun rencana atau mengurus keuangan/tugas rumah"
+        },
+        "Forgetfulness": {
+          "name": "Sering Lupa Menaruh Barang",
+          "val": 0,
+          "desc": "Menaruh barang di tempat janggal dan tidak dapat menelusuri kembali"
+        }
+      },
+      "active_count": 1,
+      "total_count": 7,
+      "active_percentage": 14.3,
+      "has_cognitive_alert": false
+    },
+    "recommendations": [
+      "Lakukan pemantauan fungsi kognitif berkala minimal 1 kali setiap 6 bulan.",
+      "Terapkan diet neuroprotektif (Mediterranean-DASH Diet Intervention for Neurodegenerative Delay / MIND Diet).",
+      "Rutin melakukan stimulasi otak (membaca kritis, teka-teki, interaksi sosial aktif) minimal 30 menit sehari.",
+      "Bawa dan serahkan Kode Konsultasi Nakes ini ke Dokter Spesialis Saraf / Neurologi di Faskes rujukan untuk pemeriksaan lanjutan (MoCA, MRI Brain, atau PET Scan jika diindikasikan)."
+    ],
+    "verification_hash": "SHA256-4195FF42CA8C81AD",
+    "source": "user_profile",
+    "raw_features": {
+      "Age": 19,
+      "Gender": 0,
+      "Ethnicity": 1,
+      "EducationLevel": 2,
+      "BMI": 17.6,
+      "Smoking": 1,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 8.0,
+      "DietQuality": 0.0,
+      "SleepQuality": 6.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 119,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 1,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    }
+  },
+  "DOC-NEURA-2026-8406": {
+    "document_id": "DOC-NEURA-2026-8406",
+    "nakes_code": "NKS-26-8406-ALZ",
+    "created_at": "16 December 2026, 18:53 WIB",
+    "timestamp_iso": "2026-12-16T18:53:56.003562",
+    "status": "VALID_ACTIVE",
+    "patient": {
+      "name": "taden",
+      "id": "taden",
+      "age": 19,
+      "gender": "Laki-laki (0)",
+      "bmi": 17.6,
+      "systolic_bp": 119,
+      "diastolic_bp": 80,
+      "source": "user_profile"
+    },
+    "cognitive_scores": {
+      "mmse": 25.0,
+      "adl": 7.0,
+      "functional_assessment": 7.0
+    },
+    "prediction": {
+      "model_name": "XGBoost 3.x (25 Trees • 10-Fold CV RapidMiner)",
+      "ml_label": 0,
+      "ml_label_name": "Diagnosis = 0 (Non-Alzheimer's / Negative)",
+      "ml_label_badge": "Diagnosis = 0",
+      "diagnosis_label": "Non-Alzheimer's",
+      "is_positive": false,
+      "risk_level": "Low Risk (Negative)",
+      "risk_level_id": "Risiko Rendah (Negatif)",
+      "probability": 11.65,
+      "probability_positive": 11.65,
+      "probability_negative": 88.35,
+      "confidence": "88.3%",
+      "calculation_details": {
+        "raw_logit_z": -2.0259,
+        "base_margin": 0.0002,
+        "sum_tree_weights": -2.0261,
+        "num_trees": 25,
+        "formula": "σ(z) = 1 / (1 + exp(-z))",
+        "latex_formula": "P(\\text{Diagnosis}=1) = \\frac{1}{1 + e^{-z}}",
+        "formula_evaluated": "P(1) = 1 / (1 + e^(--2.0259)) = 11.65%",
+        "math_steps": "z = base_margin + Σ(w_tree) = 0.0002 - 2.0261 = -2.0259\nP(Diagnosis=1) = σ(z) = 1 / (1 + e^(-(-2.0259))) = 0.1165 (11.65%)\nP(Diagnosis=0) = 1 - P(Diagnosis=1) = 0.8835 (88.35%)",
+        "top_positive_drivers": [
+          {
+            "feature": "DietQuality",
+            "impact": 0.0968,
+            "impact_abs": 0.0968
+          },
+          {
+            "feature": "PhysicalActivity",
+            "impact": 0.0391,
+            "impact_abs": 0.0391
+          },
+          {
+            "feature": "SleepQuality",
+            "impact": 0.0265,
+            "impact_abs": 0.0265
+          },
+          {
+            "feature": "Age",
+            "impact": 0.0155,
+            "impact_abs": 0.0155
+          },
+          {
+            "feature": "BMI",
+            "impact": 0.0116,
+            "impact_abs": 0.0116
+          }
+        ],
+        "top_protective_drivers": [
+          {
+            "feature": "BehavioralProblems",
+            "impact": -0.5267,
+            "impact_abs": 0.5267
+          },
+          {
+            "feature": "MemoryComplaints",
+            "impact": -0.4852,
+            "impact_abs": 0.4852
+          },
+          {
+            "feature": "FunctionalAssessment",
+            "impact": -0.4522,
+            "impact_abs": 0.4522
+          },
+          {
+            "feature": "MMSE",
+            "impact": -0.3668,
+            "impact_abs": 0.3668
+          }
+        ]
+      },
+      "rapidminer_tree": {
+        "diagnosis": 0,
+        "label": "Non-Alzheimer",
+        "confidence": 96.1,
+        "leaf_counts": {
+          "0": 394,
+          "1": 16
+        },
+        "rule_path": "MMSE > 24.010 -> FunctionalAssessment <= 9.894",
+        "source": "RapidMiner modelML.rmp (Rule Tree)"
+      },
+      "consensus": {
+        "agreement": true,
+        "status": "Konsisten (XGBoost & RapidMiner sejalan)",
+        "xgboost_prediction": 0,
+        "rapidminer_prediction": 0
+      },
+      "symptom_summary": {
+        "items": {
+          "MemoryComplaints": {
+            "name": "Keluhan Memori / Sering Lupa",
+            "val": 0,
+            "desc": "Kesulitan mengingat informasi baru atau percakapan baru-baru ini"
+          },
+          "BehavioralProblems": {
+            "name": "Gangguan Perilaku / Emosi",
+            "val": 0,
+            "desc": "Agitasi, kecemasan, atau respon emosional tak biasa"
+          },
+          "Confusion": {
+            "name": "Kebingungan Mental",
+            "val": 1,
+            "desc": "Sulit memproses instruksi atau bingung dalam alur berpikir"
+          },
+          "Disorientation": {
+            "name": "Disorientasi Waktu & Tempat",
+            "val": 0,
+            "desc": "Lupa tanggal, musim, atau tersesat di tempat yang dikenal"
+          },
+          "PersonalityChanges": {
+            "name": "Perubahan Kepribadian",
+            "val": 0,
+            "desc": "Penarikan diri dari sosial atau perubahan watak drastis"
+          },
+          "DifficultyCompletingTasks": {
+            "name": "Sulit Menyelesaikan Tugas Rutin",
+            "val": 0,
+            "desc": "Kesulitan menyusun rencana atau mengurus keuangan/tugas rumah"
+          },
+          "Forgetfulness": {
+            "name": "Sering Lupa Menaruh Barang",
+            "val": 0,
+            "desc": "Menaruh barang di tempat janggal dan tidak dapat menelusuri kembali"
+          }
+        },
+        "active_count": 1,
+        "total_count": 7,
+        "active_percentage": 14.3,
+        "has_cognitive_alert": false
+      }
+    },
+    "biomarkers_breakdown": [
+      {
+        "category": "Demografi & Fisik",
+        "items": [
+          {
+            "name": "Usia",
+            "label": "Usia",
+            "value": "19 tahun",
+            "normal": "18 - 100 thn",
+            "status": "Normal"
+          },
+          {
+            "name": "Jenis Kelamin",
+            "label": "Jenis Kelamin",
+            "value": "Laki-laki (0)",
+            "normal": "—",
+            "status": "Normal"
+          },
+          {
+            "name": "Indeks Massa Tubuh (BMI)",
+            "label": "Indeks Massa Tubuh (BMI)",
+            "value": "17.6 kg/m²",
+            "normal": "18.5 - 24.9 kg/m²",
+            "status": "Waspada"
+          },
+          {
+            "name": "Tingkat Pendidikan",
+            "label": "Tingkat Pendidikan",
+            "value": "Level 2",
+            "normal": "Level 0 - 3",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Kognitif & Fungsional",
+        "items": [
+          {
+            "name": "Mini-Mental State Exam (MMSE)",
+            "label": "Mini-Mental State Exam (MMSE)",
+            "value": "25.0 / 30",
+            "normal": "24 - 30",
+            "status": "Normal"
+          },
+          {
+            "name": "Activities of Daily Living (ADL)",
+            "label": "Activities of Daily Living (ADL)",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          },
+          {
+            "name": "Functional Assessment",
+            "label": "Functional Assessment",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Vaskular & Lipid",
+        "items": [
+          {
+            "name": "Tekanan Darah",
+            "label": "Tekanan Darah",
+            "value": "119/80 mmHg",
+            "normal": "90/60 - 120/80 mmHg",
+            "status": "Normal"
+          },
+          {
+            "name": "Kolesterol Total",
+            "label": "Kolesterol Total",
+            "value": "200.0 mg/dL",
+            "normal": "< 200 mg/dL",
+            "status": "Waspada"
+          },
+          {
+            "name": "LDL / HDL",
+            "label": "LDL / HDL",
+            "value": "100.0 / 50.0 mg/dL",
+            "normal": "LDL < 100 · HDL ≥ 40",
+            "status": "Normal"
+          },
+          {
+            "name": "Trigliserida",
+            "label": "Trigliserida",
+            "value": "150.0 mg/dL",
+            "normal": "< 150 mg/dL",
+            "status": "Waspada"
+          }
+        ]
+      }
+    ],
+    "all_32_biomarkers": {
+      "Age": 19,
+      "Gender": "Laki-laki (0)",
+      "Ethnicity": 1,
+      "EducationLevel": 2,
+      "BMI": 17.6,
+      "Smoking": 1,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 8.0,
+      "DietQuality": 0.0,
+      "SleepQuality": 6.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 119,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 1,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    },
+    "symptom_summary": {
+      "items": {
+        "MemoryComplaints": {
+          "name": "Keluhan Memori / Sering Lupa",
+          "val": 0,
+          "desc": "Kesulitan mengingat informasi baru atau percakapan baru-baru ini"
+        },
+        "BehavioralProblems": {
+          "name": "Gangguan Perilaku / Emosi",
+          "val": 0,
+          "desc": "Agitasi, kecemasan, atau respon emosional tak biasa"
+        },
+        "Confusion": {
+          "name": "Kebingungan Mental",
+          "val": 1,
+          "desc": "Sulit memproses instruksi atau bingung dalam alur berpikir"
+        },
+        "Disorientation": {
+          "name": "Disorientasi Waktu & Tempat",
+          "val": 0,
+          "desc": "Lupa tanggal, musim, atau tersesat di tempat yang dikenal"
+        },
+        "PersonalityChanges": {
+          "name": "Perubahan Kepribadian",
+          "val": 0,
+          "desc": "Penarikan diri dari sosial atau perubahan watak drastis"
+        },
+        "DifficultyCompletingTasks": {
+          "name": "Sulit Menyelesaikan Tugas Rutin",
+          "val": 0,
+          "desc": "Kesulitan menyusun rencana atau mengurus keuangan/tugas rumah"
+        },
+        "Forgetfulness": {
+          "name": "Sering Lupa Menaruh Barang",
+          "val": 0,
+          "desc": "Menaruh barang di tempat janggal dan tidak dapat menelusuri kembali"
+        }
+      },
+      "active_count": 1,
+      "total_count": 7,
+      "active_percentage": 14.3,
+      "has_cognitive_alert": false
+    },
+    "recommendations": [
+      "Lakukan pemantauan fungsi kognitif berkala minimal 1 kali setiap 6 bulan.",
+      "Terapkan diet neuroprotektif (Mediterranean-DASH Diet Intervention for Neurodegenerative Delay / MIND Diet).",
+      "Rutin melakukan stimulasi otak (membaca kritis, teka-teki, interaksi sosial aktif) minimal 30 menit sehari.",
+      "Bawa dan serahkan Kode Konsultasi Nakes ini ke Dokter Spesialis Saraf / Neurologi di Faskes rujukan untuk pemeriksaan lanjutan (MoCA, MRI Brain, atau PET Scan jika diindikasikan)."
+    ],
+    "verification_hash": "SHA256-4195FF42CA8C81AD",
+    "source": "user_profile",
+    "raw_features": {
+      "Age": 19,
+      "Gender": 0,
+      "Ethnicity": 1,
+      "EducationLevel": 2,
+      "BMI": 17.6,
+      "Smoking": 1,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 8.0,
+      "DietQuality": 0.0,
+      "SleepQuality": 6.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 119,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 1,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    }
   }
 }

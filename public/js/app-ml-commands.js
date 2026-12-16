@@ -260,7 +260,7 @@ function renderCountUserOutput(data) {
     <p style="color:var(--text-secondary);font-size:13px;margin-bottom:12px">
       Ringkasan seluruh akun terdaftar dan pengguna aktif di platform (Tabel Firestore <code>users</code>):
     </p>
-    <div class="claude-card">
+    <div class="claude-card" style="padding:16px;border-radius:14px;">
       <div class="claude-stats-grid">
         <div class="stat-pill">
           <div class="stat-label">Total Pengguna</div>
@@ -321,7 +321,7 @@ function renderCountDocOutput(data) {
     <p style="color:var(--text-secondary);font-size:13px;margin-bottom:12px">
       Total rekam medis, dokumen konsultasi, dan kode rujukan Nakes yang diterbitkan (Tabel Firestore <code>consultations</code>):
     </p>
-    <div class="claude-card">
+    <div class="claude-card" style="padding:16px;border-radius:14px;">
       <div class="claude-stats-grid">
         <div class="stat-pill">
           <div class="stat-label">Total Dokumen</div>
@@ -391,7 +391,7 @@ function renderCountNakesOutput(data) {
     <p style="color:var(--text-secondary);font-size:13px;margin-bottom:12px">
       Direktori dokter spesialis dan tenaga kesehatan mitra terverifikasi:
     </p>
-    <div class="claude-card">
+    <div class="claude-card" style="padding:16px;border-radius:14px;">
       <div class="claude-stats-grid">
         <div class="stat-pill">
           <div class="stat-label">Total Tenaga Medis</div>
@@ -442,7 +442,7 @@ function renderDataSummaryOutput(data) {
     <p style="color:var(--text-secondary);font-size:13px;margin-bottom:12px">
       Analitik distribusi data rekam medis pasien Alzheimer (2.149 sampel data latih):
     </p>
-    <div class="claude-card">
+    <div class="claude-card" style="padding:16px;border-radius:14px;">
       <div class="claude-stats-grid">
         <div class="stat-pill">
           <div class="stat-label">Total Sampel Pasien</div>
@@ -496,7 +496,7 @@ function renderPlatformStatsOutput(data) {
     <p style="color:var(--text-secondary);font-size:13px;margin-bottom:12px">
       Ringkasan metrik performa, pengguna, dan dokumen platform Neura AI:
     </p>
-    <div class="claude-card">
+    <div class="claude-card" style="padding:16px;border-radius:14px;">
       <div class="claude-stats-grid">
         <div class="stat-pill">
           <div class="stat-label">Total Pengguna</div>

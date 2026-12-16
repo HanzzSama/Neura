@@ -7,14 +7,13 @@
  */
 
 function renderPredictionOutput(data) {
-  const isPos = data.is_positive || data.ml_label === 1 || (data.predicted_class && data.predicted_class.includes("Alzheimer"));
+  const isPos = Boolean(data.is_positive === true || data.ml_label === 1);
   const mlLabelBadge = data.ml_label_badge || (isPos ? "Diagnosis = 1" : "Diagnosis = 0");
   const mlLabelName = data.ml_label_name || (isPos ? "Diagnosis = 1 (Alzheimer's Disease Detected)" : "Diagnosis = 0 (Non-Alzheimer's / Negative)");
-  const riskClass = isPos ? "val-err" : "val-good";
-  const riskLevel = data.risk_level || (isPos ? "High Risk (Positive)" : "Low Risk (Negative)");
-  
   const prob1 = parseFloat(data.probability_1 !== undefined ? data.probability_1 : (data.probability !== undefined ? data.probability : 50.0));
   const prob0 = parseFloat(data.probability_0 !== undefined ? data.probability_0 : (100.0 - prob1));
+  const riskClass = isPos || prob1 >= 50 ? "val-err" : (prob1 >= 35 ? "val-warn" : "val-good");
+  const riskLevel = data.risk_level || (isPos || prob1 >= 50 ? "High Risk (Positive)" : (prob1 >= 35 ? "Moderate Risk (Borderline)" : "Low Risk (Negative)"));
   const prob1Display = isNaN(prob1) ? '50.00' : prob1.toFixed(2);
   const prob0Display = isNaN(prob0) ? '50.00' : prob0.toFixed(2);
   
@@ -282,10 +281,15 @@ function renderPredictionOutput(data) {
     </div>
   `;
 
-  if (typeof appendBotMessage === 'function') {
+  if (typeof appendAssistantMessage === 'function') {
+    appendAssistantMessage(html, {
+      stream: false,
+      suggestions: typeof suggestions !== 'undefined' ? suggestions : ['/dokumen', '/profile', '/predict']
+    });
+  } else if (typeof appendBotMessage === 'function') {
     appendBotMessage(html, {
       stream: false,
-      suggestions: suggestions
+      suggestions: typeof suggestions !== 'undefined' ? suggestions : ['/dokumen', '/profile', '/predict']
     });
   }
   return html;
