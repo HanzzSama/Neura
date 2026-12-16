@@ -9,6 +9,12 @@ from typing import Any, Dict, List, Optional
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
+AVAILABLE_MODELS = [
+    {"id": "llama-3.2-1b", "name": "Llama 3.2 1B", "desc": "Model LLM default Neura untuk konsultasi cepat"},
+    {"id": "gemma-2-2b", "name": "Gemma 2 2B", "desc": "Model LLM ringan untuk penalaran klinis & edukasi"},
+    {"id": "neura-offline", "name": "Neura Clinical Offline", "desc": "Mode lokal tanpa koneksi API"},
+]
+
 
 class NeuraSDK:
     """Public Python SDK to interact with Neura ML & AI chat without web auth."""
@@ -16,6 +22,21 @@ class NeuraSDK:
     def __init__(self, root_dir: Optional[Path] = None) -> None:
         self.root_dir = Path(root_dir) if root_dir else ROOT_DIR
         self.history: List[Dict[str, str]] = []
+        self.active_model: Dict[str, str] = AVAILABLE_MODELS[0]
+
+    def set_model(self, choice: str) -> Optional[Dict[str, str]]:
+        c = choice.strip()
+        if c.isdigit():
+            idx = int(c) - 1
+            if 0 <= idx < len(AVAILABLE_MODELS):
+                self.active_model = AVAILABLE_MODELS[idx]
+                return self.active_model
+            return None
+        for m in AVAILABLE_MODELS:
+            if c.lower() in (m["id"].lower(), m["name"].lower()):
+                self.active_model = m
+                return m
+        return None
 
     def status(self) -> Dict[str, Any]:
         ckpt = self.root_dir / "storage" / "checkpoints" / "xgboost_alzheimers.json"
@@ -80,13 +101,14 @@ class NeuraSDK:
         """Send a chat message using local Gemini/OpenAI env key if configured, or built-in clinical assistant."""
         self.history.append({"role": "user", "content": prompt})
         api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-        if api_key:
+        if api_key and self.active_model["id"] != "neura-offline":
             try:
                 import urllib.request
 
+                model_id = self.active_model["id"]
                 url = (
                     "https://generativelanguage.googleapis.com/v1beta/models/"
-                    f"gemini-2.0-flash:generateContent?key={api_key}"
+                    f"{model_id}:generateContent?key={api_key}"
                 )
                 payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
                 req = urllib.request.Request(

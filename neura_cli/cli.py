@@ -19,14 +19,18 @@ from neura_cli.renderer import (
     print_error,
     print_kv,
 )
-from neura_cli.sdk import NeuraSDK
+from neura_cli.sdk import AVAILABLE_MODELS, NeuraSDK
 
 HELP_TEXT = f"""
 {TERRACOTTA}Perintah Tersedia:{RESET}
+  {CYAN}/model [1|2|3]{RESET} Lihat daftar LLM & ganti model aktif (contoh: /model 2)
   {CYAN}/status{RESET}        Cek kesiapan model XGBoost & lokasi checkpoint
   {CYAN}/eval{RESET}          Tampilkan metrik evaluasi model (Accuracy, F1, ROC-AUC)
   {CYAN}/data_summary{RESET}  Ringkasan jumlah baris dataset (80% train / 20% test)
   {CYAN}/predict{RESET}       Jalankan prediksi risiko Alzheimer dari input JSON
+  {CYAN}/history{RESET}       Lihat riwayat percakapan sesi terminal saat ini
+  {CYAN}/reset{RESET}         Hapus riwayat percakapan sesi saat ini
+  {CYAN}/info{RESET}          Informasi versi SDK & model LLM aktif
   {CYAN}/clear{RESET}         Bersihkan layar terminal
   {CYAN}/help{RESET}          Tampilkan daftar perintah ini
   {CYAN}/exit{RESET}          Keluar dari Neura CLI
@@ -45,6 +49,43 @@ def handle_command(sdk: NeuraSDK, text: str) -> bool:
         return True
     if low == "/help":
         print(HELP_TEXT)
+        return True
+    if low.startswith("/model") or low == "/models" or low.startswith("model "):
+        arg = cmd.split(maxsplit=1)[1].strip() if len(cmd.split(maxsplit=1)) > 1 else ""
+        if arg:
+            chosen = sdk.set_model(arg)
+            if chosen:
+                print_kv("Model LLM Diubah", {"Active Model": f"{chosen['name']} ({chosen['id']})"})
+            else:
+                print_error(f"Pilihan model '{arg}' tidak ditemukan. Gunakan 1–{len(AVAILABLE_MODELS)}.")
+            return True
+        print(f"\n{TERRACOTTA}Daftar Model LLM:{RESET}")
+        for idx, m in enumerate(AVAILABLE_MODELS, 1):
+            mark = f"{GREEN}● aktif{RESET}" if m["id"] == sdk.active_model["id"] else f"{MUTED}○{RESET}"
+            print(f"  {CYAN}[{idx}]{RESET} {m['name']} ({m['id']}) {mark} — {MUTED}{m['desc']}{RESET}")
+        print(f"\n{MUTED}Ketik /model <nomor> (contoh: /model 2) untuk mengganti model.{RESET}\n")
+        return True
+    if low == "/history":
+        if not sdk.history:
+            print(f"{MUTED}Belum ada riwayat percakapan.{RESET}")
+        else:
+            print(f"\n{TERRACOTTA}Riwayat Percakapan ({len(sdk.history)} pesan):{RESET}")
+            for msg in sdk.history:
+                role = f"{GREEN}Anda{RESET}" if msg["role"] == "user" else f"{TERRACOTTA}Neura{RESET}"
+                print(f"  {role}: {msg['content']}")
+            print()
+        return True
+    if low == "/reset":
+        sdk.history.clear()
+        print(f"{GREEN}Riwayat percakapan sesi ini telah dibersihkan.{RESET}")
+        return True
+    if low == "/info":
+        print_kv("Neura CLI SDK Info", {
+            "SDK Version": "1.0.0",
+            "Active LLM": f"{sdk.active_model['name']} ({sdk.active_model['id']})",
+            "History Count": len(sdk.history),
+            "Root Directory": str(sdk.root_dir),
+        })
         return True
     if low == "/status":
         print_kv("Neura Model Status", sdk.status())
@@ -104,6 +145,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         handle_command(sdk, " ".join(args.prompt))
         return 0
 
+    os.system("cls" if sys.platform == "win32" else "clear")
     print(banner())
     while True:
         try:
