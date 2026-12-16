@@ -6,6 +6,8 @@ import argparse
 import json
 import os
 import sys
+import threading
+import time
 from typing import List, Optional
 
 from neura_cli.renderer import (
@@ -128,7 +130,23 @@ def handle_command(sdk: NeuraSDK, text: str) -> bool:
             print_kv("Hasil Prediksi XGBoost", res)
         return True
 
-    print_assistant(sdk.chat(cmd))
+    result_box = {"reply": ""}
+
+    def _run_chat():
+        result_box["reply"] = sdk.chat(cmd)
+
+    t = threading.Thread(target=_run_chat, daemon=True)
+    t.start()
+    frames = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
+    idx = 0
+    while t.is_alive():
+        sys.stdout.write(f"\r{TERRACOTTA}{frames[idx % len(frames)]}{RESET} {MUTED}Memproses ({sdk.active_model['name']})...{RESET}")
+        sys.stdout.flush()
+        idx += 1
+        time.sleep(0.08)
+    sys.stdout.write("\r" + " " * 60 + "\r")
+    sys.stdout.flush()
+    print_assistant(result_box["reply"])
     return True
 
 

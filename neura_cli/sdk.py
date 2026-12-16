@@ -41,17 +41,33 @@ class NeuraSDK:
 
     def set_model(self, choice: str) -> Optional[Dict[str, str]]:
         c = choice.strip()
+        selected = None
         if c.isdigit():
             idx = int(c) - 1
             if 0 <= idx < len(AVAILABLE_MODELS):
-                self.active_model = AVAILABLE_MODELS[idx]
-                return self.active_model
+                selected = AVAILABLE_MODELS[idx]
+        else:
+            for m in AVAILABLE_MODELS:
+                if c.lower() in (m["id"].lower(), m["name"].lower()):
+                    selected = m
+                    break
+        if not selected:
             return None
-        for m in AVAILABLE_MODELS:
-            if c.lower() in (m["id"].lower(), m["name"].lower()):
-                self.active_model = m
-                return m
-        return None
+        self.active_model = selected
+        if selected["id"] != "neura-offline":
+            try:
+                from app.Services.LLM.GGUFBridgeService import scan_available_models, set_active_gguf_model
+
+                models = scan_available_models()
+                key = "llama" if "llama" in selected["id"] else "gemma"
+                for gm in models:
+                    fname = gm.get("filename", "") or gm.get("name", "")
+                    if key in fname.lower():
+                        set_active_gguf_model(fname)
+                        break
+            except Exception:
+                pass
+        return self.active_model
 
     def status(self) -> Dict[str, Any]:
         ckpt = self.root_dir / "storage" / "checkpoints" / "xgboost_alzheimers.json"
@@ -113,35 +129,18 @@ class NeuraSDK:
         }
 
     def chat(self, prompt: str) -> str:
-        """Send a chat message using Gemini API (.env), local Ollama, or built-in clinical assistant."""
+        """Send a chat message using local GGUFBridgeService (no external API)."""
         self.history.append({"role": "user", "content": prompt})
-        api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-        if api_key and self.active_model["id"] != "neura-offline":
+        if self.active_model["id"] != "neura-offline":
             try:
-                import urllib.request
+                from app.Services.LLM.GGUFBridgeService import generate_llm_response
 
-                url = (
-                    "https://generativelanguage.googleapis.com/v1beta/models/"
-                    f"gemini-2.0-flash:generateContent?key={api_key}"
-                )
-                sys_prompt = (
-                    f"Kamu adalah Neura AI ({self.active_model['name']}), asisten klinis cerdas "
-                    "untuk skrining dini risiko Alzheimer. Jawab dengan ringkas, ramah, dan akurat."
-                )
-                payload = json.dumps({
-                    "systemInstruction": {"parts": [{"text": sys_prompt}]},
-                    "contents": [{"parts": [{"text": prompt}]}],
-                }).encode("utf-8")
-                req = urllib.request.Request(
-                    url, data=payload, headers={"Content-Type": "application/json"}, method="POST"
-                )
-                with urllib.request.urlopen(req, timeout=20) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                    reply = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                reply = generate_llm_response(prompt, user_name="Pengguna CLI")
+                if reply:
                     self.history.append({"role": "assistant", "content": reply})
                     return reply
             except Exception as exc:
-                return f"[{self.active_model['name']} Fallback] Gagal menghubungi API ({exc})."
+                return f"[{self.active_model['name']} Local Error] {exc}"
 
         low = prompt.lower().strip()
         if low in ("hi", "halo", "hello", "hai", "pagi", "siang", "sore", "malam"):
@@ -156,7 +155,6 @@ class NeuraSDK:
         else:
             reply = (
                 f"[{self.active_model['name']}] Pertanyaan diterima: \"{prompt}\". "
-                "Untuk respons LLM penuh, pastikan GEMINI_API_KEY ada di file .env. "
                 "Anda juga bisa menjalankan /status, /eval, /data_summary, atau /predict."
             )
         self.history.append({"role": "assistant", "content": reply})
