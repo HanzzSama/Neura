@@ -138,7 +138,7 @@ def cmd_seed(args):
 
 
 def cmd_train_xgboost(args):
-    from app.Services.ML.XGBoostTrainerService import XGBoostTrainerService
+    from app.Services.ML.XGBoostProcess import XGBoostProcess as XGBoostTrainerService
 
     metrics = _run_with_status(
         "Melatih model XGBoost pada dataset 32 biomarker...",
