@@ -20,7 +20,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-from config.ml import ALZHEIMER_DATASET_CSV, CHECKPOINTS_DIR, REPORTS_DIR
+from config.ml import ALZHEIMER_DATASET_CSV, CHECKPOINTS_DIR, REPORTS_DIR, XGBOOST_MODEL_FILE
 from app.Services.ML.connectionDataset import ConnectionDataset
 from app.Services.ML.splitter import DatasetSplitter
 
@@ -124,11 +124,15 @@ class XGBoostProcess:
 
     @staticmethod
     def predict(features: Dict[str, Any], model_path: str | Path | None = None) -> Dict[str, Any]:
-        ckpt = Path(model_path) if model_path else (Path(CHECKPOINTS_DIR) / "xgboost_alzheimers.json")
+        ckpt = Path(model_path) if model_path else Path(XGBOOST_MODEL_FILE)
         if not ckpt.exists():
             raise FileNotFoundError(f"Checkpoint model tidak ditemukan di: {ckpt}")
-        model = xgb.XGBClassifier()
-        model.load_model(str(ckpt))
+        if ckpt.suffix.lower() == ".joblib":
+            import joblib
+            model = joblib.load(str(ckpt))
+        else:
+            model = xgb.XGBClassifier()
+            model.load_model(str(ckpt))
         df = pd.DataFrame([features])
         prob = float(model.predict_proba(df)[0][1])
         label = int(prob >= 0.5)
