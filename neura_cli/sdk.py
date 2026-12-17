@@ -70,9 +70,9 @@ class NeuraSDK:
         return self.active_model
 
     def status(self) -> Dict[str, Any]:
-        ckpt = self.root_dir / "storage" / "checkpoints" / "xgboost_alzheimers.json"
+        ckpt = self.root_dir / "storage" / "modelML" / "model_alzheimers_xgb.joblib"
         if not ckpt.exists():
-            ckpt = self.root_dir / "public" / "checkpoints" / "xgboost_alzheimers.json"
+            ckpt = self.root_dir / "storage" / "checkpoints" / "xgboost_alzheimers.json"
         metrics_file = self.root_dir / "storage" / "reports" / "alzheimers_xgboost_metrics.json"
         return {
             "model_ready": ckpt.exists(),
@@ -117,8 +117,12 @@ class NeuraSDK:
         if not st["model_ready"]:
             return {"error": f"Checkpoint model tidak ditemukan di {st['checkpoint']}"}
 
-        model = xgb.XGBClassifier()
-        model.load_model(st["checkpoint"])
+        if st["checkpoint"].endswith(".joblib"):
+            import joblib
+            model = joblib.load(st["checkpoint"])
+        else:
+            model = xgb.XGBClassifier()
+            model.load_model(st["checkpoint"])
         df = pd.DataFrame([features])
         prob = float(model.predict_proba(df)[0][1])
         label = int(prob >= 0.5)

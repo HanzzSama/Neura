@@ -1,4 +1,4 @@
-"""
+﻿"""
 routes/web.py
 =============
 Web, static assets, SPA landing pages, and explorer endpoints for Neura AI.
@@ -32,13 +32,13 @@ def register_web_routes(app: Flask):
             for p in reg.get("pages", []):
                 if p.get("slug") == slug and not p.get("enabled", True):
                     if "text/html" in request.headers.get("Accept", ""):
-                        return send_from_directory("public", "maintenance.html"), 503
+                        return send_from_directory("public", "pages/maintenance.html"), 503
                     return jsonify(success=False, error="PAGE_DISABLED", message=f"Halaman '{slug}' sedang dinonaktifkan sementara."), 503
 
             overrides = reg.get("system_overrides", {})
             if slug in overrides and not overrides[slug].get("enabled", True):
                 if "text/html" in request.headers.get("Accept", ""):
-                    return send_from_directory("public", "maintenance.html"), 503
+                    return send_from_directory("public", "pages/maintenance.html"), 503
                 return jsonify(success=False, error="PAGE_DISABLED", message=f"Halaman '{slug}' sedang dinonaktifkan sementara."), 503
         except Exception:
             return None
@@ -46,64 +46,64 @@ def register_web_routes(app: Flask):
     @app.route("/")
     @app.route("/welcome", strict_slashes=False)
     def welcome():
-        return send_from_directory(PUBLIC_DIR, "welcome.html")
+        return send_from_directory(PUBLIC_DIR, "user/welcome.html")
 
     @app.route("/verify-email", strict_slashes=False)
     def verify_email_page():
-        return send_from_directory(PUBLIC_DIR, "verify-email.html")
+        return send_from_directory(PUBLIC_DIR, "user/verify-email.html")
 
     @app.route("/privacy-policy", strict_slashes=False)
     def privacy_policy_page():
-        return send_from_directory(PUBLIC_DIR, "privacy-policy.html")
+        return send_from_directory(PUBLIC_DIR, "pages/privacy-policy.html")
 
     @app.route("/terms-of-service", strict_slashes=False)
     def terms_of_service_page():
-        return send_from_directory(PUBLIC_DIR, "terms-of-service.html")
+        return send_from_directory(PUBLIC_DIR, "pages/terms-of-service.html")
 
     @app.route("/data-security", strict_slashes=False)
     def data_security_page():
-        return send_from_directory(PUBLIC_DIR, "data-security.html")
+        return send_from_directory(PUBLIC_DIR, "pages/data-security.html")
 
     @app.route("/app", strict_slashes=False)
     @app.route("/chat", strict_slashes=False)
     def index():
-        return send_from_directory(PUBLIC_DIR, "index.html")
+        return send_from_directory(PUBLIC_DIR, "user/index.html")
 
     @app.route("/app/riset", strict_slashes=False)
     @app.route("/riset", strict_slashes=False)
     @app.route("/riset.html", strict_slashes=False)
     def research_studio():
-        return send_from_directory(PUBLIC_DIR, "riset.html")
+        return send_from_directory(PUBLIC_DIR, "admin/riset.html")
 
     @app.route("/app/struktur", strict_slashes=False)
     @app.route("/struktur", strict_slashes=False)
     @app.route("/struktur.html", strict_slashes=False)
     @app.route("/app/folder-struktur", strict_slashes=False)
     def folder_structure_page():
-        return send_from_directory(PUBLIC_DIR, "struktur.html")
+        return send_from_directory(PUBLIC_DIR, "admin/struktur.html")
 
     @app.route("/admin", strict_slashes=False)
     @app.route("/app/admin", strict_slashes=False)
     @app.route("/admin.html", strict_slashes=False)
     def admin_hub_page():
-        return send_from_directory(PUBLIC_DIR, "admin.html")
+        return send_from_directory(PUBLIC_DIR, "admin/admin.html")
 
     @app.route("/welcome/nakes/qr-code", strict_slashes=False)
     def nakes_qr_invite_page():
-        return send_from_directory(PUBLIC_DIR, "nakes-qr.html")
+        return send_from_directory(PUBLIC_DIR, "nakes/nakes-qr.html")
 
     @app.route("/nakes/register", strict_slashes=False)
     def nakes_self_register_page():
-        return send_from_directory(PUBLIC_DIR, "nakes-register.html")
+        return send_from_directory(PUBLIC_DIR, "nakes/nakes-register.html")
 
     @app.route("/nakes/code-res", strict_slashes=False)
     def nakes_code_res_page():
-        return send_from_directory(PUBLIC_DIR, "nakes-code-res.html")
+        return send_from_directory(PUBLIC_DIR, "nakes/nakes-code-res.html")
 
     @app.route("/nakes", strict_slashes=False)
     @app.route("/nakes.html", strict_slashes=False)
     def nakes_hub_page():
-        return send_from_directory(PUBLIC_DIR, "nakes.html")
+        return send_from_directory(PUBLIC_DIR, "nakes/nakes.html")
 
     @app.route("/api/project-structure", methods=["GET"])
     def get_project_structure():
@@ -251,7 +251,7 @@ def register_web_routes(app: Flask):
                 error="API_NOT_FOUND",
                 message=f"Endpoint API '{request.path}' tidak ditemukan."
             ), 404
-        return send_from_directory(PUBLIC_DIR, "welcome.html"), 404
+        return send_from_directory(PUBLIC_DIR, "user/welcome.html"), 404
 
     @app.errorhandler(405)
     def handle_405(e):
