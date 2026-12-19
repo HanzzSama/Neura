@@ -2,14 +2,10 @@
 
 function renderPredictionOutput(data) {
   const isPos = Boolean(data.is_positive === true || data.ml_label === 1);
-  const mlLabelBadge = data.ml_label_badge || (isPos ? "Diagnosis = 1" : "Diagnosis = 0");
-  const mlLabelName = data.ml_label_name || (isPos ? "Diagnosis = 1 (Alzheimer's Disease Detected)" : "Diagnosis = 0 (Non-Alzheimer's / Negative)");
-  const prob1 = parseFloat(data.probability_1 !== undefined ? data.probability_1 : (data.probability !== undefined ? data.probability : 50.0));
-  const prob0 = parseFloat(data.probability_0 !== undefined ? data.probability_0 : (100.0 - prob1));
-  const riskClass = isPos || prob1 >= 50 ? "val-err" : (prob1 >= 35 ? "val-warn" : "val-good");
-  const riskLevel = data.risk_level || (isPos || prob1 >= 50 ? "High Risk (Positive)" : (prob1 >= 35 ? "Moderate Risk (Borderline)" : "Low Risk (Negative)"));
-  const prob1Display = isNaN(prob1) ? '50.00' : prob1.toFixed(2);
-  const prob0Display = isNaN(prob0) ? '50.00' : prob0.toFixed(2);
+  const mlLabelBadge = isPos ? "Terindikasi Risiko Alzheimer" : "Tidak Terindikasi Alzheimer";
+  const mlLabelName = isPos ? "Terindikasi Risiko Alzheimer (Positif)" : "Tidak Terindikasi Alzheimer (Negatif)";
+  const riskClass = isPos ? "val-err" : "val-good";
+  const riskLevel = data.risk_level || (isPos ? "Risiko Tinggi (Positif)" : "Risiko Rendah (Negatif)");
   
   const calc = data.calculation_details || {};
   const zScore = calc.raw_logit_z !== undefined ? calc.raw_logit_z : 0.0;
@@ -157,14 +153,13 @@ function renderPredictionOutput(data) {
           </div>
           <div style="padding:6px 8px;background:var(--bg-surface);border-radius:5px;border:1px solid var(--border-subtle)">
             <span style="font-size:10px;color:var(--text-muted);display:block">Sigmoid σ(z)</span>
-            <strong style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent-terracotta)">${prob1Display}%</strong>
+            <strong style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent-terracotta)">${escapeHtml(riskLevel)}</strong>
           </div>
         </div>
 
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-secondary);background:var(--bg-surface);padding:8px 10px;border-radius:6px;border:1px solid var(--border-subtle);line-height:1.5;margin-bottom:10px">
           <div><strong>1. Persamaan Logit:</strong> z = b₀ + Σw = ${baseMargin.toFixed(4)} + (${sumTrees.toFixed(4)}) = ${zScore.toFixed(4)}</div>
-          <div><strong>2. Fungsi Sigmoid:</strong> P(Diagnosis=1) = 1 / (1 + e^-(z)) = 1 / (1 + e^-(${zScore.toFixed(4)})) = ${(prob1/100).toFixed(4)} (${prob1Display}%)</div>
-          <div><strong>3. Keputusan Label:</strong> ${prob1 >= 50.0 ? 'P(1) ≥ 0.50 ➔ Label: 1 (Positif Alzheimer)' : 'P(1) &lt; 0.50 ➔ Label: 0 (Negatif / Normal)'}</div>
+          <div><strong>2. Keputusan Model:</strong> ${isPos ? 'Terindikasi Risiko Alzheimer (Positif)' : 'Tidak Terindikasi Alzheimer (Negatif)'}</div>
         </div>
 
         <!-- Drivers Breakdown -->

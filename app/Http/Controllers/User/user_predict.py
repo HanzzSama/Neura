@@ -171,62 +171,14 @@ def api_predict():
             "DiastolicBP": int(patient_data.get("DiastolicBP", 80)),
         }
 
-        prob_pos = res["probability_percent_1"]
-        prob_neg = res["probability_percent_0"]
-
-        try:
-            if execute_insert:
-                execute_insert(
-                    "INSERT INTO prediction_records ("
-                    "patient_name, source, ml_label, ml_label_name, ml_label_badge, "
-                    "is_positive, risk_level, risk_level_id, probability_1, probability_0, confidence, "
-                    "raw_logit_z, base_margin, sum_tree_weights, num_trees, active_symptoms_count, "
-                    "calculation_details, symptom_summary, all_32_biomarkers"
-                    ") VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
-                    (
-                        patient_name, source,
-                        res["ml_label"], res["ml_label_name"], res["ml_label_badge"],
-                        1 if res["prediction"] == 1 else 0, res["risk_level"], res.get("risk_level_id", "Risiko"),
-                        prob_pos, prob_neg, res["confidence"],
-                        res["calculation_details"].get("raw_logit_z", 0.0),
-                        res["calculation_details"].get("base_margin", 0.0),
-                        res["calculation_details"].get("sum_tree_weights", 0.0),
-                        res["calculation_details"].get("num_trees", 25),
-                        res["symptom_summary"].get("active_count", 0),
-                        json.dumps(res["calculation_details"]),
-                        json.dumps(res["symptom_summary"]),
-                        json.dumps(all_32_biomarkers)
-                    )
-                )
-        except Exception as db_err:
-            logger.warning(f"MySQL insert prediction_records warning: {db_err}")
-
         return jsonify({
+            "ml_label": res.get("ml_label", 0),
+            "is_positive": res.get("is_positive", False),
+            "predicted_class": res.get("predicted_class", "Non-Alzheimer's / Negative"),
+            "risk_level": res.get("risk_level", "Low Risk (Negative)"),
+            "key_markers": key_markers,
             "source": source,
             "patient_name": patient_name,
-            "patient_id": int(pid) if isinstance(pid, (int, float)) else str(pid),
-            "actual_diagnosis": int(actual) if actual is not None else None,
-            "predicted_class": res["diagnosis_label"],
-            "ml_label": res["ml_label"],
-            "ml_label_name": res["ml_label_name"],
-            "ml_label_badge": res["ml_label_badge"],
-            "is_positive": res["prediction"] == 1,
-            "risk_level": res["risk_level"],
-            "risk_level_id": res["risk_level_id"],
-            "probability": prob_pos,
-            "probability_1": prob_pos,
-            "probability_0": prob_neg,
-            "confidence": res["confidence"],
-            "rapidminer_tree": res.get("rapidminer_tree", {}),
-            "consensus": res.get("consensus", {}),
-            "calculation_details": res["calculation_details"],
-            "symptom_summary": res["symptom_summary"],
-            "key_markers": key_markers,
-            "all_32_biomarkers": all_32_biomarkers,
-            "probabilities": [
-                {"class": "Diagnosis = 0 (Non-Alzheimer's)", "prob": round(prob_neg / 100.0, 4)},
-                {"class": "Diagnosis = 1 (Alzheimer's Disease)", "prob": round(prob_pos / 100.0, 4)},
-            ]
         })
     except Exception as e:
         logger.error(f"Error in api_predict: {traceback.format_exc()}")

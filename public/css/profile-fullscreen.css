@@ -1,0 +1,697 @@
+/* Neura Clinical Fullscreen Intake Canvas */
+
+.npf-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg, #FAF9F5);
+  color: var(--text, #1F1E1D);
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity var(--motion-layout, 300ms) var(--ease, cubic-bezier(0.16, 1, 0.3, 1)),
+              transform var(--motion-layout, 300ms) var(--ease, cubic-bezier(0.16, 1, 0.3, 1));
+  overflow: hidden;
+}
+
+.npf-overlay.is-open {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.npf-overlay.is-closing {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+.npf-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3, 12px);
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line, #DCD6C8);
+  flex-shrink: 0;
+}
+
+.npf-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.npf-brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--line, #DCD6C8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand, #D97757);
+}
+
+.npf-top-center {
+  text-align: center;
+  min-width: 0;
+}
+
+.npf-top-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.npf-top-sub {
+  font-size: 12.5px;
+  color: var(--text-2, #63615A);
+}
+
+.npf-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.npf-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill, 9999px);
+  border: 1px solid var(--line, #DCD6C8);
+  background: var(--surface, #FFFFFF);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--motion-ui, 200ms) var(--ease),
+              background var(--motion-ui, 200ms) var(--ease);
+}
+
+.npf-pill-btn:hover {
+  border-color: var(--action, #A84B2F);
+}
+
+.npf-pill-btn:focus-visible,
+.npf-btn-primary:focus-visible,
+.npf-btn-secondary:focus-visible,
+.npf-option-row:focus-visible,
+.npf-segment:focus-visible,
+.npf-hint-toggle:focus-visible {
+  outline: 3px solid var(--action, #A84B2F);
+  outline-offset: 2px;
+}
+
+/* Segmented Progress Strip */
+.npf-progress-strip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line, #DCD6C8);
+  background: var(--bg-subtle, #F0EEE6);
+  flex-shrink: 0;
+}
+
+.npf-segments {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.npf-segment {
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radius-pill, 9999px);
+  border: none;
+  padding: 0;
+  background: var(--line, #DCD6C8);
+  cursor: pointer;
+  transition: background var(--motion-ui, 200ms) var(--ease),
+              transform var(--motion-press, 100ms) var(--ease);
+}
+
+.npf-segment.is-done {
+  background: var(--success, #2E7D32);
+}
+
+.npf-segment.is-active {
+  background: var(--action, #A84B2F);
+  transform: scaleY(1.35);
+}
+
+.npf-progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.npf-biomarker-pill {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill, 9999px);
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--line, #DCD6C8);
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* Main Centered Unboxed Canvas */
+.npf-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 36px 20px 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.npf-canvas {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+}
+
+.npf-step-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-bottom: 10px;
+}
+
+.npf-tag-muted {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill, 9999px);
+  background: var(--bg-subtle, #F0EEE6);
+  border: 1px solid var(--line, #DCD6C8);
+  color: var(--text-2);
+}
+
+.npf-question {
+  font-family: 'Newsreader', 'Inter', serif;
+  font-size: clamp(1.5rem, 3vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text);
+  margin: 0 0 10px 0;
+}
+
+.npf-subhint {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-2);
+  margin: 0 0 24px 0;
+}
+
+/* Inputs */
+.npf-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface, #FFFFFF);
+  border: 1.5px solid var(--line-input, #8A857A);
+  border-radius: var(--radius-card, 16px);
+  padding: 6px 16px;
+  min-height: 54px;
+  transition: border-color var(--motion-ui, 200ms) var(--ease);
+}
+
+.npf-input-wrap:focus-within {
+  border-color: var(--action, #A84B2F);
+}
+
+.npf-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 500;
+  outline: none;
+  min-width: 0;
+  min-height: 40px;
+}
+
+.npf-input[type="number"]::-webkit-outer-spin-button,
+.npf-input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.npf-input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.npf-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.npf-step-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control, 8px);
+  border: 1px solid var(--line, #DCD6C8);
+  background: var(--bg-subtle, #F0EEE6);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color var(--motion-ui, 200ms) var(--ease),
+              background var(--motion-ui, 200ms) var(--ease);
+}
+
+.npf-step-btn:hover {
+  border-color: var(--action, #A84B2F);
+  color: var(--action, #A84B2F);
+}
+
+/* Custom Dropdown */
+.npf-select-wrap {
+  position: relative;
+}
+
+.npf-select-trigger {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 16px;
+  border-radius: var(--radius-card, 16px);
+  border: 1.5px solid var(--line-input, #8A857A);
+  background: var(--surface, #FFFFFF);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color var(--motion-ui, 200ms) var(--ease);
+}
+
+.npf-select-trigger:hover,
+.npf-select-trigger.is-open {
+  border-color: var(--action, #A84B2F);
+}
+
+.npf-select-menu {
+  margin-top: 6px;
+  padding: 6px;
+  border-radius: var(--radius-card, 16px);
+  border: 1px solid var(--line, #DCD6C8);
+  background: var(--surface, #FFFFFF);
+  box-shadow: var(--shadow-float, 0 12px 32px rgba(31, 30, 29, 0.10));
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.npf-select-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--radius-control, 8px);
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.npf-select-item:hover,
+.npf-select-item.is-selected {
+  background: var(--bg-subtle, #F0EEE6);
+  color: var(--action, #A84B2F);
+  font-weight: 600;
+}
+
+.npf-unit {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.npf-range-note {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-3);
+}
+
+.npf-error-msg {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--danger, #C62828);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Stacked Option Bars (Gemini Quiz style) */
+.npf-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.npf-option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border-radius: var(--radius-card, 16px);
+  border: 1.5px solid var(--line, #DCD6C8);
+  background: var(--surface, #FFFFFF);
+  color: var(--text);
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--motion-ui, 200ms) var(--ease),
+              background var(--motion-ui, 200ms) var(--ease);
+}
+
+.npf-option-row:hover {
+  border-color: var(--action, #A84B2F);
+  background: var(--bg-subtle, #F0EEE6);
+}
+
+.npf-option-row.is-selected {
+  border-color: var(--action, #A84B2F);
+  background: var(--bg-subtle, #F0EEE6);
+  font-weight: 600;
+}
+
+.npf-option-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.npf-option-key {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bg-subtle, #F0EEE6);
+  border: 1px solid var(--line, #DCD6C8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.npf-option-row.is-selected .npf-option-key {
+  background: var(--action, #A84B2F);
+  border-color: var(--action, #A84B2F);
+  color: #FFFFFF;
+}
+
+/* Grid for Multi-Field Clinical Inputs */
+.npf-field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.npf-field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.npf-field-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Honest Unknown Toggle */
+.npf-unknown-btn {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-control, 8px);
+  border: 1px dashed var(--line-input, #8A857A);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.npf-unknown-btn.is-active {
+  border-style: solid;
+  border-color: var(--action, #A84B2F);
+  color: var(--text);
+  background: var(--bg-subtle, #F0EEE6);
+}
+
+/* Petunjuk Accordion */
+.npf-hint-box {
+  margin-top: 20px;
+}
+
+.npf-hint-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.npf-hint-toggle:hover {
+  color: var(--text);
+}
+
+.npf-hint-body {
+  margin-top: 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius-card, 16px);
+  background: var(--bg-subtle, #F0EEE6);
+  border: 1px solid var(--line, #DCD6C8);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* 32 Biomarker Abstract Map */
+.npf-biomarker-map {
+  padding: 16px;
+  border-radius: var(--radius-card, 16px);
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--line, #DCD6C8);
+  margin-bottom: 20px;
+}
+
+.npf-map-clusters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.npf-map-cluster-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+
+.npf-map-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.npf-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line, #DCD6C8);
+}
+
+.npf-dot.is-filled {
+  background: var(--success, #2E7D32);
+}
+
+.npf-dot.is-unknown {
+  border-radius: 2px;
+  background: var(--warning, #B45309);
+}
+
+/* Review List */
+.npf-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.npf-review-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-control, 8px);
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--line, #DCD6C8);
+}
+
+.npf-review-edit {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill, 9999px);
+  border: 1px solid var(--line, #DCD6C8);
+  background: transparent;
+  color: var(--action, #A84B2F);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Sticky Bottom Navigation */
+.npf-footer {
+  border-top: 1px solid var(--line, #DCD6C8);
+  background: var(--bg, #FAF9F5);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.npf-footer-inner {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.npf-draft-status {
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.npf-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.npf-btn-secondary {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill, 9999px);
+  border: 1px solid var(--line, #DCD6C8);
+  background: var(--surface, #FFFFFF);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.npf-btn-primary {
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: var(--radius-pill, 9999px);
+  border: none;
+  background: var(--action, #A84B2F);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--motion-ui, 200ms) var(--ease);
+}
+
+.npf-btn-primary:hover:not(:disabled) {
+  background: var(--action-hover, #8F3D25);
+}
+
+.npf-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:root[data-theme="dark"] .npf-btn-primary {
+  color: #21201C;
+}
+
+/* Chat Launcher Card */
+.npf-launcher-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-radius: var(--radius-card, 16px);
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--line, #DCD6C8);
+  margin: 12px 0;
+}
+
+@media (max-width: 640px) {
+  .npf-topbar,
+  .npf-progress-strip,
+  .npf-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .npf-top-center {
+    display: none;
+  }
+  .npf-body {
+    padding: 24px 16px 32px;
+  }
+  .npf-draft-status {
+    display: none;
+  }
+  .npf-footer-inner {
+    justify-content: flex-end;
+  }
+}

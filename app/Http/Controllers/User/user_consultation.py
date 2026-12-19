@@ -107,8 +107,8 @@ def _build_consultation_document(patient_input=None, mode="", override_suffix=No
     doc_id = f"DOC-NEURA-{now.year}-{rand_suffix}"
     nakes_code = f"NKS-{str(now.year)[-2:]}-{rand_suffix}-ALZ"
 
-    prob_pos = round(float(res["probability_percent_1"]), 2)
-    prob_neg = round(float(res["probability_percent_0"]), 2)
+    prob_pos = round(float(res.get("probability_percent_1", 0.0)), 2)
+    prob_neg = round(float(res.get("probability_percent_0", 0.0)), 2)
     is_positive = res["prediction"] == 1
 
     all_32_biomarkers = {

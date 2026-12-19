@@ -385,43 +385,12 @@ async function openNakesDetailModal(code) {
             <span class="nakes-inference-lbl">Tingkat Keparahan Risiko</span>
             <strong class="nakes-inference-val" style="color:${riskClass}">${escapeHtml(riskLevel)}</strong>
           </div>
-          <div class="nakes-inference-item">
-            <span class="nakes-inference-lbl">Probabilitas P(1) / Positif</span>
-            <strong class="nakes-inference-val" style="font-family:'JetBrains Mono',monospace">${prob}%</strong>
-            <div class="nakes-prob-bar-wrap">
-              <div class="nakes-prob-bar-fill" style="width:${Math.min(100, Math.max(5, prob))}%;background:${riskClass}"></div>
-            </div>
+          
           </div>
         </div>
-
-        <!-- Transparent Mathematical Calculation Box inside Dossier -->
-        <div style="margin-top:12px;padding:10px 12px;background:var(--bg-surface);border-radius:6px;border:1px solid var(--border-subtle);font-size:11.5px">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-            <strong style="color:var(--accent-terracotta);text-transform:uppercase;font-size:11px;letter-spacing:0.05em">Rincian Kalkulasi Matematika Logit &amp; Sigmoid:</strong>
-            <span style="font-family:'JetBrains Mono',monospace;color:var(--text-muted)">Logit z = ${zScore >= 0 ? '+' : ''}${zScore.toFixed(4)}</span>
-          </div>
-          <div style="font-family:'JetBrains Mono',monospace;color:var(--text-secondary);line-height:1.6">
-            <div>&bull; <strong>Persamaan Logit:</strong> z = base_margin + &Sigma;(w_tree) = ${baseMargin.toFixed(4)} + (${sumTrees.toFixed(4)}) = <strong>${zScore.toFixed(4)}</strong></div>
-            <div>&bull; <strong>Fungsi Sigmoid:</strong> P(Diagnosis=1) = 1 / (1 + e^-(${zScore.toFixed(4)})) = <strong>${(prob/100).toFixed(4)} (${prob}%)</strong></div>
-            <div>&bull; <strong>Komplemen Negatif:</strong> P(Diagnosis=0) = 1 - P(1) = <strong>${(prob0/100).toFixed(4)} (${prob0.toFixed(2)}%)</strong></div>
-          </div>
-        </div>
-
-        ${pred.rapidminer_tree && pred.rapidminer_tree.rule_path ? `
-        <div style="margin-top:10px;padding:8px 12px;background:rgba(217,119,87,0.06);border:1px solid rgba(217,119,87,0.25);border-radius:6px;font-size:11px">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-            <strong style="color:var(--neura-accent,#d97757)">🌿 Pohon Aturan RapidMiner (modelML.rmp):</strong>
-            <span style="color:var(--text-secondary)">Keyakinan Daun: ${pred.rapidminer_tree.confidence}% &bull; ${escapeHtml(pred.rapidminer_tree.label)}</span>
-          </div>
-          <code style="font-family:'JetBrains Mono',monospace;display:block;word-break:break-word;color:var(--text-primary);line-height:1.4">${escapeHtml(pred.rapidminer_tree.rule_path)}</code>
-          ${pred.consensus ? `
-          <div style="font-size:10px;margin-top:4px;color:${pred.consensus.agreement ? 'var(--accent-green)' : 'var(--accent-red)'}">
-            ✓ ${escapeHtml(pred.consensus.status)}
-          </div>` : ''}
-        </div>` : ''}
 
         <div class="nakes-inference-interpret">
-          <strong>Interpretasi Klinis Nakes:</strong> Berdasarkan inferensi model XGBoost pada 32 biomarker pasien ${escapeHtml(patient.name || 'Pasien')}, model menetapkan <strong>${escapeHtml(mlLabelName)}</strong> dengan probabilitas <strong>${prob}%</strong>. Gejala kognitif aktif terdeteksi sebanyak <strong>${symActive} dari 7 gejala</strong>.
+          <strong>Interpretasi Klinis Nakes:</strong> Berdasarkan inferensi model XGBoost pada 32 biomarker pasien ${escapeHtml(patient.name || 'Pasien')}, model menetapkan <strong>${escapeHtml(mlLabelName)}</strong>  Gejala kognitif aktif terdeteksi sebanyak <strong>${symActive} dari 7 gejala</strong>.
         </div>
       </div>
     </div>
