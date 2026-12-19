@@ -353,19 +353,23 @@ function _renderNpfStepContent(s, d) {
   }
   if (s === 7) {
     return `
-      <div class="npf-field-grid">
+      <div style="display:flex;flex-direction:column;gap:20px;">
         <div class="npf-field-block">
-          <label class="npf-field-label">Merokok</label>
-          <div class="npf-options-list">
+          <label class="npf-field-label">Status Merokok</label>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
             <button type="button" class="npf-option-row ${d.smoking === 0 ? 'is-selected' : ''}" onclick="npfSelectOption('smoking', 0)"><span class="npf-option-left"><span class="npf-option-key">A</span><span>Tidak Merokok</span></span></button>
             <button type="button" class="npf-option-row ${d.smoking === 1 ? 'is-selected' : ''}" onclick="npfSelectOption('smoking', 1)"><span class="npf-option-left"><span class="npf-option-key">B</span><span>Merokok</span></span></button>
           </div>
         </div>
-        <div class="npf-field-block">
-          <label class="npf-field-label">Aktivitas Fisik (jam/minggu)</label>
-          <div class="npf-input-wrap"><input type="number" min="0" max="10" class="npf-input" value="${d.physicalActivity}" oninput="npfSetField('physicalActivity', Number(this.value))" /><span class="npf-unit">jam</span></div>
-          <label class="npf-field-label" style="margin-top:6px;">Kualitas Tidur (4–10)</label>
-          <div class="npf-input-wrap"><input type="number" min="4" max="10" class="npf-input" value="${d.sleepQuality}" oninput="npfSetField('sleepQuality', Number(this.value))" /><span class="npf-unit">/ 10</span></div>
+        <div class="npf-field-grid">
+          <div class="npf-field-block">
+            <label class="npf-field-label">Aktivitas Fisik (jam/minggu)</label>
+            <div class="npf-input-wrap"><input type="number" min="0" max="10" class="npf-input" value="${d.physicalActivity}" oninput="npfSetField('physicalActivity', Number(this.value))" /><span class="npf-unit">jam</span></div>
+          </div>
+          <div class="npf-field-block">
+            <label class="npf-field-label">Kualitas Tidur (4–10)</label>
+            <div class="npf-input-wrap"><input type="number" min="4" max="10" class="npf-input" value="${d.sleepQuality}" oninput="npfSetField('sleepQuality', Number(this.value))" /><span class="npf-unit">/ 10</span></div>
+          </div>
         </div>
       </div>
     `;
@@ -408,6 +412,7 @@ function _renderNpfStepContent(s, d) {
         </div>
       </div>
       <button type="button" class="npf-unknown-btn ${d.bpUnknown ? 'is-active' : ''}" onclick="npfToggleUnknown('bpUnknown')">
+        <span class="npf-option-key" style="width:22px;height:22px;font-size:11px;">U</span>
         ${d.bpUnknown ? '✓ Menggunakan perkiraan netral (120/80 mmHg)' : 'Saya belum pernah cek tekanan darah'}
       </button>
     `;
@@ -421,6 +426,7 @@ function _renderNpfStepContent(s, d) {
         <div class="npf-field-block"><label class="npf-field-label">Trigliserida</label><div class="npf-input-wrap"><input type="number" min="50" max="400" class="npf-input" value="${d.cholesterolTriglycerides}" ${d.cholUnknown ? 'disabled' : ''} oninput="npfSetField('cholesterolTriglycerides', Number(this.value))" /><span class="npf-unit">mg/dL</span></div></div>
       </div>
       <button type="button" class="npf-unknown-btn ${d.cholUnknown ? 'is-active' : ''}" onclick="npfToggleUnknown('cholUnknown')">
+        <span class="npf-option-key" style="width:22px;height:22px;font-size:11px;">U</span>
         ${d.cholUnknown ? '✓ Menggunakan perkiraan netral lab' : 'Saya belum punya hasil lab kolesterol'}
       </button>
     `;
@@ -433,6 +439,7 @@ function _renderNpfStepContent(s, d) {
         <div class="npf-field-block"><label class="npf-field-label">Skor ADL (0–10)</label><div class="npf-input-wrap"><input type="number" min="0" max="10" class="npf-input" value="${d.adl}" ${d.cogUnknown ? 'disabled' : ''} oninput="npfSetField('adl', Number(this.value))" /><span class="npf-unit">/ 10</span></div></div>
       </div>
       <button type="button" class="npf-unknown-btn ${d.cogUnknown ? 'is-active' : ''}" onclick="npfToggleUnknown('cogUnknown')">
+        <span class="npf-option-key" style="width:22px;height:22px;font-size:11px;">U</span>
         ${d.cogUnknown ? '✓ Menggunakan perkiraan netral kognitif' : 'Saya belum pernah tes kognitif dokter'}
       </button>
     `;
@@ -738,10 +745,42 @@ if (typeof document !== 'undefined') {
       e.preventDefault();
       closeProfileFullscreenModal();
     } else if (e.key === 'Enter' && document.activeElement?.tagName !== 'SELECT') {
+      const inputs = Array.from(overlay.querySelectorAll('.npf-input:not([disabled])'));
+      const curIdx = inputs.indexOf(document.activeElement);
+      if (curIdx >= 0 && curIdx < inputs.length - 1) {
+        e.preventDefault();
+        inputs[curIdx + 1].focus();
+        inputs[curIdx + 1].select?.();
+        return;
+      }
       const btn = document.getElementById('npf-next-btn');
       if (btn && !btn.disabled) {
         e.preventDefault();
         btn.click();
+      }
+    } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+      const el = document.activeElement;
+      const isTextInput = el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && el.type !== 'number'));
+      const k = e.key.toUpperCase();
+      if (!isTextInput && (k === 'U' || e.code === 'KeyU')) {
+        const uBtn = overlay.querySelector('.npf-unknown-btn');
+        if (uBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          uBtn.click();
+          return;
+        }
+      }
+      if (!isTextInput && /^[A-Z0-9]$/.test(k)) {
+        const rows = overlay.querySelectorAll('.npf-option-row');
+        for (const r of rows) {
+          const badge = r.querySelector('.npf-option-key');
+          if (badge && badge.textContent.trim().toUpperCase() === k) {
+            e.preventDefault();
+            r.click();
+            break;
+          }
+        }
       }
     }
   });
