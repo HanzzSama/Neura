@@ -14,9 +14,13 @@ DROP TABLE IF EXISTS
 -- 1. Users (menggabungkan users, user_profiles, admin_profiles, nakes, nakes_profiles, oauth_identities)
 CREATE TABLE IF NOT EXISTS `users` (
   `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  `uid` VARCHAR(128) NOT NULL,
+  `uid` VARCHAR(128) DEFAULT NULL,
   `email` VARCHAR(191) NOT NULL,
-  `name` VARCHAR(191) NOT NULL,
+  `name` VARCHAR(191) DEFAULT NULL,
+  `full_name` VARCHAR(191) DEFAULT NULL,
+  `phone` VARCHAR(32) DEFAULT NULL,
+  `photo_url` TEXT DEFAULT NULL,
+  `avatar_url` TEXT DEFAULT NULL,
   `role` ENUM('User','Nakes','Admin') NOT NULL DEFAULT 'User',
   `password_hash` VARCHAR(255) DEFAULT NULL,
   `oauth_provider` VARCHAR(64) DEFAULT NULL,
