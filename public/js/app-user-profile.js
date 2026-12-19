@@ -278,14 +278,16 @@ function _renderNpfStepContent(s, d) {
   }
   if (s === 2) {
     return `
-      <div class="npf-input-wrap">
-        <input type="number" min="0" max="100" inputmode="numeric" class="npf-input" id="npf-num-age" placeholder="40" value="${escapeHtml(String(d.age ?? ''))}"
-          oninput="npfSetField('age', this.value)" />
-        <div class="npf-stepper">
-          <button type="button" class="npf-step-btn" onclick="npfStepNumber('age', -1, 0, 100, 40)">−</button>
-          <button type="button" class="npf-step-btn" onclick="npfStepNumber('age', 1, 0, 100, 40)">+</button>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="npf-input-wrap" style="flex:1;">
+          <input type="number" min="0" max="100" inputmode="numeric" class="npf-input" id="npf-num-age" placeholder="40" value="${escapeHtml(String(d.age ?? ''))}"
+            oninput="npfSetField('age', this.value)" />
+          <span class="npf-unit">tahun</span>
         </div>
-        <span class="npf-unit">tahun</span>
+        <div class="npf-stepper">
+          <button type="button" class="npf-step-btn" style="width:48px;height:54px;border-radius:14px;" onclick="npfStepNumber('age', -1, 0, 100, 40)">−</button>
+          <button type="button" class="npf-step-btn" style="width:48px;height:54px;border-radius:14px;" onclick="npfStepNumber('age', 1, 0, 100, 40)">+</button>
+        </div>
       </div>
       <div class="npf-range-note">Rentang valid: 0 – 100 tahun.</div>
     `;
@@ -320,7 +322,7 @@ function _renderNpfStepContent(s, d) {
         </div>
       </div>
       <div class="npf-field-label" style="margin-bottom:8px;">Tingkat Pendidikan</div>
-      <div class="npf-options-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
+      <div class="npf-options-list" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;">
         ${edus.map(([lbl, val], idx) => `
           <button type="button" class="npf-option-row ${d.educationLabel === lbl ? 'is-selected' : ''}" onclick="npfSelectEducation('${lbl}', ${val})">
             <span class="npf-option-left"><span class="npf-option-key">${idx + 1}</span><span>${lbl}</span></span>
