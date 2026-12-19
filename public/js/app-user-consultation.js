@@ -7,69 +7,33 @@ function renderConsultationDocument(doc) {
   const docId = doc.doc_id || 'DOC-NEURA-2026-0000';
 
   const html = `
-    <div class="consultation-doc-card">
-      <!-- Document Header -->
-      <div class="doc-header">
-        <div class="doc-branding">
-          <div class="doc-badge-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-            </svg>
-          </div>
-          <div>
-            <div class="doc-org-name">Neura Health AI &bull; Cognitive Health Center</div>
-            <h3 class="doc-title">LEMBAR HASIL KONSULTASI &amp; SKRINING ALZHEIMER</h3>
-          </div>
+    <div class="doc-sheet-card" style="background:var(--surface,#FFFFFF);border:1px solid var(--line,#DCD6C8);border-radius:var(--radius-card,16px);padding:24px;display:flex;flex-direction:column;gap:20px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line,#DCD6C8);padding-bottom:16px;">
+        <div>
+          <div style="font-size:13px;color:var(--text-2,#63615A);font-weight:500;">Neura Health AI</div>
+          <h3 style="margin:4px 0 0;font-family:'Newsreader',serif;font-size:20px;font-weight:500;color:var(--text,#1F1E1D);">Lembar hasil skrining Alzheimer</h3>
         </div>
-        <div class="doc-meta-card">
-          <span class="doc-badge-verified">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            Terverifikasi XGBoost v1.95
-          </span>
-          <div class="doc-meta-info">
-            <span class="doc-id">No. Dokumen: <code>${escapeHtml(docId)}</code></span>
-            <span class="doc-meta-sep">&bull;</span>
-            <span class="doc-date">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              ${escapeHtml(doc.created_at || '30 Oktober 2026')}
-            </span>
-          </div>
+        <div style="text-align:right;font-size:13px;color:var(--text-2,#63615A);">
+          <div style="font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--text,#1F1E1D);">${escapeHtml(docId)}</div>
+          <div>${escapeHtml(doc.created_at || '')}</div>
         </div>
       </div>
 
-      <!-- Healthcare Worker (Nakes) Share Section with Code & Action Button -->
-      <div class="nakes-share-section">
-        <div class="nakes-share-info">
-          <div class="nakes-badge-label">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 7h-7m7 5h-7m7 5h-7M4 7h.01M4 12h.01M4 17h.01"/></svg>
-            Kode Konsultasi Rujukan Tenaga Kesehatan (Nakes)
-          </div>
-          <div class="nakes-code-display" onclick="copyNakesCode('${escapeHtml(nakesCode)}', this)" title="Klik untuk menyalin kode">
-            <span class="nakes-code-text">${escapeHtml(nakesCode)}</span>
-            <span class="nakes-copy-hint">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>Salin Kode</span>
-            </span>
-          </div>
-          <p class="nakes-share-sub">
-            Serahkan atau sebutkan kode ini kepada Dokter atau Tenaga Kesehatan di fasilitas kesehatan rujukan. Nakes dapat melihat rincian 32 biomarker klinis, probabilitas model XGBoost, dan data validitas secara mendalam.
-          </p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 18px;border-radius:12px;background:var(--bg-subtle,#F0EEE6);border:1px solid var(--line,#DCD6C8);">
+        <div>
+          <div style="font-size:13px;color:var(--text-2,#63615A);margin-bottom:4px;">Kode rujukan tenaga kesehatan</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:600;letter-spacing:0.04em;color:var(--action,#A84B2F);">${escapeHtml(nakesCode)}</div>
         </div>
+        <button type="button" class="npf-btn-secondary" style="min-height:44px;padding:8px 18px;border-radius:9999px;border:1px solid var(--line,#DCD6C8);background:var(--surface,#FFFFFF);color:var(--text,#1F1E1D);font-size:14px;font-weight:500;cursor:pointer;" onclick="copyNakesCode('${escapeHtml(nakesCode)}', this)">Salin kode</button>
+      </div>
 
-        <div class="nakes-btn-group" style="display:flex;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border-subtle)">
-          <button type="button" class="claude-btn primary" onclick="openNakesDetailModal('${escapeHtml(nakesCode)}')">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-            <span>Lihat Detail Nakes</span>
-          </button>
-          <button type="button" class="claude-btn secondary" onclick="copyNakesCode('${escapeHtml(nakesCode)}', this)">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>Salin Kode Konsultasi</span>
-          </button>
-          <button type="button" class="claude-btn secondary" onclick="printConsultationDoc()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span>Cetak Dokumen</span>
-          </button>
-        </div>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:var(--text-2,#63615A);">
+        Tunjukkan kode ini kepada dokter atau tenaga kesehatan di fasilitas rujukan untuk membuka ringkasan 32 parameter klinis Anda.
+      </p>
+
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="npf-btn-primary" style="min-height:44px;padding:10px 22px;border-radius:9999px;border:none;background:var(--action,#A84B2F);color:#FFFFFF;font-size:14.5px;font-weight:600;cursor:pointer;" onclick="openNakesDetailModal('${escapeHtml(nakesCode)}')">Lihat detail</button>
+        <button type="button" class="npf-btn-secondary" style="min-height:44px;padding:10px 20px;border-radius:9999px;border:1px solid var(--line,#DCD6C8);background:var(--surface,#FFFFFF);color:var(--text,#1F1E1D);font-size:14.5px;font-weight:500;cursor:pointer;" onclick="printConsultationDoc()">Cetak dokumen</button>
       </div>
     </div>
   `;

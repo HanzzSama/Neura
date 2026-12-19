@@ -1195,33 +1195,24 @@ async function processMLInput(rawText, typingId, startTime) {
     renderHelpOutput();
 
   } else if (lower === '/intro' || lower.endsWith('/intro') || lower === '/about') {
-    setDynamicIslandState('generating', {
-      sub: 'Pengenalan Neura \u2022 AI Skrining Alzheimer',
-      main: 'Intro'
+    await waitLoad(startTime, 350);
+    removeTypingIndicator(typingId);
+    const introHtml = `
+      <div class="neura-card" style="background:var(--surface,#FFFFFF);border:1px solid var(--line,#DCD6C8);border-radius:var(--radius-card,16px);padding:20px;">
+        <h3 style="margin:0 0 8px;font-family:'Newsreader',serif;font-size:20px;font-weight:500;color:var(--text,#1F1E1D);">Tentang Neura AI</h3>
+        <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:var(--text-2,#63615A);">
+          Neura adalah asisten skrining dini risiko Alzheimer berbasis 32 parameter klinis dan konsultasi kognitif. Hasil skrining membantu Anda memahami faktor risiko sebelum berkonsultasi dengan dokter spesialis saraf atau geriatri.
+        </p>
+        <div style="font-size:14px;color:var(--text,#1F1E1D);font-weight:500;">
+          Langkah cepat: isi data diri lewat <code>/profile</code>, cek risiko lewat <code>/predict</code>, atau buat rujukan lewat <code>/dokumen</code>.
+        </div>
+      </div>
+    `;
+    await appendAssistantMessage(introHtml, {
+      stream: false,
+      suggestions: ['/profile', '/predict', '/dokumen', '/help']
     });
-    try {
-      const activeModel = (typeof getSelectedChatModel === 'function') ? getSelectedChatModel() : (window.neuraChatModel || 'dataset');
-      const chatRes = await fetchJSON('/api/chat', 'POST', { message: 'pengenalan neura ai', model: activeModel });
-      await waitLoad(startTime, 450);
-      removeTypingIndicator(typingId);
-      if (chatRes && chatRes.reply) {
-        const formatted = formatConsultationReply(chatRes.reply);
-        await appendAssistantMessage(formatted, {
-          stream: true,
-          suggestions: chatRes.suggestions || ['Saya ingin konsultasi daya ingat', 'Apa saja gejala awal Alzheimer?', 'Coba diagnosis pasien /predict']
-        });
-      }
-    } catch (e) {
-      await waitLoad(startTime, 350);
-      removeTypingIndicator(typingId);
-      appendAssistantMessage(`
-        <p>Halo! Selamat datang di <strong>Neura AI</strong> — asisten cerdas untuk skrining kesehatan daya ingat dan deteksi dini risiko penyakit Alzheimer.</p>
-        <p>Neura menggabungkan analisis 32 biomarker klinis berbasis model <strong>XGBoost</strong> dengan akurasi 95.35% serta konsultasi interaktif.</p>
-      `, {
-        stream: true,
-        suggestions: ['/predict', '/status', '/eval', 'Konsultasi']
-      });
-    }
+    return;
 
   } else if (lower === '/status' || lower.endsWith('/status')) {
     const userRole = typeof getCurrentUserRole === 'function' ? getCurrentUserRole() : 'User';
