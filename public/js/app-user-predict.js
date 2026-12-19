@@ -128,23 +128,6 @@ function renderPredictionOutput(data) {
           <div class="neura-stat-label stat-label">Tingkat Risiko Klinis</div>
           <div class="neura-stat-val stat-val ${riskClass}" style="font-size:13px">${escapeHtml(riskLevel)}</div>
         </div>
-        <div class="neura-stat-pill stat-pill">
-          <div class="neura-stat-label stat-label">Probabilitas Positif P(1)</div>
-          <div class="neura-stat-val stat-val" style="font-family:'JetBrains Mono',monospace">${prob1Display}%</div>
-        </div>
-      </div>
-
-      <!-- Dual Probability Distribution Progress Bar -->
-      <div style="margin:16px 0 14px;padding:12px 14px;background:var(--bg-tertiary);border-radius:8px;border:1px solid var(--border-subtle)">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px">
-          <span style="color:var(--accent-green);font-weight:600">P(Diagnosis = 0 / Negatif): <strong>${prob0Display}%</strong></span>
-          <span style="font-size:11px;color:var(--text-muted);font-style:italic">Threshold Keputusan: 50.0%</span>
-          <span style="color:var(--accent-red);font-weight:600">P(Diagnosis = 1 / Positif): <strong>${prob1Display}%</strong></span>
-        </div>
-        <div style="height:10px;background:rgba(16, 185, 129, 0.25);border-radius:5px;overflow:hidden;position:relative;display:flex">
-          <div style="height:100%;width:${prob0}%;background:var(--accent-green);transition:width 0.4s ease"></div>
-          <div style="height:100%;width:${prob1}%;background:var(--accent-red);transition:width 0.4s ease"></div>
-        </div>
       </div>
 
       <!-- Transparent XGBoost Mathematical Calculation Box -->

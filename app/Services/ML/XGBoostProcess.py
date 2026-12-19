@@ -142,3 +142,23 @@ class XGBoostProcess:
             "probability_positive": round(prob * 100, 2),
             "probability_negative": round((1.0 - prob) * 100, 2),
         }
+
+
+class AlzheimersPredictor:
+    """Adapter kompatibel untuk controller yang memanggil AlzheimersPredictor.predict()."""
+
+    def predict(self, features: Dict[str, Any]) -> Dict[str, Any]:
+        res = XGBoostProcess.predict(features)
+        return {
+            "ml_label": res["diagnosis"],
+            "is_positive": res["is_positive"],
+            "probability": res["probability_positive"],
+            "probability_1": res["probability_positive"],
+            "probability_0": res["probability_negative"],
+            "predicted_class": "Alzheimer's Disease Detected" if res["is_positive"] else "Non-Alzheimer's / Negative",
+            "risk_level": "High Risk (Positive)" if res["is_positive"] else "Low Risk (Negative)",
+        }
+
+
+def predict_rapidminer_tree(features: Dict[str, Any]) -> Dict[str, Any]:
+    return AlzheimersPredictor().predict(features)

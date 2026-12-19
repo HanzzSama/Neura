@@ -61,7 +61,7 @@ function renderProfileSlideCard(formId) {
   const initialProgress = hasSaved ? 100 : (100 / TOTAL_STEPS);
 
   const data = hasSaved ? {
-    
+
     name: saved.name || '',
     age: parseInt(saved.age) || 40,
     gender: saved.gender || '',
@@ -69,32 +69,32 @@ function renderProfileSlideCard(formId) {
     educationLevel: saved.educationLevel ?? 1,
     height: saved.height || '',
     weight: saved.weight || '',
-    
+
     smoking: saved.smoking ?? 0,
     alcoholConsumption: saved.alcoholConsumption ?? 5,
     physicalActivity: saved.physicalActivity ?? 5,
     dietQuality: saved.dietQuality ?? 5,
     sleepQuality: saved.sleepQuality ?? 7,
-    
+
     familyHistoryAlzheimers: saved.familyHistoryAlzheimers ?? 0,
     cardiovascularDisease: saved.cardiovascularDisease ?? 0,
     diabetes: saved.diabetes ?? 0,
     depression: saved.depression ?? 0,
     headInjury: saved.headInjury ?? 0,
     hypertension: saved.hypertension ?? 0,
-    
+
     systolicBP: saved.systolicBP ?? 120,
     diastolicBP: saved.diastolicBP ?? 80,
-    
+
     cholesterolTotal: saved.cholesterolTotal ?? 200,
     cholesterolLDL: saved.cholesterolLDL ?? 100,
     cholesterolHDL: saved.cholesterolHDL ?? 50,
     cholesterolTriglycerides: saved.cholesterolTriglycerides ?? 150,
-    
+
     mmse: saved.mmse ?? 25,
     functionalAssessment: saved.functionalAssessment ?? 7,
     adl: saved.adl ?? 7,
-    
+
     memoryComplaints: saved.memoryComplaints ?? 0,
     behavioralProblems: saved.behavioralProblems ?? 0,
     confusion: saved.confusion ?? 0,
@@ -102,7 +102,7 @@ function renderProfileSlideCard(formId) {
     personalityChanges: saved.personalityChanges ?? 0,
     difficultyCompletingTasks: saved.difficultyCompletingTasks ?? 0,
     forgetfulness: saved.forgetfulness ?? 0,
-    
+
     comorbidities: Array.isArray(saved.comorbidities) ? saved.comorbidities : [],
     symptoms: Array.isArray(saved.symptoms) ? saved.symptoms : [],
     familyHistory: saved.familyHistory || 'no'
@@ -154,11 +154,16 @@ function renderProfileSlideCard(formId) {
               onkeyup="onProfileInput('${formId}', 'name', this.value)"
               onchange="onProfileInput('${formId}', 'name', this.value)"
               onkeydown="if(event.key === 'Enter') { event.preventDefault(); nextProfileSlide('${formId}'); }"
-              autocomplete="off" autofocus /> </div> <!-- SLIDE 2: Usia --> <div class="slide-pane typeform-pane ${initialStep === 2 ? 'active' : ''}" data-step="2"> <div class="tf-section-label reguler-label">Data Dasar</div> <div class="tf-question-number">02 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div> <div class="tf-question-label">Berapa usia Anda saat ini? <span class="tf-required">*</span></div> <div class="tf-hint">Usia adalah faktor risiko utama dalam diagnosis Alzheimer.</div> <div class="tf-age-display" id="${formId}_age_display">${data.age} <span>tahun</span></div> <div class="tf-slider-wrap"> <span class="tf-slider-label">1</span> <input type="range" min="1" max="100" value="${data.age}" class="tf-slider" id="${formId}_age"
-                oninput="onProfileAgeSlider('${formId}', this.value)" /> <span class="tf-slider-label">100</span> </div> <div class="tf-age-risk" id="${formId}_age_risk">Usia dewasa — risiko Alzheimer rendah hingga menengah</div> </div> <!-- SLIDE 3: Jenis Kelamin --> <div class="slide-pane typeform-pane ${initialStep === 3 ? 'active' : ''}" data-step="3"> <div class="tf-section-label reguler-label">Data Dasar</div> <div class="tf-question-number">03 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div> <div class="tf-question-label">Jenis kelamin biologis Anda? <span class="tf-required">*</span></div> <div class="tf-hint">Digunakan sebagai parameter biomarker dalam model prediktif kami.</div> <div class="tf-gender-grid"> <button type="button" class="tf-gender-btn ${data.gender === 'male' ? 'active' : ''}" data-gender="male" id="${formId}_gender_male" onclick="onProfileGender('${formId}', 'male')"> <div class="tf-gender-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M9 11.75A2.25 2.25 0 1 1 11.25 14 2.25 2.25 0 0 1 9 11.75M16.5 3h4.5v4.5h-1.5V5.56l-4.91 4.91A5.25 5.25 0 1 1 13 9.09l4.91-4.91H16.5z"/></svg></div> <span>Laki-laki</span> </button> <button type="button" class="tf-gender-btn ${data.gender === 'female' ? 'active' : ''}" data-gender="female" id="${formId}_gender_female" onclick="onProfileGender('${formId}', 'female')"> <div class="tf-gender-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 2a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 11.5 2zm0 9A3.5 3.5 0 1 1 15 7.5 3.5 3.5 0 0 1 11.5 11zM12.5 13h-2v3H8v2h2.5v3h2v-3H15v-2h-2.5z"/></svg></div> <span>Perempuan</span> </button> </div> </div> <!-- SLIDE 4: Demografi (Etnisitas + Pendidikan) --> <div class="slide-pane typeform-pane ${initialStep === 4 ? 'active' : ''}" data-step="4"> <div class="tf-section-label reguler-label">Data Dasar</div> <div class="tf-question-number">04 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div> <div class="tf-question-label">Latar belakang & pendidikan Anda? <span class="tf-optional">(opsional)</span></div> <div class="tf-hint">Faktor demografi untuk akurasi model prediktif populasi Asia.</div> <div class="tf-adv-group"> <div class="tf-adv-field-label">Etnisitas</div> <div class="tf-chip-row" id="${formId}_ethnicity_chips"> ${[['Kaukasia', 0], ['Asia-Amerika', 1], ['Afrika-Amerika', 2], ['Lainnya', 3]].map(([lbl, val]) => `<button type="button" class="tf-chip-btn ${data.ethnicity === val ? 'selected' : ''}" data-v="${val}"
-                    onclick="onChipSelect('${formId}','ethnicity',${val},this)">${lbl}</button>`
-  ).join('')}
-              </div> <div class="tf-adv-field-label" style="margin-top:14px">Tingkat Pendidikan</div> <div class="tf-chip-row" id="${formId}_educationLevel_chips"> ${[['Tidak Sekolah', 0], ['SMA', 1], ['D3/S1', 2], ['S2/S3', 3]].map(([lbl, val]) => `<button type="button" class="tf-chip-btn ${data.educationLevel === val ? 'selected' : ''}" data-v="${val}"
+              autocomplete="off" autofocus /> </div> <!-- SLIDE 2: Usia --> <div class="slide-pane typeform-pane ${initialStep === 2 ? 'active' : ''}" data-step="2"> <div class="tf-section-label reguler-label">Data Dasar</div> <div class="tf-question-number">02 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div> <div class="tf-question-label">Berapa usia Anda saat ini? <span class="tf-required">*</span></div> <div class="tf-hint">Usia adalah faktor risiko utama dalam diagnosis Alzheimer.</div> <div class="tf-age-display" id="${formId}_age_display">${saved?.age ? data.age : '—'} <span>tahun</span></div> <div class="tf-unit-input-wrap" style="margin-top:8px"> <input type="number" min="0" max="100" placeholder="40" value="${saved?.age ? data.age : ''}" class="tf-unit-input" id="${formId}_age" oninput="if(this.value>100)this.value=100;if(this.value<0)this.value=0;onProfileAgeSlider('${formId}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();nextProfileSlide('${formId}');}" /> <span class="tf-unit-badge">tahun</span> </div> <div class="tf-range-hint">Rentang usia: 0 – 100 tahun</div> <div class="tf-age-risk" id="${formId}_age_risk">Usia dewasa — risiko Alzheimer rendah hingga menengah</div> </div> <!-- SLIDE 3: Jenis Kelamin --> <div class="slide-pane typeform-pane ${initialStep === 3 ? 'active' : ''}" data-step="3"> <div class="tf-section-label reguler-label">Data Dasar</div> <div class="tf-question-number">03 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div> <div class="tf-question-label">Jenis kelamin biologis Anda? <span class="tf-required">*</span></div> <div class="tf-hint">Digunakan sebagai parameter biomarker dalam model prediktif kami.</div> <div class="tf-gender-grid"> <button type="button" class="tf-gender-btn ${data.gender === 'male' ? 'active' : ''}" data-gender="male" id="${formId}_gender_male" onclick="onProfileGender('${formId}', 'male')"> <div class="tf-gender-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M9 11.75A2.25 2.25 0 1 1 11.25 14 2.25 2.25 0 0 1 9 11.75M16.5 3h4.5v4.5h-1.5V5.56l-4.91 4.91A5.25 5.25 0 1 1 13 9.09l4.91-4.91H16.5z"/></svg></div> <span>Laki-laki</span> </button> <button type="button" class="tf-gender-btn ${data.gender === 'female' ? 'active' : ''}" data-gender="female" id="${formId}_gender_female" onclick="onProfileGender('${formId}', 'female')"> <div class="tf-gender-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 2a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 11.5 2zm0 9A3.5 3.5 0 1 1 15 7.5 3.5 3.5 0 0 1 11.5 11zM12.5 13h-2v3H8v2h2.5v3h2v-3H15v-2h-2.5z"/></svg></div> <span>Perempuan</span> </button> </div> </div> <!-- SLIDE 4: Demografi (Etnisitas + Pendidikan) --> <div class="slide-pane typeform-pane ${initialStep === 4 ? 'active' : ''}" data-step="4"> <div class="tf-section-label reguler-label">Data Dasar</div> <div class="tf-question-number">04 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div> <div class="tf-question-label">Latar belakang & pendidikan Anda? <span class="tf-optional">(opsional &bull; tidak mempengaruhi prediksi)</span></div> <div class="tf-hint">Faktor demografi untuk kelengkapan profil pasien.</div> <div class="tf-adv-group"> <div class="tf-adv-field-label">Negara Asal</div>
+<div class="tf-custom-dropdown" id="${formId}_country_dd" style="position:relative;margin-top:6px;">
+  <button type="button" class="tf-input" id="${formId}_country_btn" onclick="const m=document.getElementById('${formId}_country_menu');m.style.display=m.style.display==='block'?'none':'block';" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;width:100%;">
+    <span id="${formId}_country_label">Indonesia</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div id="${formId}_country_menu" style="display:none;position:relative;margin-top:6px;z-index:50;background:var(--bg-secondary,#1B1A18);border:1px solid var(--border-subtle,rgba(255,255,255,0.12));border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,0.35);max-height:210px;overflow-y:auto;">
+    ${[['Indonesia', 1], ['Malaysia', 1], ['Singapura', 1], ['Amerika Serikat', 0], ['Inggris', 0], ['Jepang', 1], ['Australia', 0], ['Lainnya', 3]].map(([lbl, val]) => `<button type="button" onclick="document.getElementById('${formId}_country_label').textContent='${lbl}';document.getElementById('${formId}_country_menu').style.display='none';onChipSelect('${formId}','ethnicity',${val},this);" style="display:block;width:100%;text-align:left;padding:8px 12px;border:none;border-radius:8px;background:transparent;color:var(--text-primary,#EDEBE6);font-size:13px;cursor:pointer;" onmouseover="this.style.background='rgba(232,144,111,0.14)';this.style.color='#E8906F'" onmouseout="this.style.background='transparent';this.style.color='var(--text-primary,#EDEBE6)'">${lbl}</button>`).join('')}
+  </div>
+</div> <div class="tf-adv-field-label" style="margin-top:14px">Tingkat Pendidikan</div> <div class="tf-chip-row" id="${formId}_educationLevel_chips"> ${[['Tidak Sekolah', 0], ['SD', 0], ['SMP', 0], ['SMA/SMK', 1], ['D3', 2], ['S1', 2], ['S2', 3], ['S3', 3]].map(([lbl, val]) => `<button type="button" class="tf-chip-btn ${data.educationLevel === val ? 'selected' : ''}" data-v="${val}"
                     onclick="onChipSelect('${formId}','educationLevel',${val},this)">${lbl}</button>`
   ).join('')}
               </div> </div> </div> <!-- SLIDE 5: Tinggi Badan --> <div class="slide-pane typeform-pane ${initialStep === 5 ? 'active' : ''}" data-step="5"> <div class="tf-section-label reguler-label">Data Fisik</div> <div class="tf-question-number">05 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div> <div class="tf-question-label">Berapa tinggi badan Anda? <span class="tf-required">*</span></div> <div class="tf-hint">Digunakan bersama berat badan untuk menghitung BMI.</div> <div class="tf-unit-input-wrap"> <input type="number" min="100" max="240" class="tf-unit-input" id="${formId}_height" placeholder="168" value="${data.height || ''}"
@@ -181,7 +186,7 @@ function renderProfileSlideCard(formId) {
               ${binaryRow('depression', ' Depresi')}
               ${binaryRow('headInjury', ' Riwayat Cedera Kepala')}
               ${binaryRow('hypertension', ' Hipertensi')}
-            </div> </div> <!-- SLIDE 9: Riwayat Keluarga (Alzheimer spesifik) --> <div class="slide-pane typeform-pane ${initialStep === 9 ? 'active' : ''}" data-step="9"> <div class="tf-section-label reguler-label">Riwayat Keluarga</div> <div class="tf-question-number">09 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div> <div class="tf-question-label">Adakah riwayat keluarga dengan Alzheimer atau Demensia? <span class="tf-required">*</span></div> <div class="tf-hint">Faktor genetik meningkatkan risiko hingga 2× lipat jika ada kerabat tingkat pertama yang terdiagnosis.</div> <div class="tf-family-grid"> <button type="button" class="tf-family-btn ${data.familyHistory === 'yes' ? 'active' : ''}" data-val="yes" id="${formId}_fam_yes" onclick="onProfileFamilyHistory('${formId}', 'yes')"> <div class="tf-family-icon tf-fam-yes"> <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> </div> <div class="tf-family-label">Ya, ada riwayat</div> <div class="tf-family-sub">Keluarga tingkat pertama</div> </button> <button type="button" class="tf-family-btn ${data.familyHistory === 'no' ? 'active' : ''}" data-val="no" id="${formId}_fam_no" onclick="onProfileFamilyHistory('${formId}', 'no')"> <div class="tf-family-icon tf-fam-no"> <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> </div> <div class="tf-family-label">Tidak ada</div> <div class="tf-family-sub">Tidak diketahui riwayatnya</div> </button> <button type="button" class="tf-family-btn ${data.familyHistory === 'unknown' ? 'active' : ''}" data-val="unknown" id="${formId}_fam_unknown" onclick="onProfileFamilyHistory('${formId}', 'unknown')"> <div class="tf-family-icon tf-fam-unknown"> <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg> </div> <div class="tf-family-label">Kurang yakin</div> <div class="tf-family-sub">Informasi tidak lengkap</div> </button> </div> </div> <!-- ══════════════════════════════════════════════════════════
+            </div> </div> <!-- SLIDE 9: Riwayat Keluarga (Alzheimer spesifik) --> <div class="slide-pane typeform-pane ${initialStep === 9 ? 'active' : ''}" data-step="9"> <div class="tf-section-label reguler-label">Riwayat Keluarga</div> <div class="tf-question-number">09 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div> <div class="tf-question-label">Adakah riwayat keluarga dengan Alzheimer atau Demensia? <span class="tf-required">*</span></div> <div class="tf-hint">Faktor genetik meningkatkan risiko hingga 2× lipat jika ada kerabat tingkat pertama yang terdiagnosis.</div> <div class="tf-family-grid"> <button type="button" class="tf-family-btn ${data.familyHistory === 'yes' ? 'active' : ''}" data-val="yes" id="${formId}_fam_yes" onclick="onProfileFamilyHistory('${formId}', 'yes')"> <div class="tf-family-icon tf-fam-yes"> <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> </div> <div class="tf-family-label">Ya, ada riwayat</div> <div class="tf-family-sub">Keluarga tingkat pertama</div> </button> <button type="button" class="tf-family-btn ${data.familyHistory === 'no' ? 'active' : ''}" data-val="no" id="${formId}_fam_no" onclick="onProfileFamilyHistory('${formId}', 'no')"> <div class="tf-family-icon tf-fam-no"> <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> </div> <div class="tf-family-label">Tidak ada</div> <div class="tf-family-sub">Tidak diketahui riwayatnya</div> </button> </div> </div> <!-- ══════════════════════════════════════════════════════════
                BAGIAN KLINIS LANJUTAN (Slide 10–16)
                ══════════════════════════════════════════════════════════ --> <!-- SLIDE 10: Tekanan Darah --> <div class="slide-pane typeform-pane ${initialStep === 10 ? 'active' : ''}" data-step="10"> <div class="tf-section-label advanced-label">Biomarker Klinis</div> <div class="tf-question-number">10 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div> <div class="tf-question-label">Tekanan darah Anda? <span class="tf-optional">(opsional)</span></div> <div class="tf-hint">Masukkan nilai tekanan darah terakhir Anda. Jika tidak tahu, nilai default normal akan digunakan.</div> <div class="tf-adv-group"> <div class="tf-adv-field-label">Tekanan Sistolik (mmHg)</div> <div class="tf-unit-input-wrap" style="margin-bottom:12px"> <input type="number" min="90" max="180" class="tf-unit-input" id="${formId}_systolicBP"
                   placeholder="120" value="${data.systolicBP}"
@@ -454,7 +459,7 @@ function onProfileGender(formId, gender) {
     maleBtn.classList.toggle('active', gender === 'male');
     femaleBtn.classList.toggle('active', gender === 'female');
   } else {
-    
+
     const seg = document.getElementById(`${formId}_gender_seg`);
     if (seg) {
       seg.querySelectorAll('.profile-seg-btn').forEach(b => {
@@ -547,7 +552,7 @@ function validateProfileSlide(formId, step) {
       return !isNaN(ageVal) && ageVal >= 1 && ageVal <= 100;
     }
     case 3: return !!d.gender;
-    case 4: return true; 
+    case 4: return true;
     case 5: {
       const domVal = document.getElementById(`${formId}_height`)?.value;
       const h = parseFloat(d.height || domVal);
@@ -558,14 +563,14 @@ function validateProfileSlide(formId, step) {
       const w = parseFloat(d.weight || domVal);
       return !isNaN(w) && w >= 30 && w <= 250;
     }
-    case 7: return true;  
-    case 8: return true;  
+    case 7: return true;
+    case 8: return true;
     case 9: return !!d.familyHistory;
-    
+
     case 10: case 11: case 12: case 13: case 15: return true;
-    
+
     case 14: return d.symptoms && d.symptoms.length > 0;
-    
+
     case 16: return true;
     default: return true;
   }
@@ -736,7 +741,7 @@ function submitProfileForm(formId) {
   const bmiInfo = calculateBMI(d.weight, d.height);
 
   const profile = {
-    
+
     name: d.name.trim(),
     age: parseInt(d.age),
     gender: d.gender,
@@ -746,32 +751,32 @@ function submitProfileForm(formId) {
     weight: parseFloat(d.weight),
     bmi: bmiInfo ? bmiInfo.bmi : null,
     bmiCategory: bmiInfo ? bmiInfo.category : 'Normal',
-    
+
     smoking: d.smoking ?? 0,
     alcoholConsumption: d.alcoholConsumption ?? 5,
     physicalActivity: d.physicalActivity ?? 5,
     dietQuality: d.dietQuality ?? 5,
     sleepQuality: d.sleepQuality ?? 7,
-    
+
     familyHistoryAlzheimers: d.familyHistoryAlzheimers ?? 0,
     cardiovascularDisease: d.cardiovascularDisease ?? 0,
     diabetes: d.diabetes ?? 0,
     depression: d.depression ?? 0,
     headInjury: d.headInjury ?? 0,
     hypertension: d.hypertension ?? 0,
-    
+
     systolicBP: d.systolicBP ?? 120,
     diastolicBP: d.diastolicBP ?? 80,
-    
+
     cholesterolTotal: d.cholesterolTotal ?? 200,
     cholesterolLDL: d.cholesterolLDL ?? 100,
     cholesterolHDL: d.cholesterolHDL ?? 50,
     cholesterolTriglycerides: d.cholesterolTriglycerides ?? 150,
-    
+
     mmse: d.mmse ?? 25,
     functionalAssessment: d.functionalAssessment ?? 7,
     adl: d.adl ?? 7,
-    
+
     memoryComplaints: d.memoryComplaints ?? 0,
     behavioralProblems: d.behavioralProblems ?? 0,
     confusion: d.confusion ?? 0,
@@ -779,7 +784,7 @@ function submitProfileForm(formId) {
     personalityChanges: d.personalityChanges ?? 0,
     difficultyCompletingTasks: d.difficultyCompletingTasks ?? 0,
     forgetfulness: d.forgetfulness ?? 0,
-    
+
     comorbidities: d.comorbidities || [],
     symptoms: d.symptoms || [],
     familyHistory: d.familyHistory || 'no'
@@ -897,7 +902,7 @@ async function startPersonalizedConsultation(profile) {
     });
 
   } else {
-    
+
     const replyHtml = `
       <p>Terima kasih, <strong>${escapeHtml(profile.name)}</strong>! Profil kesehatan klinis Anda telah tersimpan.</p> <p><strong>Ringkasan Parameter Klinis Anda:</strong></p> <ul> <li><strong>Faktor Usia (${profile.age} tahun):</strong> Berada pada <em>${ageRisk}</em>.</li> <li><strong>Indeks Massa Tubuh (BMI ${profile.bmi || '—'}):</strong> Status <strong>${escapeHtml(profile.bmiCategory)}</strong>.</li> <li><strong>Riwayat Komorbiditas:</strong> ${escapeHtml(comorbText)}.</li> <li><strong>Keluhan yang Dirasakan:</strong> ${escapeHtml(sympText)}.</li> <li><strong>Riwayat Keluarga:</strong> ${escapeHtml(famText)}.</li> </ul> <p> <strong>Status Diagnosis:</strong><br> Koneksi ke mesin prediksi model XGBoost sedang disiapkan. Anda dapat memicu prediksi biomarker lengkap kapan saja dengan perintah <code>/predict</code>.</p> `;
 
@@ -908,3 +913,16 @@ async function startPersonalizedConsultation(profile) {
   }
 }
 
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+    const active = document.activeElement;
+    if (!active || active.tagName === 'TEXTAREA') return;
+    const card = active.closest('.typeform-card, .claude-card, .neura-profile-card');
+    if (!card) return;
+    e.preventDefault();
+    const btn = card.querySelector('.slide-pane.active .tf-next-btn, .slide-pane.active .tf-submit-btn, .tf-next-btn');
+    if (btn) btn.click();
+  });
+}

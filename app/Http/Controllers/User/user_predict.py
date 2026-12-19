@@ -15,8 +15,7 @@ from flask import Blueprint, request, jsonify
 
 from app.Services.Logger.LoggerService import get_logger
 from app.Services.Database.DatabaseManager import execute_insert
-from app.Services.ML.XGBoostInferenceService import AlzheimersPredictor
-from app.Services.ML.RapidMinerTreeService import predict_rapidminer_tree
+from app.Services.ML.XGBoostProcess import AlzheimersPredictor, predict_rapidminer_tree
 from config.ml import ALZHEIMER_DATASET_CSV
 
 logger = get_logger(__name__)
