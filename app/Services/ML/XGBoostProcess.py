@@ -128,8 +128,15 @@ class XGBoostProcess:
         if not ckpt.exists():
             raise FileNotFoundError(f"Checkpoint model tidak ditemukan di: {ckpt}")
         if ckpt.suffix.lower() == ".joblib":
-            import joblib
-            model = joblib.load(str(ckpt))
+            try:
+                import joblib
+                model = joblib.load(str(ckpt))
+            except Exception:
+                fallback = Path(CHECKPOINTS_DIR) / "xgboost_alzheimers.json"
+                if not fallback.exists():
+                    raise
+                model = xgb.XGBClassifier()
+                model.load_model(str(fallback))
         else:
             model = xgb.XGBClassifier()
             model.load_model(str(ckpt))
@@ -155,11 +162,8 @@ class AlzheimersPredictor:
         return {
             "ml_label": res["diagnosis"],
             "is_positive": res["is_positive"],
-            "probability": res["probability_positive"],
-            "probability_1": res["probability_positive"],
-            "probability_0": res["probability_negative"],
-            "predicted_class": "Alzheimer's Disease Detected" if res["is_positive"] else "Non-Alzheimer's / Negative",
-            "risk_level": "High Risk (Positive)" if res["is_positive"] else "Low Risk (Negative)",
+            "predicted_class": "Terindikasi Risiko Alzheimer" if res["is_positive"] else "Tidak Terindikasi Alzheimer",
+            "risk_level": "Risiko Tinggi (Positif)" if res["is_positive"] else "Risiko Rendah (Negatif)",
         }
 
 
