@@ -160,7 +160,7 @@ function renderProfileSlideCard(formId) {
     <span id="${formId}_country_label">Indonesia</span>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
   </button>
-  <div id="${formId}_country_menu" style="display:none;position:relative;margin-top:6px;z-index:50;background:var(--bg-primary,var(--surface-primary,#FFFFFF));border:1px solid var(--border-subtle,rgba(31,30,28,0.12));border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,0.12);max-height:210px;overflow-y:auto;">
+  <div id="${formId}_country_menu" style="display:none;position:relative;margin-top:6px;z-index:50;background:transparent;border:1px solid var(--border-subtle,rgba(128,128,128,0.22));border-radius:12px;padding:6px;max-height:210px;overflow-y:auto;">
     ${[['Indonesia', 1], ['Malaysia', 1], ['Singapura', 1], ['Amerika Serikat', 0], ['Inggris', 0], ['Jepang', 1], ['Australia', 0], ['Lainnya', 3]].map(([lbl, val]) => `<button type="button" onclick="document.getElementById('${formId}_country_label').textContent='${lbl}';document.getElementById('${formId}_country_menu').style.display='none';onChipSelect('${formId}','ethnicity',${val},this);" style="display:block;width:100%;text-align:left;padding:8px 12px;border:none;border-radius:8px;background:transparent;color:var(--text-primary);font-size:13px;cursor:pointer;" onmouseover="this.style.background='rgba(232,144,111,0.14)';this.style.color='#D97757'" onmouseout="this.style.background='transparent';this.style.color='var(--text-primary)'">${lbl}</button>`).join('')}
   </div>
 </div> <div class="tf-adv-field-label" style="margin-top:14px">Tingkat Pendidikan</div> <div class="tf-chip-row" id="${formId}_educationLevel_chips"> ${[['Tidak Sekolah', 0], ['SD', 0], ['SMP', 0], ['SMA/SMK', 1], ['D3', 2], ['S1', 2], ['S2', 3], ['S3', 3]].map(([lbl, val]) => `<button type="button" class="tf-chip-btn ${data.educationLevel === val ? 'selected' : ''}" data-v="${val}"
@@ -915,13 +915,63 @@ async function startPersonalizedConsultation(profile) {
 
 if (typeof document !== 'undefined') {
   document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+    const activeSlide = document.querySelector('.typeform-card .slide-pane.active');
+    if (!activeSlide) return;
     const active = document.activeElement;
-    if (!active || active.tagName === 'TEXTAREA') return;
-    const card = active.closest('.typeform-card, .claude-card, .neura-profile-card');
+    if (active && active.tagName === 'TEXTAREA') return;
+
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+      const opts = Array.from(activeSlide.querySelectorAll('.tf-gender-btn, .tf-family-btn, .tf-chip-btn, .tf-binary-btn'));
+      if (opts.length > 0 && (!active || active.tagName !== 'INPUT')) {
+        e.preventDefault();
+        let idx = opts.findIndex(b => b.classList.contains('active') || b.classList.contains('selected') || b.classList.contains('active-yes') || b.classList.contains('active-no'));
+        if (idx < 0) idx = 0;
+        const delta = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+        const nextIdx = (idx + delta + opts.length) % opts.length;
+        opts[nextIdx].click();
+        opts[nextIdx].focus();
+        return;
+      }
+    }
+
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+    const card = activeSlide.closest('.typeform-card, .claude-card, .neura-profile-card');
     if (!card) return;
+    const inForm = active && card.contains(active);
+    if (!inForm) {
+      const firstInput = activeSlide.querySelector('input:not([type="hidden"]), button');
+      if (firstInput) {
+        e.preventDefault();
+        firstInput.focus();
+        return;
+      }
+    }
     e.preventDefault();
-    const btn = card.querySelector('.slide-pane.active .tf-next-btn, .slide-pane.active .tf-submit-btn, .tf-next-btn');
+    const btn = activeSlide.querySelector('.tf-next-btn, .tf-submit-btn');
     if (btn) btn.click();
+  });
+}
+
+if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
+  const _focusActiveSlide = () => {
+    const activeSlide = document.querySelector('.typeform-card .slide-pane.active');
+    if (!activeSlide) return;
+    const target = activeSlide.querySelector('input:not([type="hidden"]), button');
+    if (target) setTimeout(() => target.focus(), 80);
+  };
+  const _obs = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      if (m.addedNodes && m.addedNodes.length > 0) {
+        for (const n of m.addedNodes) {
+          if (n.nodeType === 1 && (n.classList?.contains('typeform-card') || n.querySelector?.('.typeform-card'))) {
+            _focusActiveSlide();
+            return;
+          }
+        }
+      }
+    }
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    _obs.observe(document.body, { childList: true, subtree: true });
   });
 }

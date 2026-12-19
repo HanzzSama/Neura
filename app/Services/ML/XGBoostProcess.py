@@ -147,6 +147,9 @@ class XGBoostProcess:
 class AlzheimersPredictor:
     """Adapter kompatibel untuk controller yang memanggil AlzheimersPredictor.predict()."""
 
+    def predict_patient(self, features: Dict[str, Any]) -> Dict[str, Any]:
+        return self.predict(features)
+
     def predict(self, features: Dict[str, Any]) -> Dict[str, Any]:
         res = XGBoostProcess.predict(features)
         return {
