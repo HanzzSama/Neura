@@ -75839,5 +75839,447 @@
       "DifficultyCompletingTasks": 1,
       "Forgetfulness": 0
     }
+  },
+  "NKS-26-7136-ALZ": {
+    "document_id": "DOC-NEURA-2026-7136",
+    "nakes_code": "NKS-26-7136-ALZ",
+    "created_at": "19 December 2026, 21:05 WIB",
+    "timestamp_iso": "2026-12-19T21:05:47.530327",
+    "status": "VALID_ACTIVE",
+    "patient": {
+      "name": "hanzz",
+      "id": "hanzz",
+      "age": 21,
+      "gender": "Laki-laki (0)",
+      "bmi": 22.5,
+      "systolic_bp": 120,
+      "diastolic_bp": 80,
+      "source": "user_profile"
+    },
+    "cognitive_scores": {
+      "mmse": 25.0,
+      "adl": 7.0,
+      "functional_assessment": 7.0
+    },
+    "prediction": {
+      "model_name": "XGBoost 3.x (25 Trees • 10-Fold CV RapidMiner)",
+      "ml_label": 0,
+      "ml_label_name": "Tidak Terindikasi Alzheimer (Negatif)",
+      "ml_label_badge": "Tidak Terindikasi Alzheimer",
+      "diagnosis_label": "Tidak Terindikasi Alzheimer (Negatif)",
+      "is_positive": false,
+      "risk_level": "Risiko Rendah (Negatif)",
+      "risk_level_id": "Rendah",
+      "probability": 0.0,
+      "probability_positive": 0.0,
+      "probability_negative": 0.0,
+      "confidence": "Tinggi",
+      "calculation_details": {
+        "num_trees": 25
+      },
+      "rapidminer_tree": {},
+      "consensus": {},
+      "symptom_summary": {
+        "active_count": 0,
+        "total_count": 7,
+        "items": {}
+      }
+    },
+    "biomarkers_breakdown": [
+      {
+        "category": "Demografi & Fisik",
+        "items": [
+          {
+            "name": "Usia",
+            "label": "Usia",
+            "value": "21 tahun",
+            "normal": "18 - 100 thn",
+            "status": "Normal"
+          },
+          {
+            "name": "Jenis Kelamin",
+            "label": "Jenis Kelamin",
+            "value": "Laki-laki (0)",
+            "normal": "—",
+            "status": "Normal"
+          },
+          {
+            "name": "Indeks Massa Tubuh (BMI)",
+            "label": "Indeks Massa Tubuh (BMI)",
+            "value": "22.5 kg/m²",
+            "normal": "18.5 - 24.9 kg/m²",
+            "status": "Normal"
+          },
+          {
+            "name": "Tingkat Pendidikan",
+            "label": "Tingkat Pendidikan",
+            "value": "Level 1",
+            "normal": "Level 0 - 3",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Kognitif & Fungsional",
+        "items": [
+          {
+            "name": "Mini-Mental State Exam (MMSE)",
+            "label": "Mini-Mental State Exam (MMSE)",
+            "value": "25.0 / 30",
+            "normal": "24 - 30",
+            "status": "Normal"
+          },
+          {
+            "name": "Activities of Daily Living (ADL)",
+            "label": "Activities of Daily Living (ADL)",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          },
+          {
+            "name": "Functional Assessment",
+            "label": "Functional Assessment",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Vaskular & Lipid",
+        "items": [
+          {
+            "name": "Tekanan Darah",
+            "label": "Tekanan Darah",
+            "value": "120/80 mmHg",
+            "normal": "90/60 - 120/80 mmHg",
+            "status": "Normal"
+          },
+          {
+            "name": "Kolesterol Total",
+            "label": "Kolesterol Total",
+            "value": "200.0 mg/dL",
+            "normal": "< 200 mg/dL",
+            "status": "Waspada"
+          },
+          {
+            "name": "LDL / HDL",
+            "label": "LDL / HDL",
+            "value": "100.0 / 50.0 mg/dL",
+            "normal": "LDL < 100 · HDL ≥ 40",
+            "status": "Normal"
+          },
+          {
+            "name": "Trigliserida",
+            "label": "Trigliserida",
+            "value": "150.0 mg/dL",
+            "normal": "< 150 mg/dL",
+            "status": "Waspada"
+          }
+        ]
+      }
+    ],
+    "all_32_biomarkers": {
+      "Age": 21,
+      "Gender": "Laki-laki (0)",
+      "Ethnicity": 1,
+      "EducationLevel": 1,
+      "BMI": 22.5,
+      "Smoking": 0,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 5.0,
+      "DietQuality": 6.0,
+      "SleepQuality": 7.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 120,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 0,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    },
+    "symptom_summary": {
+      "active_count": 0,
+      "total_count": 7,
+      "items": {}
+    },
+    "recommendations": [
+      "Lakukan pemantauan fungsi kognitif berkala minimal 1 kali setiap 6 bulan.",
+      "Terapkan diet neuroprotektif (Mediterranean-DASH Diet Intervention for Neurodegenerative Delay / MIND Diet).",
+      "Rutin melakukan stimulasi otak (membaca kritis, teka-teki, interaksi sosial aktif) minimal 30 menit sehari.",
+      "Bawa dan serahkan Kode Konsultasi Nakes ini ke Dokter Spesialis Saraf / Neurologi di Faskes rujukan untuk pemeriksaan lanjutan (MoCA, MRI Brain, atau PET Scan jika diindikasikan)."
+    ],
+    "verification_hash": "SHA256-5CD96A54F9A439EC",
+    "source": "user_profile",
+    "raw_features": {
+      "Age": 21,
+      "Gender": 0,
+      "Ethnicity": 1,
+      "EducationLevel": 1,
+      "BMI": 22.5,
+      "Smoking": 0,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 5.0,
+      "DietQuality": 6.0,
+      "SleepQuality": 7.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 120,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 0,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    }
+  },
+  "DOC-NEURA-2026-7136": {
+    "document_id": "DOC-NEURA-2026-7136",
+    "nakes_code": "NKS-26-7136-ALZ",
+    "created_at": "19 December 2026, 21:05 WIB",
+    "timestamp_iso": "2026-12-19T21:05:47.530327",
+    "status": "VALID_ACTIVE",
+    "patient": {
+      "name": "hanzz",
+      "id": "hanzz",
+      "age": 21,
+      "gender": "Laki-laki (0)",
+      "bmi": 22.5,
+      "systolic_bp": 120,
+      "diastolic_bp": 80,
+      "source": "user_profile"
+    },
+    "cognitive_scores": {
+      "mmse": 25.0,
+      "adl": 7.0,
+      "functional_assessment": 7.0
+    },
+    "prediction": {
+      "model_name": "XGBoost 3.x (25 Trees • 10-Fold CV RapidMiner)",
+      "ml_label": 0,
+      "ml_label_name": "Tidak Terindikasi Alzheimer (Negatif)",
+      "ml_label_badge": "Tidak Terindikasi Alzheimer",
+      "diagnosis_label": "Tidak Terindikasi Alzheimer (Negatif)",
+      "is_positive": false,
+      "risk_level": "Risiko Rendah (Negatif)",
+      "risk_level_id": "Rendah",
+      "probability": 0.0,
+      "probability_positive": 0.0,
+      "probability_negative": 0.0,
+      "confidence": "Tinggi",
+      "calculation_details": {
+        "num_trees": 25
+      },
+      "rapidminer_tree": {},
+      "consensus": {},
+      "symptom_summary": {
+        "active_count": 0,
+        "total_count": 7,
+        "items": {}
+      }
+    },
+    "biomarkers_breakdown": [
+      {
+        "category": "Demografi & Fisik",
+        "items": [
+          {
+            "name": "Usia",
+            "label": "Usia",
+            "value": "21 tahun",
+            "normal": "18 - 100 thn",
+            "status": "Normal"
+          },
+          {
+            "name": "Jenis Kelamin",
+            "label": "Jenis Kelamin",
+            "value": "Laki-laki (0)",
+            "normal": "—",
+            "status": "Normal"
+          },
+          {
+            "name": "Indeks Massa Tubuh (BMI)",
+            "label": "Indeks Massa Tubuh (BMI)",
+            "value": "22.5 kg/m²",
+            "normal": "18.5 - 24.9 kg/m²",
+            "status": "Normal"
+          },
+          {
+            "name": "Tingkat Pendidikan",
+            "label": "Tingkat Pendidikan",
+            "value": "Level 1",
+            "normal": "Level 0 - 3",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Kognitif & Fungsional",
+        "items": [
+          {
+            "name": "Mini-Mental State Exam (MMSE)",
+            "label": "Mini-Mental State Exam (MMSE)",
+            "value": "25.0 / 30",
+            "normal": "24 - 30",
+            "status": "Normal"
+          },
+          {
+            "name": "Activities of Daily Living (ADL)",
+            "label": "Activities of Daily Living (ADL)",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          },
+          {
+            "name": "Functional Assessment",
+            "label": "Functional Assessment",
+            "value": "7.0 / 10",
+            "normal": "6 - 10",
+            "status": "Normal"
+          }
+        ]
+      },
+      {
+        "category": "Vaskular & Lipid",
+        "items": [
+          {
+            "name": "Tekanan Darah",
+            "label": "Tekanan Darah",
+            "value": "120/80 mmHg",
+            "normal": "90/60 - 120/80 mmHg",
+            "status": "Normal"
+          },
+          {
+            "name": "Kolesterol Total",
+            "label": "Kolesterol Total",
+            "value": "200.0 mg/dL",
+            "normal": "< 200 mg/dL",
+            "status": "Waspada"
+          },
+          {
+            "name": "LDL / HDL",
+            "label": "LDL / HDL",
+            "value": "100.0 / 50.0 mg/dL",
+            "normal": "LDL < 100 · HDL ≥ 40",
+            "status": "Normal"
+          },
+          {
+            "name": "Trigliserida",
+            "label": "Trigliserida",
+            "value": "150.0 mg/dL",
+            "normal": "< 150 mg/dL",
+            "status": "Waspada"
+          }
+        ]
+      }
+    ],
+    "all_32_biomarkers": {
+      "Age": 21,
+      "Gender": "Laki-laki (0)",
+      "Ethnicity": 1,
+      "EducationLevel": 1,
+      "BMI": 22.5,
+      "Smoking": 0,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 5.0,
+      "DietQuality": 6.0,
+      "SleepQuality": 7.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 120,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 0,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    },
+    "symptom_summary": {
+      "active_count": 0,
+      "total_count": 7,
+      "items": {}
+    },
+    "recommendations": [
+      "Lakukan pemantauan fungsi kognitif berkala minimal 1 kali setiap 6 bulan.",
+      "Terapkan diet neuroprotektif (Mediterranean-DASH Diet Intervention for Neurodegenerative Delay / MIND Diet).",
+      "Rutin melakukan stimulasi otak (membaca kritis, teka-teki, interaksi sosial aktif) minimal 30 menit sehari.",
+      "Bawa dan serahkan Kode Konsultasi Nakes ini ke Dokter Spesialis Saraf / Neurologi di Faskes rujukan untuk pemeriksaan lanjutan (MoCA, MRI Brain, atau PET Scan jika diindikasikan)."
+    ],
+    "verification_hash": "SHA256-5CD96A54F9A439EC",
+    "source": "user_profile",
+    "raw_features": {
+      "Age": 21,
+      "Gender": 0,
+      "Ethnicity": 1,
+      "EducationLevel": 1,
+      "BMI": 22.5,
+      "Smoking": 0,
+      "AlcoholConsumption": 0.0,
+      "PhysicalActivity": 5.0,
+      "DietQuality": 6.0,
+      "SleepQuality": 7.0,
+      "FamilyHistoryAlzheimers": 0,
+      "CardiovascularDisease": 0,
+      "Diabetes": 0,
+      "Depression": 0,
+      "HeadInjury": 0,
+      "Hypertension": 0,
+      "SystolicBP": 120,
+      "DiastolicBP": 80,
+      "CholesterolTotal": 200.0,
+      "CholesterolLDL": 100.0,
+      "CholesterolHDL": 50.0,
+      "CholesterolTriglycerides": 150.0,
+      "MMSE": 25.0,
+      "FunctionalAssessment": 7.0,
+      "MemoryComplaints": 0,
+      "BehavioralProblems": 0,
+      "ADL": 7.0,
+      "Confusion": 0,
+      "Disorientation": 0,
+      "PersonalityChanges": 0,
+      "DifficultyCompletingTasks": 0,
+      "Forgetfulness": 0
+    }
   }
 }

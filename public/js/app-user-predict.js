@@ -6,11 +6,6 @@ function renderPredictionOutput(data) {
   const mlLabelName = isPos ? "Terindikasi Risiko Alzheimer (Positif)" : "Tidak Terindikasi Alzheimer (Negatif)";
   const riskClass = isPos ? "val-err" : "val-good";
   const riskLevel = data.risk_level || (isPos ? "Risiko Tinggi (Positif)" : "Risiko Rendah (Negatif)");
-<<<<<<< HEAD
-=======
-  const prob1Display = isNaN(prob1) ? '50.00' : prob1.toFixed(2);
-  const prob0Display = isNaN(prob0) ? '50.00' : prob0.toFixed(2);
->>>>>>> b5f5a5b464826d5aa70cd5a87b12bfe4cb4a08c8
   
   const calc = data.calculation_details || {};
   const zScore = calc.raw_logit_z !== undefined ? calc.raw_logit_z : 0.0;
