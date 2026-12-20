@@ -4,6 +4,12 @@ Platform skrining dini risiko penyakit Alzheimer berbasis **XGBoost Classifier (
 
 > **Catatan Kejujuran Klinis:** Neura AI adalah alat bantu **skrining risiko awal**, bukan pengganti diagnosis medis resmi. Setiap hasil skrining harus dikonsultasikan dengan dokter spesialis saraf atau geriatri.
 
+### Pratinjau Antarmuka
+
+| Halaman Welcome (`/welcome`) | Workspace Dashboard & Chat (`/chat`) |
+| :---: | :---: |
+| ![Neura Welcome](public/assets/neura-welcome-thumb.jpg) | ![Neura Dashboard](public/assets/neura-dashboard-thumb.jpg) |
+
 ---
 
 ## Daftar Isi
