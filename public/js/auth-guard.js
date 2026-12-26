@@ -212,25 +212,48 @@
       }
 
       user.reload().then(function () {
-        var freshUser = fb.auth.currentUser;
-        if (!freshUser || !freshUser.emailVerified) {
-          
-          fb.auth.signOut().catch(function () {});
-          redirectToWelcome('unverified', user.email);
-        } else {
-          
-          updateLocalCache(freshUser);
+        var freshUser = fb.auth.currentUser || user;
+        if (freshUser && freshUser.emailVerified) {
+          updateLocalCache(freshUser, true);
           releaseShield();
+          return;
         }
+        return fetch('/api/auth/check-verified?email=' + encodeURIComponent(user.email || ''))
+          .then(function (r) { return r.json(); })
+          .then(function (v) {
+            if (v && v.verified) {
+              updateLocalCache(freshUser, true);
+              releaseShield();
+            } else {
+              fb.auth.signOut().catch(function () {});
+              redirectToWelcome('unverified', user.email);
+            }
+          })
+          .catch(function () {
+            fb.auth.signOut().catch(function () {});
+            redirectToWelcome('unverified', user.email);
+          });
       }).catch(function () {
-        
-        fb.auth.signOut().catch(function () {});
-        redirectToWelcome('unverified', user.email);
+        fetch('/api/auth/check-verified?email=' + encodeURIComponent(user.email || ''))
+          .then(function (r) { return r.json(); })
+          .then(function (v) {
+            if (v && v.verified) {
+              updateLocalCache(user, true);
+              releaseShield();
+            } else {
+              fb.auth.signOut().catch(function () {});
+              redirectToWelcome('unverified', user.email);
+            }
+          })
+          .catch(function () {
+            fb.auth.signOut().catch(function () {});
+            redirectToWelcome('unverified', user.email);
+          });
       });
     });
   }
 
-  function updateLocalCache(user) {
+  function updateLocalCache(user, forcedVerified) {
     try {
       var existingRaw = localStorage.getItem('neura_auth_user');
       var existingUser = existingRaw ? JSON.parse(existingRaw) : {};
@@ -240,7 +263,7 @@
         email: user.email,
         uid: user.uid,
         photoURL: photo,
-        emailVerified: user.emailVerified
+        emailVerified: forcedVerified === true ? true : Boolean(user.emailVerified)
       }));
       if (photo) {
         localStorage.setItem('neura_user_photo', photo);

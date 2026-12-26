@@ -1318,9 +1318,22 @@
     var isPasswordUser = user.providerData && user.providerData.some(function (p) {
       return p.providerId === 'password';
     });
-    if (isPasswordUser && !user.emailVerified) {
-      showVerifySlide(user, user.displayName || '', user.email || '');
-      return;
+    if (isPasswordUser && !user.emailVerified && !user._customVerified) {
+      var cachedVerOk = false;
+      try {
+        var cvRaw = localStorage.getItem('neura_auth_user');
+        if (cvRaw) {
+          var cvObj = JSON.parse(cvRaw);
+          if (cvObj && cvObj.emailVerified === true && user.email &&
+            cvObj.email && cvObj.email.toLowerCase() === user.email.toLowerCase()) {
+            cachedVerOk = true;
+          }
+        }
+      } catch (_) { }
+      if (!cachedVerOk) {
+        showVerifySlide(user, user.displayName || '', user.email || '');
+        return;
+      }
     }
 
     var displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
@@ -2535,14 +2548,38 @@
                 return p.providerId === 'password';
               });
               if (isPasswordUser && !user.emailVerified) {
-                // Jika sedang di slide verify/welcome atau card auth terbuka untuk login, arahkan ke verify
-                if (!isInOnboardingStep) {
-                  if (isAuthOpen) {
-                    showVerifySlide(user, user.displayName || '', user.email || '');
-                  } else {
-                    showUnloggedState();
-                  }
-                }
+                fetch('/api/auth/check-verified?email=' + encodeURIComponent(user.email || ''))
+                  .then(function (r) { return r.json(); })
+                  .then(function (v) {
+                    if (v && v.verified) {
+                      user._customVerified = true;
+                      syncUserProfileToStorage(user);
+                      try {
+                        var rawOk = localStorage.getItem('neura_auth_user');
+                        var okObj = rawOk ? JSON.parse(rawOk) : {};
+                        okObj.emailVerified = true;
+                        localStorage.setItem('neura_auth_user', JSON.stringify(okObj));
+                      } catch (_) { }
+                      showLoggedState(user);
+                      return;
+                    }
+                    if (!isInOnboardingStep) {
+                      if (isAuthOpen) {
+                        showVerifySlide(user, user.displayName || '', user.email || '');
+                      } else {
+                        showUnloggedState();
+                      }
+                    }
+                  })
+                  .catch(function () {
+                    if (!isInOnboardingStep) {
+                      if (isAuthOpen) {
+                        showVerifySlide(user, user.displayName || '', user.email || '');
+                      } else {
+                        showUnloggedState();
+                      }
+                    }
+                  });
                 return;
               }
 
