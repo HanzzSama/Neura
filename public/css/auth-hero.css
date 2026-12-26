@@ -5099,7 +5099,11 @@ html.auth-drawer-open {
   [data-auth-view] .neura-auth-main-card,
   .neura-auth-main-card.is-welcome-view,
   .neura-auth-main-card:not(.is-welcome-view) {
-    padding: 16px 22px 14px !important;
+    padding: 16px 22px clamp(64px, 11vh, 76px) !important;
+  }
+  .neura-auth-flow-container .neura-auth-main-card.is-welcome-view,
+  [data-auth-view="welcome"] .neura-auth-main-card {
+    padding: 16px 22px !important;
   }
   .neura-auth-sub-stack,
   .neura-auth-sso-stack,
@@ -5120,8 +5124,12 @@ html.auth-drawer-open {
     height: 36px !important;
   }
   .neura-auth-main-card:not(.is-welcome-view) .auth-card-header {
-    margin-top: 2px !important;
-    margin-bottom: 8px !important;
+    margin-top: auto !important;
+    margin-bottom: clamp(10px, 1.8vh, 16px) !important;
+  }
+  .neura-auth-main-card:not(.is-welcome-view) .neura-form-bottom-row,
+  .auth-corner-switch {
+    bottom: clamp(14px, 2.4vh, 20px) !important;
   }
 }
 
