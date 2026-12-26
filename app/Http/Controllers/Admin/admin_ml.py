@@ -475,7 +475,9 @@ def api_admin_platform_stats():
 
 
 def _datasets_dir() -> Path:
-    return Path(__file__).resolve().parents[4] / "database" / "datasets"
+    base = Path(__file__).resolve().parents[4] / "database" / "datasets"
+    alz = base / "alzheimer"
+    return alz if alz.exists() else base
 
 
 def _read_csv_rows(csv_path: Path):
