@@ -235,7 +235,7 @@
               <span id="auth-alert-text"></span>
             </div>
             <button type="button" class="auth-alert-close" id="auth-alert-close"
-              aria-label="Tutup notifikasi">&#9662;</button>
+              aria-label="Tutup notifikasi">&times;</button>
           </div>
 
           <div class="auth-view-pane active" id="pane-view-welcome">
@@ -365,7 +365,7 @@
 
                 <div class="neura-form-bottom-row" style="justify-content: flex-end;">
                   <button type="button" class="neura-auth-submit-btn" id="register-next-btn" title="Lanjut ke Password">
-                    <span class="submit-btn-label">Lanjut &#9662;</span>
+                    <span class="submit-btn-label" style="display:inline-flex;align-items:center;gap:6px;">Lanjut <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
                   </button>
                 </div>
               </div>
@@ -408,10 +408,10 @@
                 </div>
 
                 <div class="neura-form-bottom-row" style="justify-content: space-between; gap: 10px;">
-                  <button type="button" class="reg-back-btn" id="register-prev-btn">&#9662; Kembali</button>
+                  <button type="button" class="reg-back-btn" id="register-prev-btn" style="display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Kembali</button>
                   <button type="button" class="neura-auth-submit-btn" id="register-next2-btn"
                     title="Lanjut ke Konfirmasi Password">
-                    <span class="submit-btn-label">Lanjut &#9662;</span>
+                    <span class="submit-btn-label" style="display:inline-flex;align-items:center;gap:6px;">Lanjut <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
                   </button>
                 </div>
               </div>
@@ -440,7 +440,7 @@
                   konfirmasi.</div>
 
                 <div class="neura-form-bottom-row" style="justify-content: space-between; gap: 10px;">
-                  <button type="button" class="reg-back-btn" id="register-prev2-btn">&#9662; Kembali</button>
+                  <button type="button" class="reg-back-btn" id="register-prev2-btn" style="display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> Kembali</button>
                   <button type="submit" class="neura-auth-submit-btn" id="register-submit-btn" title="Daftar Akun Baru">
                     <span class="submit-btn-label">Register</span>
                     <span class="auth-btn-spinner"></span>
@@ -461,7 +461,7 @@
                   </svg>
                 </span>
                 <span id="verify-email-display"
-                  style="flex:1;color:#fff;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">&#9662;</span>
+                  style="flex:1;color:#fff;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">-</span>
                 <span class="pill-domain-badge">Pending</span>
               </div>
 
@@ -473,7 +473,7 @@
                 <button type="button" class="reg-back-btn" id="btn-resend-verify">Kirim Ulang</button>
                 <button type="button" class="neura-auth-submit-btn" id="btn-check-verified"
                   title="Periksa status verifikasi">
-                  <span class="submit-btn-label">Sudah Verifikasi &#9662;</span>
+                  <span class="submit-btn-label" style="display:inline-flex;align-items:center;gap:6px;">Sudah Verifikasi <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
                   <span class="auth-btn-spinner"></span>
                 </button>
               </div>
@@ -1988,7 +1988,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=2"></script>
   <script src="/js/notification-manager.js?v=1"></script>
-  <script src="/js/auth-hero.js?v=114"></script>
+  <script src="/js/auth-hero.js?v=115"></script>
 
   <script>
     (function () {

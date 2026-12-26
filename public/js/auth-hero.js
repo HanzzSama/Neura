@@ -13,15 +13,18 @@
       var cached = localStorage.getItem('neura_auth_user');
       if (cached) {
         var parsed = JSON.parse(cached);
-        if (parsed && (parsed.email || parsed.uid)) {
-          
+        if (parsed && parsed.email && String(parsed.email).trim() !== '') {
           if (parsed.emailVerified === false) return false;
           return true;
         }
       }
-      if (localStorage.getItem('neura_admin_authenticated') === 'true' ||
-        sessionStorage.getItem('neura_admin_session') === 'true') {
-        return true;
+      var hasAdminFlag = localStorage.getItem('neura_admin_authenticated') === 'true' ||
+        sessionStorage.getItem('neura_admin_session') === 'true';
+      if (hasAdminFlag && cached) {
+        var parsedAdm = JSON.parse(cached);
+        if (parsedAdm && parsedAdm.email && String(parsedAdm.email).trim() !== '') {
+          return true;
+        }
       }
       if (window.NeuraFirebase && typeof window.NeuraFirebase.getAuth === 'function') {
         var fbAuth = window.NeuraFirebase.getAuth();
@@ -244,9 +247,35 @@
   }
 
   function switchAuthView(viewName) {
-    
-    if (checkIsLoggedIn() && viewName !== 'profile') {
+    var loggedIn = checkIsLoggedIn();
+    if (loggedIn && viewName !== 'profile') {
       viewName = 'profile';
+    } else if (!loggedIn && viewName === 'profile') {
+      viewName = 'welcome';
+    }
+    if (viewName === 'profile') {
+      try {
+        var emEl = document.getElementById('welcome-user-email');
+        var nmEl = document.getElementById('welcome-user-name');
+        var rlEl = document.getElementById('welcome-user-role');
+        if (emEl && (!emEl.textContent || emEl.textContent.trim() === '-')) {
+          var rawU = localStorage.getItem('neura_auth_user');
+          var uObj = rawU ? JSON.parse(rawU) : null;
+          if (!uObj && window.NeuraFirebase && typeof window.NeuraFirebase.getAuth === 'function') {
+            var fa = window.NeuraFirebase.getAuth();
+            if (fa && fa.currentUser) uObj = fa.currentUser;
+          }
+          if (uObj && uObj.email) {
+            emEl.textContent = uObj.email;
+            if (nmEl) nmEl.textContent = uObj.displayName || uObj.email.split('@')[0];
+            if (rlEl) rlEl.textContent = '@' + (uObj.role || localStorage.getItem('neura_user_role') || 'user').toLowerCase();
+          } else {
+            viewName = 'welcome';
+          }
+        }
+      } catch (e) {
+        viewName = 'welcome';
+      }
     }
     currentMode = viewName;
     hideAlert();
