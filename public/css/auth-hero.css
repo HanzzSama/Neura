@@ -4710,3 +4710,419 @@ html.auth-drawer-open {
     right: 12px !important;
   }
 }
+
+
+.hero-auth-drawer {
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  padding: clamp(16px, 2.6vh, 28px) clamp(18px, 2.8vw, 40px) clamp(20px, 3.2vh, 34px) 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: flex-end !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.auth-drawer-inner {
+  width: 100% !important;
+  max-width: min(560px, 100%) !important;
+  max-height: 100% !important;
+  margin: auto 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  box-sizing: border-box !important;
+}
+
+.neura-auth-flow-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: min(656px, calc(100vh - 44px)) !important;
+  height: min(656px, calc(100dvh - 44px)) !important;
+  min-height: 0 !important;
+  max-height: calc(100dvh - 44px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: clamp(10px, 1.6vh, 14px) !important;
+  box-sizing: border-box !important;
+}
+
+.neura-auth-flow-container .neura-auth-main-card,
+[data-auth-view] .neura-auth-main-card,
+[data-auth-view="welcome"] .neura-auth-main-card,
+[data-auth-view="login"] .neura-auth-main-card,
+[data-auth-view="register"] .neura-auth-main-card,
+[data-auth-view="forgot"] .neura-auth-main-card,
+[data-auth-view="verify"] .neura-auth-main-card,
+[data-auth-view="admin-verify"] .neura-auth-main-card,
+[data-auth-view="profile"] .neura-auth-main-card,
+.neura-auth-main-card.is-welcome-view,
+.neura-auth-main-card:not(.is-welcome-view) {
+  width: 100% !important;
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: clamp(18px, 3vh, 32px) clamp(20px, 3vw, 40px) clamp(14px, 2.4vh, 24px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+  scrollbar-width: thin !important;
+  box-sizing: border-box !important;
+}
+
+#auth-top-pills {
+  display: none !important;
+}
+
+[data-auth-view="welcome"] .neura-auth-main-card,
+.neura-auth-main-card.is-welcome-view {
+  justify-content: center !important;
+  align-items: center !important;
+  overflow: hidden !important;
+}
+
+.neura-auth-main-card.is-welcome-view .auth-card-header {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 5 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: none !important;
+  margin: 0 !important;
+  padding: 0 24px !important;
+  text-align: center !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+[data-auth-view="login"] .neura-auth-main-card,
+[data-auth-view="register"] .neura-auth-main-card,
+[data-auth-view="forgot"] .neura-auth-main-card,
+[data-auth-view="verify"] .neura-auth-main-card,
+[data-auth-view="admin-verify"] .neura-auth-main-card,
+[data-auth-view="profile"] .neura-auth-main-card,
+.neura-auth-main-card:not(.is-welcome-view) {
+  justify-content: center !important;
+  padding-bottom: clamp(70px, 10.5vh, 86px) !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .auth-card-header {
+  margin-top: auto !important;
+  margin-bottom: clamp(14px, 2.4vh, 22px) !important;
+  flex-shrink: 0 !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .auth-card-title {
+  font-size: clamp(28px, 4.8vh, 42px) !important;
+  line-height: 1.08 !important;
+  margin-bottom: 6px !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .auth-card-subtitle {
+  font-size: clamp(12px, 1.8vh, 13.5px) !important;
+  line-height: 1.35 !important;
+  margin: 0 !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .auth-view-pane.active {
+  position: static !important;
+  transform: none !important;
+  animation: none !important;
+  will-change: auto !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  perspective: none !important;
+  contain: none !important;
+  flex: 0 0 auto !important;
+  margin-bottom: auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .auth-form {
+  position: static !important;
+  transform: none !important;
+  will-change: auto !important;
+  filter: none !important;
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(10px, 1.6vh, 14px) !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .reg-step-pane.is-active {
+  position: static !important;
+  transform: none !important;
+  animation: none !important;
+  will-change: auto !important;
+  filter: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(10px, 1.6vh, 14px) !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .neura-pill-input-row {
+  height: clamp(44px, 6.4vh, 52px) !important;
+  min-height: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .neura-form-bottom-row {
+  position: absolute !important;
+  top: auto !important;
+  left: auto !important;
+  right: clamp(22px, 3vw, 34px) !important;
+  bottom: clamp(18px, 2.8vh, 26px) !important;
+  z-index: 10 !important;
+  width: auto !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .neura-auth-submit-btn {
+  height: clamp(42px, 6vh, 50px) !important;
+  min-height: 0 !important;
+}
+
+.auth-inline-forgot-row {
+  display: flex !important;
+  justify-content: flex-end !important;
+  margin: -2px 0 0 !important;
+  padding: 0 6px !important;
+  flex-shrink: 0 !important;
+}
+
+.auth-inline-switch-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  flex-shrink: 0 !important;
+}
+
+.auth-corner-switch {
+  display: none !important;
+  position: absolute !important;
+  left: clamp(22px, 3vw, 34px) !important;
+  bottom: clamp(18px, 2.8vh, 26px) !important;
+  min-height: clamp(42px, 6vh, 50px) !important;
+  align-items: center !important;
+  z-index: 10 !important;
+}
+
+[data-auth-view="login"] .auth-corner-switch--login,
+[data-auth-view="register"] .auth-corner-switch--register,
+[data-auth-view="forgot"] .auth-corner-switch--forgot {
+  display: flex !important;
+}
+
+.auth-inline-switch-label {
+  color: rgba(255, 255, 255, 0.62) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+}
+
+.auth-text-link {
+  background: none !important;
+  border: none !important;
+  padding: 2px 3px !important;
+  margin: 0 !important;
+  color: #E8906F !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  border-radius: 4px !important;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease !important;
+}
+
+.auth-text-link:hover {
+  color: #F4B198 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+.auth-text-link--muted {
+  color: rgba(255, 255, 255, 0.62) !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+}
+
+.auth-text-link--muted:hover {
+  color: #FFFFFF !important;
+}
+
+.neura-auth-sub-stack,
+.neura-auth-sso-stack,
+.auth-sso-stack,
+.auth-sso-capsules {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(10px, 1.5vh, 12px) !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.sub-stack-capsule-btn,
+.neura-sso-pill-btn {
+  height: clamp(60px, 8.2vh, 68px) !important;
+  min-height: 0 !important;
+  padding: 0 clamp(12px, 1.7vh, 14px) !important;
+  gap: clamp(14px, 2vw, 18px) !important;
+  align-items: center !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              background-color 0.2s ease !important;
+}
+
+.sub-stack-capsule-btn .capsule-leading-circle,
+.sub-stack-capsule-btn .capsule-leading-circle--google {
+  width: clamp(38px, 5.4vh, 42px) !important;
+  height: clamp(38px, 5.4vh, 42px) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.sub-stack-capsule-btn .capsule-leading-circle svg {
+  width: clamp(17px, 2.3vh, 19px) !important;
+  height: clamp(17px, 2.3vh, 19px) !important;
+  stroke-width: 1.75 !important;
+}
+
+.sub-stack-capsule-btn .capsule-leading-circle--google svg {
+  width: clamp(18px, 2.4vh, 20px) !important;
+  height: clamp(18px, 2.4vh, 20px) !important;
+}
+
+.sub-stack-capsule-btn .capsule-text-group {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  text-align: left !important;
+  gap: 2px !important;
+}
+
+.sub-stack-capsule-btn::after {
+  content: "" !important;
+  width: clamp(38px, 5.4vh, 42px) !important;
+  height: clamp(38px, 5.4vh, 42px) !important;
+  border-radius: 50% !important;
+  border: 1px solid transparent !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 16px 16px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.38)' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E") !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.18s ease, background-image 0.18s ease !important;
+}
+
+.sub-stack-capsule-btn:hover::after {
+  transform: translateX(2px) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.78)' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E") !important;
+}
+
+.sub-stack-capsule-btn .capsule-title {
+  font-size: clamp(14px, 2vh, 15.5px) !important;
+  line-height: 1.25 !important;
+}
+
+.sub-stack-capsule-btn .capsule-sub {
+  font-size: clamp(11px, 1.55vh, 12px) !important;
+  line-height: 1.3 !important;
+  color: rgba(255, 255, 255, 0.56) !important;
+}
+
+.sub-stack-capsule-btn:hover,
+.neura-sso-pill-btn:hover {
+  transform: translateY(-1px) !important;
+}
+
+.sub-stack-capsule-btn:focus-visible,
+.neura-sso-pill-btn:focus-visible,
+.auth-card-close-btn:focus-visible,
+.auth-text-link:focus-visible {
+  outline: 2px solid #E8906F !important;
+  outline-offset: 2px !important;
+}
+
+@media (max-height: 700px) {
+  .hero-auth-drawer {
+    padding: 14px 24px 18px 16px !important;
+  }
+  .neura-auth-flow-container {
+    height: calc(100dvh - 32px) !important;
+    max-height: calc(100dvh - 32px) !important;
+    gap: 10px !important;
+  }
+  .neura-auth-flow-container .neura-auth-main-card,
+  [data-auth-view] .neura-auth-main-card,
+  .neura-auth-main-card.is-welcome-view,
+  .neura-auth-main-card:not(.is-welcome-view) {
+    padding: 16px 22px 14px !important;
+  }
+  .neura-auth-sub-stack,
+  .neura-auth-sso-stack,
+  .auth-sso-stack,
+  .auth-sso-capsules {
+    gap: 9px !important;
+  }
+  .sub-stack-capsule-btn,
+  .neura-sso-pill-btn {
+    height: clamp(56px, 8vh, 62px) !important;
+    padding: 0 11px !important;
+    gap: 14px !important;
+  }
+  .sub-stack-capsule-btn .capsule-leading-circle,
+  .sub-stack-capsule-btn .capsule-leading-circle--google,
+  .sub-stack-capsule-btn::after {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .neura-auth-main-card:not(.is-welcome-view) .auth-card-header {
+    margin-top: 2px !important;
+    margin-bottom: 8px !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-auth-drawer {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    padding: 14px 16px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .auth-drawer-inner {
+    margin: auto !important;
+    max-width: min(520px, 100%) !important;
+  }
+}

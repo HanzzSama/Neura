@@ -1502,6 +1502,15 @@
       });
     }
 
+    document.querySelectorAll('[data-switch-view]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (checkIsLoggedIn()) return;
+        var target = el.getAttribute('data-switch-view');
+        if (target) switchAuthView(target);
+      });
+    });
+
     // "Login With Email" Capsule button (Image 1)
     var btnGotoEmail = document.getElementById('btn-goto-login-email');
     if (btnGotoEmail) {

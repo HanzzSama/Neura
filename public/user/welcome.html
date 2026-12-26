@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/css/dynamic-island.css?v=70">
   <link rel="stylesheet" href="/css/smooth-scroll.css?v=44">
   <link rel="stylesheet" href="/css/voice-consultation.css?v=44">
-  <link rel="stylesheet" href="/css/auth-hero.css?v=113">
+  <link rel="stylesheet" href="/css/auth-hero.css?v=124">
 </head>
 
 <body>
@@ -217,27 +217,6 @@
             </svg>
           </button>
 
-          <div class="auth-top-pills" id="auth-top-pills">
-            <div class="top-pill-item">
-              <button type="button" class="top-pill-btn active" id="top-pill-login" aria-label="Login" data-pane="login"
-                title="Beralih ke form Login">
-                <span class="top-pill-label">Login</span>
-              </button>
-            </div>
-            <div class="top-pill-item">
-              <button type="button" class="top-pill-btn" id="top-pill-register" aria-label="Register"
-                data-pane="register" title="Beralih ke form Register">
-                <span class="top-pill-label">Register</span>
-              </button>
-            </div>
-            <div class="top-pill-item">
-              <button type="button" class="top-pill-btn" id="top-pill-forgot" aria-label="Forgot Password"
-                data-pane="forgot" title="Beralih ke form Lupa Sandi">
-                <span class="top-pill-label">Forgot</span>
-              </button>
-            </div>
-          </div>
-
           <div class="auth-card-header">
             <h2 class="auth-card-title" id="auth-dynamic-title">Welcome</h2>
             <p class="auth-card-subtitle" id="auth-dynamic-subtitle">Mulai Konsultasi dan kenali gejala lebih awal</p>
@@ -325,6 +304,12 @@
                 <div class="admin-identity-status" title="Sesi Terproteksi">
                   <span class="admin-identity-dot"></span>
                 </div>
+              </div>
+
+              <div class="auth-inline-forgot-row">
+                <button type="button" class="auth-text-link auth-text-link--muted" data-switch-view="forgot">
+                  Lupa password?
+                </button>
               </div>
 
               <div class="neura-form-bottom-row">
@@ -527,6 +512,19 @@
                 </button>
               </div>
             </form>
+          </div>
+
+          <div class="auth-inline-switch-row auth-corner-switch auth-corner-switch--login">
+            <span class="auth-inline-switch-label">Belum punya akun?</span>
+            <button type="button" class="auth-text-link" data-switch-view="register">Register</button>
+          </div>
+          <div class="auth-inline-switch-row auth-corner-switch auth-corner-switch--register">
+            <span class="auth-inline-switch-label">Sudah punya akun?</span>
+            <button type="button" class="auth-text-link" data-switch-view="login">Login</button>
+          </div>
+          <div class="auth-inline-switch-row auth-corner-switch auth-corner-switch--forgot">
+            <span class="auth-inline-switch-label">Ingat password?</span>
+            <button type="button" class="auth-text-link" data-switch-view="login">Login</button>
           </div>
 
           <div class="auth-view-pane" id="pane-view-profile">
@@ -1990,7 +1988,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=2"></script>
   <script src="/js/notification-manager.js?v=1"></script>
-  <script src="/js/auth-hero.js?v=112"></script>
+  <script src="/js/auth-hero.js?v=113"></script>
 
   <script>
     (function () {
