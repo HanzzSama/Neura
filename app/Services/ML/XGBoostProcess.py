@@ -165,21 +165,16 @@ class AlzheimersPredictor:
         return {
             "prediction": res["diagnosis"],
             "ml_label": res["diagnosis"],
-<<<<<<< HEAD
             "ml_label_name": label_text,
             "ml_label_badge": "Terindikasi Risiko Alzheimer" if is_pos else "Tidak Terindikasi Alzheimer",
             "diagnosis_label": label_text,
+            "predicted_class": "Terindikasi Risiko Alzheimer" if is_pos else "Tidak Terindikasi Alzheimer",
             "is_positive": is_pos,
             "risk_level": risk_text,
             "risk_level_id": "Tinggi" if is_pos else "Rendah",
             "confidence": "Tinggi",
             "calculation_details": {"num_trees": 25},
             "symptom_summary": {"active_count": 0, "total_count": 7, "items": {}},
-=======
-            "is_positive": res["is_positive"],
-            "predicted_class": "Terindikasi Risiko Alzheimer" if res["is_positive"] else "Tidak Terindikasi Alzheimer",
-            "risk_level": "Risiko Tinggi (Positif)" if res["is_positive"] else "Risiko Rendah (Negatif)",
->>>>>>> b5f5a5b464826d5aa70cd5a87b12bfe4cb4a08c8
         }
 
 
