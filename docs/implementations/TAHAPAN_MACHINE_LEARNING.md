@@ -203,8 +203,6 @@ Sumber: `database/datasets/alzheimer/alzheimers_disease_data.csv` (**2.149 baris
 | **Dataset Asli (100%)** | **2.149** | 1.389 (64,63%) | 760 (35,37%) | Data CSV utuh |
 | **Training (90%)** | **1.934** | 1.250 (64,63%) | 684 (35,37%) | Split aktif (`splitter.py` baris `19`) |
 | **Testing (10%)** | **215** | 139 (64,65%) | 76 (35,35%) | Holdout aktif (`splitter.py` baris `19`) |
-| **Training (80%)** | 1.719 | 1.111 (64,63%) | 608 (35,37%) | Acuan laporan tersimpan saat ini |
-| **Testing (20%)** | 430 | 278 (64,65%) | 152 (35,35%) | Holdout laporan tersimpan saat ini |
 
 ### 10.2 Metrik Tersimpan (`storage/reports/alzheimers_xgboost_metrics.json`)
 | Field JSON | Baris | Nilai |
