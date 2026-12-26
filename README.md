@@ -1,4 +1,8 @@
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 **##Dokumentasi progres design UI Neura project 1.0**
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Tools uatama yang kita gunakan yaitu "Figma" dan referensi dari Pinterest
 Link figma : https://www.figma.com/design/hgMKKWFZtA23DVnlNlMZLd/O2-PassTrough?node-id=0-1&p=f&m=draw
@@ -6,6 +10,8 @@ Link figma : https://www.figma.com/design/hgMKKWFZtA23DVnlNlMZLd/O2-PassTrough?n
 --------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 **Naura Project Style**
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 This is a design system extracted from a webpage I find inspiring. I want to build my own site/app UI inspired by this design pattern. Do not copy or replicate brand assets, logos, or identity — use these tokens as a foundation to create something original for me. Match the design language, not the brand:
 
@@ -112,7 +118,7 @@ This is for my personal project — I'm drawing inspiration from this design pat
 **Markdown Desain landing Page**
 **Title:** Neura • AI Deteksi & Diagnosis Dini Alzheimer
 
----
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 # Page Structure Map
 ```text
@@ -128,9 +134,11 @@ Neura • AI Deteksi & Diagnosis Dini Alzheimer
 └── Mulai Deteksi Dinidengan Neura AI
 ```
 
----
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## Mendeteksi AlzheimerLebih Awal,Lebih Tepat.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Platform kecerdasan buatan klinis untuk evaluasi dini risiko Alzheimer berbasis 32 biomarker multimodal, dengan akurasi 94.4% yang telah divalidasi pada 430 rekam medis.
 
@@ -138,9 +146,11 @@ Mulai Diagnosis Klinis Buka Workspace Pasien →
 
 94.4% AKURASI • ROC-AUC 0.933 • 32 BIOMARKER KLINIS • <1.2s INFERENSI
 
- TENTANG PLATFORM
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## Neura Cognitive AI
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Neura adalah sistem kecerdasan buatan klinis mutakhir yang dirancang untuk mendeteksi indikasi awal **Alzheimer, Mild Cognitive Impairment (MCI)**, dan gangguan neurodegeneratif lain sejak stadium paling awal.
 
@@ -150,75 +160,20 @@ Tidak seperti pemeriksaan konvensional yang mahal dan lambat, Neura memberikan a
 
 XGBoost Engine Biomarker Analysis MMSE Integration Cognitive Mapping Clinical Grade
 
-✦ Model Klinis
-
-### Validasi Akurasi 94.4% Model XGBoost pada Deteksi Dini Alzheimer
-
-Okt 2026 Model AI
-
-Baca riset
-
-32 Profil Biomarker Klinis
-
-Evaluasi korelasi skor MMSE, ADL, dan riwayat memori pasien
-
-Eksplorasi
-
-### Peran 32 Biomarker Kritis dalam Deteksi Risiko Demensia
-
-Sep 2026 Biomarker
-
-Baca riset
-
-< >
-
-✦ Deteksi MCI
-
-### Mendeteksi Mild Cognitive Impairment Sebelum Gejala Klinis Akut
-
-Sep 2026 Diagnostik
-
-Baca riset
-
-### AI Sebagai Rekan Analisis Bagi Dokter Spesialis Saraf
-
-Agu 2026 Kedokteran Riset
-
-Baca riset
-
-✦ Kohort Data
-
-### Uji Validasi Multimodal pada 430 Rekam Medis Pasien
-
-Agu 2026 Validasi Data
-
-Baca riset
-
-NEURA CLINICAL DISPATCH • 2026
-
-## Riset & Publikasi Klinis Neura
-
-Dapatkan pembaruan berkala evaluasi 32 biomarker, rilis arsitektur Alzheimer, serta telaah kasus kognitif langsung ke inbox Anda.
-
-## Mulai Deteksi Dinidengan Neura AI
-
-XGBoost • 32 Biomarkers
-
-Ready
-
-XGBoost • 32 Biomarkers
-
-Ready
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 **Frontend Progress Report**
 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 **Task 1 : Pembuatan landing page O2PassTrough + Login registration --- 09/10/2026 - 18/10/2026**
 
 **Task 2 Dashboard AI Chat UI O2PassTrough --- 19/10/2026 - 21/10/2026**
 
-**Task 3 Perombakan konsep project O2passtrough menjadi Neura --- 21/10/2026**
+---------------------------------------------Project berubah menjadi Neura------------------------------------------------------------------------------------
+
+**Task 3 Perombakan konsep dan style project O2passtrough menjadi Neura --- 21/10/2026**
 
 **Task 4 Perombakan desain UI Neura Landing page + Dashboard AI Chat UI --- 22/10/2026 - 25/10/2026**
 
@@ -227,5 +182,15 @@ Ready
 **Task 6 Mengubah desain website menjadikan revisi format desain figma --- 31/10/2026**
 
 **Task 7 Menambhakan Motion Graphic pada Landing Page untuk pengenalan aplikasi Neura --- 05/11/2026**
+
+**Task 8 Mendesain Dashboard admin page overview --- 12/11/2026**
+
+**Task 9 Mendesain Fitur Riset dan publikasi di Admin Dashboard dan tampil di Landing Page --- 01/12/2026**
+
+**Task 10 Mendesain Fitur Updated realtime directory, edit realtime system flow dan struktur database --- 17/12/2026**
+
+**Task 11 Mendesain Dashboard Nakes dengan seluruh section dan fitur menunya --- 12/12/2026 - 18/12/2026**
+
+
 
 
