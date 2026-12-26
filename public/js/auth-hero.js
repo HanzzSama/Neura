@@ -422,6 +422,10 @@
       verifyPane.classList.add('active');
       verifyPane.style.display = 'block';
     }
+    var flowWrap = document.querySelector('.neura-auth-flow-container');
+    if (flowWrap) flowWrap.setAttribute('data-auth-view', 'verify');
+    var drawerWrap = document.querySelector('.auth-drawer-inner');
+    if (drawerWrap) drawerWrap.setAttribute('data-auth-view', 'verify');
     var tEl = document.getElementById('auth-card-title');
     var sEl = document.getElementById('auth-card-subtitle');
     if (tEl) tEl.textContent = 'Verify Email';
