@@ -4758,7 +4758,6 @@ html.auth-drawer-open {
 [data-auth-view="login"] .neura-auth-main-card,
 [data-auth-view="register"] .neura-auth-main-card,
 [data-auth-view="forgot"] .neura-auth-main-card,
-[data-auth-view="verify"] .neura-auth-main-card,
 [data-auth-view="admin-verify"] .neura-auth-main-card,
 [data-auth-view="profile"] .neura-auth-main-card,
 .neura-auth-main-card.is-welcome-view,
@@ -4808,7 +4807,6 @@ html.auth-drawer-open {
 [data-auth-view="login"] .neura-auth-main-card,
 [data-auth-view="register"] .neura-auth-main-card,
 [data-auth-view="forgot"] .neura-auth-main-card,
-[data-auth-view="verify"] .neura-auth-main-card,
 [data-auth-view="admin-verify"] .neura-auth-main-card,
 [data-auth-view="profile"] .neura-auth-main-card,
 .neura-auth-main-card:not(.is-welcome-view) {
@@ -4992,18 +4990,6 @@ html.auth-drawer-open {
 [data-auth-view="register"] .auth-corner-switch--register,
 [data-auth-view="forgot"] .auth-corner-switch--forgot {
   display: flex !important;
-}
-
-#neura-auth-main-card:has(#pane-view-verify.active) .auth-corner-switch,
-[data-auth-view="verify"] .auth-corner-switch {
-  display: none !important;
-}
-
-#pane-view-verify .neura-form-bottom-row {
-  left: clamp(22px, 3vw, 34px) !important;
-  right: clamp(22px, 3vw, 34px) !important;
-  justify-content: space-between !important;
-  width: auto !important;
 }
 
 .auth-inline-switch-label {

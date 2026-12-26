@@ -14,8 +14,6 @@
       if (cached) {
         var parsed = JSON.parse(cached);
         if (parsed && parsed.email && String(parsed.email).trim() !== '') {
-          var isPwCached = !parsed.authProvider || parsed.authProvider === 'password';
-          if (isPwCached && parsed.emailVerified !== true) return false;
           return true;
         }
       }
@@ -31,10 +29,6 @@
         var fbAuth = window.NeuraFirebase.getAuth();
         if (fbAuth && fbAuth.currentUser) {
           var u = fbAuth.currentUser;
-          var isPw = u.providerData && u.providerData.some(function (p) {
-            return p.providerId === 'password';
-          });
-          if (isPw && !u.emailVerified) return false;
           return true;
         }
       }
@@ -432,44 +426,18 @@
   }
 
   function showVerifySlide(user, name, email) {
-    isInOnboardingStep = true; 
-    activeVerificationUser = user;
-    activeVerificationName = name || (user ? user.displayName : '');
-    activeVerificationEmail = email || (user ? user.email : '');
-
-    hideAlert();
-    var cardEl = authCard || document.getElementById('neura-auth-main-card') || document.querySelector('.hero-auth-drawer');
-    var trackEl = sliderTrack || document.getElementById('auth-slider-track') || document.querySelector('.auth-slider-track');
-    if (cardEl) cardEl.classList.add('in-step-mode');
-    if (trackEl) trackEl.className = 'auth-slider-track show-verify';
-
-    document.querySelectorAll('.auth-view-pane').forEach(function (p) {
-      p.classList.remove('active');
-      p.style.display = 'none';
-    });
-    var verifyPane = document.getElementById('pane-view-verify');
-    if (verifyPane) {
-      verifyPane.classList.add('active');
-      verifyPane.style.display = 'block';
+    // Sistem verifikasi baru: tanpa card verify di /welcome.
+    // Pengguna langsung diarahkan ke Dashboard (/app) dalam mode soft-gated.
+    stopVerifyPolling();
+    isInOnboardingStep = false;
+    var targetUser = user || { email: email || '', displayName: name || '', emailVerified: false };
+    if (targetUser.email) {
+      syncUserProfileToStorage(targetUser, name || targetUser.displayName || '');
     }
-    var flowWrap = document.querySelector('.neura-auth-flow-container');
-    if (flowWrap) flowWrap.setAttribute('data-auth-view', 'verify');
-    var drawerWrap = document.querySelector('.auth-drawer-inner');
-    if (drawerWrap) drawerWrap.setAttribute('data-auth-view', 'verify');
-    var tEl = document.getElementById('auth-card-title');
-    var sEl = document.getElementById('auth-card-subtitle');
-    if (tEl) tEl.textContent = 'Verify Email';
-    if (sEl) sEl.textContent = 'Buka kotak masuk Gmail Anda dan klik tautan aktivasi';
-
-    var emailDisp = verifyEmailDisplay || document.getElementById('verify-email-display');
-    if (emailDisp) emailDisp.textContent = activeVerificationEmail;
-
-    if (verifyStatusBannerText) {
-      verifyStatusBannerText.textContent = 'Menunggu aktivasi email Anda...';
-      verifyStatusBannerText.style.color = '';
-    }
-
-    startVerifyPolling();
+    try {
+      sessionStorage.setItem('neura_just_entered_unverified', '1');
+    } catch (_) {}
+    window.location.href = '/app';
   }
 
   function showWelcomeSlide(user, customName) {
@@ -1034,20 +1002,6 @@
 
   function startVerifyPolling() {
     stopVerifyPolling();
-    verifyPollingInterval = setInterval(function () {
-      var user = activeVerificationUser;
-      if (!user && window.NeuraFirebase && window.NeuraFirebase.getAuth()) {
-        user = window.NeuraFirebase.getAuth().currentUser;
-      }
-      if (!user) return;
-
-      user.reload().then(function () {
-        if (user.emailVerified) {
-          stopVerifyPolling();
-          showWelcomeSlide(user, activeVerificationName);
-        }
-      }).catch(function () { });
-    }, 3200);
   }
 
   function stopVerifyPolling() {
@@ -1322,23 +1276,7 @@
     var isPasswordUser = user.providerData && user.providerData.some(function (p) {
       return p.providerId === 'password';
     });
-    if (isPasswordUser && !user.emailVerified && !user._customVerified) {
-      var cachedVerOk = false;
-      try {
-        var cvRaw = localStorage.getItem('neura_auth_user');
-        if (cvRaw) {
-          var cvObj = JSON.parse(cvRaw);
-          if (cvObj && cvObj.emailVerified === true && user.email &&
-            cvObj.email && cvObj.email.toLowerCase() === user.email.toLowerCase()) {
-            cachedVerOk = true;
-          }
-        }
-      } catch (_) { }
-      if (!cachedVerOk) {
-        showVerifySlide(user, user.displayName || '', user.email || '');
-        return;
-      }
-    }
+    // Soft-gated: pengguna yang belum verifikasi tetap dapat melihat profil & masuk Dashboard
 
     var displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
     var email = user.email || '';
@@ -1989,11 +1927,11 @@
               }
 
               signInWithLoginGuard(auth, email, password, loginSubmitBtn, function (user) {
-                if (!user.emailVerified) {
-                  showVerifySlide(user, '', user.email);
-                  return;
-                }
-                showWelcomeSlide(user, user.displayName);
+                syncUserProfileToStorage(user, user.displayName);
+                try {
+                  if (!user.emailVerified) sessionStorage.setItem('neura_just_entered_unverified', '1');
+                } catch (_) {}
+                window.location.href = '/app';
               });
             }
 
@@ -2059,11 +1997,11 @@
             }
 
             signInWithLoginGuard(auth, email, password, loginSubmitBtn, function (user) {
-              if (!user.emailVerified) {
-                showVerifySlide(user, '', user.email);
-                return;
-              }
-              showWelcomeSlide(user, user.displayName);
+              syncUserProfileToStorage(user, user.displayName);
+              try {
+                if (!user.emailVerified) sessionStorage.setItem('neura_just_entered_unverified', '1');
+              } catch (_) {}
+              window.location.href = '/app';
             });
           });
       });
@@ -2306,10 +2244,16 @@
               });
             });
 
-            // Step 3: Langsung tampilkan slide verify tanpa menunggu side effects
+            // Step 3: Langsung masuk Dashboard (/app) dalam mode soft-gated
             setButtonLoading(registerSubmitBtn, false);
             registerForm.reset();
-            showVerifySlide(user, name, email);
+            try {
+              sessionStorage.setItem('neura_just_registered_unverified', '1');
+            } catch (_) {}
+            showAlert('Akun berhasil dibuat! Mengalihkan ke Dashboard — silakan verifikasi email Anda kapan saja dari banner atau Profil.', false);
+            setTimeout(function () {
+              window.location.href = '/app';
+            }, 600);
           })
           .catch(function (error) {
             isInOnboardingStep = false;
@@ -2554,38 +2498,17 @@
                 return p.providerId === 'password';
               });
               if (isPasswordUser && !user.emailVerified) {
+                syncUserProfileToStorage(user);
+                showLoggedState(user);
                 fetch('/api/auth/check-verified?email=' + encodeURIComponent(user.email || ''))
                   .then(function (r) { return r.json(); })
                   .then(function (v) {
                     if (v && v.verified) {
                       user._customVerified = true;
                       syncUserProfileToStorage(user);
-                      try {
-                        var rawOk = localStorage.getItem('neura_auth_user');
-                        var okObj = rawOk ? JSON.parse(rawOk) : {};
-                        okObj.emailVerified = true;
-                        localStorage.setItem('neura_auth_user', JSON.stringify(okObj));
-                      } catch (_) { }
-                      showLoggedState(user);
-                      return;
-                    }
-                    if (!isInOnboardingStep) {
-                      if (isAuthOpen) {
-                        showVerifySlide(user, user.displayName || '', user.email || '');
-                      } else {
-                        showUnloggedState();
-                      }
                     }
                   })
-                  .catch(function () {
-                    if (!isInOnboardingStep) {
-                      if (isAuthOpen) {
-                        showVerifySlide(user, user.displayName || '', user.email || '');
-                      } else {
-                        showUnloggedState();
-                      }
-                    }
-                  });
+                  .catch(function () {});
                 return;
               }
 

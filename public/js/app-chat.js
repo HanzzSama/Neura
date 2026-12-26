@@ -955,6 +955,28 @@ function submitCommand(cmd) {
     updateSendBtnState();
   }
 
+  // Soft-gate fitur klinis sensitif bila email belum terverifikasi
+  const lowerCmd = String(finalCmd || '').trim().toLowerCase();
+  const gatedMatch = lowerCmd.match(/^\/(predict|dokumen|doc|hasil|laporan|rujukan)/);
+  if (gatedMatch && window.NeuraVerifyHub && !window.NeuraVerifyHub.isVerified()) {
+    const labelMap = {
+      predict: 'Skrining & Prediksi 32 Biomarker',
+      dokumen: 'Dokumen Konsultasi Klinis',
+      doc: 'Dokumen Konsultasi Klinis',
+      hasil: 'Hasil Skrining & Laporan',
+      laporan: 'Laporan Konsultasi',
+      rujukan: 'Rujukan Tenaga Kesehatan'
+    };
+    const label = labelMap[gatedMatch[1]] || 'Fitur Klinis';
+    if (typeof appendAssistantMessage === 'function') {
+      appendAssistantMessage(window.NeuraVerifyHub.buildLockedChatCardHtml(label), { stream: false });
+      if (typeof window.NeuraVerifyHub.refresh === 'function') window.NeuraVerifyHub.refresh();
+    } else {
+      window.NeuraVerifyHub.openGateModal(label);
+    }
+    return;
+  }
+
   sendUserMessage(finalCmd);
 }
 

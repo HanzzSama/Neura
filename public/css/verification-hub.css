@@ -1,0 +1,424 @@
+/* Verification Hub — Soft-Gated Email Verification UI (Light & Dark Theme) */
+
+:root {
+  --vh-accent: #d97757;
+  --vh-accent-hover: #c56242;
+  --vh-accent-soft: rgba(217, 119, 87, 0.12);
+  --vh-accent-border: rgba(217, 119, 87, 0.28);
+  --vh-success: #2f855a;
+  --vh-success-soft: rgba(47, 133, 90, 0.12);
+  --vh-success-border: rgba(47, 133, 90, 0.28);
+  --vh-surface: #ffffff;
+  --vh-surface-alt: #f7f4ee;
+  --vh-text: #1c1917;
+  --vh-muted: #6b655c;
+  --vh-border: rgba(28, 25, 23, 0.1);
+}
+
+[data-theme="dark"],
+body.dark-theme {
+  --vh-accent: #e8906f;
+  --vh-accent-hover: #f0a488;
+  --vh-accent-soft: rgba(232, 144, 111, 0.14);
+  --vh-accent-border: rgba(232, 144, 111, 0.3);
+  --vh-success: #4ade80;
+  --vh-success-soft: rgba(74, 222, 128, 0.12);
+  --vh-success-border: rgba(74, 222, 128, 0.26);
+  --vh-surface: #1e1d1b;
+  --vh-surface-alt: #262421;
+  --vh-text: #f3f1ec;
+  --vh-muted: rgba(243, 241, 236, 0.65);
+  --vh-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Slim persistent banner above chat composer */
+.vh-composer-banner-wrap {
+  width: 100%;
+  margin: 0 auto 10px;
+  display: flex;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.vh-composer-banner-wrap[hidden] {
+  display: none !important;
+}
+
+.vh-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px 9px 14px;
+  border-radius: 14px;
+  background: var(--vh-surface);
+  border: 1px solid var(--vh-accent-border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  color: var(--vh-text);
+  font-size: 12.5px;
+  line-height: 1.4;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.vh-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.vh-banner-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--vh-accent-soft);
+  color: var(--vh-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vh-banner-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vh-banner-text strong {
+  color: var(--vh-text);
+  font-weight: 600;
+}
+
+.vh-banner-text span {
+  color: var(--vh-muted);
+}
+
+.vh-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.vh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.vh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.vh-btn-primary {
+  background: var(--vh-accent);
+  color: #fff;
+}
+
+.vh-btn-primary:hover:not(:disabled) {
+  background: var(--vh-accent-hover);
+}
+
+.vh-btn-ghost {
+  background: transparent;
+  border-color: var(--vh-border);
+  color: var(--vh-text);
+}
+
+.vh-btn-ghost:hover:not(:disabled) {
+  background: var(--vh-surface-alt);
+}
+
+.vh-icon-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--vh-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vh-icon-close:hover {
+  background: var(--vh-surface-alt);
+  color: var(--vh-text);
+}
+
+/* Minimized pill */
+.vh-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: var(--vh-surface);
+  border: 1px solid var(--vh-accent-border);
+  color: var(--vh-accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.vh-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--vh-accent);
+}
+
+/* Sidebar profile badge */
+.vh-sidebar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+}
+
+.vh-sidebar-badge.is-unverified {
+  background: var(--vh-accent-soft);
+  color: var(--vh-accent);
+  border: 1px solid var(--vh-accent-border);
+}
+
+.vh-sidebar-badge.is-verified {
+  background: var(--vh-success-soft);
+  color: var(--vh-success);
+  border: 1px solid var(--vh-success-border);
+}
+
+/* Profile settings verification card */
+.vh-profile-card {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--vh-surface-alt);
+  border: 1px solid var(--vh-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vh-profile-card.is-unverified {
+  border-color: var(--vh-accent-border);
+}
+
+.vh-profile-card.is-verified {
+  border-color: var(--vh-success-border);
+}
+
+.vh-profile-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.vh-profile-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vh-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vh-status-chip {
+  padding: 3px 9px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vh-status-chip.is-unverified {
+  background: var(--vh-accent-soft);
+  color: var(--vh-accent);
+}
+
+.vh-status-chip.is-verified {
+  background: var(--vh-success-soft);
+  color: var(--vh-success);
+}
+
+.vh-profile-card-desc {
+  font-size: 12px;
+  color: var(--vh-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.vh-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 11.5px;
+  color: var(--vh-muted);
+}
+
+.vh-check-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vh-check-item.is-done {
+  color: var(--vh-success);
+  font-weight: 500;
+}
+
+.vh-profile-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Modal Gate */
+.vh-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(15, 14, 13, 0.58);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.vh-modal-overlay[hidden] {
+  display: none !important;
+}
+
+.vh-modal {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px;
+  background: var(--vh-surface);
+  border: 1px solid var(--vh-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  padding: 24px;
+  color: var(--vh-text);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vh-modal-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--vh-accent-soft);
+  color: var(--vh-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vh-modal h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.vh-modal p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--vh-muted);
+}
+
+.vh-modal-list {
+  margin: 0;
+  padding: 12px 14px 12px 28px;
+  border-radius: 12px;
+  background: var(--vh-surface-alt);
+  border: 1px solid var(--vh-border);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--vh-text);
+}
+
+.vh-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+/* Interactive locked card inside Neura Chat stream */
+.vh-chat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--vh-surface-alt);
+  border: 1px solid var(--vh-accent-border);
+  max-width: 520px;
+}
+
+.vh-chat-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vh-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vh-chat-card-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--vh-muted);
+  margin: 0;
+}
+
+.vh-chat-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+  .vh-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .vh-banner-text {
+    white-space: normal;
+  }
+  .vh-banner-actions {
+    justify-content: flex-end;
+  }
+}

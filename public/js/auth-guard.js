@@ -204,50 +204,63 @@
         return p.providerId === 'password';
       });
 
+      function publishAuthState(u, verified) {
+        window.NeuraAuthState = {
+          isEmailVerified: Boolean(verified),
+          email: u.email || '',
+          displayName: u.displayName || (u.email ? u.email.split('@')[0] : 'Pengguna'),
+          provider: isPasswordUser ? 'password' : 'oauth',
+          uid: u.uid || ''
+        };
+        document.documentElement.classList.toggle('neura-email-unverified', !verified);
+        document.documentElement.classList.toggle('neura-email-verified', Boolean(verified));
+        try {
+          window.dispatchEvent(new CustomEvent('neura:auth-state', { detail: window.NeuraAuthState }));
+        } catch (_) {}
+      }
+
       if (!isPasswordUser) {
-        
-        updateLocalCache(user);
+        updateLocalCache(user, true);
+        publishAuthState(user, true);
         releaseShield();
         return;
       }
 
+      // Soft-gated: tetap izinkan masuk Dashboard (/app) sambil memeriksa status verifikasi
       user.reload().then(function () {
         var freshUser = fb.auth.currentUser || user;
         if (freshUser && freshUser.emailVerified) {
           updateLocalCache(freshUser, true);
+          publishAuthState(freshUser, true);
           releaseShield();
           return;
         }
         return fetch('/api/auth/check-verified?email=' + encodeURIComponent(user.email || ''))
           .then(function (r) { return r.json(); })
           .then(function (v) {
-            if (v && v.verified) {
-              updateLocalCache(freshUser, true);
-              releaseShield();
-            } else {
-              fb.auth.signOut().catch(function () {});
-              redirectToWelcome('unverified', user.email);
-            }
+            var isOk = Boolean(v && v.verified);
+            updateLocalCache(freshUser, isOk);
+            publishAuthState(freshUser, isOk);
+            releaseShield();
           })
           .catch(function () {
-            fb.auth.signOut().catch(function () {});
-            redirectToWelcome('unverified', user.email);
+            updateLocalCache(freshUser, false);
+            publishAuthState(freshUser, false);
+            releaseShield();
           });
       }).catch(function () {
         fetch('/api/auth/check-verified?email=' + encodeURIComponent(user.email || ''))
           .then(function (r) { return r.json(); })
           .then(function (v) {
-            if (v && v.verified) {
-              updateLocalCache(user, true);
-              releaseShield();
-            } else {
-              fb.auth.signOut().catch(function () {});
-              redirectToWelcome('unverified', user.email);
-            }
+            var isOk = Boolean(v && v.verified);
+            updateLocalCache(user, isOk);
+            publishAuthState(user, isOk);
+            releaseShield();
           })
           .catch(function () {
-            fb.auth.signOut().catch(function () {});
-            redirectToWelcome('unverified', user.email);
+            updateLocalCache(user, false);
+            publishAuthState(user, false);
+            releaseShield();
           });
       });
     });

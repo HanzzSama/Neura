@@ -158,9 +158,9 @@
       </div>
       <h1>Email Terverifikasi!</h1>
       <div id="verified-email-pill" class="email-pill hidden"></div>
-      <p>Akun Neura AI Anda telah aktif. Anda sekarang dapat masuk ke Workspace Klinis dan mengakses fitur skrining 32 biomarker.</p>
+      <p>Akun Neura AI Anda telah aktif. Jika Anda membuka tautan ini dari tab baru, Anda dapat kembali ke Dashboard (fitur akan terbuka otomatis) atau masuk sekarang.</p>
       <div class="actions">
-        <a id="btn-open-workspace" href="/app" class="btn btn-primary">Buka Workspace Klinis</a>
+        <a id="btn-open-workspace" href="/app" class="btn btn-primary">Buka Dashboard</a>
         <a href="/welcome" class="btn btn-secondary">Kembali ke Halaman Utama</a>
       </div>
     </section>
@@ -248,12 +248,12 @@
           if (btnWorkspace) {
             if (hasActiveSession) {
               btnWorkspace.href = "/app";
-              btnWorkspace.textContent = "Buka Workspace Klinis";
+              btnWorkspace.textContent = "Buka Dashboard";
             } else {
               const q = new URLSearchParams({ verified: "true" });
               if (verifiedEmail) q.set("email", verifiedEmail);
               btnWorkspace.href = "/welcome?" + q.toString();
-              btnWorkspace.textContent = "Masuk ke Workspace Klinis";
+              btnWorkspace.textContent = "Masuk ke Dashboard";
             }
           }
 
