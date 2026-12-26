@@ -4875,9 +4875,66 @@ html.auth-drawer-open {
 }
 
 .neura-auth-main-card:not(.is-welcome-view) .neura-pill-input-row {
-  height: clamp(44px, 6.4vh, 52px) !important;
+  height: clamp(54px, 7.6vh, 62px) !important;
   min-height: 0 !important;
+  padding: 0 clamp(18px, 2.5vw, 24px) !important;
+  gap: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  border-radius: 9999px !important;
   flex-shrink: 0 !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .neura-pill-input-row .pill-leading-icon {
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .neura-pill-input-row .pill-leading-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .neura-pill-input-row .neura-pill-input {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: clamp(13.5px, 1.9vh, 15px) !important;
+  line-height: 1.4 !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .neura-pill-input-row .pill-domain-badge {
+  margin: 0 !important;
+  padding-left: 14px !important;
+  padding-right: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  font-size: clamp(12.5px, 1.75vh, 13.5px) !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .neura-pill-input-row .pill-eye-btn {
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.neura-auth-main-card:not(.is-welcome-view) .neura-pill-input-row .pill-eye-btn svg {
+  width: 18px !important;
+  height: 18px !important;
 }
 
 .neura-auth-main-card:not(.is-welcome-view) .neura-form-bottom-row {
@@ -5125,11 +5182,30 @@ html.auth-drawer-open {
   }
   .neura-auth-main-card:not(.is-welcome-view) .auth-card-header {
     margin-top: auto !important;
-    margin-bottom: clamp(10px, 1.8vh, 16px) !important;
+    margin-bottom: clamp(12px, 2vh, 18px) !important;
+  }
+  .neura-auth-main-card .auth-card-subtitle,
+  .sub-stack-capsule-btn .capsule-sub {
+    display: none !important;
+  }
+  .neura-auth-main-card:not(.is-welcome-view) .auth-card-title {
+    margin-bottom: 0 !important;
+  }
+  .sub-stack-capsule-btn .capsule-text-group {
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+  .sub-stack-capsule-btn .capsule-title {
+    line-height: 1.2 !important;
   }
   .neura-auth-main-card:not(.is-welcome-view) .neura-form-bottom-row,
   .auth-corner-switch {
     bottom: clamp(14px, 2.4vh, 20px) !important;
+  }
+  .neura-auth-main-card:not(.is-welcome-view) .neura-pill-input-row {
+    height: clamp(48px, 7.2vh, 54px) !important;
+    padding: 0 20px !important;
+    gap: 12px !important;
   }
 }
 
