@@ -2687,6 +2687,10 @@
       } else if (paramVerified === 'true') {
         setTimeout(function () {
           openAuthCard('login');
+          if (paramUnverEmail) {
+            var verifiedEmailField = document.getElementById('login-email');
+            if (verifiedEmailField && !verifiedEmailField.value) verifiedEmailField.value = paramUnverEmail;
+          }
           var fb = window.NeuraFirebase;
           var curUser = fb && fb.getAuth() ? fb.getAuth().currentUser : null;
           if (curUser) {

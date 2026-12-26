@@ -160,7 +160,7 @@
       <div id="verified-email-pill" class="email-pill hidden"></div>
       <p>Akun Neura AI Anda telah aktif. Anda sekarang dapat masuk ke Workspace Klinis dan mengakses fitur skrining 32 biomarker.</p>
       <div class="actions">
-        <a href="/app" class="btn btn-primary">Buka Workspace Klinis</a>
+        <a id="btn-open-workspace" href="/app" class="btn btn-primary">Buka Workspace Klinis</a>
         <a href="/welcome" class="btn btn-secondary">Kembali ke Halaman Utama</a>
       </div>
     </section>
@@ -223,11 +223,40 @@
       .then(res => res.json().then(data => ({ ok: res.ok, data })))
       .then(({ ok, data }) => {
         if (ok && data.success) {
-          const verifiedEmail = data.email || email;
+          const verifiedEmail = (data.email || email || "").trim();
+          const btnWorkspace = document.getElementById("btn-open-workspace");
           if (verifiedEmail) {
             elEmailPill.textContent = verifiedEmail;
             elEmailPill.classList.remove("hidden");
           }
+
+          let hasActiveSession = false;
+          try {
+            const raw = localStorage.getItem("neura_auth_user");
+            if (raw) {
+              const cached = JSON.parse(raw);
+              if (cached && cached.email) {
+                if (!verifiedEmail || cached.email.toLowerCase() === verifiedEmail.toLowerCase()) {
+                  cached.emailVerified = true;
+                  localStorage.setItem("neura_auth_user", JSON.stringify(cached));
+                  hasActiveSession = true;
+                }
+              }
+            }
+          } catch (_) {}
+
+          if (btnWorkspace) {
+            if (hasActiveSession) {
+              btnWorkspace.href = "/app";
+              btnWorkspace.textContent = "Buka Workspace Klinis";
+            } else {
+              const q = new URLSearchParams({ verified: "true" });
+              if (verifiedEmail) q.set("email", verifiedEmail);
+              btnWorkspace.href = "/welcome?" + q.toString();
+              btnWorkspace.textContent = "Masuk ke Workspace Klinis";
+            }
+          }
+
           showState(elSuccess);
         } else {
           elErrorMsg.textContent = data.error || "Tautan verifikasi tidak valid atau sudah kedaluwarsa.";
