@@ -14,7 +14,8 @@
       if (cached) {
         var parsed = JSON.parse(cached);
         if (parsed && parsed.email && String(parsed.email).trim() !== '') {
-          if (parsed.emailVerified === false) return false;
+          var isPwCached = !parsed.authProvider || parsed.authProvider === 'password';
+          if (isPwCached && parsed.emailVerified !== true) return false;
           return true;
         }
       }
@@ -1246,12 +1247,15 @@
   function syncUserProfileToStorage(user, customName) {
     try {
       var displayName = customName || user.displayName || (user.email ? user.email.split('@')[0] : 'Dokter Neura');
+      var providerId = user.providerData && user.providerData[0] ? user.providerData[0].providerId : (user.authProvider || 'password');
+      var isVerifiedFlag = (providerId !== 'password') ? true : Boolean(user.emailVerified || user._customVerified);
       var profile = {
         name: displayName,
         email: user.email || '',
         uid: user.uid || '',
         photoURL: user.photoURL || '',
-        authProvider: user.providerData && user.providerData[0] ? user.providerData[0].providerId : 'password',
+        authProvider: providerId,
+        emailVerified: isVerifiedFlag,
         lastLogin: new Date().toISOString()
       };
       localStorage.setItem('neura_user_profile', JSON.stringify(profile));
@@ -2278,6 +2282,8 @@
         }
 
         isInOnboardingStep = true;
+        isUserLoggedIn = false;
+        try { localStorage.removeItem('neura_auth_user'); localStorage.removeItem('neura_user_profile'); } catch (_) {}
         setButtonLoading(registerSubmitBtn, true);
         auth.createUserWithEmailAndPassword(email, password)
           .then(function (result) {
